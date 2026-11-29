@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: happytiswis-sudo/engineering-career-radar
-          ref: main
+          ref: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[validate-private-branch]') && github.head_ref || 'main' }}
           token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -50,11 +50,26 @@ jobs:
         run: |
           set -euo pipefail
           node --check cloudflare/dashboard-lock-worker.js
+          node --check tests/dashboard_role_catalog_asset.test.js
+          node tests/dashboard_role_catalog_asset.test.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          catalogue=json.loads(Path("public/role_catalog.json").read_text(encoding="utf-8"))
+          roles=catalogue.get("roles",[])
+          assert len(roles)>=801, "Public role catalogue is missing canonical titles"
+          assert len({row["track"] for row in roles})>=35, "Public role catalogue is missing canonical tracks"
+          assert len({row["title"].casefold() for row in roles})==len(roles), "Public role catalogue contains duplicate titles"
+          assert all(set(row)=={"title","track","priority"} for row in roles), "Public role catalogue contains unexpected fields"
+          print("Public role catalogue asset is valid, canonical-sized and allowlisted.")
+          PY
           node --check public/frontend-v3.js
           node --check cloudflare/search-worker.js
           node tests/search_api_contract.test.js
           node tests/frontend_v3_contract.test.js
           node tests/dashboard_navigation_wiring.test.js
+          node tests/applications_supabase_worker.test.js
+          node tests/application_workflow_features.test.js
           python - <<'PY'
           from pathlib import Path
           html = Path("public/index.html").read_text(encoding="utf-8")
