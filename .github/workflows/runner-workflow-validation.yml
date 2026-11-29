@@ -221,6 +221,7 @@ jobs:
           assert '[validate-private-branch]' in checkout['with']['ref']
           assert 'github.head_ref' in checkout['with']['ref']
           validate=next(s for s in steps if s.get('name')=='Validate dashboard source and embedded unlock order')
+          assert 'node --check tests/dashboard_role_catalog_asset.test.js' in validate['run']
           assert 'node tests/dashboard_role_catalog_asset.test.js' in validate['run']
           deploy_steps=[s for s in steps if s.get('name','').startswith('Deploy ')]
           assert deploy_steps and all(s.get('if') == "github.event_name != 'pull_request'" for s in deploy_steps)
