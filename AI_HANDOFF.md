@@ -2700,3 +2700,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 ## 2026-11-29 — Application feature candidate updated before regression
 - Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` advanced to exact SHA `f68e7766d2f72c2f4b53062bd8ffcbfca1fce3ea` for a custom checklist-item ID length fix. The runner workflow and SHA-routing test are pinned to this exact revision. Fresh exact-head regression remains required before merge.
+
+
+## 2026-11-29 — Final application feature candidate pin
+- Private feature candidate moved to exact SHA `801d4ac9fb71ced4586782c15151935f2fe13ed5` after employer legal-suffix normalization and same-day reminder-label fixes. Runner workflow and routing test are pinned to this exact revision. No other product scope changed.
+- Fresh exact-head regression, including the new Node contract test and existing Applications Worker contract test, is required before merge/deployment.
