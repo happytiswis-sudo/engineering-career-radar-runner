@@ -438,8 +438,8 @@ jobs:
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
 
-      - name: Run extension Bridge contract, restricted RPC and Worker syntax tests
-        timeout-minutes: 8
+      - name: Validate extension scripts and manifest
+        timeout-minutes: 3
         shell: bash
         run: |
           set -euo pipefail
@@ -452,11 +452,38 @@ jobs:
           node --check extension/dashboard-bridge.js
           node --check extension/popup.js
           node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))"
-          node tests/extension_api_contract.test.js
-          node --test tests/discovery_batching.test.mjs
-          node --test tests/arbeitsagentur_api.test.js
-          node tests/extension_schema_contract.test.js
-          echo "Extension scripts, public-key identity, durable queue, role plan, ingestion and lifecycle contracts validated."
+
+      - name: Run extension API contract
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          timeout --signal=TERM --kill-after=10s 120s node tests/extension_api_contract.test.js
+
+      - name: Run extension discovery batching tests
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          timeout --signal=TERM --kill-after=10s 120s node --test tests/discovery_batching.test.mjs
+
+      - name: Run Arbeitsagentur API tests
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          timeout --signal=TERM --kill-after=10s 120s node --test tests/arbeitsagentur_api.test.js
+
+      - name: Run extension schema contract
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          timeout --signal=TERM --kill-after=10s 120s node tests/extension_schema_contract.test.js
 
       - name: Run public retrieval-engine regression tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
