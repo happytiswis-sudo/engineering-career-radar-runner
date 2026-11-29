@@ -205,6 +205,9 @@ jobs:
           regression_path=Path('.github/workflows/private-scanner-regression.yml')
           regression=yaml.load(regression_path.read_text(encoding='utf8'),Loader=yaml.BaseLoader)
           assert 'github.run_id' in regression['concurrency']['group'], 'A stuck prior run must not block the latest exact-head regression'
+          regression_asset=next(step for step in regression['jobs']['full-private-suite']['steps'] if step.get('name')=='Run Dashboard public role-catalogue asset regression')
+          assert 'cd private-source' in regression_asset.get('run','')
+          assert 'node tests/dashboard_role_catalog_asset.test.js' in regression_asset.get('run','')
           regression_steps=regression['jobs']['full-private-suite']['steps']
           extension=next(step for step in regression_steps if step.get('name')=='Run extension Bridge contract, restricted RPC and Worker syntax tests')
           assert extension.get('timeout-minutes') == '8', 'Extension contract step must have a bounded timeout'
