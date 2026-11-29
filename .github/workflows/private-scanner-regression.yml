@@ -215,6 +215,7 @@ jobs:
           CANDIDATE_REF: ${{ steps.private-refs.outputs.candidate }}
           EXPECTED_SCAN39_CANDIDATE_SHA: acb69419520797fa3afc90a4f2e77223bd2b44bc
           EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 5b96dfb332ddc0c82cbdfe3bb7a1529911c1264f
+          EXPECTED_APPLICATION_WORKFLOW_CANDIDATE_SHA: e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a
         run: |
           set -euo pipefail
           cd private-source
