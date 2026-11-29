@@ -1,0 +1,180 @@
+name: Sync canonical role catalogue to private Hugging Face Space
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/sync-role-catalog.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: career-radar-production-scan
+  cancel-in-progress: false
+
+jobs:
+  sync-role-catalog:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[role-catalog-sync]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: private-source
+    steps:
+      - name: Checkout public runner control repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Checkout canonical private source (read-only token)
+        uses: actions/checkout@v5
+        with:
+          repository: happytiswis-sudo/engineering-career-radar
+          ref: main
+          token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Hugging Face storage client
+        run: python -m pip install 'huggingface_hub>=0.30,<2'
+
+      - name: Stage and validate public role catalogue allowlist
+        id: stage-catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          source = Path("role_catalog.json")
+          destination = Path("public/role-catalog-sync/role_catalog.json")
+          if not source.is_file():
+              raise SystemExit("Canonical role_catalog.json is missing; refusing publication.")
+          data = json.loads(source.read_text(encoding="utf-8"))
+          if set(data) != {"note", "roles"} or not isinstance(data["roles"], list) or not data["roles"]:
+              raise SystemExit("Canonical role catalogue schema is unexpected; refusing publication.")
+          roles = []
+          seen = set()
+          for row in data["roles"]:
+              if not isinstance(row, dict) or set(row) != {"title", "track", "priority"}:
+                  raise SystemExit("Role catalogue contains an unexpected field or record; refusing publication.")
+              title = str(row["title"]).strip()
+              track = str(row["track"]).strip()
+              priority = str(row["priority"]).strip()
+              if not title or not track or priority not in {"High", "Medium", "Exploratory"}:
+                  raise SystemExit("Role catalogue contains an invalid public record; refusing publication.")
+              key = title.casefold()
+              if key in seen:
+                  raise SystemExit("Role catalogue contains duplicate normalized titles; refusing publication.")
+              seen.add(key)
+              roles.append({"title": title, "track": track, "priority": priority})
+          payload = {"note": str(data["note"]), "roles": roles}
+          destination.parent.mkdir(parents=True, exist_ok=True)
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          tracks = {row["track"] for row in roles}
+          digest = hashlib.sha256(destination.read_bytes()).hexdigest()
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("roles=%d\ntracks=%d\nsha256=%s\n" % (len(roles), len(tracks), digest))
+          print("Validated public role taxonomy: %d roles across %d tracks; SHA-256 %s." % (len(roles), len(tracks), digest))
+          PY
+
+      - name: Check account-wide Hugging Face capacity before catalogue write
+        id: storage-guardian-hf
+        env:
+          CHECK_SUPABASE_STORAGE: 'false'
+          CHECK_HF_STORAGE: 'true'
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+          HF_UPLOAD_ROOT: public/role-catalog-sync
+          STORAGE_GUARD_REPORT: hf-storage-guardian-report.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          python storage_preflight.py
+
+      - name: Publish only the canonical role catalogue
+        if: ${{ steps.storage-guardian-hf.outputs.hf_write_admitted == 'true' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+          EXPECTED_SHA256: ${{ steps.stage-catalog.outputs.sha256 }}
+          EXPECTED_ROLES: ${{ steps.stage-catalog.outputs.roles }}
+          EXPECTED_TRACKS: ${{ steps.stage-catalog.outputs.tracks }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+
+          token = os.environ.get("HF_TOKEN")
+          space = os.environ.get("HF_SPACE_ID")
+          if not token or not space:
+              raise RuntimeError("Missing HF_TOKEN or HF_SPACE_ID; refusing Space upload")
+          path = Path("public/role-catalog-sync/role_catalog.json")
+          local_bytes = path.read_bytes()
+          local_sha = hashlib.sha256(local_bytes).hexdigest()
+          if local_sha != os.environ["EXPECTED_SHA256"]:
+              raise RuntimeError("Staged role catalogue digest changed after validation")
+          data = json.loads(local_bytes)
+          if len(data["roles"]) != int(os.environ["EXPECTED_ROLES"]):
+              raise RuntimeError("Staged role count changed after validation")
+          if len({row["track"] for row in data["roles"]}) != int(os.environ["EXPECTED_TRACKS"]):
+              raise RuntimeError("Staged track count changed after validation")
+          api = HfApi(token=token)
+          api.upload_file(
+              path_or_fileobj=str(path),
+              path_in_repo="role_catalog.json",
+              repo_id=space,
+              repo_type="space",
+              commit_message="Sync canonical Career Radar public role catalogue",
+          )
+          downloaded = Path(hf_hub_download(
+              repo_id=space,
+              filename="role_catalog.json",
+              repo_type="space",
+              token=token,
+          ))
+          remote_sha = hashlib.sha256(downloaded.read_bytes()).hexdigest()
+          if remote_sha != local_sha:
+              raise RuntimeError("Hugging Face role catalogue read-back digest mismatch")
+          print("Published and read-back verified exactly one allowlisted file: role_catalog.json (%s roles, %s tracks, SHA-256 %s)." %
+                (os.environ["EXPECTED_ROLES"], os.environ["EXPECTED_TRACKS"], remote_sha))
+          print("No jobs, CV, tokens, scan history, employer leads, or R2 archives were uploaded.")
+          PY
+
+      - name: Warn when catalogue sync is blocked by Hugging Face capacity
+        if: ${{ always() && (steps.storage-guardian-hf.outcome == 'failure' || (steps.storage-guardian-hf.outcome == 'success' && steps.storage-guardian-hf.outputs.hf_write_admitted != 'true')) }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path=Path('hf-storage-guardian-report.json')
+          report=json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+          row=next((item for item in report.get('reports',[]) if str(item.get('provider','')).startswith('huggingface') and item.get('write_admission') != 'allowed'), {})
+          print('::warning::Role catalogue was not uploaded because Hugging Face storage admission was not confirmed ('+str(row.get('provider') or 'unknown')+'): '+
+                str(row.get('write_admission') or 'measurement_failed')+
+                '; measured_used_bytes='+str(row.get('used_bytes'))+'; incoming_bytes='+str(row.get('incoming_bytes'))+'; projected_used_bytes='+str(row.get('projected_used_bytes'))+
+                '; quota_bytes='+str(row.get('quota_bytes'))+
+                '; stop_threshold_bytes='+str(row.get('stop_at_bytes'))+
+                '. No Space data was deleted.')
+          PY
+
+      - name: Remove private source checkout
+        if: always()
+        working-directory: .
+        shell: bash
+        run: rm -rf private-source

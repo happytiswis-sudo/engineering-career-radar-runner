@@ -65,7 +65,8 @@ permissions:
 concurrency:
   # Keep reusable regression calls from separate caller workflows independent;
   # a newer caller must never cancel another workflow's full-suite job.
-  group: private-scanner-regression-${{ github.workflow }}-${{ github.ref }}
+  # Run IDs isolate retries so a stale attempt cannot block the newest exact-head validation.
+  group: private-scanner-regression-${{ github.workflow }}-${{ github.ref }}-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -429,6 +430,7 @@ jobs:
           done
 
       - name: Run extension Bridge contract, restricted RPC and Worker syntax tests
+        timeout-minutes: 8
         shell: bash
         run: |
           set -euo pipefail
