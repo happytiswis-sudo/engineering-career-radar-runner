@@ -153,3 +153,5 @@ jobs:
 # [dashboard-deploy] Release merged private role-catalog Bridge proxy fix 0b56cce637ab3c98c555e383e7d7c50ad3e489d8; deploy dashboard and Bridge then verify public catalog and private endpoint denial.
 
 # [dashboard-deploy] Release privacy-safe observability from private PR #294 merge e31303c5a35fd73582a6d6cc62c9a9629c53722a after exact-head regression PASS.
+
+# [dashboard-deploy] Deploy normalized employer groups, persistent application document checklist and in-app follow-up reminders from private PR #296 merge 52a50f41dff1c9f60ee433902e0d117832c35982.
