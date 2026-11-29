@@ -2685,3 +2685,43 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production scan #45632260793 (2026-11-25) workflow succeeded but scanner report was degraded: 13 source failures, 87 retained results; EEA 30 countries/35 tracks and 315/315 planned query outcomes. Private telemetry: 23,221 canonical URLs, 23,985 posting identities, 18 source families, 50 AI queued, 2 assessed, 50 terminal outcomes. No fresh production scan was run.
 - Application Kanban/status/notes/follow-up and three application prompt contracts pass. Employer normalization, persistent per-application document checklist and in-app reminders remain incomplete. Correct-password positive browser verification and a live Supabase write round-trip remain manual/untested.
 - Overall release is still HOLD pending published catalogue parity, richer AI/job detail coverage, remaining application features, fresh production scan and positive authenticated UX/write checks. Production observability is deployed, but full product acceptance is not.
+
+
+## 2026-11-29 — Application workflow feature validation candidate
+- New private candidate branch: `feat/application-checklist-reminders-employer-normalization-20261129`, exact HEAD `9948c5cd5678a21f0d399ba9d44772a329ea809c`. Scope: normalized employer grouping/filtering, per-application document checklist, and in-app follow-up reminders persisted under a versioned `_career_radar_application` object in the existing `career_radar_application_details.raw_job` JSONB field. No database migration is required; existing raw job payload remains intact and metadata is namespaced.
+- The private regression workflow now pins this exact branch/SHA and explicitly runs `applications_supabase_worker.test.js` and `application_workflow_features.test.js` in addition to the existing Kanban and application contracts. Fresh exact-head regression is required before merge or deployment.
+- This is a separate feature candidate; it is not merged or deployed. No production Supabase write, scan, HF publication or R2 mutation has occurred.
+
+
+## 2026-11-29 — Application workflow candidate exact pin
+- Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` current exact SHA is `02902634f2291f1fa7837bcdde4772ba18dfc466` after a handover-only update. Runner workflow and SHA-routing contract are pinned to this exact revision.
+- The workflow explicitly runs the new employer normalization/checklist/reminder contract test and the existing Supabase Applications Worker contract test. Full exact-head regression is pending; no merge/deployment until clean validation.
+
+
+## 2026-11-29 — Application feature candidate updated before regression
+- Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` advanced to exact SHA `f68e7766d2f72c2f4b53062bd8ffcbfca1fce3ea` for a custom checklist-item ID length fix. The runner workflow and SHA-routing test are pinned to this exact revision. Fresh exact-head regression remains required before merge.
+
+
+## 2026-11-29 — Final application feature candidate pin
+- Private feature candidate moved to exact SHA `801d4ac9fb71ced4586782c15151935f2fe13ed5` after employer legal-suffix normalization and same-day reminder-label fixes. Runner workflow and routing test are pinned to this exact revision. No other product scope changed.
+- Fresh exact-head regression, including the new Node contract test and existing Applications Worker contract test, is required before merge/deployment.
+
+
+## 2026-11-29 — Application feature final candidate revision
+- Private candidate advanced to `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a` after preserving legacy non-object raw_job payloads and making the reminder panel span the Kanban board. Runner workflow and routing test are pinned to this exact SHA.
+- The current candidate includes the versioned JSONB workflow metadata route, normalized employer grouping/filter, document checklist and follow-up reminders. Exact-head regression remains the release gate.
+
+
+## 2026-11-29 — Application feature regression routing correction
+- First validation attempt after adding the `[application-workflow-feature]` route was triggered before the PR title was updated; GitHub's event payload therefore lacked the marker and the runner attempted to checkout its own PR SHA from the private repo. This caused a checkout failure and missing-test imports, not a product-code test failure.
+- PR #229 title now contains `[application-workflow-feature]`; a new runner branch commit is being pushed to trigger a fresh event with the marker present. The exact private candidate remains `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a`.
+
+
+## 2026-11-29 — Embedded frontend parity correction
+- The first correctly routed application feature regression reached the exact private candidate but the full Python suite caught a pre-existing deployment invariant: `public/index.html` embeds a copy of `frontend-v3.js`. The feature code had updated the standalone asset but not the embedded copy.
+- The embedded script is now synchronized byte-for-byte with `public/frontend-v3.js`; the private candidate exact SHA is `a9decbbaa07d177f92d506be150c63362c6f4f5c`. Runner workflow and SHA-routing tests are pinned to this revision for a fresh full regression.
+
+
+## 2026-11-29 — Embedded dashboard asset parity correction
+- The exact candidate `a9decbbaa07d177f92d506be150c63362c6f4f5c` passed checkout and the Python suite, but the frontend contract then detected that `public/index.html` also embeds `frontend-v3.css`, not only the JavaScript. The standalone CSS had changed while the embedded style block remained stale.
+- The embedded CSS is now synchronized byte-for-byte with `public/frontend-v3.css`; current private candidate SHA is `2397df16e832d6b595c9ea2c59e0ed0b0e621d11`. Runner workflow and routing test are pinned to this exact revision for a fresh full regression.
