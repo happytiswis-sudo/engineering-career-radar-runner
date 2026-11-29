@@ -2748,3 +2748,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #300 adds normalized employer grouping/filtering, persisted per-application document checklist, in-app follow-up reminders and bounded server-side workflow metadata validation using the existing JSONB field. No schema migration is needed.
 - Runner workflow main already pins this exact SHA and selects this candidate when a validation PR title contains `[application-workflow-feature]`.
 - Full exact-head Python/frontend/Bridge/Worker regression and extension package validation are pending. No production deployment, Supabase data write, production scan, Hugging Face publication or R2 mutation is part of validation.
+
+
+## 2026-11-29 — Application workflow exact-candidate regression PASS; duplicate PR superseded
+- Exact private candidate `feat/application-checklist-reminders-employer-normalization-20261129` at `2397df16e832d6b595c9ea2c59e0ed0b0e621d11` passed full regression in runner run #46254798549 and independent private-suite run #46254798546.
+- Private Python suite: 738 tests, 0 failures, 0 errors, 0 skipped. Frontend syntax/contracts, employer normalization, persistent document checklist, in-app reminders, Applications Supabase Worker/ownership/RLS, Kanban and prompt contracts all passed. Bridge/restricted-RPC/Worker and extension checks passed; extension package generated and uploaded.
+- Runner workflow validation passed 110 tests; credential-presence check and public runner smoke passed. Exact private ref assertion matched the pinned SHA.
+- Private PR #300 was closed without merge because the exact candidate had already been merged into private main by PR #296 (merge commit `52a50f41dff1c9f60ee433902e0d117832c35982`). Main's latest handover records the application feature as merged and deployed with PR #296. This runner PR is retained only to record the validation evidence in the runner handover.
+- No production deployment, Supabase write, production scan, Hugging Face publication or R2 mutation was performed in these validation runs. Positive-password browser session and live Supabase write round-trip remain pending.
