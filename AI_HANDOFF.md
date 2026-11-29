@@ -2705,3 +2705,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## 2026-11-29 — Final application feature candidate pin
 - Private feature candidate moved to exact SHA `801d4ac9fb71ced4586782c15151935f2fe13ed5` after employer legal-suffix normalization and same-day reminder-label fixes. Runner workflow and routing test are pinned to this exact revision. No other product scope changed.
 - Fresh exact-head regression, including the new Node contract test and existing Applications Worker contract test, is required before merge/deployment.
+
+
+## 2026-11-29 — Application feature final candidate revision
+- Private candidate advanced to `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a` after preserving legacy non-object raw_job payloads and making the reminder panel span the Kanban board. Runner workflow and routing test are pinned to this exact SHA.
+- The current candidate includes the versioned JSONB workflow metadata route, normalized employer grouping/filter, document checklist and follow-up reminders. Exact-head regression remains the release gate.
