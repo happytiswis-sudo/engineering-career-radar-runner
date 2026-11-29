@@ -2641,3 +2641,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Read-only Cloudflare R2 listing for `career-radar/` returned 31 objects and was not truncated. The verified recovery snapshot objects remain present with unchanged metadata: encrypted database backup 14,937,074 bytes (2026-11-20 13:19:37.921Z) and manifest 7,803 bytes (2026-11-20 13:19:39.863Z). No R2 object was read, written or deleted during this inventory check.
 - Production catalogue endpoint is currently HTTP 200 and valid JSON (560 roles/25 tracks), but canonical private source contains 801 roles/35 tracks. Published catalogue content parity is still pending a separate safe synchronization and read-back.
 - Observability candidate PR #294 remains unmerged and unreviewed; production Worker settings still have log persistence disabled. No production deployment or production scan is authorized by this validation branch.
+
+
+## 2026-11-29 — Exact private candidate regression PASS
+- Public runner smoke #1171 succeeded on runner control commit `bbf189159b4eabcca7d9995ded68d0caf823d63f`.
+- Runner workflow validation #565 (`46246857873`) completed SUCCESS. The validation job passed all steps, Cloro credential-presence check passed without revealing secret values, and nested private candidate regression completed SUCCESS against exact private SHA `7bdcde3e94d2b80035549432c6ceae4dd236ef81`.
+- Exact private candidate regression #440 (`46246857870`) completed SUCCESS. Full private Python suite, frontend contracts, Bridge/restricted-RPC/Worker syntax, public retrieval tests, extension package generation and upload passed. Private suite test count is not visible in sanitized logs; do not claim a specific count from this run. Runner validation itself ran 108 tests and reported OK.
+- Frontend contract output confirmed Results auto-load, Supabase Applications persistence, filters/sorting/scoring, saved views, menu/API wiring, application Kanban persistence, CV/cover-letter/application-email prompt context, unassessed rows default visible, degraded-run status and last-good-results protections.
+- Test-only runner defects in exact SHA validation have been corrected on the dedicated branch. Earlier failed/cancelled attempts are superseded by the fresh successful runs.
+- Runner PR #225 remains open and has no human review; its purpose is documentation/test routing and it has not been merged.
+- Production deploy, production scan, Supabase writes, Hugging Face publication and R2 mutation were not performed. Keep all production release operations separate from regression validation.
+- Private PR #294 remains unreviewed/open; no production Worker deployment is authorized by these PASS results.
