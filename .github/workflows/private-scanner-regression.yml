@@ -433,6 +433,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cd private-source
           node --check cloudflare/dashboard-lock-worker.js
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
