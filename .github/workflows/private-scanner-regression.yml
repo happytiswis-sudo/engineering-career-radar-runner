@@ -475,6 +475,7 @@ jobs:
         run: |
           set -euo pipefail
           cd private-source
+          grep -q '__test.resetRequestPacing()' tests/arbeitsagentur_api.test.js
           timeout --signal=TERM --kill-after=10s 120s node --test tests/arbeitsagentur_api.test.js
 
       - name: Run extension schema contract
