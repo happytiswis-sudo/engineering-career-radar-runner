@@ -2696,3 +2696,7 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## 2026-11-29 — Application workflow candidate exact pin
 - Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` current exact SHA is `02902634f2291f1fa7837bcdde4772ba18dfc466` after a handover-only update. Runner workflow and SHA-routing contract are pinned to this exact revision.
 - The workflow explicitly runs the new employer normalization/checklist/reminder contract test and the existing Supabase Applications Worker contract test. Full exact-head regression is pending; no merge/deployment until clean validation.
+
+
+## 2026-11-29 — Application feature candidate updated before regression
+- Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` advanced to exact SHA `f68e7766d2f72c2f4b53062bd8ffcbfca1fce3ea` for a custom checklist-item ID length fix. The runner workflow and SHA-routing test are pinned to this exact revision. Fresh exact-head regression remains required before merge.
