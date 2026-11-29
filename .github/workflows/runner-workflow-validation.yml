@@ -218,7 +218,9 @@ jobs:
           bounded=[step for step in regression_steps if step.get('name') in bounded_names]
           assert {step.get('name') for step in bounded}==bounded_names
           assert all(step.get('timeout-minutes')=='3' and 'timeout --signal=TERM --kill-after=10s 120s' in step.get('run','') for step in bounded)
-          print('Regression retries use isolated concurrency keys and every extension test command has a hard 120-second timeout.')
+          ba_step=next(step for step in regression_steps if step.get('name')=='Run Arbeitsagentur API tests')
+          assert "grep -q '__test.resetRequestPacing()' tests/arbeitsagentur_api.test.js" in ba_step.get('run','')
+          print('Regression retries use isolated concurrency keys, extension tests are bounded, and BA denial tests reset the shared host cooldown.')
           PY
       - name: Validate Cloudflare deployment PR source and asset checks
         run: |
