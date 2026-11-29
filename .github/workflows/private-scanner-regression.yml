@@ -434,6 +434,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check cloudflare/dashboard-lock-worker.js
+          node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
 
       - name: Run extension Bridge contract, restricted RPC and Worker syntax tests
