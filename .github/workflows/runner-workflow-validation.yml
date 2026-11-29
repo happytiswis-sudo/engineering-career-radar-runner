@@ -235,6 +235,8 @@ jobs:
           validate=next(s for s in steps if s.get('name')=='Validate dashboard source and embedded unlock order')
           assert 'node --check tests/dashboard_role_catalog_asset.test.js' in validate['run']
           assert 'node tests/dashboard_role_catalog_asset.test.js' in validate['run']
+          assert 'node tests/applications_supabase_worker.test.js' in validate['run']
+          assert 'node tests/application_workflow_features.test.js' in validate['run']
           assert 'Public role catalogue asset is valid' in validate['run']
           assert 'Public role catalogue is missing canonical tracks' in validate['run']
           deploy_steps=[s for s in steps if s.get('name','').startswith('Deploy ')]
