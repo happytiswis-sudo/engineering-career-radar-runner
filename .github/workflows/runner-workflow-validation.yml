@@ -175,28 +175,31 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import yaml
-          path=Path('.github/workflows/sync-space-ui.yml')
+          path=Path('.github/workflows/sync-role-catalog.yml')
           workflow=yaml.load(path.read_text(encoding='utf8'),Loader=yaml.BaseLoader)
           assert isinstance(workflow,dict) and isinstance(workflow.get('jobs'),dict)
-          steps=workflow['jobs']['sync-ui']['steps']
+          assert set(workflow.get('on',{})) == {'workflow_dispatch','push'}
+          assert workflow['on']['push']['paths'] == ['.github/workflows/sync-role-catalog.yml']
+          steps=workflow['jobs']['sync-role-catalog']['steps']
           names=[step.get('name','') for step in steps]
-          stage=next(step for step in steps if step.get('name')=='Stage the canonical public role catalogue')
-          validate=next(step for step in steps if step.get('name')=='Validate dashboard assets and contracts')
-          guardian=next(step for step in steps if step.get('name')=='Check account-wide Hugging Face capacity before UI writes')
-          publish=next(step for step in steps if step.get('name')=='Publish allowlisted UI assets and role catalogue only')
-          assert names.index(stage['name']) < names.index(validate['name']) < names.index(guardian['name']) < names.index(publish['name'])
-          assert 'HF_UPLOAD_ROOT: public' in str(guardian.get('env',{}))
+          stage=next(step for step in steps if step.get('name')=='Stage and validate public role catalogue allowlist')
+          guardian=next(step for step in steps if step.get('name')=='Check account-wide Hugging Face capacity before catalogue write')
+          publish=next(step for step in steps if step.get('name')=='Publish only the canonical role catalogue')
+          assert names.index(stage['name']) < names.index(guardian['name']) < names.index(publish['name'])
+          assert guardian.get('env',{}).get('HF_UPLOAD_ROOT') == 'public/role-catalog-sync'
+          assert guardian.get('env',{}).get('CHECK_SUPABASE_STORAGE') == 'false'
           assert "steps.storage-guardian-hf.outputs.hf_write_admitted == 'true'" in publish.get('if','')
           code=stage.get('run','')
-          assert 'Path("role_catalog.json")' in code and 'Path("public/role_catalog.json")' in code
+          assert 'Path("role_catalog.json")' in code and 'Path("public/role-catalog-sync/role_catalog.json")' in code
           assert 'set(data) != {"note", "roles"}' in code
           assert '{"title", "track", "priority"}' in code
           assert 'duplicate normalized titles' in code
           upload=publish.get('run','')
-          assert '"role_catalog.json"' in upload
+          assert 'path_in_repo="role_catalog.json"' in upload
+          assert 'api.upload_file(' in upload and 'hf_hub_download(' in upload
           assert 'jobs.json' not in upload and 'search-history.json' not in upload and 'master_cv' not in upload
-          assert 'create_pr' not in upload
-          print('Canonical role catalogue is allowlisted, schema-checked, staged before capacity admission, and published only after the storage guard. Private jobs/history/CV are excluded.')
+          assert 'company-discovery.json' not in upload and 'history/' not in upload
+          print('Role catalogue publication is a single-file allowlist, schema-checked, storage-guarded, digest-verified after HF read-back, and excludes private vacancy/CV/history data.')
           PY
       - name: Test Supabase persistence workflow gates
         run: python -m unittest discover -s tests -p 'test_production_scan_gates.py' -v
