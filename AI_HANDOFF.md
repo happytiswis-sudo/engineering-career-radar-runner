@@ -2795,3 +2795,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Final runner PR #236 is merged. Its exact-main non-publishing regression #46268759419 passed against private SHA `a3eef94c695aa15701151f828e301b90ed2b3618`; runner validation #46268759458 and public smoke #46268759426 passed. The Python suite completed successfully, but no total test count was published.
 - This handover-only update will trigger one final runner validation against current private main `8c6f25b7de6f4e8c4657f4c39c519929f7cdad5c`. The only difference from the previous tested private SHA is the private AI_HANDOFF.md addition. Do not treat this documentation change as a product-code change.
 - Production release remains HOLD for fresh private non-publishing scan evidence and positive authenticated browser/Bridge UX verification. Latest telemetry remains scan #45632260793 (2026-11-25), degraded with 13 source failures, 87 shortlisted, and 2 AI-assessed jobs. No production scan, deployment, provider call, Hugging Face publication, Supabase mutation, R2 mutation or recovery-snapshot change occurred.
+
+
+## 2026-11-29 — Final stale role-catalogue PR triage
+- Private handover PR #305 merged as `f24aa8d04843cf910c83c2b831eb175c3f0bec75`, documenting the final PR backlog review. It is documentation-only after the previously tested private source SHA.
+- Closed superseded role-catalogue diagnosis PRs: private #286 and runner #214. The root cause and remediation are already represented by merged private PR #298 and runner PR #231. Their branches were retained.
+- Historical Scan #38 PRs #282/#280/#277/#275 (private) and #211/#210/#207 (runner) remain unmerged; they refer to old bases and earlier experiment pins. They are not approved merge candidates. Preserve them as traceability; require one current-main candidate, exact-head regression and independent review before merge.
+- Current production scanner acceptance remains HOLD; no newer scan exists than #45632260793. No scan, provider request, deployment, Supabase/R2 mutation, Hugging Face publication or recovery-snapshot change occurred during this triage.
+- This documentation-only update will trigger a final non-publishing runner validation against current private `main` `f24aa8d04843cf910c83c2b831eb175c3f0bec75`; no code change is included.
