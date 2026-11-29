@@ -2602,3 +2602,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #291, reviewed against the exact candidate and merged to private main as commit ed42a3a0349e2d38424aa652778bd171772bd970. It includes Master CV authentication on private Bridge routes, active UI X-CV-Password wiring, mirrored frontend synchronization, and correct Hugging Face Space URL construction.
 - Exact candidate 8a5e8c658c4da89fbaed0ec8b01ccac69bf1c5ab passed 734 Python tests, frontend syntax/contracts, Bridge/restricted RPC/Worker checks, 107 public retrieval tests, extension package validation and runner workflow validation.
 - Production has NOT yet been deployed. Next release step is a separate reviewed runner PR that triggers deploy-cloudflare-dashboard.yml after merge. Do not claim the public catalogue or private endpoints are fixed until both Workers are deployed and live endpoint checks pass.
+
+
+## 2026-11-29 — Observability candidate revalidation started
+- Validation PR #224 is being refreshed to validate private source branch `fix/cloudflare-observability-20261128` at exact HEAD `23619928e44152b15483fffe576e9c6d51718440`.
+- Historical run #556 checked earlier private SHA `58829439735371f6d4215077f6294616a09c5f03`: the 734-test private Python suite passed; frontend/Worker syntax failed because the HF failure-log statement was placed inside the fetch options object. Current private branch HEAD has the log after the fetch call and must receive a fresh full regression, including extension, public retrieval, packaging and runner validation.
+- Private source handover records successful 2026-11-28 live role-catalog HTTP 200 and security probes. Fresh 2026-11-29 live HTTP verification is pending because workers.dev is inaccessible through the web fetch path.
+- Keep this PR validation-only: no production deployment, production scan, publication, Supabase/R2 writes, or recovery-snapshot mutation.
