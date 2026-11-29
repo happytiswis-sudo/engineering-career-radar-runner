@@ -2814,3 +2814,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - AI assessment coverage remains a quality limitation: only 2 of 513 shortlisted jobs were assessed (0.39%); 50 jobs reached terminal queue outcomes, which must not be described as 50 successful assessments. Scanner live acceptance is improved but not fully PASS until assessment throughput/source failures and user-facing authenticated browser UX are evaluated.
 - Scan #38 experimental PRs remain unapproved; do not merge or rebase them as part of this scan. Preserve the current-main exact-regression and independent-review requirements.
 - No credentials or raw provider/job/CV logs were copied into handover. No Supabase migration/auth change, Hugging Face write/delete, deployment or recovery-snapshot mutation was performed.
+
+
+### Supabase source-metric reconciliation for scan #46270273458
+- Read-only Supabase join of `career_radar_private.scan_runs` and `source_metrics` confirms 35 catalogue tracks but only **19 tracks with results** (not 30), **10 source failures**, 18 source-family rows, 55 AI provider attempts, 2 valid AI responses (3.636% valid-response rate), and `mentor_status=unavailable`.
+- AI assessed jobs are 2 of 513 shortlisted (0.39% coverage). The 50 AI terminal outcomes represent queue terminalization, not 50 successful assessments. Treat AI assessment throughput as a blocking quality issue.
+- Source-family metrics include 1,554 unique canonical URLs from Bundesagentur, 5,628 from Ashby, 10,932 from Greenhouse and 3,155 from Lever; several sources returned zero relevant candidates despite usable postings. The scan therefore proves retrieval scale, not adequate shortlist relevance or broad track coverage.
+- The scan is operationally successful (GitHub workflow success; private telemetry, R2 archive and Supabase shortlist verified) but scanner product acceptance remains **HOLD** pending root-cause analysis of 10 source failures, low AI response rate/assessment coverage, unavailable mentor analysis and 19/35 track coverage.
