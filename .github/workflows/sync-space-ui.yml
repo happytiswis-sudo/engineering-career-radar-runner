@@ -78,7 +78,7 @@ jobs:
               roles.append({"title": title, "track": track, "priority": priority})
           payload = {"note": str(data["note"]), "roles": roles}
           destination.parent.mkdir(parents=True, exist_ok=True)
-          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           tracks = {row["track"] for row in roles}
           print("Staged allowlisted public role taxonomy: %d roles across %d tracks." % (len(roles), len(tracks)))
           PY
