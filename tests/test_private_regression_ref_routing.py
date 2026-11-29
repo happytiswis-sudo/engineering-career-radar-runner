@@ -18,6 +18,8 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         marker = 'candidate_ref == "fix/cloudflare-observability-20261129"'
         self.assertIn(marker, workflow)
         self.assertIn("actual_sha != \"$EXPECTED_OBSERVABILITY_CANDIDATE_SHA\"", workflow)
+        assertion = workflow.split("name: Assert exact private candidate revision", 1)[1].split("name: Merge current private base", 1)[0]
+        self.assertIn("EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 7d8e16e1ee54ed4b6e3c5fc83bde7c79e9e420ad", assertion)
 
     def test_docs_prs_use_private_main_before_generic_runner_sha_fallback(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
