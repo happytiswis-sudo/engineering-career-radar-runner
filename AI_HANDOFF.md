@@ -2691,3 +2691,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - New private candidate branch: `feat/application-checklist-reminders-employer-normalization-20261129`, exact HEAD `9948c5cd5678a21f0d399ba9d44772a329ea809c`. Scope: normalized employer grouping/filtering, per-application document checklist, and in-app follow-up reminders persisted under a versioned `_career_radar_application` object in the existing `career_radar_application_details.raw_job` JSONB field. No database migration is required; existing raw job payload remains intact and metadata is namespaced.
 - The private regression workflow now pins this exact branch/SHA and explicitly runs `applications_supabase_worker.test.js` and `application_workflow_features.test.js` in addition to the existing Kanban and application contracts. Fresh exact-head regression is required before merge or deployment.
 - This is a separate feature candidate; it is not merged or deployed. No production Supabase write, scan, HF publication or R2 mutation has occurred.
+
+
+## 2026-11-29 — Application workflow candidate exact pin
+- Private feature branch `feat/application-checklist-reminders-employer-normalization-20261129` current exact SHA is `02902634f2291f1fa7837bcdde4772ba18dfc466` after a handover-only update. Runner workflow and SHA-routing contract are pinned to this exact revision.
+- The workflow explicitly runs the new employer normalization/checklist/reminder contract test and the existing Supabase Applications Worker contract test. Full exact-head regression is pending; no merge/deployment until clean validation.
