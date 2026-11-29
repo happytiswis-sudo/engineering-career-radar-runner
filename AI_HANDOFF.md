@@ -2652,3 +2652,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #225 remains open and has no human review; its purpose is documentation/test routing and it has not been merged.
 - Production deploy, production scan, Supabase writes, Hugging Face publication and R2 mutation were not performed. Keep all production release operations separate from regression validation.
 - Private PR #294 remains unreviewed/open; no production Worker deployment is authorized by these PASS results.
+
+
+## 2026-11-29 — Private candidate handover refresh and exact SHA re-pin
+- Private observability candidate handover was refreshed with current production evidence; its new exact SHA is `580c051d2faa72be4ba7bf4f50331286832cd35a` on `fix/cloudflare-observability-20261129`.
+- Runner workflow `.github/workflows/private-scanner-regression.yml` and `tests/test_private_regression_ref_routing.py` were updated to pin this exact SHA. The workflow must fail closed if the private branch moves again.
+- The immediately preceding private candidate SHA `e695f26153ee0ea6db75f17001b5d9651604f7f3` passed the full private suite: 737 Python tests, 0 failures/errors/skips, frontend and Worker contracts, public retrieval checks, extension packaging/upload; runner validation passed 108 tests. Because this handover-only private commit changes the exact SHA, a fresh nested exact-head regression is required before accepting the new candidate.
+- Live catalogue verification is HTTP 200 valid JSON (784/34) while canonical private main is 801/35; content parity remains open. Public unauthenticated private routes remain denied (404/401); positive password-authenticated UX remains unverified.
+- Production observability is not yet deployed: live Dashboard and Bridge settings still have `logs.persist=false`. Private PR #294 and runner validation PR #225 remain open; no production deployment, scan, Supabase write, HF publication or R2 mutation was performed.
