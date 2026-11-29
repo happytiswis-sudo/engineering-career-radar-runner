@@ -200,6 +200,14 @@ jobs:
           assert 'jobs.json' not in upload and 'search-history.json' not in upload and 'master_cv' not in upload
           assert 'company-discovery.json' not in upload and 'history/' not in upload
           print('Role catalogue publication is a single-file allowlist, schema-checked, storage-guarded, digest-verified after HF read-back, and excludes private vacancy/CV/history data.')
+
+          regression_path=Path('.github/workflows/private-scanner-regression.yml')
+          regression=yaml.load(regression_path.read_text(encoding='utf8'),Loader=yaml.BaseLoader)
+          assert 'github.run_id' in regression['concurrency']['group'], 'A stuck prior run must not block the latest exact-head regression'
+          regression_steps=regression['jobs']['full-private-suite']['steps']
+          extension=next(step for step in regression_steps if step.get('name')=='Run extension Bridge contract, restricted RPC and Worker syntax tests')
+          assert extension.get('timeout-minutes') == '8', 'Extension contract step must have a bounded timeout'
+          print('Regression retries use isolated concurrency keys and extension checks have an explicit timeout.')
           PY
       - name: Test Supabase persistence workflow gates
         run: python -m unittest discover -s tests -p 'test_production_scan_gates.py' -v
