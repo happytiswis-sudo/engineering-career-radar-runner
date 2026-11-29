@@ -99,7 +99,7 @@ jobs:
           EXPECTED_PRIVATE_CANDIDATE_BRANCH: fix/tinyfish-enrichment-candidate-ranking-20261121
           EXPECTED_PRIVATE_CANDIDATE_SHA: af69343d0b9efa6a88b8501b8ac522a2989df40e
           EXPECTED_SCAN39_CANDIDATE_SHA: acb69419520797fa3afc90a4f2e77223bd2b44bc
-          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 5b96dfb332ddc0c82cbdfe3bb7a1529911c1264f
+          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 9948c5cd5678a21f0d399ba9d44772a329ea809c
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           set -euo pipefail
@@ -211,7 +211,7 @@ jobs:
         env:
           CANDIDATE_REF: ${{ steps.private-refs.outputs.candidate }}
           EXPECTED_SCAN39_CANDIDATE_SHA: acb69419520797fa3afc90a4f2e77223bd2b44bc
-          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 5b96dfb332ddc0c82cbdfe3bb7a1529911c1264f
+          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 9948c5cd5678a21f0d399ba9d44772a329ea809c
         run: |
           set -euo pipefail
           cd private-source
@@ -238,7 +238,7 @@ jobs:
             echo "::error::Scan #39 candidate branch does not match its pinned validation SHA."
             exit 1
           fi
-          if [[ "$candidate_ref" == "fix/cloudflare-observability-20261129" && "$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA" ]]; then
+          if [[ "$candidate_ref" == "feat/application-checklist-reminders-employer-normalization-20261129" && "$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA" ]]; then
             echo "::error::Cloudflare observability candidate branch does not match its pinned validation SHA."
             exit 1
           fi
@@ -420,6 +420,8 @@ jobs:
           node tests/dashboard_navigation_wiring.test.js
           node tests/application_auth_browser.test.js
           node tests/applications_kanban_contract.test.js
+          node tests/applications_supabase_worker.test.js
+          node tests/application_workflow_features.test.js
           for test_file in tests/application_prompts_v3.test.js tests/extension_discovery_filters.test.js tests/scan_history_quality_contract.test.js; do
             if [[ -f "$test_file" ]]; then
               node "$test_file"
