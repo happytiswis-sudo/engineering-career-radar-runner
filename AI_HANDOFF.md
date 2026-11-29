@@ -2715,3 +2715,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## 2026-11-29 — Application feature regression routing correction
 - First validation attempt after adding the `[application-workflow-feature]` route was triggered before the PR title was updated; GitHub's event payload therefore lacked the marker and the runner attempted to checkout its own PR SHA from the private repo. This caused a checkout failure and missing-test imports, not a product-code test failure.
 - PR #229 title now contains `[application-workflow-feature]`; a new runner branch commit is being pushed to trigger a fresh event with the marker present. The exact private candidate remains `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a`.
+
+
+## 2026-11-29 — Embedded frontend parity correction
+- The first correctly routed application feature regression reached the exact private candidate but the full Python suite caught a pre-existing deployment invariant: `public/index.html` embeds a copy of `frontend-v3.js`. The feature code had updated the standalone asset but not the embedded copy.
+- The embedded script is now synchronized byte-for-byte with `public/frontend-v3.js`; the private candidate exact SHA is `a9decbbaa07d177f92d506be150c63362c6f4f5c`. Runner workflow and SHA-routing tests are pinned to this revision for a fresh full regression.
