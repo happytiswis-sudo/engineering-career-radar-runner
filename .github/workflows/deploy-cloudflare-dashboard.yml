@@ -50,6 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check cloudflare/dashboard-lock-worker.js
+          node tests/dashboard_role_catalog_asset.test.js
           node --check public/frontend-v3.js
           node --check cloudflare/search-worker.js
           node tests/search_api_contract.test.js
