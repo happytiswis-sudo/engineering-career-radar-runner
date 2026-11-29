@@ -12,6 +12,13 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         end = workflow.index('elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == docs:* ]]; then', start)
         self.assertIn('candidate="$PR_HEAD_REF"', workflow[start:end])
 
+    def test_observability_validation_fails_closed_on_candidate_sha_drift(self):
+        workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
+        self.assertIn("EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 7d8e16e1ee54ed4b6e3c5fc83bde7c79e9e420ad", workflow)
+        marker = 'candidate_ref == "fix/cloudflare-observability-20261129"'
+        self.assertIn(marker, workflow)
+        self.assertIn("actual_sha != \"$EXPECTED_OBSERVABILITY_CANDIDATE_SHA\"", workflow)
+
     def test_docs_prs_use_private_main_before_generic_runner_sha_fallback(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
         docs_marker = 'PR_TITLE" == docs:*'
