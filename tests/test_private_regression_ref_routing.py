@@ -15,7 +15,7 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
     def test_observability_validation_fails_closed_on_candidate_sha_drift(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
         assertion = workflow.split("name: Assert exact private candidate revision", 1)[1].split("name: Merge current private base", 1)[0]
-        expected_sha = "EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 9948c5cd5678a21f0d399ba9d44772a329ea809c"
+        expected_sha = "EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 02902634f2291f1fa7837bcdde4772ba18dfc466"
         self.assertIn(expected_sha, workflow)
         marker = 'if [[ "$candidate_ref" == "feat/application-checklist-reminders-employer-normalization-20261129" && "$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA" ]]; then'
         self.assertIn(marker, assertion)
