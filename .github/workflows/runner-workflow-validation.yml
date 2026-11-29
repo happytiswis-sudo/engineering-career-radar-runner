@@ -209,9 +209,16 @@ jobs:
           assert 'cd private-source' in regression_asset.get('run','')
           assert 'node tests/dashboard_role_catalog_asset.test.js' in regression_asset.get('run','')
           regression_steps=regression['jobs']['full-private-suite']['steps']
-          extension=next(step for step in regression_steps if step.get('name')=='Run extension Bridge contract, restricted RPC and Worker syntax tests')
-          assert extension.get('timeout-minutes') == '8', 'Extension contract step must have a bounded timeout'
-          print('Regression retries use isolated concurrency keys and extension checks have an explicit timeout.')
+          bounded_names={
+            'Run extension API contract',
+            'Run extension discovery batching tests',
+            'Run Arbeitsagentur API tests',
+            'Run extension schema contract',
+          }
+          bounded=[step for step in regression_steps if step.get('name') in bounded_names]
+          assert {step.get('name') for step in bounded}==bounded_names
+          assert all(step.get('timeout-minutes')=='3' and 'timeout --signal=TERM --kill-after=10s 120s' in step.get('run','') for step in bounded)
+          print('Regression retries use isolated concurrency keys and every extension test command has a hard 120-second timeout.')
           PY
       - name: Validate Cloudflare deployment PR source and asset checks
         run: |
