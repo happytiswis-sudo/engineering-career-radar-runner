@@ -2710,3 +2710,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## 2026-11-29 — Application feature final candidate revision
 - Private candidate advanced to `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a` after preserving legacy non-object raw_job payloads and making the reminder panel span the Kanban board. Runner workflow and routing test are pinned to this exact SHA.
 - The current candidate includes the versioned JSONB workflow metadata route, normalized employer grouping/filter, document checklist and follow-up reminders. Exact-head regression remains the release gate.
+
+
+## 2026-11-29 — Application feature regression routing correction
+- First validation attempt after adding the `[application-workflow-feature]` route was triggered before the PR title was updated; GitHub's event payload therefore lacked the marker and the runner attempted to checkout its own PR SHA from the private repo. This caused a checkout failure and missing-test imports, not a product-code test failure.
+- PR #229 title now contains `[application-workflow-feature]`; a new runner branch commit is being pushed to trigger a fresh event with the marker present. The exact private candidate remains `e5d5834c8dd42894d8870ac5f13fe02c10b2cb9a`.
