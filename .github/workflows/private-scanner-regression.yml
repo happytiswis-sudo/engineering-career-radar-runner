@@ -99,7 +99,7 @@ jobs:
           EXPECTED_PRIVATE_CANDIDATE_BRANCH: fix/tinyfish-enrichment-candidate-ranking-20261121
           EXPECTED_PRIVATE_CANDIDATE_SHA: af69343d0b9efa6a88b8501b8ac522a2989df40e
           EXPECTED_SCAN39_CANDIDATE_SHA: acb69419520797fa3afc90a4f2e77223bd2b44bc
-          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 580c051d2faa72be4ba7bf4f50331286832cd35a
+          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: f501709155959fa15e5b2bc6a119cbe1ed41beea
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           set -euo pipefail
@@ -211,7 +211,7 @@ jobs:
         env:
           CANDIDATE_REF: ${{ steps.private-refs.outputs.candidate }}
           EXPECTED_SCAN39_CANDIDATE_SHA: acb69419520797fa3afc90a4f2e77223bd2b44bc
-          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 580c051d2faa72be4ba7bf4f50331286832cd35a
+          EXPECTED_OBSERVABILITY_CANDIDATE_SHA: f501709155959fa15e5b2bc6a119cbe1ed41beea
         run: |
           set -euo pipefail
           cd private-source
