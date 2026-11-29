@@ -2609,3 +2609,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Historical run #556 checked earlier private SHA `58829439735371f6d4215077f6294616a09c5f03`: the 734-test private Python suite passed; frontend/Worker syntax failed because the HF failure-log statement was placed inside the fetch options object. Current private branch HEAD has the log after the fetch call and must receive a fresh full regression, including extension, public retrieval, packaging and runner validation.
 - Private source handover records successful 2026-11-28 live role-catalog HTTP 200 and security probes. Fresh 2026-11-29 live HTTP verification is pending because workers.dev is inaccessible through the web fetch path.
 - Keep this PR validation-only: no production deployment, production scan, publication, Supabase/R2 writes, or recovery-snapshot mutation.
+
+## 2026-11-29 — Exact candidate pin added
+- Private observability candidate exact SHA for the next regression: `1d26031adae387f0d16c46c02f5719fc43e3fe29` (current private PR #293 head at time of pin).
+- The runner workflow now fails closed if the checked-out private observability branch does not match this SHA. Any later private-source commit requires updating this pin and rerunning the full regression.
+- Validation remains non-publishing and does not deploy or mutate production data or recovery snapshots.
