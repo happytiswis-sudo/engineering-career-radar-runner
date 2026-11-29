@@ -2614,3 +2614,61 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare observability is enabled on both Workers with query-string redaction and 100% log sampling, but logs.persist=false and invocation_logs=false; Bridge traces are disabled and Dashboard traces are sampled at 10% without persistence. Durable error reporting remains a separate hardening item; do not claim it is fully complete.
 - Supabase leaked-password protection remains disabled and requires an account-owner manual setting change if supported by the project plan.
 - Application gaps still open: employer normalization, persistent per-application document checklist and in-app reminders. Kanban, Supabase save/load, status history, follow-up dates and three copyable application prompts are present. Extension resumable sessions exist, but bounded backfill/heartbeat controls need further verification.
+
+
+## 2026-11-29 — Observability validation PR
+- Validation branch `fix/cloudflare-observability-20261129` mirrors the private candidate branch name so the runner checks out the correct private source ref.
+- The workflow pins exact private candidate SHA `7d8e16e1ee54ed4b6e3c5fc83bde7c79e9e420ad` and fails closed if the branch moves; a contract test covers the pin.
+- Private source PR #294 is based on current private main and must pass full regression before merge. This runner PR is validation-only and does not deploy or publish data.
+- Prior source commit `1d26031adae387f0d16c46c02f5719fc43e3fe29` passed 737 Python tests plus frontend, Bridge, retrieval and extension checks. The clean-main candidate at the pinned SHA requires a fresh exact-HEAD run.
+- Production catalogue and security probes passed on 2026-11-29; R2 recovery inventory unchanged; no Supabase/R2 writes or production scan were performed.
+
+
+## 2026-11-29 — Live catalogue verification and runner regression test correction
+- Fresh external production GET `/role_catalog.json` returned HTTP 200 with JSON content type; full response parsing succeeded (560 roles, 25 tracks). Current private source `role_catalog.json` contains 801 roles across 35 tracks, so Hugging Face publication content is stale and requires a separate controlled synchronization. Do not conflate endpoint health with source/published content parity.
+- Fresh unauthenticated checks: static `/jobs.json` and `/search-history.json` returned 404; private Dashboard proxy `/api/bridge/supabase-jobs?limit=1` returned 401; public Bridge health returned 200. Cloudflare settings show Dashboard BRIDGE service binding to `career-radar-bridge`, server-side `DASHBOARD_API_KEY` bindings on both Workers, and Bridge Hugging Face secret bindings. No secret values were read.
+- Runner PR #225 initially failed its public runner smoke and workflow-validation tests because `test_observability_validation_fails_closed_on_candidate_sha_drift` asserted against local variable `assertion` before assigning it. Corrected the test ordering on the existing dedicated branch; fix commit `b1ebfc8b37b03b4f03465fd5661395d8f91056fd`.
+- Private PR #294 handover was updated with the fresh production findings, creating new exact private candidate SHA `7bdcde3e94d2b80035549432c6ceae4dd236ef81`. Runner workflow and contract test were both updated to pin this exact SHA; runner commits `71a04c1f62c8c1941f2c5d2d86566b921334c336` and `2543da041b1c3c885d799f581282e6fc21914567`.
+- Fresh validation is required after the candidate SHA and runner test changes. Do not accept earlier runs #434/#435 or #557/#560 as final evidence for the new pinned SHA. The full private suite, runner workflow validation and public smoke must all complete successfully on the updated branch.
+- PR #225 is validation-only. It does not deploy Workers, run production scans, publish Hugging Face data, write Supabase/R2 records or mutate recovery snapshots. Production deployment remains a separate reviewed release gate.
+
+
+## 2026-11-29 — Runner smoke repaired; R2 and public asset checks refreshed
+- The first runner-test repair removed an unbound-local error but exposed a second incorrect assertion string. The test now asserts the exact SHA-drift guard inside the named validation step, including the quoted `$actual_sha` comparison. Corrective runner commit: `22ecd9d4c3fe0a94120ca84a38fab6be780bbd89`.
+- Public runner smoke run #1170 passed on that exact runner commit. Fresh full private regression run #439 and runner workflow-validation run #564 were queued for the exact private candidate SHA `7bdcde3e94d2b80035549432c6ceae4dd236ef81`; results were pending at this handover update. Earlier failed/cancelled runs are superseded and must not be used as final acceptance.
+- Fresh unauthenticated checks returned 401 for Dashboard proxy routes `/api/bridge/runs`, `/status`, `/supabase-history`, `/applications`, `/publication-health`, and private published `jobs.json`. Static `/jobs.json` and `/search-history.json` return 404. Direct static `/archives` paths return 404; they are not the Bridge archive API.
+- Public Dashboard HTML and `frontend-v3.js` returned 200. A bounded scan of both complete assets found zero detected GitHub/Cloudflare/Supabase/Hugging Face/Bearer token markers, passwords, email addresses, phone numbers, CV text, job-result records or private history. This is a pattern scan, not a proof against every possible secret encoding.
+- Read-only Cloudflare R2 listing for `career-radar/` returned 31 objects and was not truncated. The verified recovery snapshot objects remain present with unchanged metadata: encrypted database backup 14,937,074 bytes (2026-11-20 13:19:37.921Z) and manifest 7,803 bytes (2026-11-20 13:19:39.863Z). No R2 object was read, written or deleted during this inventory check.
+- Production catalogue endpoint is currently HTTP 200 and valid JSON (560 roles/25 tracks), but canonical private source contains 801 roles/35 tracks. Published catalogue content parity is still pending a separate safe synchronization and read-back.
+- Observability candidate PR #294 remains unmerged and unreviewed; production Worker settings still have log persistence disabled. No production deployment or production scan is authorized by this validation branch.
+
+
+## 2026-11-29 — Exact private candidate regression PASS
+- Public runner smoke #1171 succeeded on runner control commit `bbf189159b4eabcca7d9995ded68d0caf823d63f`.
+- Runner workflow validation #565 (`46246857873`) completed SUCCESS. The validation job passed all steps, Cloro credential-presence check passed without revealing secret values, and nested private candidate regression completed SUCCESS against exact private SHA `7bdcde3e94d2b80035549432c6ceae4dd236ef81`.
+- Exact private candidate regression #440 (`46246857870`) completed SUCCESS. Full private Python suite, frontend contracts, Bridge/restricted-RPC/Worker syntax, public retrieval tests, extension package generation and upload passed. Private suite test count is not visible in sanitized logs; do not claim a specific count from this run. Runner validation itself ran 108 tests and reported OK.
+- Frontend contract output confirmed Results auto-load, Supabase Applications persistence, filters/sorting/scoring, saved views, menu/API wiring, application Kanban persistence, CV/cover-letter/application-email prompt context, unassessed rows default visible, degraded-run status and last-good-results protections.
+- Test-only runner defects in exact SHA validation have been corrected on the dedicated branch. Earlier failed/cancelled attempts are superseded by the fresh successful runs.
+- Runner PR #225 remains open and has no human review; its purpose is documentation/test routing and it has not been merged.
+- Production deploy, production scan, Supabase writes, Hugging Face publication and R2 mutation were not performed. Keep all production release operations separate from regression validation.
+- Private PR #294 remains unreviewed/open; no production Worker deployment is authorized by these PASS results.
+
+
+## 2026-11-29 — Private candidate handover refresh and exact SHA re-pin
+- Private observability candidate handover was refreshed with current production evidence; its new exact SHA is `580c051d2faa72be4ba7bf4f50331286832cd35a` on `fix/cloudflare-observability-20261129`.
+- Runner workflow `.github/workflows/private-scanner-regression.yml` and `tests/test_private_regression_ref_routing.py` were updated to pin this exact SHA. The workflow must fail closed if the private branch moves again.
+- The immediately preceding private candidate SHA `e695f26153ee0ea6db75f17001b5d9651604f7f3` passed the full private suite: 737 Python tests, 0 failures/errors/skips, frontend and Worker contracts, public retrieval checks, extension packaging/upload; runner validation passed 108 tests. Because this handover-only private commit changes the exact SHA, a fresh nested exact-head regression is required before accepting the new candidate.
+- Live catalogue verification is HTTP 200 valid JSON (784/34) while canonical private main is 801/35; content parity remains open. Public unauthenticated private routes remain denied (404/401); positive password-authenticated UX remains unverified.
+- Production observability is not yet deployed: live Dashboard and Bridge settings still have `logs.persist=false`. Private PR #294 and runner validation PR #225 remain open; no production deployment, scan, Supabase write, HF publication or R2 mutation was performed.
+
+
+## 2026-11-29 — Observability log privacy review and candidate re-pin
+- Private candidate SHA is now `f501709155959fa15e5b2bc6a119cbe1ed41beea`. Review removed dynamic Dashboard URL paths and Bridge extension route strings from persisted error logs to avoid recording application/history identifiers. Contract tests explicitly reject path/route/URL fields.
+- Runner workflow and routing contract test are pinned to the new exact SHA. Prior SHA `580c051d2faa72be4ba7bf4f50331286832cd35a` had a clean 737-test regression run in progress; that result does not validate the new code review refinement. A fresh exact-head full regression is required.
+- No production deployment, production scan, Supabase write, Hugging Face publication or R2 mutation has been performed. Keep the production observability rollout separate from code validation.
+
+
+## 2026-11-29 — Final handover refresh and candidate re-pin
+- Private candidate SHA `f501709155959fa15e5b2bc6a119cbe1ed41beea` passed exact-head regression: 737 Python tests, 0 failures/errors/skips; frontend, Bridge/RPC, Worker and extension checks; public retrieval tests; extension artifact creation/upload; runner workflow validation 108 tests and public smoke all passed.
+- Private `AI_HANDOFF.md` was then updated to record that result, producing new documentation-only exact candidate SHA `5b96dfb332ddc0c82cbdfe3bb7a1529911c1264f`. Runner workflow and routing test now pin this exact SHA. Fresh validation is required for the handover-only revision before merge.
+- Earlier stale-pin failure was caused by the private branch moving from the old pin before runner re-pin; subsequent exact SHA runs passed. No production deployment or data mutation occurred.
