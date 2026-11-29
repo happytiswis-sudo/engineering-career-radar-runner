@@ -2803,3 +2803,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Historical Scan #38 PRs #282/#280/#277/#275 (private) and #211/#210/#207 (runner) remain unmerged; they refer to old bases and earlier experiment pins. They are not approved merge candidates. Preserve them as traceability; require one current-main candidate, exact-head regression and independent review before merge.
 - Current production scanner acceptance remains HOLD; no newer scan exists than #45632260793. No scan, provider request, deployment, Supabase/R2 mutation, Hugging Face publication or recovery-snapshot change occurred during this triage.
 - This documentation-only update will trigger a final non-publishing runner validation against current private `main` `f24aa8d04843cf910c83c2b831eb175c3f0bec75`; no code change is included.
+
+
+## 2026-11-29 — Owner-authorized AI provider reliability fix merged
+- Private PR #307 was merged by explicit repository-owner authorization without an approval review (GitHub does not allow the PR author to approve their own PR). Merge commit: `4dfd4b890b5774154a4b461a3cda0cf45baa4d6a`. Exact tested candidate: `a20648e88a7171b70bdee83a52d48dd77c396331`; exact-head private regression #504 passed 739 tests, zero failures/errors/skips, including the new AI provider reliability cases.
+- Change: preserve explicit Inception model configuration, stop retrying a provider after HTTP 404 for the remainder of the run, and use a short HTTP 503 overload cooldown. This is code merged to private source `main`; it has **not** been deployed to production and no new provider/live production scan has been run.
+- GitHub reports PR #307 merged and merge commit `4dfd4b890b5774154a4b461a3cda0cf45baa4d6a`. The only visible PR check run at merge was the Dashboard Worker build; full private regression evidence is separate runner run #504. Post-merge exact-main regression is still required before deployment.
+- Previous handover PRs #306 (private) and #239 (runner) predate the merge; this closeout is being recorded on fresh branches based on each repository's current `main`. Their older PR branches are preserved and will be closed as superseded, not deleted.
+- Overall scanner acceptance remains HOLD: scan #46270273458 was degraded, with 19/35 tracks returning results, 10 source failures, 2/50 AI assessments successful, and mentor status unavailable. Deployment and a separately authorized follow-up scan are distinct release gates.
+- Recovery snapshots remain untouched. Scan #38 experimental PRs remain isolated and unmerged.
