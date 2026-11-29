@@ -15,7 +15,7 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
     def test_observability_validation_fails_closed_on_candidate_sha_drift(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
         assertion = workflow.split("name: Assert exact private candidate revision", 1)[1].split("name: Merge current private base", 1)[0]
-        expected_sha = "EXPECTED_OBSERVABILITY_CANDIDATE_SHA: e695f26153ee0ea6db75f17001b5d9651604f7f3"
+        expected_sha = "EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 580c051d2faa72be4ba7bf4f50331286832cd35a"
         self.assertIn(expected_sha, workflow)
         marker = 'if [[ "$candidate_ref" == "fix/cloudflare-observability-20261129" && "$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA" ]]; then'
         self.assertIn(marker, assertion)
