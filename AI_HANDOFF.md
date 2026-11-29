@@ -2666,3 +2666,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate SHA is now `f501709155959fa15e5b2bc6a119cbe1ed41beea`. Review removed dynamic Dashboard URL paths and Bridge extension route strings from persisted error logs to avoid recording application/history identifiers. Contract tests explicitly reject path/route/URL fields.
 - Runner workflow and routing contract test are pinned to the new exact SHA. Prior SHA `580c051d2faa72be4ba7bf4f50331286832cd35a` had a clean 737-test regression run in progress; that result does not validate the new code review refinement. A fresh exact-head full regression is required.
 - No production deployment, production scan, Supabase write, Hugging Face publication or R2 mutation has been performed. Keep the production observability rollout separate from code validation.
+
+
+## 2026-11-29 — Final handover refresh and candidate re-pin
+- Private candidate SHA `f501709155959fa15e5b2bc6a119cbe1ed41beea` passed exact-head regression: 737 Python tests, 0 failures/errors/skips; frontend, Bridge/RPC, Worker and extension checks; public retrieval tests; extension artifact creation/upload; runner workflow validation 108 tests and public smoke all passed.
+- Private `AI_HANDOFF.md` was then updated to record that result, producing new documentation-only exact candidate SHA `5b96dfb332ddc0c82cbdfe3bb7a1529911c1264f`. Runner workflow and routing test now pin this exact SHA. Fresh validation is required for the handover-only revision before merge.
+- Earlier stale-pin failure was caused by the private branch moving from the old pin before runner re-pin; subsequent exact SHA runs passed. No production deployment or data mutation occurred.
