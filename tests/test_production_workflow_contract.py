@@ -193,7 +193,9 @@ class CloudflareDeploymentWorkflowContractTests(unittest.TestCase):
 
     def test_private_dashboard_source_is_read_only_and_ephemeral(self):
         self.assertIn("repository: happytiswis-sudo/engineering-career-radar", DEPLOY_WORKFLOW)
-        self.assertIn("ref: main", DEPLOY_WORKFLOW)
+        self.assertIn("github.event.pull_request.title, '[validate-private-branch]'", DEPLOY_WORKFLOW)
+        self.assertIn("github.head_ref || 'main'", DEPLOY_WORKFLOW)
+        self.assertIn("ref: ${{ github.event_name == 'pull_request'", DEPLOY_WORKFLOW)
         self.assertIn("token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}", DEPLOY_WORKFLOW)
         self.assertIn("persist-credentials: false", DEPLOY_WORKFLOW)
         self.assertIn("rm -rf private-source", DEPLOY_WORKFLOW)
