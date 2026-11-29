@@ -18,8 +18,8 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         expected_sha = "EXPECTED_OBSERVABILITY_CANDIDATE_SHA: 7bdcde3e94d2b80035549432c6ceae4dd236ef81"
         self.assertIn(expected_sha, workflow)
         marker = 'if [[ "$candidate_ref" == "fix/cloudflare-observability-20261129" && "$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA" ]]; then'
-        self.assertIn(marker, workflow)
-        self.assertIn("actual_sha != \"$EXPECTED_OBSERVABILITY_CANDIDATE_SHA\"", workflow)
+        self.assertIn(marker, assertion)
+        self.assertIn('"$actual_sha" != "$EXPECTED_OBSERVABILITY_CANDIDATE_SHA"', assertion)
         self.assertIn(expected_sha, assertion)
 
     def test_docs_prs_use_private_main_before_generic_runner_sha_fallback(self):
