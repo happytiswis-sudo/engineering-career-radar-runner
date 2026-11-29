@@ -58,6 +58,7 @@ jobs:
           catalogue=json.loads(Path("public/role_catalog.json").read_text(encoding="utf-8"))
           roles=catalogue.get("roles",[])
           assert len(roles)>=801, "Public role catalogue is missing canonical titles"
+          assert len({row["track"] for row in roles})>=35, "Public role catalogue is missing canonical tracks"
           assert len({row["title"].casefold() for row in roles})==len(roles), "Public role catalogue contains duplicate titles"
           assert all(set(row)=={"title","track","priority"} for row in roles), "Public role catalogue contains unexpected fields"
           print("Public role catalogue asset is valid, canonical-sized and allowlisted.")
