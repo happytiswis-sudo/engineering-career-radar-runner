@@ -194,6 +194,7 @@ jobs:
           assert 'set(data) != {"note", "roles"}' in code
           assert '{"title", "track", "priority"}' in code
           assert 'duplicate normalized titles' in code
+          assert 'import os' in code and 'GITHUB_OUTPUT' in code
           upload=publish.get('run','')
           assert 'path_in_repo="role_catalog.json"' in upload
           assert 'api.upload_file(' in upload and 'hf_hub_download(' in upload
