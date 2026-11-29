@@ -2660,3 +2660,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The immediately preceding private candidate SHA `e695f26153ee0ea6db75f17001b5d9651604f7f3` passed the full private suite: 737 Python tests, 0 failures/errors/skips, frontend and Worker contracts, public retrieval checks, extension packaging/upload; runner validation passed 108 tests. Because this handover-only private commit changes the exact SHA, a fresh nested exact-head regression is required before accepting the new candidate.
 - Live catalogue verification is HTTP 200 valid JSON (784/34) while canonical private main is 801/35; content parity remains open. Public unauthenticated private routes remain denied (404/401); positive password-authenticated UX remains unverified.
 - Production observability is not yet deployed: live Dashboard and Bridge settings still have `logs.persist=false`. Private PR #294 and runner validation PR #225 remain open; no production deployment, scan, Supabase write, HF publication or R2 mutation was performed.
+
+
+## 2026-11-29 — Observability log privacy review and candidate re-pin
+- Private candidate SHA is now `f501709155959fa15e5b2bc6a119cbe1ed41beea`. Review removed dynamic Dashboard URL paths and Bridge extension route strings from persisted error logs to avoid recording application/history identifiers. Contract tests explicitly reject path/route/URL fields.
+- Runner workflow and routing contract test are pinned to the new exact SHA. Prior SHA `580c051d2faa72be4ba7bf4f50331286832cd35a` had a clean 737-test regression run in progress; that result does not validate the new code review refinement. A fresh exact-head full regression is required.
+- No production deployment, production scan, Supabase write, Hugging Face publication or R2 mutation has been performed. Keep the production observability rollout separate from code validation.
