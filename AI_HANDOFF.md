@@ -2614,3 +2614,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare observability is enabled on both Workers with query-string redaction and 100% log sampling, but logs.persist=false and invocation_logs=false; Bridge traces are disabled and Dashboard traces are sampled at 10% without persistence. Durable error reporting remains a separate hardening item; do not claim it is fully complete.
 - Supabase leaked-password protection remains disabled and requires an account-owner manual setting change if supported by the project plan.
 - Application gaps still open: employer normalization, persistent per-application document checklist and in-app reminders. Kanban, Supabase save/load, status history, follow-up dates and three copyable application prompts are present. Extension resumable sessions exist, but bounded backfill/heartbeat controls need further verification.
+
+
+## 2026-11-29 — Observability validation PR
+- Validation branch `fix/cloudflare-observability-20261129` mirrors the private candidate branch name so the runner checks out the correct private source ref.
+- The workflow pins exact private candidate SHA `7d8e16e1ee54ed4b6e3c5fc83bde7c79e9e420ad` and fails closed if the branch moves; a contract test covers the pin.
+- Private source PR #294 is based on current private main and must pass full regression before merge. This runner PR is validation-only and does not deploy or publish data.
+- Prior source commit `1d26031adae387f0d16c46c02f5719fc43e3fe29` passed 737 Python tests plus frontend, Bridge, retrieval and extension checks. The clean-main candidate at the pinned SHA requires a fresh exact-HEAD run.
+- Production catalogue and security probes passed on 2026-11-29; R2 recovery inventory unchanged; no Supabase/R2 writes or production scan were performed.
