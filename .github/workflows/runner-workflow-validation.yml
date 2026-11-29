@@ -236,6 +236,7 @@ jobs:
           assert 'node --check tests/dashboard_role_catalog_asset.test.js' in validate['run']
           assert 'node tests/dashboard_role_catalog_asset.test.js' in validate['run']
           assert 'Public role catalogue asset is valid' in validate['run']
+          assert 'Public role catalogue is missing canonical tracks' in validate['run']
           deploy_steps=[s for s in steps if s.get('name','').startswith('Deploy ')]
           assert deploy_steps and all(s.get('if') == "github.event_name != 'pull_request'" for s in deploy_steps)
           print('Deployment PR validates the matching private candidate but never deploys from a pull request.')
