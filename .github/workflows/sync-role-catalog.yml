@@ -54,6 +54,7 @@ jobs:
           python - <<'PY'
           import hashlib
           import json
+          import os
           from pathlib import Path
 
           source = Path("role_catalog.json")
