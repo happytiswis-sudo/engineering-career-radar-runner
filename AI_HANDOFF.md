@@ -2812,3 +2812,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous handover PRs #306 (private) and #239 (runner) predate the merge; this closeout is being recorded on fresh branches based on each repository's current `main`. Their older PR branches are preserved and will be closed as superseded, not deleted.
 - Overall scanner acceptance remains HOLD: scan #46270273458 was degraded, with 19/35 tracks returning results, 10 source failures, 2/50 AI assessments successful, and mentor status unavailable. Deployment and a separately authorized follow-up scan are distinct release gates.
 - Recovery snapshots remain untouched. Scan #38 experimental PRs remain isolated and unmerged.
+
+
+## 2026-12-01 — Exact private candidate validation routing correction
+- The first runner validation for private provider-recovery candidate failed before checkout because the runner PR branch was named `docs/ai-provider-queue-recovery-20261201`, while the reusable regression intentionally resolves `[validate-private-branch]` PRs to the runner PR head branch name in the private source repository. That runner branch name does not exist in private source.
+- Corrected by creating a paired runner documentation branch with the exact same name as the private candidate: `fix/ai-provider-queue-recovery-20261201`. The private candidate remains `3e7b870e96a94d49811e4db444efe011142fa32c` plus handover commit `e30bce6c5e73adcc703a5009869e8bc58306933a`.
+- Runner run #46607227838 / validation #46607227882 therefore did not execute the private candidate suite; it is a routing failure and must not be reported as code-test failure or pass. Retain old branch/PR for traceability; new paired PR will trigger exact-name resolution.
