@@ -2812,3 +2812,55 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous handover PRs #306 (private) and #239 (runner) predate the merge; this closeout is being recorded on fresh branches based on each repository's current `main`. Their older PR branches are preserved and will be closed as superseded, not deleted.
 - Overall scanner acceptance remains HOLD: scan #46270273458 was degraded, with 19/35 tracks returning results, 10 source failures, 2/50 AI assessments successful, and mentor status unavailable. Deployment and a separately authorized follow-up scan are distinct release gates.
 - Recovery snapshots remain untouched. Scan #38 experimental PRs remain isolated and unmerged.
+
+
+## 2026-12-01 — Exact private candidate validation routing correction
+- The first runner validation for private provider-recovery candidate failed before checkout because the runner PR branch was named `docs/ai-provider-queue-recovery-20261201`, while the reusable regression intentionally resolves `[validate-private-branch]` PRs to the runner PR head branch name in the private source repository. That runner branch name does not exist in private source.
+- Corrected by creating a paired runner documentation branch with the exact same name as the private candidate: `fix/ai-provider-queue-recovery-20261201`. The private candidate remains `3e7b870e96a94d49811e4db444efe011142fa32c` plus handover commit `e30bce6c5e73adcc703a5009869e8bc58306933a`.
+- Runner run #46607227838 / validation #46607227882 therefore did not execute the private candidate suite; it is a routing failure and must not be reported as code-test failure or pass. Retain old branch/PR for traceability; new paired PR will trigger exact-name resolution.
+
+
+## 2026-12-01 — Exact-head regression #510 exposed legacy provider-order assertions
+- Correct paired branch routing is now in place. Runner private regression #46607451677 checked out the exact private candidate and ran the full Python suite; it found 3 test issues, all in legacy expectations for Mercury 2.5-first naming/order after the intended Mercury 3/OpenRouter-first change.
+- Sanitized diagnostics: `test_agent_architecture.AgentArchitectureTests.test_mercury_first_when_key_present` expected Mercury 2.5 first; `test_radar.RadarTests.test_ai_provider_priority_is_settings_driven_and_keeps_gemma_openrouter_second` used a hard-coded old 2.5 priority prefix; `test_ai_review_reliability.AIProviderReliabilityTests.test_inception_default_uses_current_mercury_model_alias` searched for the old exact provider display name.
+- These are test contract updates needed to express the new generic Inception prefix and OpenRouter-first policy. No evidence yet of runtime logic failure. Update those assertions, rerun the exact full suite, and do not merge on the failing run.
+
+
+## 2026-12-01 — Provider priority regression contract correction
+- Candidate code now uses OpenRouter-first defaults both in `settings.json` and when callers omit provider priority settings. Inception Mercury's default model is `mercury-3`; generic `Inception Mercury` prefix preserves sort order across versioned model names. OpenRouter remains the existing free Gemma model.
+- Updated three legacy test contracts: agent architecture expects OpenRouter first and Mercury 3 second; radar custom priority test uses generic Mercury prefix and confirms caller-specified order remains honored; Mercury default test selects by provider prefix and asserts display name/model `Inception Mercury 3` / `mercury-3`.
+- New candidate head after these corrections: `1a51a5dc00c2936bd1ac7d2b9da44c6137f31c1d` (plus subsequent paired handover commits). Exact full regression must rerun. Prior candidate run #46607451677 had 3 legacy assertion failures; no merge until fresh exact-head run passes.
+
+
+## 2026-12-01 — Candidate validation pin race and rerun requirement
+- Runner regression #46607682312 checked out exact private SHA `581778829e96ad3d9035dc0ab792c5707b93c1fd`, which was the private branch head at dispatch time, before the subsequent code/test correction commit `1a51a5dc00c2936bd1ac7d2b9da44c6137f31c1d` and final handover commit `4541f419e52819a4f0492d4fae97782c31df8493` landed.
+- Its repeated legacy assertion failures therefore validate the pre-correction revision, not current candidate head. Current private branch/PR #310 head is `4541f419e52819a4f0492d4fae97782c31df8493`. Trigger a fresh paired runner PR synchronization and confirm the checkout SHA in logs before interpreting test outcomes.
+- No merge/deploy/production scan until exact-current-head regression passes.
+
+
+## 2026-12-01 — Final isolated provider-order test fixture correction
+- Regression #46607911257 checked out private candidate SHA `5b9a6636fb3221eb252db814375eaf24c43322c6`; only one test failed: `test_agent_architecture.AgentArchitectureTests.test_mercury_first_when_key_present`.
+- Root cause is test fixture omission, not provider ordering: the test called `configured_ai_providers({})`, whose documented fallback OpenRouter model is `openrouter/free`; production `settings.json` explicitly supplies `google/gemma-4-26b-a4b-it:free`. Updated the test to pass that production model setting and retain the assertions that OpenRouter is first and Mercury 3 second.
+- New private candidate code/test commit `4eeddbbfc20b4190f52655d19dcebf8963688618`; paired exact-name runner branch must be updated and exact-current-head full regression rerun. Previous run had 1 failure, 0 errors; no merge.
+
+
+## 2026-12-01 — Exact candidate regression passed; final comment/test-name cleanup queued
+- Runner run #46608269271 completed SUCCESS against exact private candidate SHA `0e8ad54fa9a19e66dcb37f715f2c6aee825fb61c`. Full private Python suite passed; private frontend syntax/contracts, Dashboard catalogue asset regression, extension API/discovery/Arbeitsagentur/schema contracts, public retrieval tests, extension packaging/upload and cleanup all passed. Runner workflow validation #46608269301 passed; public runner smoke passed. The suite suppresses its total test count, so do not claim a numeric count.
+- Post-pass review found one stale inline comment claiming OpenRouter was second after Mercury and an outdated test method name. Corrected both for clarity; new private candidate head is `49610d4876769618f698fe06114f317661bbbde6` (paired handover commit still to follow). This is comment/test naming only, but the exact final head must be rerun before merge.
+- NaraRouter 403 remains unresolved at provider access layer; no secret values have been read. If a presence/rotation check shows the protected key is invalid, update it through authorized secret management, then rerun private verification. Do not bypass HTTP 403/1010 controls.
+- PR #310 remains open, no merge or deployment. Production scan still required after merge and after NaraRouter credential issue is addressed; keep live production acceptance HOLD.
+
+
+## 2026-12-01 — Final exact-head regression PASS; PR review gate remains
+- Runner private regression #46608628978 completed SUCCESS and its logs assert exact private checkout `fix/ai-provider-queue-recovery-20261201` at `3e705d2cfc803afda0bfcb1cc0ae16e020cc07ec` (the tested code commit `49610d4876769618f698fe06114f317661bbbde6` plus private handover update). Full private Python suite passed; frontend syntax/contracts, dashboard role-catalogue asset regression, extension scripts/manifest, extension API/discovery/Arbeitsagentur/schema, public retrieval tests, extension package upload and cleanup all passed. No numeric test total is exposed by this workflow.
+- Runner workflow validation #46608628755 completed SUCCESS, including nested private regression. Public runner smoke #46608628801 completed SUCCESS.
+- Private PR #310 remains open and unmerged. Independent review is still required; do not self-approve or merge as PR author. No deployment or production scan was performed. Next release gate is independent PR review, then merge, then a separate private-only production verification scan.
+- OpenRouter is configured first with `google/gemma-4-26b-a4b-it:free`; Inception default is `mercury-3` with explicit override retained. Queue-level recovery is limited to two retries after HTTP 503 cooldown, each wait capped at 12 seconds and bounded by the scan deadline. Permanent 401/403/404 disable behavior remains.
+- NaraRouter access is not repaired by code: production telemetry showed HTTP 403 error 1010. Secret values were not read or modified. A protected secret-presence/validity check and authorized key/provider account remediation are still needed; do not bypass provider access controls.
+- All validation was non-publishing. No Cloudflare/HF deployment, Supabase/R2 mutation, provider API call, or recovery-snapshot mutation occurred.
+
+
+## 2026-12-01 — Final post-handover exact-head verification
+- After the preceding closeout note was committed, runner PR #243 triggered a final paired verification against the new documentation-only private head. Runner private regression #46608873405 completed SUCCESS and logs confirm exact private checkout `2eceab19ec8b16bd9104797b86757b0baabfdca9`; full private Python suite passed, all subsequent frontend/extension/retrieval/package steps passed, and cleanup succeeded. Runner workflow validation #46608873335 completed SUCCESS; public runner smoke #46608873421 completed SUCCESS.
+- The code under test is unchanged from `49610d4876769618f698fe06114f317661bbbde6`; only AI handover documentation differs in the verified head. No numeric test count is available from the workflow's privacy-preserving output.
+- Private PR #310 remains open, unmerged, and awaiting independent review. NaraRouter 403/error 1010 remains unresolved at provider access/credential layer. No production deployment, provider request, production scan, Supabase/R2 mutation, Hugging Face publication, or recovery-snapshot modification occurred.
