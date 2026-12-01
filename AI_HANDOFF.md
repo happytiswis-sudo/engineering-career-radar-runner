@@ -2858,3 +2858,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - OpenRouter is configured first with `google/gemma-4-26b-a4b-it:free`; Inception default is `mercury-3` with explicit override retained. Queue-level recovery is limited to two retries after HTTP 503 cooldown, each wait capped at 12 seconds and bounded by the scan deadline. Permanent 401/403/404 disable behavior remains.
 - NaraRouter access is not repaired by code: production telemetry showed HTTP 403 error 1010. Secret values were not read or modified. A protected secret-presence/validity check and authorized key/provider account remediation are still needed; do not bypass provider access controls.
 - All validation was non-publishing. No Cloudflare/HF deployment, Supabase/R2 mutation, provider API call, or recovery-snapshot mutation occurred.
+
+
+## 2026-12-01 — Final post-handover exact-head verification
+- After the preceding closeout note was committed, runner PR #243 triggered a final paired verification against the new documentation-only private head. Runner private regression #46608873405 completed SUCCESS and logs confirm exact private checkout `2eceab19ec8b16bd9104797b86757b0baabfdca9`; full private Python suite passed, all subsequent frontend/extension/retrieval/package steps passed, and cleanup succeeded. Runner workflow validation #46608873335 completed SUCCESS; public runner smoke #46608873421 completed SUCCESS.
+- The code under test is unchanged from `49610d4876769618f698fe06114f317661bbbde6`; only AI handover documentation differs in the verified head. No numeric test count is available from the workflow's privacy-preserving output.
+- Private PR #310 remains open, unmerged, and awaiting independent review. NaraRouter 403/error 1010 remains unresolved at provider access/credential layer. No production deployment, provider request, production scan, Supabase/R2 mutation, Hugging Face publication, or recovery-snapshot modification occurred.
