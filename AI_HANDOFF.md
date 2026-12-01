@@ -2830,3 +2830,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate code now uses OpenRouter-first defaults both in `settings.json` and when callers omit provider priority settings. Inception Mercury's default model is `mercury-3`; generic `Inception Mercury` prefix preserves sort order across versioned model names. OpenRouter remains the existing free Gemma model.
 - Updated three legacy test contracts: agent architecture expects OpenRouter first and Mercury 3 second; radar custom priority test uses generic Mercury prefix and confirms caller-specified order remains honored; Mercury default test selects by provider prefix and asserts display name/model `Inception Mercury 3` / `mercury-3`.
 - New candidate head after these corrections: `1a51a5dc00c2936bd1ac7d2b9da44c6137f31c1d` (plus subsequent paired handover commits). Exact full regression must rerun. Prior candidate run #46607451677 had 3 legacy assertion failures; no merge until fresh exact-head run passes.
+
+
+## 2026-12-01 — Candidate validation pin race and rerun requirement
+- Runner regression #46607682312 checked out exact private SHA `581778829e96ad3d9035dc0ab792c5707b93c1fd`, which was the private branch head at dispatch time, before the subsequent code/test correction commit `1a51a5dc00c2936bd1ac7d2b9da44c6137f31c1d` and final handover commit `4541f419e52819a4f0492d4fae97782c31df8493` landed.
+- Its repeated legacy assertion failures therefore validate the pre-correction revision, not current candidate head. Current private branch/PR #310 head is `4541f419e52819a4f0492d4fae97782c31df8493`. Trigger a fresh paired runner PR synchronization and confirm the checkout SHA in logs before interpreting test outcomes.
+- No merge/deploy/production scan until exact-current-head regression passes.
