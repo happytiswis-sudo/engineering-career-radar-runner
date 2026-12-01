@@ -2836,3 +2836,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner regression #46607682312 checked out exact private SHA `581778829e96ad3d9035dc0ab792c5707b93c1fd`, which was the private branch head at dispatch time, before the subsequent code/test correction commit `1a51a5dc00c2936bd1ac7d2b9da44c6137f31c1d` and final handover commit `4541f419e52819a4f0492d4fae97782c31df8493` landed.
 - Its repeated legacy assertion failures therefore validate the pre-correction revision, not current candidate head. Current private branch/PR #310 head is `4541f419e52819a4f0492d4fae97782c31df8493`. Trigger a fresh paired runner PR synchronization and confirm the checkout SHA in logs before interpreting test outcomes.
 - No merge/deploy/production scan until exact-current-head regression passes.
+
+
+## 2026-12-01 — Final isolated provider-order test fixture correction
+- Regression #46607911257 checked out private candidate SHA `5b9a6636fb3221eb252db814375eaf24c43322c6`; only one test failed: `test_agent_architecture.AgentArchitectureTests.test_mercury_first_when_key_present`.
+- Root cause is test fixture omission, not provider ordering: the test called `configured_ai_providers({})`, whose documented fallback OpenRouter model is `openrouter/free`; production `settings.json` explicitly supplies `google/gemma-4-26b-a4b-it:free`. Updated the test to pass that production model setting and retain the assertions that OpenRouter is first and Mercury 3 second.
+- New private candidate code/test commit `4eeddbbfc20b4190f52655d19dcebf8963688618`; paired exact-name runner branch must be updated and exact-current-head full regression rerun. Previous run had 1 failure, 0 errors; no merge.
