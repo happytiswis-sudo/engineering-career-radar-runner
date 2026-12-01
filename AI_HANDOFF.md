@@ -2812,3 +2812,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous handover PRs #306 (private) and #239 (runner) predate the merge; this closeout is being recorded on fresh branches based on each repository's current `main`. Their older PR branches are preserved and will be closed as superseded, not deleted.
 - Overall scanner acceptance remains HOLD: scan #46270273458 was degraded, with 19/35 tracks returning results, 10 source failures, 2/50 AI assessments successful, and mentor status unavailable. Deployment and a separately authorized follow-up scan are distinct release gates.
 - Recovery snapshots remain untouched. Scan #38 experimental PRs remain isolated and unmerged.
+
+
+## 2026-12-01 — AI provider queue recovery implementation in progress
+- Owner authorized a dedicated private-main branch to prioritize OpenRouter, correct the default Inception model from the unavailable `mercury-2.5` alias to configured `mercury-3`, repair provider ordering, and implement bounded recovery retries for temporary OpenRouter HTTP 503 cooldowns.
+- Live scan #46274289305 confirms OpenRouter 2 valid / 3 attempts (one HTTP 503), Mercury 404 (`mercury-2.5` not found), NaraRouter 403 (error 1010), only 2/50 assessments and 47 provider-unavailable terminal outcomes. Do not read or print secret values. NaraRouter 403 requires protected credential/access validation; replace its secret only through authorized secure settings if rejected.
+- Feature branch `fix/ai-provider-queue-recovery-20261201` starts from private main `8b62a85eb9ba6fca3fff4e791a16a8d99a62a949`. No main edits, production scan, deployment, provider call, Supabase/R2 mutation, Hugging Face publication, or recovery-snapshot change is authorized by this implementation step.
+- Acceptance requires deterministic tests for transient 503 recovery, bounded retry count/deadline, permanent 404/403 disablement and failover; exact-head full private regression; reviewed PR; then a separate private-only production scan. Do not merge/deploy until tests and review are satisfactory.
