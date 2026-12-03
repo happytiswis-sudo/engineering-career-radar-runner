@@ -21,6 +21,13 @@ class RestorePrivateBoardFailureStateTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "pagination was incomplete"):
             latest_archive_key("https://bridge.example", {}, "47090000000", fetch=fetch)
 
+    def test_malformed_listing_record_fails_closed(self):
+        def fetch(url, headers):
+            return {"objects": [{"key": "history/run-47080000000.json"}, "malformed"],
+                    "truncated": False, "cursor": None}
+        with self.assertRaisesRegex(RuntimeError, "malformed object record"):
+            latest_archive_key("https://bridge.example", {}, "47090000000", fetch=fetch)
+
     def test_restore_uses_private_headers_and_safe_archive_key(self):
         requested = []
         document = {"schema_version": 1, "archive": True,
