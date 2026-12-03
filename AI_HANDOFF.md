@@ -2933,3 +2933,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 ## 2026-12-03 — Final hardening: malformed private R2 listing records fail closed
 - Archive listing parser now rejects malformed object records instead of silently skipping them and potentially selecting an older archive. It already rejects missing object lists, invalid/non-progress cursors, too many pages, oversized/non-JSON responses, unsafe object keys, invalid archive schema or run-ID mismatches. Unit coverage was added. Existing fallback state is never overwritten when validation fails.
+
+
+## 2026-12-03 — R2 ATS cooldown restore candidate status
+- Feature PR #248 is based on runner main `ad43f5b6f350320153a8917d5804fccc4f1511dc`; runner main advanced by one documentation-only handover commit `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` (PR #245 follow-on docs). The feature branch must be reconciled with that newer base via a merge commit on the feature branch before validation/merge; do not force-push or update main directly.
+- Feature code adds pre-scan Guardian-gated, read-only restore of the latest prior private R2 archive's validated minimal 404/429 board cooldown records into ephemeral workspace. No archive object or recovery snapshot is changed.
+- Exact tests and runner workflow validation are pending the current-base reconciliation.
