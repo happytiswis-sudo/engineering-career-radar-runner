@@ -2929,3 +2929,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - OpenRouter quota HTTP 429 and NaraRouter 403/error 1010 are upstream account/access blockers requiring owner-authorized remediation. No secret values read or changed, no access-control bypass.
 - Manual dispatch is required because the connected GitHub capability in this session exposes workflow reads but no `workflow_dispatch` action. Use production-scan.yml with publication=false, private archive/telemetry/results=true. Do not use production publishing or change Cloudflare/Hugging Face deployments.
 - No recovery snapshots overwritten/deleted; no broad Supabase RLS change.
+
+
+## 2026-12-03 — Runner main advance while R2 cooldown restore PR is in progress
+- Runner main advanced to `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` through the merged documentation-only handover from PR #245. Runner PR #248 feature branch is still based on prior main `ad43f5b6f350320153a8917d5804fccc4f1511dc`, so it requires a feature-branch merge of new main before final validation. Do not update main directly or force push.
+- R2 cooldown restoration remains a runner-only feature: refresh Guardian before private R2 reads; list latest prior `history/run-<id>.json`; validate archive run/schema; restore only minimal 404/429 state into ephemeral `private/previous_board_failure_state.json`; leave R2 and snapshots untouched. No production scan/secret access/production data mutation has been performed by this PR.
+- The feature PR is #248; paired private docs PR #315 uses the same branch name for exact source regression routing. Await exact-head runner validation after branch reconciliation.
