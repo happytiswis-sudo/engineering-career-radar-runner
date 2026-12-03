@@ -15,6 +15,31 @@ from restore_private_board_failure_state import (
 
 
 class RestorePrivateBoardFailureStateTests(unittest.TestCase):
+    def test_archive_listing_non_progress_cursor_fails_closed(self):
+        def fetch(url, headers):
+            return {"objects": [], "truncated": True, "cursor": "repeat"}
+        with self.assertRaisesRegex(RuntimeError, "pagination was incomplete"):
+            latest_archive_key("https://bridge.example", {}, "47090000000", fetch=fetch)
+
+    def test_restore_uses_private_headers_and_safe_archive_key(self):
+        requested = []
+        document = {"schema_version": 1, "archive": True,
+                    "run_id": "47080000000", "board_failure_state": {}}
+        def fetch(url, headers):
+            requested.append((url, headers))
+            if "/archives?" in url:
+                return {"objects": [{"key": "history/run-47080000000.json"}],
+                        "truncated": False, "cursor": None}
+            return document
+        with tempfile.TemporaryDirectory() as tmp:
+            restore_latest_private_board_failure_state(
+                "https://bridge.example", "ci-token", "dashboard-key",
+                "47090000000", Path(tmp), fetch=fetch,
+            )
+        self.assertEqual(requested[0][1]["X-Archive-CI-Token"], "ci-token")
+        self.assertEqual(requested[0][1]["X-Dashboard-Key"], "dashboard-key")
+        self.assertTrue(requested[1][0].endswith("/archives/history/run-47080000000.json"))
+
     def test_selects_latest_previous_run_across_bounded_pages(self):
         pages = [
             {"objects": [
