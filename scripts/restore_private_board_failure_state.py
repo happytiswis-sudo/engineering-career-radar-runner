@@ -71,7 +71,7 @@ def latest_archive_key(bridge: str, headers: dict[str, str], current_run_id: str
             raise RuntimeError("private R2 listing omitted its object list")
         for item in objects:
             if not isinstance(item, dict) or not isinstance(item.get("key"), str):
-                continue
+                raise RuntimeError("private R2 listing contained a malformed object record")
             key = item["key"]
             match = ARCHIVE_KEY_RE.fullmatch(key)
             if not match:
