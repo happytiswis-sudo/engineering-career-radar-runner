@@ -3020,3 +3020,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
 
 - Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
+
+
+- Candidate's latest instruction: keep the §81a explanation positive and persuasive in the employer-facing letter; keep legal caveats in the private note. Add family support and easier rental/settling only for an exact match between job city and confirmed family city; never infer free accommodation or cheap rent. Full suite must be rerun after these changes.
