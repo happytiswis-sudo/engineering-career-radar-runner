@@ -3011,3 +3011,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous validation PR #256 completed with a failure caused by embedded `public/index.html` script drift. The private feature branch has since been corrected and standalone/embedded scripts were verified byte-identical.
 - The prior retry endpoint was unavailable for the old run, and follow-up PR #257 did not create a workflow run. This new runner-only validation branch exists solely to re-trigger the full non-publishing private suite against exact private branch `feature/cover-letter-fast-track-81a`.
 - Candidate includes positive Section 81a employer wording, separate candidate-facing legal note, and conditional family/rental wording only for a confirmed match to the vacancy city. No deployment, scan, publication, database write or recovery-snapshot operation.
+
+- Revalidation trigger commit: sync event after the byte-alignment correction; exact private source branch remains `feature/cover-letter-fast-track-81a`.
