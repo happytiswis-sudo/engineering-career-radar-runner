@@ -2915,3 +2915,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Latest private candidate includes Mercury JSON parser hardening, independent reviewer fallback preserving budget outcomes, provider cooldown rules, ATS 404/429 cooldown filtering after fresh-directory discovery, and bounded Himalayas retries. Fresh exact-current-head regression is mandatory before merge; prior 749/749 pass predates this test correction.
 - Paired private and runner branch names remain synchronized. No production scan/deploy/publication, secret access/mutation, Supabase/R2 writes or recovery-snapshot changes.
 - OpenRouter 429 account quota exhaustion and NaraRouter 403/error 1010 need owner-authorized upstream remediation. Production acceptance stays HOLD.
+
+
+## 2026-12-03 — Private candidate SHA synchronization for final exact regression
+- Latest private code/test head is `d9db5f4e58e336ca55f0c6b4828925903a5836ee`; current runner branch includes the corresponding paired handover record. This commit solely pins the source SHA to test in the private scanner regression; no production workflow dispatch or deployment is triggered by this documentation update.
+- Wait for exact-head full Python suite, runner workflow validation and public runner smoke; the prior 749/749 run predates the stronger transport-level Himalayas retry test.
