@@ -2929,3 +2929,7 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This is a runner-only change; no private scanner source code change, no production scan, no deployment, no Hugging Face publication, no secret read/change, no Supabase write, no R2 mutation, no recovery snapshot overwrite/delete has occurred. R2 archive access was not invoked yet; actual cross-run state restoration still needs to be demonstrated in a future private-only scan after merge.
 - Expected benefit: private-only scans now restore the latest R2 cooldown state rather than relying solely on stale Hugging Face history, preventing repeated 404/429 endpoint probes within active cooldowns. Code validation is pending.
 - Separate unresolved blockers remain: OpenRouter HTTP 429 quota exhaustion requires owner account/billing remediation; NaraRouter 403/error 1010 requires upstream access resolution. Production acceptance HOLD.
+
+
+## 2026-12-03 — Final hardening: malformed private R2 listing records fail closed
+- Archive listing parser now rejects malformed object records instead of silently skipping them and potentially selecting an older archive. It already rejects missing object lists, invalid/non-progress cursors, too many pages, oversized/non-JSON responses, unsafe object keys, invalid archive schema or run-ID mismatches. Unit coverage was added. Existing fallback state is never overwritten when validation fails.
