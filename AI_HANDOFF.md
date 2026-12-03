@@ -3006,3 +3006,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full private regression passed on exact private feature SHA `e10084faa5b9802e7e0baa27cf3acbf884b30a35`: 749 Python tests, zero failures/errors/skips; frontend syntax/contracts and focused application prompt regression passed. Runner workflow validation and runner smoke passed.
 - The runner route for `[application-prompts]` remains in the validation workflow to target this paired private branch name for future tagged changes; no private data is exposed in public runner artifacts.
 - Dashboard deployment is deliberately separate and has not yet occurred. No scan, publication, database migration, secret change, or recovery-snapshot mutation was performed.
+
+## 2026-12-03 — Re-trigger exact-head §81a cover-letter regression
+- Previous validation PR #256 completed with a failure caused by embedded `public/index.html` script drift. The private feature branch has since been corrected and standalone/embedded scripts were verified byte-identical.
+- The prior retry endpoint was unavailable for the old run, and follow-up PR #257 did not create a workflow run. This new runner-only validation branch exists solely to re-trigger the full non-publishing private suite against exact private branch `feature/cover-letter-fast-track-81a`.
+- Candidate includes positive Section 81a employer wording, separate candidate-facing legal note, and conditional family/rental wording only for a confirmed match to the vacancy city. No deployment, scan, publication, database write or recovery-snapshot operation.
