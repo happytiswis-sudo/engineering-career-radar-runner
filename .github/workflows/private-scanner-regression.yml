@@ -143,6 +143,8 @@ jobs:
             candidate="$PR_HEAD_REF"
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[application-workflow-feature]"* ]]; then
             candidate="feat/application-checklist-reminders-employer-normalization-20261129"
+          elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[application-prompts]"* ]]; then
+            candidate="feature/per-vacancy-application-prompts"
           elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == docs:* ]]; then
             # Documentation/handover PR SHAs belong to this public runner repo, not the private scanner repo.
             # Validate the current private main baseline instead of checking out an unrelated SHA.
