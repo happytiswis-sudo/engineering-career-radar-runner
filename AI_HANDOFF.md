@@ -2922,6 +2922,24 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Wait for exact-head full Python suite, runner workflow validation and public runner smoke; the prior 749/749 run predates the stronger transport-level Himalayas retry test.
 
 
+## 2026-12-03 — Restore private ATS 404/429 cooldown state from private R2 archives
+- Added runner script `scripts/restore_private_board_failure_state.py`: lists private R2 scan archives through the existing authenticated Bridge `/archives` API; uses the existing `ARCHIVE_CI_TOKEN` and `DASHBOARD_API_KEY`; chooses only the highest prior `history/run-<id>.json` before the current run; validates archive schema/run ID; copies only valid `board_failure_state` entries for HTTP 404/429 with bounded type/slug/retry timestamp; strips company and all other metadata; writes into ephemeral `private/previous_board_failure_state.json`. It never writes or deletes R2 objects and never logs board identities.
+- `production-scan.yml` refreshes the signed R2 Storage Guardian immediately before state restoration, and restores only if that step's `r2_write_admitted` output is `true`. If Guardian denies/stales or R2 auth fails, restore is skipped/nonfatal and existing approved historical fallback remains. The original Guardian before archive upload remains intact.
+- Runner tests cover paginated archive selection, current-run exclusion, state schema and exact run identity, only 404/429 field allowlist, metadata/company redaction, empty-state clearing, invalid-archive no-overwrite, malformed/non-progress pagination, private auth headers, and safe URL identity. `tests/test_production_scan_gates.py` asserts ordering and Guardian condition. Runner workflow validation now runs the dedicated test file.
+- This is a runner-only change; no private scanner source code change, no production scan, no deployment, no Hugging Face publication, no secret read/change, no Supabase write, no R2 mutation, no recovery snapshot overwrite/delete has occurred. R2 archive access was not invoked yet; actual cross-run state restoration still needs to be demonstrated in a future private-only scan after merge.
+- Expected benefit: private-only scans now restore the latest R2 cooldown state rather than relying solely on stale Hugging Face history, preventing repeated 404/429 endpoint probes within active cooldowns. Code validation is pending.
+- Separate unresolved blockers remain: OpenRouter HTTP 429 quota exhaustion requires owner account/billing remediation; NaraRouter 403/error 1010 requires upstream access resolution. Production acceptance HOLD.
+
+
+## 2026-12-03 — Final hardening: malformed private R2 listing records fail closed
+- Archive listing parser now rejects malformed object records instead of silently skipping them and potentially selecting an older archive. It already rejects missing object lists, invalid/non-progress cursors, too many pages, oversized/non-JSON responses, unsafe object keys, invalid archive schema or run-ID mismatches. Unit coverage was added. Existing fallback state is never overwritten when validation fails.
+
+
+## 2026-12-03 — R2 ATS cooldown restore candidate status
+- Feature PR #248 is based on runner main `ad43f5b6f350320153a8917d5804fccc4f1511dc`; runner main advanced by one documentation-only handover commit `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` (PR #245 follow-on docs). The feature branch must be reconciled with that newer base via a merge commit on the feature branch before validation/merge; do not force-push or update main directly.
+- Feature code adds pre-scan Guardian-gated, read-only restore of the latest prior private R2 archive's validated minimal 404/429 board cooldown records into ephemeral workspace. No archive object or recovery snapshot is changed.
+- Exact tests and runner workflow validation are pending the current-base reconciliation.
+
 ## 2026-12-03 — Paired scanner recovery PRs merged; exact-head validation PASS
 - Private scanner PR #312 merged as `85f206074c810ca4cb90f3d82d89744cc7459860`; runner PR #245 merged as `ad43f5b6f350320153a8917d5804fccc4f1511dc`. The tested private candidate SHA was `d9db5f4e58e336ca55f0c6b4828925903a5836ee`.
 - Exact-head private regression run #47083407489: 749 tests, failures=0, errors=0, skipped=0; runner validation and protected credential-presence check passed; public runner smoke #47083407367 passed.
@@ -2931,7 +2949,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No recovery snapshots overwritten/deleted; no broad Supabase RLS change.
 
 
+
 ## 2026-12-03 — Runner main advance while R2 cooldown restore PR is in progress
 - Runner main advanced to `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` through the merged documentation-only handover from PR #245. Runner PR #248 feature branch is still based on prior main `ad43f5b6f350320153a8917d5804fccc4f1511dc`, so it requires a feature-branch merge of new main before final validation. Do not update main directly or force push.
 - R2 cooldown restoration remains a runner-only feature: refresh Guardian before private R2 reads; list latest prior `history/run-<id>.json`; validate archive run/schema; restore only minimal 404/429 state into ephemeral `private/previous_board_failure_state.json`; leave R2 and snapshots untouched. No production scan/secret access/production data mutation has been performed by this PR.
 - The feature PR is #248; paired private docs PR #315 uses the same branch name for exact source regression routing. Await exact-head runner validation after branch reconciliation.
+
+
+
+## 2026-12-03 — R2 cooldown restore PR checkout routing correction
+- Runner PR #248's first validation attempt (#47086261785 / #47086261890 / #47086261930) did not reach the candidate suite: the runner branch is `fix/restore-private-ats-cooldowns-from-r2-20261203`, but the paired private documentation branch had a different name (`docs/restore-private-ats-cooldowns-from-r2-20261203`). The runner workflow therefore fell back to an older private ref and emitted missing-test-module/import errors. Treat this as a private candidate routing failure, not a code regression result.
+- A private branch with the exact runner branch name is required by the current private-checkout router. A replacement paired private PR is being prepared; keep runner PR #248 open and do not merge until a new exact-branch checkout and complete regression pass.
+- Production scan #47085470922 ran before R2 cooldown restoration was merged; its historical ATS 404 results are not a valid post-fix test of this feature. The R2 restore remains read-only and must retain Guardian admission, archive identity/schema validation, minimal cooldown-state extraction, and no archive mutation.

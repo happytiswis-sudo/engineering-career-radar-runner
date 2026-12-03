@@ -229,6 +229,27 @@ jobs:
           else:
               print('No historical aggregate source metrics available; adaptive capacity retains baseline allocations.')
           PY
+      - name: Refresh R2 free-tier admission before restoring private ATS cooldown state
+        id: r2-guardian-before-state-restore
+        if: ${{ inputs.enable_private_archive == true || (vars.CAREER_RADAR_ENABLE_PRODUCTION_PUBLISH == 'true' && inputs.enable_production_publish == true) }}
+        env:
+          R2_GUARD_API_TOKEN: ${{ secrets.R2_GUARD_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          ARCHIVE_CI_TOKEN: ${{ secrets.ARCHIVE_CI_TOKEN }}
+          DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}
+          BRIDGE_URL: ${{ vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytis.workers.dev' }}
+        # A denied/stale Guardian means private R2 reads are skipped; use only
+        # existing fallback state and never bypass archive access controls.
+        continue-on-error: true
+        run: python ../scripts/r2_free_tier_guard.py
+      - name: Restore private ATS cooldown state from the latest R2 scan archive
+        if: ${{ steps.r2-guardian-before-state-restore.outputs.r2_write_admitted == 'true' && (inputs.enable_private_archive == true || (vars.CAREER_RADAR_ENABLE_PRODUCTION_PUBLISH == 'true' && inputs.enable_production_publish == true)) }}
+        env:
+          BRIDGE_URL: ${{ vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytis.workers.dev' }}
+          DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}
+          ARCHIVE_CI_TOKEN: ${{ secrets.ARCHIVE_CI_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python ../scripts/restore_private_board_failure_state.py
       - name: Install JobSpy only when individually authorized platforms are configured
         if: ${{ vars.JOBSPY_AUTHORIZED_SITES != '' }}
         run: pip install 'python-jobspy>=1.3,<2'

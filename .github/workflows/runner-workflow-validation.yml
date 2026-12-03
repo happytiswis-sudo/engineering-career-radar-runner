@@ -245,6 +245,8 @@ jobs:
           PY
       - name: Test Supabase persistence workflow gates
         run: python -m unittest discover -s tests -p 'test_production_scan_gates.py' -v
+      - name: Test private R2 ATS cooldown state restore
+        run: python -m unittest discover -s tests -p 'test_restore_private_board_failure_state.py' -v
       - name: Test TinyFish and Firecrawl workflow safeguards
         run: python -m unittest discover -s tests -p 'test_tinyfish_firecrawl_workflow.py' -v
       - name: Test strict BA and Cloro coverage gate
