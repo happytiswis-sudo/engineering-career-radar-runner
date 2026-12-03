@@ -2864,3 +2864,59 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - After the preceding closeout note was committed, runner PR #243 triggered a final paired verification against the new documentation-only private head. Runner private regression #46608873405 completed SUCCESS and logs confirm exact private checkout `2eceab19ec8b16bd9104797b86757b0baabfdca9`; full private Python suite passed, all subsequent frontend/extension/retrieval/package steps passed, and cleanup succeeded. Runner workflow validation #46608873335 completed SUCCESS; public runner smoke #46608873421 completed SUCCESS.
 - The code under test is unchanged from `49610d4876769618f698fe06114f317661bbbde6`; only AI handover documentation differs in the verified head. No numeric test count is available from the workflow's privacy-preserving output.
 - Private PR #310 remains open, unmerged, and awaiting independent review. NaraRouter 403/error 1010 remains unresolved at provider access/credential layer. No production deployment, provider request, production scan, Supabase/R2 mutation, Hugging Face publication, or recovery-snapshot modification occurred.
+
+
+## 2026-12-03 — AI JSON and second-review fallback candidate in progress
+- Private candidate branch `fix/ai-json-and-second-review-recovery-20261203` is based on private main `d87e337ae6f79a9b4d32c775b58ba3cf442235b8`. Current scanner candidate includes safer strict JSON parsing for fenced/content-part completions, disables unsupported JSON-mode request options outside OpenRouter, consistent provider cooldown classification, and an independent second-review fallback chain that preserves a valid primary assessment while trying other configured reviewer providers. Provider access denials remain disabled without bypass.
+- New focused tests cover fenced/content-part parse recovery, rejection of truncated JSON, Mercury request headers, malformed/503 second-review fallback, and retry attempt telemetry. Exact-head private regression has not yet passed; do not merge or dispatch a production scan until it does.
+- Live scan #47076364288 confirmed OpenRouter 7 attempts/5 valid, Mercury 23/3, NaraRouter 1/0 (403/1010); 8/20 AI queue assessments. The 503 recovery logic must be demonstrated via explicit telemetry in a subsequent private-only scan.
+- The owner must resolve provider account/quota issues through authorized provider dashboards. Do not read, print, infer, or overwrite secret values. No access-control bypass for NaraRouter HTTP 403/error 1010.
+- Supabase public-schema audit (2026-12-03): 167 public relations have RLS disabled, but none grant SELECT to anon/authenticated (zero exposed SELECT among disabled objects). Career Radar's seven public application/notification tables have RLS enabled with owner-specific policies. Do not bulk-enable RLS on the disabled n8n/agent runtime tables. Security `get_issues` critical check returned no findings; inventory/advisor discrepancy documented for further targeted audit.
+- Production acceptance remains HOLD; no production scan, deployment, publication or snapshot mutation in this candidate work.
+
+
+## 2026-12-03 — Paired validation route for AI JSON/second-review candidate
+- Matching runner branch `fix/ai-json-and-second-review-recovery-20261203` is based on runner main `b1e4f78c10e8ce208f7770e206c8d9bc52d5e72a`; it exists only to trigger the exact-name private source candidate through `private-scanner-regression.yml`.
+- Private scanner candidate branch is `fix/ai-json-and-second-review-recovery-20261203`; current private code contains strict wrapped/content-part JSON parsing, no unsupported Mercury JSON-mode option, common provider error/cooldown handling, and independent second-review fallback. Tests cover parser, Mercury request compatibility, reviewer fallback after invalid JSON/503 and explicit primary 503 retry attempt telemetry. Exact-head runner regression is not yet complete.
+- Do not merge either candidate or dispatch another production scan before exact-head private regression and downstream runner validation pass. No deployment, public publication, secret change, Supabase/R2 write, or recovery-snapshot mutation occurred.
+- Live run #47076364288 remains degraded (8/20 AI queue assessments; OpenRouter 5/7 valid, Mercury 3/23, NaraRouter 0/1 403/1010). Provider quota/account remediation must be performed only through authorized provider tools; do not expose or read secret material or bypass access controls.
+- Supabase RLS review found 167 public relations with RLS off but zero anon/authenticated SELECT privileges on those objects; seven Career Radar application/notification tables are RLS-protected with owner policies. Do not bulk-enable RLS over n8n/agent runtime tables. Production acceptance remains HOLD.
+
+
+## 2026-12-03 — Second-review integration failure corrected; exact validation rerun pending
+- Initial validation run #47080156818 checked out the exact private feature branch and ran 747 tests: 4 failures, 1 error in existing second-review contracts plus new reviewer-fallback coverage. Runner workflow validation itself passed; public runner smoke passed. The failing integration exposed that original no-independent-provider and token-budget outcomes must remain unchanged.
+- Private candidate was corrected to retain those established preflight/reason states and only try fallback reviewers after the first selected independent provider is actually attempted and fails. Reviewer test fixtures now use distinct endpoint/model IDs. Private handover documents the corrected status; next synchronization should trigger exact-head suite again.
+- Do not merge either candidate until exact private full suite and all downstream validation steps pass. No deployment, production scan, publication, Supabase/R2 mutation, secret access, or recovery snapshot change occurred.
+
+
+## 2026-12-03 — Exact-head AI JSON/second-review validation PASS; retrieval retry edit pending revalidation
+- Exact private regression #47080922091 succeeded against private candidate SHA `b88e17dacf35e89a9ca939e7b87a54a8a5f1ac49`: full private suite 747 tests, 0 failures, 0 errors, 0 skipped. Runner workflow validation #47080922070 succeeded, including nested exact private regression; public runner smoke #47080922049 succeeded.
+- Important: those checks tested the AI JSON/second-review branch as of `b88e17dacf35e89a9ca939e7b87a54a8a5f1ac49`. Additional source-adapter commits for Himalayas HTTP 5xx retries were added later, so a fresh exact-head private regression must run and pass before any merge. Current private PR #312 remains open.
+- No production scan/deployment/publication or data mutation occurred. No secrets were read or changed; R2 recovery snapshots untouched. OpenRouter quota HTTP 429 and NaraRouter 403/error 1010 remain upstream account/access issues requiring owner-authorized provider remediation.
+- RLS read-only audit found 167 public relations with RLS disabled but none grants anon/authenticated SELECT; seven Career Radar application tables have RLS and owner-specific policies. No bulk RLS action was taken.
+- Production acceptance remains HOLD pending exact-current-head validation, provider-side remediation and another private-only production verification.
+
+
+## 2026-12-03 — ATS cooldown and Himalayas retry changes pending exact-head validation
+- Private scanner candidate now shares an `active_board_cooldown_keys` / `filter_board_cooldowns` helper to exclude active private 404/429 board cooldowns from newly discovered ATS candidates after the full prior set has been supplied to `choose_directory`. The existing historical allocator also respects `prior_failures`; expired and unrelated failure categories are not excluded.
+- Himalayas broad and query endpoints now use bounded retries=2, with focused test. These changes post-date exact regression #47080922091 (747 tests passed on earlier candidate `b88e17d...`); a new exact-current-head runner validation must pass before merge.
+- OpenRouter 429 quota/billing exhaustion and NaraRouter 403/error 1010 require authorized provider account/access remediation. No secret values or access-control bypass.
+- No production scan, deployment, publication, Supabase/R2 writes, or recovery-snapshot mutation in this code candidate. Production acceptance remains HOLD.
+
+
+## 2026-12-03 — Himalayas retry test accounting correction; rerun required
+- Regression #47082380884/#47082380874 failed with 1 test failure in `test_himalayas_retries_transient_http_5xx_for_feed_and_filter_queries`; 749 tests executed, zero errors. Sanitized diagnostic localized it to the expected `failed_units` count. The mocked request sequence supplies an HTTP 503 exception to the adapter on its first try, and does not itself simulate the internal `request_json` retry. The test now expects the unit to remain failed and verifies retry budget=2 is passed to the request helper. This verifies bounded retry configuration, not successful real retry completion.
+- Private test fix commit `c14ceecc69d17a85959c9928372115b039e2ca55` is latest private code/test candidate; paired runner head must be advanced to trigger a fresh full exact-head suite. Do not merge or claim this candidate passes until that run is green.
+- Previous full regression #47080922091 (747/747) validated earlier AI JSON/second-review code only, not the subsequent retrieval edits. Current production acceptance remains HOLD.
+
+
+## 2026-12-03 — Latest Himalayas retry test exercises real bounded 503 recovery
+- The focused Himalayas test was improved after the prior exact-head run. It now patches the HTTP transport (`urllib.request.urlopen`), returns HTTP 503 on the first filter request, then a valid JSON response on the retry, and asserts the unit is reconciled as successful with zero failure counters. It no longer merely asserts that `retries=2` was passed.
+- Latest private candidate includes Mercury JSON parser hardening, independent reviewer fallback preserving budget outcomes, provider cooldown rules, ATS 404/429 cooldown filtering after fresh-directory discovery, and bounded Himalayas retries. Fresh exact-current-head regression is mandatory before merge; prior 749/749 pass predates this test correction.
+- Paired private and runner branch names remain synchronized. No production scan/deploy/publication, secret access/mutation, Supabase/R2 writes or recovery-snapshot changes.
+- OpenRouter 429 account quota exhaustion and NaraRouter 403/error 1010 need owner-authorized upstream remediation. Production acceptance stays HOLD.
+
+
+## 2026-12-03 — Private candidate SHA synchronization for final exact regression
+- Latest private code/test head is `d9db5f4e58e336ca55f0c6b4828925903a5836ee`; current runner branch includes the corresponding paired handover record. This commit solely pins the source SHA to test in the private scanner regression; no production workflow dispatch or deployment is triggered by this documentation update.
+- Wait for exact-head full Python suite, runner workflow validation and public runner smoke; the prior 749/749 run predates the stronger transport-level Himalayas retry test.
