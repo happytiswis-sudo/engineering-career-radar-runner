@@ -19,7 +19,7 @@ from typing import Callable
 
 ARCHIVE_KEY_RE = re.compile(r"^history/run-(\d{7,15})\.json$")
 BOARD_TYPE_RE = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
-SLUG_RE = re.compile(r"^[^|\\r\\n]{1,120}$")
+SLUG_RE = re.compile(r"^[^|\r\n]{1,120}$")
 MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
 PAGE_LIMIT = 500
 MAX_LIST_PAGES = 20
