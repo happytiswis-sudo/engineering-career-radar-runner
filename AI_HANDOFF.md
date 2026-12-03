@@ -2902,3 +2902,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Himalayas broad and query endpoints now use bounded retries=2, with focused test. These changes post-date exact regression #47080922091 (747 tests passed on earlier candidate `b88e17d...`); a new exact-current-head runner validation must pass before merge.
 - OpenRouter 429 quota/billing exhaustion and NaraRouter 403/error 1010 require authorized provider account/access remediation. No secret values or access-control bypass.
 - No production scan, deployment, publication, Supabase/R2 writes, or recovery-snapshot mutation in this code candidate. Production acceptance remains HOLD.
+
+
+## 2026-12-03 — Himalayas retry test accounting correction; rerun required
+- Regression #47082380884/#47082380874 failed with 1 test failure in `test_himalayas_retries_transient_http_5xx_for_feed_and_filter_queries`; 749 tests executed, zero errors. Sanitized diagnostic localized it to the expected `failed_units` count. The mocked request sequence supplies an HTTP 503 exception to the adapter on its first try, and does not itself simulate the internal `request_json` retry. The test now expects the unit to remain failed and verifies retry budget=2 is passed to the request helper. This verifies bounded retry configuration, not successful real retry completion.
+- Private test fix commit `c14ceecc69d17a85959c9928372115b039e2ca55` is latest private code/test candidate; paired runner head must be advanced to trigger a fresh full exact-head suite. Do not merge or claim this candidate passes until that run is green.
+- Previous full regression #47080922091 (747/747) validated earlier AI JSON/second-review code only, not the subsequent retrieval edits. Current production acceptance remains HOLD.
