@@ -2993,3 +2993,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - R2 restore is merged and its exact regressions passed 749/749; a new manual workflow dispatch is still needed to verify actual archive state restoration and fewer repeat ATS 404/429 requests. Required inputs: `enable_production_publish=false`, `enable_private_archive=true`, `enable_private_telemetry=true`, `enable_private_results=true`.
 - Connected GitHub capability has no workflow_dispatch action. No new scan was started from this session; only report a run after an actual Actions run ID exists. Public deployment/publication remains separate and disabled.
 - Keep all verified recovery snapshots untouched. Production acceptance remains HOLD until post-merge live private metrics show cooldown restoration, materially improved retrieval, and acceptable assessment coverage.
+
+
+## 2026-12-03 — Validate per-vacancy application prompt feature
+- Paired private-source branch: `feature/per-vacancy-application-prompts`.
+- The candidate adds regression coverage for the three vacancy-specific copy actions (tailored CV, cover letter, application email/checklist), actual paragraph separators, and prompt version/snapshot timestamp recovery from saved application raw-job metadata.
+- This runner feature branch routes the tagged PR regression to the exact paired private-source branch; the suite remains read-only and non-publishing. No scan, deployment, publication, or recovery-snapshot mutation is authorized by this work.
+- Keep production deployment separate from validation. After merge, a separate dashboard Worker/assets deployment is required before users see the update.
