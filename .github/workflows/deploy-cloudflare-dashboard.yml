@@ -170,3 +170,5 @@ jobs:
 # [dashboard-deploy] Release privacy-safe observability from private PR #294 merge e31303c5a35fd73582a6d6cc62c9a9629c53722a after exact-head regression PASS.
 
 # [dashboard-deploy] Deploy normalized employer groups, persistent application document checklist and in-app follow-up reminders from private PR #296 merge 52a50f41dff1c9f60ee433902e0d117832c35982.
+
+# [dashboard-deploy] Deploy private PR #320 merge d5a748e2bc4f51fafb1b7fa9f5cfb39c53c15535: three per-vacancy application prompt actions and saved-snapshot prompt metadata fix.
