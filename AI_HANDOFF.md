@@ -3020,3 +3020,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
 
 - Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
+
+
+## 2026-12-03 — Deploy merged private §81a prompt release
+- Private PR #323 merged as `1776fc29e8b7f76919f8a8810e551b810b87b6ec`; exact tested code ancestor `ca32e40ffa21977cbcf889d882326e5a992aaa58` passed 749/749 private regression tests (run #47123671078). Later commits before merge changed handover documentation only.
+- A dedicated release PR adds a `[dashboard-deploy]` marker to this workflow and records the release. Its merge triggers the existing `push` path filter; the workflow checks out private `main`, validates dashboard contracts and Cloudflare credential presence, then deploys `career-radar-dashboard` and `career-radar-bridge`.
+- Do not run a production scan or publish vacancies as part of this deployment. Preserve existing encrypted secrets/bindings and verified recovery snapshots.
+- Release status remains pending until the workflow run succeeds and Cloudflare read-back confirms both Worker versions at 100% traffic.

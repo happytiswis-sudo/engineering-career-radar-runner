@@ -172,3 +172,5 @@ jobs:
 # [dashboard-deploy] Deploy normalized employer groups, persistent application document checklist and in-app follow-up reminders from private PR #296 merge 52a50f41dff1c9f60ee433902e0d117832c35982.
 
 # [dashboard-deploy] Deploy private PR #320 merge d5a748e2bc4f51fafb1b7fa9f5cfb39c53c15535: three per-vacancy application prompt actions and saved-snapshot prompt metadata fix.
+
+# [dashboard-deploy] Deploy private PR #323 merge 1776fc29e8b7f76919f8a8810e551b810b87b6ec: Germany §81a cover-letter prompt and conditional family/rental wording.
