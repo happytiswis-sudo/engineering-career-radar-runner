@@ -2920,3 +2920,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## 2026-12-03 — Private candidate SHA synchronization for final exact regression
 - Latest private code/test head is `d9db5f4e58e336ca55f0c6b4828925903a5836ee`; current runner branch includes the corresponding paired handover record. This commit solely pins the source SHA to test in the private scanner regression; no production workflow dispatch or deployment is triggered by this documentation update.
 - Wait for exact-head full Python suite, runner workflow validation and public runner smoke; the prior 749/749 run predates the stronger transport-level Himalayas retry test.
+
+
+## 2026-12-03 — Paired scanner recovery PRs merged; exact-head validation PASS
+- Private scanner PR #312 merged as `85f206074c810ca4cb90f3d82d89744cc7459860`; runner PR #245 merged as `ad43f5b6f350320153a8917d5804fccc4f1511dc`. The tested private candidate SHA was `d9db5f4e58e336ca55f0c6b4828925903a5836ee`.
+- Exact-head private regression run #47083407489: 749 tests, failures=0, errors=0, skipped=0; runner validation and protected credential-presence check passed; public runner smoke #47083407367 passed.
+- Production acceptance remains HOLD pending a separate private-only production scan, readback of actual private Supabase telemetry/results and private R2 archive, plus successful provider recovery/coverage metrics. No production deployment or public publication was authorized or performed.
+- OpenRouter quota HTTP 429 and NaraRouter 403/error 1010 are upstream account/access blockers requiring owner-authorized remediation. No secret values read or changed, no access-control bypass.
+- Manual dispatch is required because the connected GitHub capability in this session exposes workflow reads but no `workflow_dispatch` action. Use production-scan.yml with publication=false, private archive/telemetry/results=true. Do not use production publishing or change Cloudflare/Hugging Face deployments.
+- No recovery snapshots overwritten/deleted; no broad Supabase RLS change.
