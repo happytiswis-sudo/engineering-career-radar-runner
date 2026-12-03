@@ -625,3 +625,5 @@ jobs:
 # [world-remote-source-fix] Revalidate exact private candidate after handover update and private main advancement.
 
 # [world-remote-source-fix] Exact candidate revalidation against the latest private main after the run-307 handover commit.
+
+# Revalidate exact private Section 81a cover-letter candidate from PR #259; no publishing.

@@ -3020,3 +3020,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
 
 - Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
+
+- Final clean rerun branch is based on the current runner main commit `a69c7174ed85cf15b07d1ad1e634805ef59f33a2`; this avoids validating from a stale runner base.
+
+
+## 2026-12-03 — §81a cover-letter exact private regression PASS
+- Runner PR #259 run **47123671078** completed SUCCESS.
+- Workflow resolved exact private source ref `feature/cover-letter-fast-track-81a` and base `main`; exact candidate SHA `ca32e40ffa21977cbcf889d882326e5a992aaa58` was asserted successfully.
+- Full private Python suite: 749 tests, 0 failures/errors/skips. Frontend v3 and application prompt contracts passed. Runner workflow validation and public runner smoke passed.
+- Validation only: do not infer merge or production deployment. No scan, publication, database write or recovery-snapshot mutation.
