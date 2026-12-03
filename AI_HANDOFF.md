@@ -2983,3 +2983,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 ## 2026-12-03 — Handover closeout PR reference correction
 - Final documentation closeout is private PR #318 (merged as `0aa70b3b36b8bb22868a9afb05cc96ded16dafd1`) and runner PR #250 (merged as `bb58ea25e21faa7a88aa6f8469506fbc2806b072`); earlier PRs #316 and #249 were closed as superseded.
+
+
+## 2026-12-03 — Continue private scans without waiting for external AI provider remediation
+- Owner direction: OpenRouter quota/billing and NaraRouter HTTP 403/error 1010 are not to block further engineering validation. Continue using the existing provider priority and failover logic; do not bypass provider controls or falsify telemetry.
+- Private scanner already marks 401/403/404 providers disabled and applies cooldown to 429/503/transport failures. Invalid assessment JSON is recorded as a failed provider attempt and may fall through to another provider; no heuristic assessment repair is allowed. Unassessed rows and terminal outcomes must remain accurately represented.
+- Do not change or inspect provider secrets, disable a provider merely to improve success-rate reporting, or mark an unavailable provider as successful. Keep the OpenRouter quota and NaraRouter access errors visible in diagnostics until provider owners resolve them.
+- Run #47085470922 succeeded as private orchestration but was degraded: 245 queries attempted, 68 succeeded, 177 failed; 20 AI queue items, 4 assessed; Supabase reports target_met=false and published=false. This run predates R2 cooldown restore.
+- R2 restore is merged and its exact regressions passed 749/749; a new manual workflow dispatch is still needed to verify actual archive state restoration and fewer repeat ATS 404/429 requests. Required inputs: `enable_production_publish=false`, `enable_private_archive=true`, `enable_private_telemetry=true`, `enable_private_results=true`.
+- Connected GitHub capability has no workflow_dispatch action. No new scan was started from this session; only report a run after an actual Actions run ID exists. Public deployment/publication remains separate and disabled.
+- Keep all verified recovery snapshots untouched. Production acceptance remains HOLD until post-merge live private metrics show cooldown restoration, materially improved retrieval, and acceptable assessment coverage.
