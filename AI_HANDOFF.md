@@ -2955,3 +2955,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - R2 cooldown restoration remains a runner-only feature: refresh Guardian before private R2 reads; list latest prior `history/run-<id>.json`; validate archive run/schema; restore only minimal 404/429 state into ephemeral `private/previous_board_failure_state.json`; leave R2 and snapshots untouched. No production scan/secret access/production data mutation has been performed by this PR.
 - The feature PR is #248; paired private docs PR #315 uses the same branch name for exact source regression routing. Await exact-head runner validation after branch reconciliation.
 
+
+
+## 2026-12-03 — R2 cooldown restore PR checkout routing correction
+- Runner PR #248's first validation attempt (#47086261785 / #47086261890 / #47086261930) did not reach the candidate suite: the runner branch is `fix/restore-private-ats-cooldowns-from-r2-20261203`, but the paired private documentation branch had a different name (`docs/restore-private-ats-cooldowns-from-r2-20261203`). The runner workflow therefore fell back to an older private ref and emitted missing-test-module/import errors. Treat this as a private candidate routing failure, not a code regression result.
+- A private branch with the exact runner branch name is required by the current private-checkout router. A replacement paired private PR is being prepared; keep runner PR #248 open and do not merge until a new exact-branch checkout and complete regression pass.
+- Production scan #47085470922 ran before R2 cooldown restoration was merged; its historical ATS 404 results are not a valid post-fix test of this feature. The R2 restore remains read-only and must retain Guardian admission, archive identity/schema validation, minimal cooldown-state extraction, and no archive mutation.
