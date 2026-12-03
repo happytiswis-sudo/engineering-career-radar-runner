@@ -2939,3 +2939,19 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Feature PR #248 is based on runner main `ad43f5b6f350320153a8917d5804fccc4f1511dc`; runner main advanced by one documentation-only handover commit `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` (PR #245 follow-on docs). The feature branch must be reconciled with that newer base via a merge commit on the feature branch before validation/merge; do not force-push or update main directly.
 - Feature code adds pre-scan Guardian-gated, read-only restore of the latest prior private R2 archive's validated minimal 404/429 board cooldown records into ephemeral workspace. No archive object or recovery snapshot is changed.
 - Exact tests and runner workflow validation are pending the current-base reconciliation.
+
+## 2026-12-03 — Paired scanner recovery PRs merged; exact-head validation PASS
+- Private scanner PR #312 merged as `85f206074c810ca4cb90f3d82d89744cc7459860`; runner PR #245 merged as `ad43f5b6f350320153a8917d5804fccc4f1511dc`. The tested private candidate SHA was `d9db5f4e58e336ca55f0c6b4828925903a5836ee`.
+- Exact-head private regression run #47083407489: 749 tests, failures=0, errors=0, skipped=0; runner validation and protected credential-presence check passed; public runner smoke #47083407367 passed.
+- Production acceptance remains HOLD pending a separate private-only production scan, readback of actual private Supabase telemetry/results and private R2 archive, plus successful provider recovery/coverage metrics. No production deployment or public publication was authorized or performed.
+- OpenRouter quota HTTP 429 and NaraRouter 403/error 1010 are upstream account/access blockers requiring owner-authorized remediation. No secret values read or changed, no access-control bypass.
+- Manual dispatch is required because the connected GitHub capability in this session exposes workflow reads but no `workflow_dispatch` action. Use production-scan.yml with publication=false, private archive/telemetry/results=true. Do not use production publishing or change Cloudflare/Hugging Face deployments.
+- No recovery snapshots overwritten/deleted; no broad Supabase RLS change.
+
+
+
+## 2026-12-03 — Runner main advance while R2 cooldown restore PR is in progress
+- Runner main advanced to `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` through the merged documentation-only handover from PR #245. Runner PR #248 feature branch is still based on prior main `ad43f5b6f350320153a8917d5804fccc4f1511dc`, so it requires a feature-branch merge of new main before final validation. Do not update main directly or force push.
+- R2 cooldown restoration remains a runner-only feature: refresh Guardian before private R2 reads; list latest prior `history/run-<id>.json`; validate archive run/schema; restore only minimal 404/429 state into ephemeral `private/previous_board_failure_state.json`; leave R2 and snapshots untouched. No production scan/secret access/production data mutation has been performed by this PR.
+- The feature PR is #248; paired private docs PR #315 uses the same branch name for exact source regression routing. Await exact-head runner validation after branch reconciliation.
+
