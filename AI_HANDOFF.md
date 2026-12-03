@@ -3012,3 +3012,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - `career-radar-bridge` deployment `68c3f100-3f1a-4bfa-81a0-0de36f826256`, version `22b3bb95-0ec9-40a1-9dcf-2c9542715276`, 100% traffic.
 - Deployment workflow validation and Cloudflare credential-presence preflight passed; dashboard Worker/assets and Bridge Worker deploy steps succeeded. Existing encrypted secrets were preserved, not read or changed.
 - The release contains three per-vacancy prompt actions and saved-snapshot metadata handling. No production scan, public publication, database migration, R2 archive write, or recovery-snapshot mutation was performed.
+
+## 2026-12-03 — Regression route for Germany §81a cover-letter prompt
+- New paired private branch: `feature/cover-letter-fast-track-81a`.
+- PR title marker `[application-prompts-fasttrack]` selects that exact private source branch for the full non-publishing regression.
+- Prompt adds the Germany-only Section 81a employer explanation with eligibility, authorisation, no-guarantee and no-automatic-eligibility safeguards. Focused test asserts these constraints.
+- No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
+
+- Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
