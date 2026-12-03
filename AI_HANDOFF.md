@@ -2979,3 +2979,7 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Corrected exact private candidate checkout was verified at `e837390ea4610acc1fad547ad3c83c69ebc3045e`. Runner private scanner regression #47088540949 passed 749 tests (0 failures, 0 errors, 0 skipped); runner workflow validation #47088541036 passed; R2 guardian private-source regression #47088541055 passed; public runner smoke #47088540931 passed.
 - The feature restores only validated HTTP 404/429 ATS cooldown entries from the latest previous private R2 archive into ephemeral runner workspace, after fresh R2 Guardian admission. It does not mutate R2 objects. No production scan has yet demonstrated the restored cooldown state in operation.
 - Production scan #47085470922 predates PR #248 and therefore cannot validate this R2 restoration. The next private-only scan must confirm restore count and reduced repeat 404/429 probes; keep publication disabled and preserve all recovery snapshots.
+
+
+## 2026-12-03 — Handover closeout PR reference correction
+- Final documentation closeout is private PR #318 (merged as `0aa70b3b36b8bb22868a9afb05cc96ded16dafd1`) and runner PR #250 (merged as `bb58ea25e21faa7a88aa6f8469506fbc2806b072`); earlier PRs #316 and #249 were closed as superseded.
