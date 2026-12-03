@@ -3020,3 +3020,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
 
 - Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
+
+
+## 2026-12-03 — §81a cover-letter prompt merged; Cloudflare release queued separately
+- Private feature PR #323 merged as `1776fc29e8b7f76919f8a8810e551b810b87b6ec`; documentation closeout PR #324 merged as `77c2628d9f5bea568a053c32990790a791dc92e4`.
+- Exact tested code ancestor `ca32e40ffa21977cbcf889d882326e5a992aaa58` passed private regression run #47123671078: 749 tests, 0 failures/errors/skips. Two commits after the tested code SHA changed only AI handover and decision-log documentation.
+- Dashboard deployment remains separate from merge. This release branch adds the `[dashboard-deploy]` push marker to the existing public-runner workflow; merging its reviewed PR will trigger the established Cloudflare deployment workflow against private `main`.
+- Workflow deploys `career-radar-dashboard` and reapplies the existing `career-radar-bridge` configuration. Cloudflare credential preflight must pass; secret values must remain unread and unchanged. Verify deployment run, Worker deployment/version IDs, traffic allocation and existing bindings after completion.
+- No production scan, public vacancy publication, Supabase migration/write, R2 archive mutation, secret change, or recovery-snapshot modification is part of this release. Preserve all verified recovery snapshots.
