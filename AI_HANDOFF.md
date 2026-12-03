@@ -2895,3 +2895,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production scan/deployment/publication or data mutation occurred. No secrets were read or changed; R2 recovery snapshots untouched. OpenRouter quota HTTP 429 and NaraRouter 403/error 1010 remain upstream account/access issues requiring owner-authorized provider remediation.
 - RLS read-only audit found 167 public relations with RLS disabled but none grants anon/authenticated SELECT; seven Career Radar application tables have RLS and owner-specific policies. No bulk RLS action was taken.
 - Production acceptance remains HOLD pending exact-current-head validation, provider-side remediation and another private-only production verification.
+
+
+## 2026-12-03 — ATS cooldown and Himalayas retry changes pending exact-head validation
+- Private scanner candidate now shares an `active_board_cooldown_keys` / `filter_board_cooldowns` helper to exclude active private 404/429 board cooldowns from newly discovered ATS candidates after the full prior set has been supplied to `choose_directory`. The existing historical allocator also respects `prior_failures`; expired and unrelated failure categories are not excluded.
+- Himalayas broad and query endpoints now use bounded retries=2, with focused test. These changes post-date exact regression #47080922091 (747 tests passed on earlier candidate `b88e17d...`); a new exact-current-head runner validation must pass before merge.
+- OpenRouter 429 quota/billing exhaustion and NaraRouter 403/error 1010 require authorized provider account/access remediation. No secret values or access-control bypass.
+- No production scan, deployment, publication, Supabase/R2 writes, or recovery-snapshot mutation in this code candidate. Production acceptance remains HOLD.
