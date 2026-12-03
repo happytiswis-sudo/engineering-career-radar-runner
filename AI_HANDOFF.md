@@ -3006,3 +3006,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full private regression passed on exact private feature SHA `e10084faa5b9802e7e0baa27cf3acbf884b30a35`: 749 Python tests, zero failures/errors/skips; frontend syntax/contracts and focused application prompt regression passed. Runner workflow validation and runner smoke passed.
 - The runner route for `[application-prompts]` remains in the validation workflow to target this paired private branch name for future tagged changes; no private data is exposed in public runner artifacts.
 - Dashboard deployment is deliberately separate and has not yet occurred. No scan, publication, database migration, secret change, or recovery-snapshot mutation was performed.
+## 2026-12-03 — Production deployment of per-vacancy application prompts verified
+- Dashboard/Bridge deployment workflow run **47117531450** completed SUCCESS after deployment PR #254 merged.
+- `career-radar-dashboard` deployment `4468829a-9148-474a-a9cc-f136008314f7`, version `d681acd6-1191-4a3e-ad0b-b95a2e27108e`, 100% traffic.
+- `career-radar-bridge` deployment `68c3f100-3f1a-4bfa-81a0-0de36f826256`, version `22b3bb95-0ec9-40a1-9dcf-2c9542715276`, 100% traffic.
+- Deployment workflow validation and Cloudflare credential-presence preflight passed; dashboard Worker/assets and Bridge Worker deploy steps succeeded. Existing encrypted secrets were preserved, not read or changed.
+- The release contains three per-vacancy prompt actions and saved-snapshot metadata handling. No production scan, public publication, database migration, R2 archive write, or recovery-snapshot mutation was performed.
