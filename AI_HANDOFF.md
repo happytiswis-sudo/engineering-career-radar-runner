@@ -3027,3 +3027,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - A dedicated release PR adds a `[dashboard-deploy]` marker to this workflow and records the release. Its merge triggers the existing `push` path filter; the workflow checks out private `main`, validates dashboard contracts and Cloudflare credential presence, then deploys `career-radar-dashboard` and `career-radar-bridge`.
 - Do not run a production scan or publish vacancies as part of this deployment. Preserve existing encrypted secrets/bindings and verified recovery snapshots.
 - Release status remains pending until the workflow run succeeds and Cloudflare read-back confirms both Worker versions at 100% traffic.
+
+
+## 2026-12-03 — §81a prompt release deployed successfully
+- Private source PR #323 merged as `1776fc29e8b7f76919f8a8810e551b810b87b6ec`; full private regression run #47123671078 passed 749/749 on exact code ancestor `ca32e40ffa21977cbcf889d882326e5a992aaa58`.
+- Release trigger PR #261 merged as `141592f669ba2190e20301e1d6e3f62d0ed32c40`. Deployment workflow run [#47125351909](https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/47125351909) completed SUCCESS.
+- Dashboard Worker deployment `0af7453c-1396-48e0-abad-0915e8aec89f`, version `7ead5553-d447-4a72-8518-3519030ecc44`, 100% traffic.
+- Bridge Worker deployment `2033e72b-3892-40ac-97b5-9879842707fb`, version `a460a53b-a34d-4864-87f8-effe89f51c34`, 100% traffic.
+- Cloudflare API read-back confirmed both deployment IDs and active version percentages. Deployment workflow preserved encrypted Bridge bindings; no secret values were read or changed.
+- No production scan, publication, Supabase write/migration, R2 archive mutation or recovery-snapshot modification. User-facing UX acceptance is still needed.
