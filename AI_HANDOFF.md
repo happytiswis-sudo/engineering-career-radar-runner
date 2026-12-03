@@ -3020,3 +3020,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, scan, publication, database mutation or recovery-snapshot operation is authorized by this branch.
 
 - Regression follow-up: exact-head run #47121312891 found one pre-existing frontend archive-contract failure caused by the standalone and embedded frontend assets being out of sync in the candidate. The focused prompt test was not the reported failure. Corrected the embedded asset on the private feature branch and rechecked exact byte equality. Re-run the full suite against the updated private branch before merge.
+
+- Final clean rerun branch is based on the current runner main commit `a69c7174ed85cf15b07d1ad1e634805ef59f33a2`; this avoids validating from a stale runner base.
