@@ -3036,3 +3036,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge Worker deployment `2033e72b-3892-40ac-97b5-9879842707fb`, version `a460a53b-a34d-4864-87f8-effe89f51c34`, 100% traffic.
 - Cloudflare API read-back confirmed both deployment IDs and active version percentages. Deployment workflow preserved encrypted Bridge bindings; no secret values were read or changed.
 - No production scan, publication, Supabase write/migration, R2 archive mutation or recovery-snapshot modification. User-facing UX acceptance is still needed.
+
+
+## 2026-12-03 — Hugging Face static-origin CORS report re-investigated
+- Read-only validation confirms private-source dashboard and Bridge Worker source allowlists include the exact origin `https://sidmed-engineering-career-radar.static.hf.space`; dashboard Worker preflight responds directly with 204 when origin and requested headers are approved. No wildcard or relaxed security was added.
+- Cloudflare control-plane read-back confirms `career-radar-dashboard` and `career-radar-bridge` deployed at 100% traffic with required bindings intact. No secret values were read.
+- External browser check: `https://career-radar-dashboard.happytiswis.workers.dev/api/bridge/health` returned HTTP 200 `{"ok":true,"configured":true}`; canonical dashboard root rendered the full current dashboard with no error banner. The private HF static Space was inaccessible to the unauthenticated external browser and showed `Invalid username or password`; this is not evidence of a CORS response failure in the user's authenticated browser.
+- HF Space metadata shows private static Space, RUNNING, last modified 2026-11-15. The canonical Cloudflare dashboard is the supported current UI and avoids the HF-to-Cloudflare cross-origin path. User's authenticated browser acceptance remains pending.
+- Preserve the Space storage guardian restriction: do not overwrite/delete Space files or run a UI sync for this issue. No deployment, production scan, publication, secrets change, R2/Supabase write, or recovery-snapshot modification occurred.
+- If the user still requires the HF static URL, request an authenticated Network capture of the failing OPTIONS/GET response before changing CORS or Cloudflare security settings. Do not redeploy blindly.
