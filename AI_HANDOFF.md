@@ -3000,3 +3000,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The candidate adds regression coverage for the three vacancy-specific copy actions (tailored CV, cover letter, application email/checklist), actual paragraph separators, and prompt version/snapshot timestamp recovery from saved application raw-job metadata.
 - This runner feature branch routes the tagged PR regression to the exact paired private-source branch; the suite remains read-only and non-publishing. No scan, deployment, publication, or recovery-snapshot mutation is authorized by this work.
 - Keep production deployment separate from validation. After merge, a separate dashboard Worker/assets deployment is required before users see the update.
+
+## 2026-12-03 — Per-vacancy prompt feature validation completed
+- Paired private source PR #320 merged as `d5a748e2bc4f51fafb1b7fa9f5cfb39c53c15535`; paired runner validation PR #252 merged as `f12780448b2ebc7e315d8b12c846e1a075ea9ac0`.
+- Full private regression passed on exact private feature SHA `e10084faa5b9802e7e0baa27cf3acbf884b30a35`: 749 Python tests, zero failures/errors/skips; frontend syntax/contracts and focused application prompt regression passed. Runner workflow validation and runner smoke passed.
+- The runner route for `[application-prompts]` remains in the validation workflow to target this paired private branch name for future tagged changes; no private data is exposed in public runner artifacts.
+- Dashboard deployment is deliberately separate and has not yet occurred. No scan, publication, database migration, secret change, or recovery-snapshot mutation was performed.
