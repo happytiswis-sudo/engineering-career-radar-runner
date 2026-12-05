@@ -3317,3 +3317,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private candidate now advances to `74889a84a960f98dd47d1ecf29fb5debb6e05413`. The previous exact-head run #47571083227 ran 755 Python tests and found one stale auth-contract assertion expecting the old fixed extension discoveries URL. The implementation now correctly sends the selected status, score, search and pagination parameters server-side; the test now asserts this filtered GET plus the extension session-list GET.
 - Trigger a fresh validation for this exact private branch head. Confirm 755+ Python tests, all Node/frontend/Worker/extension checks, runner workflow YAML checks, and public smoke pass. No publishing/deployment action is authorized by the PR.
+
+
+## Exact-head update 6 — 2026-12-05
+
+- Private source candidate advanced to `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior full-suite run checked the previous head and passed the other 754 tests; its single failure was an outdated auth contract expecting the old unfiltered extension-discoveries URL. The test now checks the new server-filter query string and the separate read-only extension-runs request.
+- Re-run full private regression, extension batching/schema contracts, frontend syntax/contracts and all runner preflight jobs on exactly `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior deploy preflight and public runner smoke passed; the new health retry workflow change remains non-publishing until merge.
