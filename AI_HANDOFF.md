@@ -3417,3 +3417,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f`; its immediately preceding code candidate `9c2595e7e32de4ab0d7c09599401b84deca22e72` passed full regression #47572346331 (757 Python tests and all frontend, Worker, extension, application, history, R2 guard and extension package contracts). Runner workflow validation #47572346479, deploy preflight #47572346316 and smoke #47572346347 also passed.
 - The only change after the tested code SHA is the private AI_HANDOFF regression/release-status note. Re-run against the exact final head `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f` for traceability. Keep PR validation non-publishing.
 - The user has authorized hosting, but deployment remains separately gated by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate authorization; do not start a production scan.
+
+
+## Exact-head validation update 13 — 2026-12-05
+
+- Private candidate advances to 990af011b3d2b8af8515b6b4b6bcb61ab8331f4a. The immediately preceding candidate passed the full exact-head suite: 757 Python tests with zero failures/errors/skips; frontend, role-catalogue, extension API, extension batching, Arbeitsagentur API, extension schema, retrieval engine and extension package upload all passed. Runner workflow validation and dashboard preflight also passed.
+- The final private-branch cleanup removed the stale mock-data comment and the Clear all roles bulk control, and added regression assertions. Run the full suite again against this latest private candidate before merge.
+- PR checks are validation-only. No production deployment or production scan is authorized. Verified recovery snapshots remain immutable.
