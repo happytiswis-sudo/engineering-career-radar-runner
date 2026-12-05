@@ -3155,3 +3155,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The exact HF static origin is already in the dashboard Worker CORS allowlist. Frontend fetch currently converts all network errors into a generic CORS message. Candidate will use same-origin API paths on Cloudflare production and preserve strict allowlisted CORS for the HF mirror, with explicit regression tests.
 - Candidate will present Discover / Scans / Applications / Profile as top-level tabs and existing Results / Extension results / Employers / New scan / Scan history / Backups / Applications / Master CV / Role targets as subtabs. Prototype mock records, localStorage persistence and simulated scan lifecycle must not ship.
 - Add an exact private candidate branch router for runner PR validation. Require full private regression and workflow validation on the exact head; no deploy step on PR validation. Production deployment remains a separate reviewed runner release PR.
+
+
+## Opportunities workspace candidate validation retry — 2026-12-05
+- Private source branch `feat/opportunities-workspace-tabs-cors-20261205` now includes the updated contract test for the intended default route Discover → Results. Current exact candidate SHA: `ed7e8b7a465e3a806f7038ba23ce397dd5c3c725`.
+- First runner validation attempt exposed a runner-router shell syntax error (missing `elif`); corrected on the dedicated runner branch. Runner workflow validation then passed on run `47517425415` after the correction.
+- Exact private branch checkout and candidate-SHA assertion passed on private regression run `47517425385`. The Python suite found one stale test expectation requiring Search as the initial route; the supplied workspace defaults to Discover → Results, so the test was updated to assert that intended behavior. The regression must be rerun against the new candidate SHA; no code/test failure remains uninvestigated.
+- No deployment or production data mutation has occurred. Keep PR #335 unmerged until a new exact-head full regression and frontend/API/extension validations pass.
