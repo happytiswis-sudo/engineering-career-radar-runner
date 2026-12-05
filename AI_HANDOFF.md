@@ -3210,3 +3210,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Canonical updated UI: `https://career-radar-dashboard.happytiswis.workers.dev/`. HF static origin CORS preflight is fixed and verified, but the HF asset mirror itself remains stale due its existing 1 GB quota guard. No Space files were deleted and no quota bypass was attempted.
 - No Supabase writes/schema migrations, production scans, vacancy publication, R2 mutations, recovery snapshot changes, or user data deletion occurred. Existing legacy application import remains preserved.
 - Only remaining user action: manually enter the existing private dashboard password in the UI to unlock Results, Scan history, Applications, Master CV, Role targets and Extension results. Never request that password in chat.
+
+
+## Public read-only dashboard access change — in progress (2026-12-05)
+- User explicitly approved making dashboard results/data publicly readable by anyone who has the dashboard URL, without entering the Master CV password. This is an intentional privacy trade-off; saved Applications (including notes/status history), Results, scan history and extension discovery data may be exposed to anyone who can reach the dashboard/API.
+- Scope is read-only access only. Keep Master CV and Role targets editing password-protected. Keep all writes/mutations, scan dispatch/cancel, destructive operations, extension assessment/deletion and private editor routes password-protected. The dashboard gateway API key, exact CORS origin allowlist, rate limiting, Supabase service-role isolation and RLS remain mandatory.
+- Implementation is isolated on source branch `fix/public-readonly-dashboard-20261205`; no direct main changes. Verified recovery snapshots and R2 objects must remain untouched. No production data writes, scans or publications are part of validation.
+- Required gates: frontend no longer sends Master CV password for read-only GETs; Bridge allows only the explicitly enumerated GET routes without user password; write methods still reject missing/wrong password; Master CV/Role writes remain gated; regression tests and production smoke pass. Deployment is a separate runner release after reviewed PR merge.
+
+- Runner follow-up: validate exact private source PR head with the full non-publishing regression workflow, then coordinate a separate Cloudflare dashboard/Bridge deployment PR only after merge. Do not deploy experimental code or alter production data.
