@@ -337,6 +337,7 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
         self.assertIn('PR_TITLE:-', PRIVATE_REGRESSION_WORKFLOW)
         self.assertIn('== *"[dashboard-deploy]"*', PRIVATE_REGRESSION_WORKFLOW)
         self.assertIn('candidate="main"', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('HEAD_COMMIT_MESSAGE" == *"[dashboard-deploy]"*', PRIVATE_REGRESSION_WORKFLOW)
 
     def test_all_private_huggingface_writers_share_production_scan_lock(self):
         group = "group: career-radar-production-scan"
