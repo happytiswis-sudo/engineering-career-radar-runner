@@ -3335,3 +3335,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private candidate advances to `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571338095 passed all 755 Python tests, application prompt contracts and Extension Discovery filter contracts. It then failed only a string-level source-yield label assertion: the UI had the correct displayed label but used a double-quoted object key. The code now uses the exact existing contract literal `source_yield_degraded:'Source yield below baseline · degraded'`.
 - Trigger the next exact-head run and confirm all Python, Node/frontend, Worker, extension, runner workflow and smoke checks. Do not merge until green. No production deploy or scan is approved.
+
+
+## Exact-head update 7 — 2026-12-05
+
+- Private source candidate is now `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571218014 checked an earlier checkout and failed while importing a transiently malformed version of `tests/test_private_dashboard_proxy_auth.py`; the branch has since corrected that file and synchronized the embedded frontend.
+- The candidate also restores scan-history source-yield degradation labels and keeps the embedded index in exact sync with `public/frontend-v3.js` and `public/frontend-v3.css`. Real scan state now uses an indeterminate live indicator, not a fixed fake 35% progress claim.
+- Re-run full exact-head regression, frontend/Worker contracts, extension discovery filters, scan-history quality tests, and deployment preflight on exactly `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. Confirm the public runner workflow health-retry YAML is valid. PR validation remains non-publishing.
