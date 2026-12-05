@@ -3147,3 +3147,33 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Backups UI displayed R2 connected, Guardian fresh/admitted, encrypted database backup present (14,937,074 bytes), manifest present (7,803 bytes), metadata match, and “No backup objects were changed.” The immutable recovery safety notice was present.
 - Results, Scan history and Applications displayed expected private-access notices because the Master CV unlock had not been entered. Master CV and Role targets displayed password prompts; Extension results also displayed editor-password prompt. No password was entered, guessed, retrieved or exposed. No scan, form submit, save, delete, settings change or data mutation occurred.
 - UX acceptance is PASS for navigation, public connection health and backup health. Authenticated private-data acceptance remains gated on the user entering their existing Master CV/editor password in the dashboard UI; this is a deliberate manual step, not a deployment failure.
+
+
+## Opportunities tabs + API-origin remediation — pre-work handoff (2026-12-05)
+- Private source implementation branch: `feat/opportunities-workspace-tabs-cors-20261205`, based on private main `088d5931b82fe54f26d81dfb2131768b688d6416`. Runner coordination branch: `docs/opportunities-workspace-tabs-cors-20261205`, based on runner main `3ca1cfdefafd3ed81890af0fc3afae5698f335b0`.
+- Scope is frontend navigation structure and API-origin diagnosis only. Preserve the production v3 Bridge/Supabase/GitHub/extension/R2 contracts and all existing user data. No production scan, publication, database mutation, backup object mutation or secret changes.
+- The exact HF static origin is already in the dashboard Worker CORS allowlist. Frontend fetch currently converts all network errors into a generic CORS message. Candidate will use same-origin API paths on Cloudflare production and preserve strict allowlisted CORS for the HF mirror, with explicit regression tests.
+- Candidate will present Discover / Scans / Applications / Profile as top-level tabs and existing Results / Extension results / Employers / New scan / Scan history / Backups / Applications / Master CV / Role targets as subtabs. Prototype mock records, localStorage persistence and simulated scan lifecycle must not ship.
+- Add an exact private candidate branch router for runner PR validation. Require full private regression and workflow validation on the exact head; no deploy step on PR validation. Production deployment remains a separate reviewed runner release PR.
+
+
+## Opportunities workspace candidate validation retry — 2026-12-05
+- Private source branch `feat/opportunities-workspace-tabs-cors-20261205` now includes the updated contract test for the intended default route Discover → Results. Current exact candidate SHA: `ed7e8b7a465e3a806f7038ba23ce397dd5c3c725`.
+- First runner validation attempt exposed a runner-router shell syntax error (missing `elif`); corrected on the dedicated runner branch. Runner workflow validation then passed on run `47517425415` after the correction.
+- Exact private branch checkout and candidate-SHA assertion passed on private regression run `47517425385`. The Python suite found one stale test expectation requiring Search as the initial route; the supplied workspace defaults to Discover → Results, so the test was updated to assert that intended behavior. The regression must be rerun against the new candidate SHA; no code/test failure remains uninvestigated.
+- No deployment or production data mutation has occurred. Keep PR #335 unmerged until a new exact-head full regression and frontend/API/extension validations pass.
+
+
+## Frontend contract follow-up — 2026-12-05
+- Exact private candidate now includes the default-route expectation update in both Python and JavaScript navigation contracts, and asserts the four top-level tabs plus all nine production subtabs. Current private branch head: `41305b2bf6b939a214df213153a4fc3d4e8f1e52`.
+- The previous candidate run confirmed all 757 Python tests passed (0 failures, 0 errors, 0 skipped). Frontend JS syntax passed; the navigation wiring test still expected the previous Search landing route. That assertion was updated to Discover → Results and expanded to cover all nine routes and four subtab groups. A fresh exact-head run is required.
+- Keep deployment separate and do not merge until the next full suite, frontend/API/extension checks and runner validation are all PASS.
+
+
+## Exact-head regression PASS — Opportunities workspace tabs (2026-12-05)
+- Private source candidate `happytiswis-sudo/engineering-career-radar@feat/opportunities-workspace-tabs-cors-20261205` validated at SHA `41305b2bf6b939a214df213153a4fc3d4e8f1e52`.
+- Runner private regression run `47517653415` completed SUCCESS. Full Python suite: 757 tests, 0 failures, 0 errors, 0 skipped. JavaScript syntax checks passed for frontend v3 and Dashboard Lock Worker. Frontend v3 contract, 4-tab/9-subtab navigation wiring, API/CORS diagnostics, Supabase Applications persistence, Results, CV/roles, extension API/schema/discovery and public retrieval-engine contract checks all passed. Chrome extension candidate packaged and uploaded as a non-publishing test artifact.
+- Runner workflow validation run `47517653414` completed SUCCESS, including exact private candidate routing and credential-presence gate. Public runner smoke run `47517653431` completed SUCCESS.
+- Earlier failed attempts were fully diagnosed: runner router shell if/elif typo corrected; stale Python and JS test expectations for the new Discover → Results default corrected. The final exact-head run above is clean.
+- No deployment occurred. No Supabase data/schema writes, production scans, vacancy publication, R2 object changes, secret changes, or Hugging Face quota bypass/deletion occurred. Verified recovery snapshots remain untouched.
+- Next gates: merge reviewed private PR #335, merge runner PR #271, then use a separate [dashboard-deploy] release PR and perform live Cloudflare UI/API/backup verification. HF Space mirror remains subject to the 1 GB quota guard; Cloudflare is the canonical production URL.
