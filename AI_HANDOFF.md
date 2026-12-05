@@ -3445,3 +3445,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate advances to 38d2ed9cec71b2873715422e9c82682d5b299c6e. The previous exact candidate passed 758 Python tests, all frontend, extension, retrieval, packaging and runner workflow checks. A final review then removed the remaining local-only employer deletion handler/button and synchronized the embedded index with the standalone frontend. The real Supabase Applications deletion remains an explicit confirmed and CV-password-protected API action.
 - Regression now asserts no local-only opportunity/extension/scan/employer deletion functions remain, and verifies the protected Applications DELETE contract. Re-run exact-head validation on this candidate before merge.
 - No production deployment, production scan, Supabase schema/data mutation, R2 write/delete/restore, Hugging Face publication, secret change or recovery snapshot mutation is authorized.
+
+
+## Exact-head update 14 — 2026-12-05
+
+- Private source candidate is now `a4f9e6f78c7edcdf1f71674adca91659f0d20a67`. Since the prior passing candidate, the dashboard now persists result saves, application status transitions and application deletion through the protected Supabase API; the Results drawer opens the vacancy instead of falsely marking it applied. Saved filters/counts derive from Supabase Applications. Local-only delete handlers for results, scan records, extension discoveries and employers were removed; archive/snapshot records remain untouched.
+- Profile CV and roles editors are wired to protected /cv and /roles APIs with SHA checks. Extension imports and session management remain protected and server-backed. The embedded frontend JS/CSS are byte-for-byte synchronized with public/index.html; no mock data or simulated scan timer remains.
+- Re-run full exact-head regression and runner preflight against `a4f9e6f78c7edcdf1f71674adca91659f0d20a67`. PR validation remains non-publishing; do not run a production scan or deploy.
+- User authorized hosting, but actual deployment remains blocked by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate user authorization.
