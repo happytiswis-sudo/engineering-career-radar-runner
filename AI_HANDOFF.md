@@ -3390,3 +3390,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate advances to `2dbc4cc5c635eae17fec2babbd785989dfebf8d3`. The preceding exact-head run #47571998775 passed 755 Python tests, all frontend contracts and the extension connection/filter contracts. The Extension API suite then reached a dashboard session-management assertion.
 - The reference dashboard now retains explicit extension session selection and stop/delete controls. Deletion is user-initiated, confirmation-gated, protected by the existing CV password, and capped at 30 sessions per batch. No session/discovery was deleted while implementing. The test now verifies the reference frontend's actual protected route and confirmation path.
 - Run the full exact-head regression and require every Python, frontend, extension, schema, packaging and runner validation job to pass before merge. No production deployment or scan is authorized.
+
+
+## Exact-head update 11 — 2026-12-05
+
+- Private source candidate is now `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. The previous candidate was advanced with the final extension parity implementation: real Supabase bulk imports, no client-only fake extension importer/clearer, protected extension session list and stop/delete confirmation, stale-run recovery, and full advert/structured-evidence/assessment detail.
+- The exact embedded index script is byte-for-byte synchronized with `public/frontend-v3.js`; mock records and simulated scan timers are absent. The extension API test contract now follows the reference UI's real score/status filters, secure dashboard-to-extension handshake, import metadata, and session-management behavior.
+- Re-run all exact-head private regression and public runner preflight jobs against `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. Hosting is user-authorized, but actual production deployment must remain separate and cannot pass while the signed R2 Guardian report is stale. Do not refresh the Guardian object or alter recovery snapshots without separate user authorization. No production scan.
