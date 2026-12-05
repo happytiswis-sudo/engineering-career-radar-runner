@@ -37,3 +37,5 @@ jobs:
           DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}
           BRIDGE_URL: ${{ vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytiswis.workers.dev' }}
         run: python scripts/r2_free_tier_guard.py
+
+# Operational trigger: reviewed release refresh of the signed admission report; runtime policy unchanged.
