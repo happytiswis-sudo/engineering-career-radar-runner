@@ -54,6 +54,7 @@ jobs:
           set -euo pipefail
 # Revalidate the exact private reference-workspace branch; PR checks remain non-publishing.
 # Contract suite includes scan archive, manual legacy-import and read-only CV result regressions.
+# Dashboard navigation shell assertion updated for the app/layout reference classes.
           node --check cloudflare/dashboard-lock-worker.js
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
