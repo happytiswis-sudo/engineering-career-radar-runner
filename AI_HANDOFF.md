@@ -3210,3 +3210,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Canonical updated UI: `https://career-radar-dashboard.happytiswis.workers.dev/`. HF static origin CORS preflight is fixed and verified, but the HF asset mirror itself remains stale due its existing 1 GB quota guard. No Space files were deleted and no quota bypass was attempted.
 - No Supabase writes/schema migrations, production scans, vacancy publication, R2 mutations, recovery snapshot changes, or user data deletion occurred. Existing legacy application import remains preserved.
 - Only remaining user action: manually enter the existing private dashboard password in the UI to unlock Results, Scan history, Applications, Master CV, Role targets and Extension results. Never request that password in chat.
+
+
+## Deployment trigger hardening — 2026-12-05
+- The post-deploy handover-only PR #275 caused an unnecessary same-source redeploy because the job-level condition treated any push to main as sufficient (`github.event_name == 'push'`), despite the intended `[dashboard-deploy]` release marker. The second deployment run #47518982001 succeeded and redeployed the same reviewed source; no data or configuration changes were made.
+- Current active deployment after that same-source redeploy: Dashboard deployment `c336f9f7-6ed7-46e8-96b8-b93aa03b85a2`, version `d54638d1-7a19-4eca-9b33-4f080c30395b`, 100%; Bridge deployment `046ec82a-708c-48ba-be3a-73fa5649187d`, version `369596d6-08be-4dbd-9ba8-271b3954b4c4`, 100%. The same post-deploy health, backup-readiness and exact HF-origin CORS preflight checks passed.
+- This branch hardens the condition: PR validation and explicit workflow_dispatch remain allowed, but a push to main deploys only when its commit message contains `[dashboard-deploy]`. Added regression assertions in both the Python workflow contract and runner workflow validation.
+- The hardening PR is CI-only; its PR checks validate without deploying, and its merge commit will not carry the release marker, so it must not redeploy.

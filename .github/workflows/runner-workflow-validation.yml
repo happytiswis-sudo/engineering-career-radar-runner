@@ -93,6 +93,15 @@ jobs:
           scanner=next(step for step in steps if step.get('name')=='Find jobs and compare against private master CV')
           assert 'CAREER_RADAR_SOURCE_YIELD_JSON' not in scanner.get('env',{})
           print('Workflow YAML valid; prior metrics load before scan; aggregate artifact contains no vacancy payloads.')
+
+          dashboard_path=Path('.github/workflows/deploy-cloudflare-dashboard.yml')
+          dashboard=yaml.load(dashboard_path.read_text(encoding='utf8'),Loader=yaml.BaseLoader)
+          deploy_if=dashboard['jobs']['deploy-dashboard'].get('if','')
+          assert "github.event_name == 'pull_request'" in deploy_if
+          assert "github.event_name == 'workflow_dispatch'" in deploy_if
+          assert "github.event_name == 'push' && contains(github.event.head_commit.message, '[dashboard-deploy]')" in deploy_if
+          assert "github.event_name == 'push' ||" not in deploy_if
+          print('Cloudflare production push deploys require the explicit [dashboard-deploy] commit marker.')
           scanner = next(step for step in steps if step.get('name') == 'Find jobs and compare against private master CV')
           assert scanner.get('id') == 'scan'
           publisher = next(step for step in steps if step.get('name') == 'Persist completed shortlist to Supabase (primary results store)')
