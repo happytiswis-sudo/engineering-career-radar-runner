@@ -3177,3 +3177,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Earlier failed attempts were fully diagnosed: runner router shell if/elif typo corrected; stale Python and JS test expectations for the new Discover → Results default corrected. The final exact-head run above is clean.
 - No deployment occurred. No Supabase data/schema writes, production scans, vacancy publication, R2 object changes, secret changes, or Hugging Face quota bypass/deletion occurred. Verified recovery snapshots remain untouched.
 - Next gates: merge reviewed private PR #335, merge runner PR #271, then use a separate [dashboard-deploy] release PR and perform live Cloudflare UI/API/backup verification. HF Space mirror remains subject to the 1 GB quota guard; Cloudflare is the canonical production URL.
+
+
+## Opportunities workspace coordination PR merged — 2026-12-05
+- Runner PR #271 merged as `dfc9b4059dbf75c1181b5ab6f758abf3048c4747`. The exact private branch router marker `[opportunities-tabs-cors]` now selects `feat/opportunities-workspace-tabs-cors-20261205` for runner PR validation.
+- Exact private candidate SHA `41305b2bf6b939a214df213153a4fc3d4e8f1e52` passed runner PR regression #47517806308: 757 Python tests, 0 failures/errors/skips, frontend and Worker syntax, route/API/CORS contracts, extension validations and non-publishing package build. Runner workflow validation #47517806346 and smoke #47517806310 passed.
+- Post-merge mainline private regression #47517934896 is running on this runner main SHA. Confirm PASS before creating a separate production deployment release PR.
+- No production deployment or data mutation occurred. Verified R2 snapshots, Supabase data, secrets and HF quota guard remain unchanged.
