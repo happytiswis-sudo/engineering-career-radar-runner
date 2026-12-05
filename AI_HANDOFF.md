@@ -3403,3 +3403,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private candidate advances to `9c2595e7e32de4ab0d7c09599401b84deca22e72`. The previous runner preflight found a prototype-only local `clearRoles` handler in the reference JS. It has been removed; real role changes remain backend-protected. The extension session deletion confirmation now explicitly states that immutable archived scan snapshots are not affected.
 - The previous run also verified the public runner smoke, while its private full suite had earlier reached the extension API checks. Re-run the exact candidate end-to-end, including the dashboard deployment preflight, Python suite, extension API contracts, schema/package checks and runner validation. Do not deploy production or run a scan.
+
+
+## Exact-head update 12 — 2026-12-05
+
+- Full regression run #47572227769 passed: 757 Python tests, frontend replacement and embedded-asset contracts, protected read-only/write API contracts, Applications Kanban and persistence contracts, extension score/status filtering, secure dashboard-to-extension handshake, extension session/import/detail contracts, scan-history quality, R2 guard contracts, and Chrome extension package validation. The deploy preflight and public runner smoke also passed.
+- The runner job log resolved private candidate `8bcff69457397990f14cab1202570c156af09321`. The private branch then received a documentation-only AI_HANDOFF update to `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`; rerun the full suite once on that exact final head for audit traceability.
+- No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation, or recovery-snapshot mutation occurred. The Cloudflare health-retry workflow remains PR-only and does not bypass the fresh Guardian gate.
