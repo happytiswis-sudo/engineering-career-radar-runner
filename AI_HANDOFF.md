@@ -3556,3 +3556,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The earlier read-only Guardian observation was 2026-12-05T20:36:24Z; by deployment it exceeded the 90-minute freshness window. Do not refresh the Guardian without explicit user authorization. No R2 object, verified recovery snapshot, Supabase record/schema, Hugging Face asset or production scan was changed.
 - Hosting: the connected Cloudflare account has Workers.dev enabled for both Workers but reports no custom Worker domains or DNS zones. Dashboard: https://career-radar-dashboard.happytiswis.workers.dev/; Bridge: https://career-radar-bridge.happytiswis.workers.dev/. Workers.dev is the current Cloudflare host. A second custom hostname requires a domain/zone to be connected.
 - Next authorized action required: user must explicitly authorize refreshing the signed R2 Guardian metrics report (without changing/deleting any recovery snapshot or backup object). Once a fresh, admitted, complete report exists, the merged deploy workflow can be retried. Production scan remains unauthorized.
+
+
+## Dashboard Test connection event-routing regression — 2026-12-05
+
+- Companion validation branch `fix/test-connection-click-routing-20261205` mirrors the private dashboard candidate branch name so `runner-workflow-validation.yml` can pass the exact private ref to the reusable full-private-suite workflow.
+- Private candidate PR: https://github.com/happytiswis-sudo/engineering-career-radar/pull/348
+- Candidate change removes the `testConn` branch from the document capture-phase delegated click listener. That listener previously called `stopImmediatePropagation()`, preventing the button's own click handler from running. The direct button handler now owns the interaction.
+- Health check now reports `Checking connection`, changes button text to `Testing…`, performs a read-only GET with a 10-second AbortController timeout, and restores the button on success/failure/timeout.
+- `public/index.html` embedded frontend is synchronized byte-for-byte with `public/frontend-v3.js`; regression assertions cover click routing, feedback and timeout.
+- This runner PR is for exact private candidate regression only. It does not invoke a production scan, deploy a Worker, mutate Supabase, or write/delete R2 data. Do not alter verified recovery snapshots.
