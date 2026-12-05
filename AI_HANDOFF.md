@@ -3460,3 +3460,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full non-publishing regression run #47573247616 passed: **759 Python tests**, frontend/index/CSS parity, protected CV/roles and Applications mutations, Supabase-backed Results saves and application status/delete actions, no local-only record deletion, scan-history/archive integrity, extension token/session/filter/detail contracts, and Chrome extension package validation. Runner workflow validation #47573247589, Cloudflare deploy preflight #47573247588 and public runner smoke #47573247640 also passed.
 - The workflow log resolved private candidate `38d2ed9cec71b2873715422e9c82682d5b299c6e`. The private branch then received a docs-only AI_HANDOFF commit `a4f9e6f78c7edcdf1f71674adca91659f0d20a67` (parent exactly the tested code SHA); rerun once on this exact final head for traceability.
 - PR validation remained non-publishing. No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation or recovery-snapshot change occurred. Deployment still requires fresh signed R2 Guardian health; do not bypass or refresh it without separate authorization.
+
+
+## Final regression PASS after no-local-delete cleanup — 2026-12-05
+
+- Private source PR #341 now points to 4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8. Exact-head run #47573247616 passed 759 Python tests with zero failures/errors/skips, plus all frontend, extension, retrieval and package checks. Runner validation #47573247589, dashboard preflight #47573247588 and smoke #47573247640 passed.
+- Private handover now records this exact final PASS. This runner handover-only update must be revalidated before merging. Production remains untouched and no production scan is authorized.
