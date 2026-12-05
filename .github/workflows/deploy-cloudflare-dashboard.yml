@@ -80,7 +80,7 @@ jobs:
           html.index('id="embedded-frontend-v3-js"')
           gateway = Path("cloudflare/dashboard-lock-worker.js").read_text(encoding="utf-8").lower()
           bridge = Path("cloudflare/search-worker.js").read_text(encoding="utf-8").lower()
-          assert 'id="workspaceShell" class="app"' in html, "Reference Opportunities dashboard shell must be present at initial load"
+          assert 'id="workspaceShell" class="app layout"' in html, "Reference Opportunities dashboard shell must be present at initial load"
           assert 'id="embedded-frontend-v3"' in html, "Embedded dashboard CSS is missing"
           assert not any(token in html.lower() for token in (".workspace-gate", "workspace-locked", "workspacegate", "searchpassword", "search_password")), "Obsolete dashboard lock/password UI remains in the active HTML"
           assert not Path("public/dashboard-v4.js").exists(), "Obsolete password-gated dashboard frontend must be removed"
