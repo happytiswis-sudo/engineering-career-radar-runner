@@ -3383,3 +3383,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `7f3ef01cc43f2a555df93c7fba8e462a7d044bb8`. The previous candidate's extension API contracts are now aligned with the reference UI; the current UI also removes the fake in-memory extension importer/clearer and restores protected session management, stale-run recovery, full vacancy detail, matching main Results assessments, and protected Supabase application imports.
 - The embedded index script is synchronized with the current frontend. The candidate handover explicitly records user authorization to host the dashboard, but the production release gate remains blocked by the stale signed R2 Guardian report: Bridge `/health` was healthy, while `/backup-health` returned HTTP 503. The new deploy workflow retries and reports the response body but still requires fresh Guardian admission. Do not bypass or refresh the Guardian object as part of this task.
 - Re-run exact-head full regression, extension API/session/delete/detail contracts, frontend/index synchronization, runner validation, and deploy preflight on `7f3ef01cc43f2a555df93c7fba8e462a7d044bb8`. PR validation must remain non-publishing and must not run a production scan.
+
+
+## Exact-head validation update 11 — 2026-12-05
+
+- Private candidate advances to `2dbc4cc5c635eae17fec2babbd785989dfebf8d3`. The preceding exact-head run #47571998775 passed 755 Python tests, all frontend contracts and the extension connection/filter contracts. The Extension API suite then reached a dashboard session-management assertion.
+- The reference dashboard now retains explicit extension session selection and stop/delete controls. Deletion is user-initiated, confirmation-gated, protected by the existing CV password, and capped at 30 sessions per batch. No session/discovery was deleted while implementing. The test now verifies the reference frontend's actual protected route and confirmation path.
+- Run the full exact-head regression and require every Python, frontend, extension, schema, packaging and runner validation job to pass before merge. No production deployment or scan is authorized.
