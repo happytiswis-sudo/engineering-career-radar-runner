@@ -3507,3 +3507,19 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Source PR validation passed 759 Python tests with zero failures/errors/skips, all frontend/Worker/extension/retrieval/package checks, runner validation, dashboard preflight and smoke. Review comment recorded on PR #341.
 - Public runner PR #277 contains only the deploy preflight update and public handover; it does not contain private dashboard source or data. Validate this runner PR against the merged private main before merging.
 - No production deployment or scan occurred. Production deployment remains separately gated; no Supabase, R2, Hugging Face, secrets or recovery snapshots were modified.
+
+## Reference Opportunities workspace release — 2026-12-05
+
+- Private PR #341 merged as f1586b41bfceab837a622e530f78dab72ec8b47d; exact source candidate a2ec739e41f7a9e4a71aa42b22c92681c3d973a6 passed runner regression #47573730773: 759 Python tests, zero failures/errors/skips. Runner workflow validation, Cloudflare deployment preflight and smoke passed before PR #277 was merged as df5cbbc3d10e178c1a3a58ce396f27e2a0ccc9dd.
+- Post-merge private main source check confirms public/index.html embeds public/frontend-v3.js byte-for-byte, with no mock records or simulated scan timer. Existing Supabase Applications, scan API, CV/Roles password boundary, extension discovery filtering, structured evidence and import behavior remain connected.
+- User approved release to the existing Workers.dev/Cloudflare Worker host. Read-only checks returned dashboard Bridge health HTTP 200 (ok=true, configured=true) and backup health HTTP 200 (ready=true, guardian_fresh=true, admitted and metrics complete). Guardian observation timestamp: 2026-12-05T20:36:24Z. No R2 object or snapshot was changed; no production scan was started.
+- The connected Cloudflare account currently reports Workers.dev enabled for career-radar-dashboard and career-radar-bridge, but no custom Worker domains or DNS zones. The canonical dashboard URL is https://career-radar-dashboard.happytiswis.workers.dev/; Bridge API host is https://career-radar-bridge.happytiswis.workers.dev/. Workers.dev is the current Cloudflare host; a second custom hostname requires an actual domain/zone to be connected.
+- This release PR adds a fail-closed pre-deployment Guardian check before either Worker upload. If /api/bridge/backup-health is unavailable or the signed Guardian is stale/not admitted/incomplete, deployment exits before changing either Worker. The post-deployment health/CORS verification remains in place. Production scans remain prohibited for this UI release.
+
+
+## Release gate recheck — 2026-12-05 22:08 UTC
+
+- The Guardian endpoint was rechecked immediately before release. The signed report had aged past its 90-minute freshness limit; the live endpoint returned HTTP 503 with guardian_fresh=false and ready=false. This is a real fail-closed block, not an application health failure.
+- The deployment PR adds a pre-deploy Guardian gate ahead of both Worker uploads. It will stop before modifying the dashboard or Bridge while the report is stale. Do not refresh the Guardian or modify any R2 object/snapshot without explicit user authorization.
+- Runner PR #281 currently includes the Guardian gate, its regression contract, and private-ref routing so public runner PRs validate private main rather than trying to checkout the runner commit SHA as a private-source ref. The exact current private main was validated at 6e70327720a764aad32e17cff83937a44245ee3a: 759 tests, zero failures/errors/skips.
+- No production deployment, production scan, R2 write/delete/restore, Supabase mutation or Hugging Face publication has occurred. The existing production Worker versions remain unchanged.

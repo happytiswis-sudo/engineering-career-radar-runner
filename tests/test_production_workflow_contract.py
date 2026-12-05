@@ -191,6 +191,20 @@ class CloudflareDeploymentWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("\n  schedule:", DEPLOY_WORKFLOW)
         self.assertIn("permissions:\n  contents: read", DEPLOY_WORKFLOW)
 
+    def test_production_deployment_requires_fresh_signed_guardian_before_upload(self):
+        gate = DEPLOY_WORKFLOW.index("Require fresh signed R2 Guardian before any production deployment")
+        dashboard = DEPLOY_WORKFLOW.index("Deploy dashboard Worker and public asset bundle")
+        bridge = DEPLOY_WORKFLOW.index("Deploy search Bridge Worker")
+        self.assertLess(gate, dashboard)
+        self.assertLess(gate, bridge)
+        block = DEPLOY_WORKFLOW[gate:dashboard]
+        self.assertIn("if: github.event_name != 'pull_request'", block)
+        self.assertIn("/api/bridge/backup-health", block)
+        for check in ("ready", "guardian_fresh", "guardian_admitted", "guardian_metrics_complete", "guardian_fresh_detail"):
+            self.assertIn(check, block)
+        self.assertIn("Production deployment blocked by backup Guardian", block)
+        self.assertIn("no backup objects were modified", block)
+
     def test_private_dashboard_source_is_read_only_and_ephemeral(self):
         self.assertIn("repository: happytiswis-sudo/engineering-career-radar", DEPLOY_WORKFLOW)
         self.assertIn("github.event.pull_request.title, '[validate-private-branch]'", DEPLOY_WORKFLOW)
@@ -318,6 +332,12 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
         self.assertIn("Remove private checkout", PRIVATE_REGRESSION_WORKFLOW)
         self.assertIn("tests/**", PRIVATE_REGRESSION_WORKFLOW)
         self.assertIn("unittest.defaultTestLoader.discover('tests'", PRIVATE_REGRESSION_WORKFLOW)
+
+    def test_dashboard_deploy_pr_uses_private_main_not_runner_commit_sha(self):
+        self.assertIn('PR_TITLE:-', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('== *"[dashboard-deploy]"*', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('candidate="main"', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('HEAD_COMMIT_MESSAGE" == *"[dashboard-deploy]"*', PRIVATE_REGRESSION_WORKFLOW)
 
     def test_all_private_huggingface_writers_share_production_scan_lock(self):
         group = "group: career-radar-production-scan"
