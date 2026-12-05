@@ -3275,3 +3275,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The previous exact-head full-suite run #47570110595 used the earlier candidate and failed 23 contract assertions because legacy tests still expected the retired v3 `api()` frontend. Those contracts are now aligned to the reference workspace's `crApi()` adapter. The application prompt builder and vacancy snapshot metadata have also been restored.
 - Runner PR #277 is rebased onto current runner `main`; the malformed block-scalar workflow version was replaced by current `main` workflow YAML. The next run must be checked for YAML validation, exact private candidate SHA, full Python regression, frontend/Worker contracts and no-publish guarantees.
 - Do not merge or deploy until all exact-head checks pass. PR validation must remain non-publishing; deployment is a separate approved action. Production scans remain prohibited for this UI task.
+
+
+## Exact-head update 2 — 2026-12-05
+
+- Private source candidate advanced after the last runner validation to `126b41efa455eb0d8a50d4acf870eff799ba585f`. The previous run #47570354438 / #47570354467 checked out `9ddbf02bb01ddaeaec1467bf8d4a6630e65dd715`.
+- The deploy-workflow PR validation failure was in the private source's `tests/frontend_v3_contract.test.js`, which still expected the retired `passwordlessReadRoute` symbol. That contract now checks the current explicit `publicReadOnlyRequest` GET allowlist and the user-approved route set. No production deployment occurred from the failed PR validation.
+- Re-trigger validation after this note is committed. Confirm the full private suite passes on exactly `126b41efa455eb0d8a50d4acf870eff799ba585f`, then inspect all runner jobs and deployment preflight before merging either PR.
