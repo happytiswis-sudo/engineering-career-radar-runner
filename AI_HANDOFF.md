@@ -3217,3 +3217,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - User reconfirmed `opportunities-workspace.html` is the authoritative presentation. Keep Pipeline and Backups functionality available; do not ship prototype mock data. Remove the obsolete HF frontend while preserving its data/history assets and recovery snapshots.
 - User wants result assessment viewing without the Master CV password. Validation must ensure only read-only assessment access is relaxed; keep CV editing and unrelated private writes protected unless an explicit secure backend design proves otherwise.
 - Do not deploy from PR validation. Run exact-head full regression first; merge only after PASS; deploy Cloudflare separately; then verify live Cloudflare and HF behavior. Never change secrets, production data, R2 objects, or snapshots.
+
+
+## Exact Opportunities UI audit — status (2026-12-05)
+- Complete uploaded prototype was inspected. It includes fabricated `MOCK_DATA` and simulated behavior; never ship these. Use its presentation only and bind to private production APIs.
+- Private source currently has the passwordless four-section Opportunities shell and real API data. Existing regression contract preserves passwordless result browsing while keeping CV/Roles editing and server-side API authentication protected. Do not expose raw CV contents or mutation routes.
+- Hugging Face Space still has the legacy flat UI and obsolete UI assets beside real JSON/history data. A reviewed Space PR was attempted but the connected Hugging Face token returned `access denied for this token`; no Space changes were made. Preserve every data/history file and snapshot.
+- Dedicated source/runner branches and pre-work handover notes exist. HF sync and exact visual parity remain unverified. No production deploy or data mutation was performed. Next: obtain Hugging Face write authorization, submit/merge the Space PR, then run full private regression and a separate Cloudflare release only if source changes are needed.
