@@ -3356,3 +3356,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The previous exact-head run #47571468726 passed 756 Python tests, extension filters and scan-history quality checks, then failed because that checkout predated the dashboard-mediated extension connection handshake.
 - The private candidate now restores the secure MAIN-world extension session handoff: the extension requests a nonce-bound connection, the dashboard page uses its in-memory `crPassword` only to call the protected `/extension/v1/connect` endpoint, and returns the short-lived result to the extension. The password is never sent into extension context or storage. The test contract is aligned with the reference dashboard and the embedded index is synchronized.
 - Re-run exact-head full regression and extension API contract tests on `00c51988a655a4769b20a17ce828c2ac31e6ac34`. No production deployment or scan from PR validation.
+
+
+## Exact-head validation update 9 — 2026-12-05
+
+- Private candidate advances to `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior run #47571633638 passed the 755-test Python suite, all reference frontend contracts, extension discovery filters, and role-catalogue checks. The Extension API contract then failed on legacy DOM/state identifiers from the old dashboard (`extensionMinScore`, `S.extensionDiscoveries`). The test now asserts the reference UI's real `extMinScore`, `state.extension`, and server-side score/status query wiring, without weakening the requirement that unassessed records are visible at threshold 0 and filtering precedes pagination.
+- Re-run exact-head regression and require every job green before merge. No production deployment or scan is authorized.
