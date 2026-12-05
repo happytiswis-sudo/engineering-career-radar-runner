@@ -3289,3 +3289,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate advanced to `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. The preceding exact-head run #47570449348 passed all 755 Python tests and the earlier frontend contracts, but its candidate-only prompt test had an incorrect extraction boundary; that test now extracts the restored `applicationPromptText` through the following `copyText` helper.
 - The PR deploy preflight also still expected the old `workspaceShell.layout` markup. Public runner branch `feat/reference-opportunities-workspace-parity-20261205` now validates the actual `workspaceShell.app.layout` reference shell. PR validation remains non-publishing.
 - Re-run the full exact-head suite and deploy preflight on `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. Do not merge until all required jobs pass.
+
+
+## Exact-head update 4 — 2026-12-05
+
+- Private source candidate advanced to `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. The previous full-suite run passed the Python regression and restored prompt contract, then exposed missing extension discovery filters in the reference UI.
+- The candidate now restores server-side extension discovery filtering (status, minimum score, query and session), readiness counts/claim blockers, the protected assessment-queue action, structured BA source evidence, separate canonical advert and external application links, and Supabase import with versioned vacancy metadata. The filter contract test now checks the reference UI and the current server-side RPC contract.
+- Re-run exact-head full regression and deployment preflight on `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. No production deployment or production scan is authorized until all checks pass and the reviewed PRs are merged in order.
