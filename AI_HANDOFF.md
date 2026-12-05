@@ -3342,3 +3342,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571218014 checked an earlier checkout and failed while importing a transiently malformed version of `tests/test_private_dashboard_proxy_auth.py`; the branch has since corrected that file and synchronized the embedded frontend.
 - The candidate also restores scan-history source-yield degradation labels and keeps the embedded index in exact sync with `public/frontend-v3.js` and `public/frontend-v3.css`. Real scan state now uses an indeterminate live indicator, not a fixed fake 35% progress claim.
 - Re-run full exact-head regression, frontend/Worker contracts, extension discovery filters, scan-history quality tests, and deployment preflight on exactly `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. Confirm the public runner workflow health-retry YAML is valid. PR validation remains non-publishing.
+
+
+## Exact-head validation update 8 — 2026-12-05
+
+- Private candidate advances to `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The prior run #47571456051 passed all 755 Python tests, all frontend contracts, the extension discovery filter test, and dashboard role-catalogue checks, but failed the Extension API contract because the new reference dashboard had not yet reintroduced the dashboard-mediated extension token handshake.
+- The page now handles `CR_EXTENSION_CONNECT_REQUEST` only in the same-origin dashboard window, requires the existing in-memory `crPassword` from the CV editor, sends that password only to the private Worker `/extension/v1/connect` endpoint, and returns only the scoped token result. Extension scripts never receive or store the CV password. The contract test now checks the reference workspace's `crPassword` variable rather than the retired `S.cvPass` variable.
+- Run full exact-head validation again. Require 755+ Python tests, all frontend/Worker/extension API tests, extension package/schema checks, runner workflow validation and public smoke. No deployment or production scan is authorized.
