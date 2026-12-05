@@ -3219,3 +3219,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deploy, scan, data write, publication, secret change, R2 mutation or recovery snapshot modification during validation. After source PR merge, production deployment must be a separate release PR with `[dashboard-deploy]`, followed by live public-read smoke and negative write-auth checks.
 
 - First validation attempt identified one stale frontend contract assertion that still expected password-authenticated scan-history run listing. Updated that assertion to the intended public GET contract; private candidate advanced to `cfe0a3dbfddb07dd4d08175219879180f92b6e28`. The first exact-head run is not an acceptance PASS; trigger a fresh full regression against this new SHA.
+
+- Second validation attempt reached frontend contracts and found another stale assertion requiring password-authenticated Applications GET. Updated the contract to require public GET while retaining authenticated write assertions. Current private source candidate: `a300373b5b6805b82f06539397b262a999d671b4`; earlier runs are not PASS. Trigger a fresh exact-head run.
