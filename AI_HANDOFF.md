@@ -3036,3 +3036,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge Worker deployment `2033e72b-3892-40ac-97b5-9879842707fb`, version `a460a53b-a34d-4864-87f8-effe89f51c34`, 100% traffic.
 - Cloudflare API read-back confirmed both deployment IDs and active version percentages. Deployment workflow preserved encrypted Bridge bindings; no secret values were read or changed.
 - No production scan, publication, Supabase write/migration, R2 archive mutation or recovery-snapshot modification. User-facing UX acceptance is still needed.
+
+
+## Frontend replacement — pre-implementation handoff (2026-12-05)
+- A user-supplied standalone UI prototype (`opportunities-workspace.html`) is being evaluated for integration into the private Career Radar source. It contains mock data and simulated scan progress; do not publish or deploy that prototype unchanged.
+- The private source repository remains authoritative for frontend and Cloudflare Worker source. Active UI is `public/index.html` with embedded v3 JavaScript mirrored by `public/frontend-v3.js`; bridge source is private `cloudflare/search-worker.js`. Preserve private-source checkout, public-safe logs and artifacts.
+- Private main observed: `6ac5e202829b2d43d8b248b912f057b1915503d3`. Runner main observed: `617a2642582b49de68e251c9b40ea8b0e40b90cc`. Latest observed runner smoke: `47125800522` (success). No new frontend regression or deployment has been performed for this task.
+- Public runner documentation branch: `docs/frontend-replacement-handoff-20261205`. No runner workflow changes are authorized by this handoff-only milestone. Any later runner changes must be public-safe and separately reviewed.
+- Keep production scans disabled/not dispatched. Cloudflare/Hugging Face deployment is separate from code validation and must occur only after exact-head private scanner/frontend/Worker regression passes. Never publish private CV, applications, job data, secrets or raw provider logs.
+- Preserve verified recovery snapshots and archives. Post-work handoff must capture exact PR/commit/test/deployment evidence; never report a UI feature as functional without a real API/contract test or live smoke test.
