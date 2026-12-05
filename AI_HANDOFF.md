@@ -1,3 +1,16 @@
+# LATEST STATUS — Reference Opportunities workspace validation (2026-12-05)
+
+- **Purpose:** Validate private source PR #341 at its exact branch head without copying private source files, application data, CVs, credentials or scan outputs into this public runner repository.
+- **Private candidate:** `happytiswis-sudo/engineering-career-radar`, branch `feat/reference-opportunities-workspace-parity-20261205`. The public validation PR #277 uses the same branch name and must retain `[validate-private-branch]` in its title so the workflow checks out that exact private ref read-only.
+- **Current private base:** `1b5213cdeaa3f50b969c9e721264921a3bf48901`; the candidate branch has been reconciled onto this base. Re-check its exact head SHA before accepting any run.
+- **Prior validation:** Run #47523517944 reported 755 Python tests passing, but failed the legacy application-prompt contract; run #47523517825 failed YAML parsing because comments inside a `run: |` block were not indented. The private candidate now restores the evidence-led prompt contract and versioned application snapshot metadata. The public runner workflow is rebased to current `main` to remove the malformed block-scalar version.
+- **Deployment boundary:** Pull-request validation is non-publishing. No PR preview may change production. Production dashboard deployment is a separate, reviewed action after full exact-head regression passes.
+- **Cloudflare production baseline:** Dashboard Worker `career-radar-dashboard` deployment `ba579533-57c2-4b40-829b-d328219052b5`, version `f7a16daf-2c0a-40c8-aa86-e0a3b1ecbf7c`; Bridge Worker `career-radar-bridge` deployment `b94385a3-b88a-4efb-8483-a712d7d12467`, version `1d412814-8bf8-49eb-98d1-347c31be8719`; both 100% traffic. Dashboard URL: https://career-radar-dashboard.happytiswis.workers.dev/.
+- **Host mapping:** The Workers.dev URL is the Cloudflare Worker host. No custom Cloudflare zone or Worker custom domain is currently configured; do not invent a second hostname.
+- **Safety:** Do not dispatch production scans. Do not publish private-source data or mutate Supabase, R2, Hugging Face or verified recovery snapshots during UI validation. The public runner remains a read-only orchestrator and must not store private application/CV data.
+
+---
+
 # LATEST STATUS — Cloudflare production deployment (2026-11-25)
 
 - **Authorization:** Explicit user authorization received for the Cloudflare dashboard/Bridge deployment only. Do not infer authorization for a production scan.
