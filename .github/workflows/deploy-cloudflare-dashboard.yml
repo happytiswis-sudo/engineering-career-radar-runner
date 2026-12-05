@@ -106,6 +106,38 @@ jobs:
           done
           echo "Cloudflare deployment credentials are present (values not displayed)."
 
+      - name: Require fresh signed R2 Guardian before any production deployment
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_URL="https://career-radar-dashboard.happytiswis.workers.dev"
+          response_file="$RUNNER_TEMP/predeploy-backup-health.json"
+          status="$(curl -sS --max-time 15 -o "$response_file" -w '%{http_code}' "$BASE_URL/api/bridge/backup-health" || true)"
+          if [[ "$status" != "200" ]]; then
+            echo "::error::Production deployment blocked: backup health endpoint returned HTTP ${status:-no-response}."
+            if [[ -s "$response_file" ]]; then cat "$response_file"; fi
+            exit 1
+          fi
+          python - "$response_file" <<'PY'
+          import json,sys
+          from pathlib import Path
+          data=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          guardian=data.get("guardian") or {}
+          required={
+              "configured": data.get("configured") is True,
+              "ready": data.get("ready") is True,
+              "guardian_fresh": data.get("guardian_fresh") is True,
+              "guardian_admitted": guardian.get("admitted") is True,
+              "guardian_metrics_complete": guardian.get("metrics_complete") is True,
+              "guardian_fresh_detail": guardian.get("fresh") is True,
+          }
+          failed=[name for name,ok in required.items() if not ok]
+          if failed:
+              raise SystemExit("Production deployment blocked by backup Guardian: "+", ".join(failed))
+          print("Pre-deployment R2 Guardian gate passed; no backup objects were modified.")
+          PY
+
       - name: Deploy dashboard Worker and public asset bundle
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v4
