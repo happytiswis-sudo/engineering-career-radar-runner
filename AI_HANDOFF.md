@@ -3480,3 +3480,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #341 head is now a2ec739e41f7a9e4a71aa42b22c92681c3d973a6. The last exact code candidate passed 759 Python tests and all frontend, extension, retrieval, packaging, runner, smoke and dashboard preflight checks. The only commit after that validation is a documentation-only AI_HANDOFF update recording the pass; runtime source files are unchanged.
 - Triggered exact-head validation must still verify this documentation-only head before merge. Keep the source PR branch alive until runner validation is complete.
 - Production remains unchanged and separate. No production deployment or scan is authorized. Verified recovery snapshots remain immutable.
+
+
+## Exact-head update 17 — 2026-12-05
+
+- Full regression #47573407515 passed with **759 Python tests**, zero failures/errors, all frontend/Worker/Supabase Applications/extension/archive contracts and Chrome extension package validation. Runner workflow validation #47573407447, deploy preflight #47573407477 and public runner smoke #47573407479 passed.
+- The job resolved private SHA `4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8`; the private PR head then advanced to `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6`, whose sole parent-child delta is an AI_HANDOFF documentation update. Re-run exact head `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6` for final traceability.
+- All checks remain non-publishing. Production deployment remains gated by fresh signed R2 Guardian health. Do not bypass the gate, refresh/overwrite the Guardian object, alter recovery snapshots, or run a production scan without separate authorization.
