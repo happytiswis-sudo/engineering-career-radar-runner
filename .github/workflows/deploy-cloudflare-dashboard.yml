@@ -70,6 +70,7 @@ jobs:
           node tests/dashboard_navigation_wiring.test.js
           node tests/applications_supabase_worker.test.js
           node tests/application_workflow_features.test.js
+          python -m unittest discover -s tests -p test_frontend_replacement_contract.py
           python - <<'PY'
           from pathlib import Path
           html = Path("public/index.html").read_text(encoding="utf-8")
@@ -174,3 +175,5 @@ jobs:
 # [dashboard-deploy] Deploy private PR #320 merge d5a748e2bc4f51fafb1b7fa9f5cfb39c53c15535: three per-vacancy application prompt actions and saved-snapshot prompt metadata fix.
 
 # [dashboard-deploy] Deploy private PR #323 merge 1776fc29e8b7f76919f8a8810e551b810b87b6ec: Germany §81a cover-letter prompt and conditional family/rental wording.
+
+# [dashboard-deploy] Deploy merged frontend replacement PR #328 (private merge 33719025b79f89cc2ab57352c0316f7e53bacc2f; exact-head regression #47512433819).
