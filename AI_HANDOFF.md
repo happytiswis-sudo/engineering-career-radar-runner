@@ -1,3 +1,15 @@
+# LATEST STATUS — Reference Opportunities dashboard merged (2026-12-05)
+
+- Private source PR #341 merged to private main as f1586b41bfceab837a622e530f78dab72ec8b47d.
+- Public runner PR #277 merged to runner main as df5cbbc3d10e178c1a3a58ce396f27e2a0ccc9dd.
+- Final exact-head private regression passed 759 Python tests, zero failures/errors/skips; frontend/Worker/extension/retrieval/package tests passed. Runner validation, public smoke and dashboard source/health/backup/CORS preflight passed. These were validation-only checks.
+- The public runner remains a read-only orchestrator. No private CV/application/scan data or credentials were copied into this repo. The Cloudflare dashboard deployment workflow remains manually gated; no production deployment or scan occurred.
+- Canonical host is https://career-radar-dashboard.happytiswis.workers.dev/ (the Cloudflare Workers.dev hostname). No separate custom hostname is configured.
+- Production Workers remain at dashboard deployment ba579533-57c2-4b40-829b-d328219052b5 / version f7a16daf-2c0a-40c8-aa86-e0a3b1ecbf7c and bridge deployment b94385a3-b88a-4efb-8483-a712d7d12467 / version 1d412814-8bf8-49eb-98d1-347c31be8719. Verified recovery snapshots are unchanged and must remain immutable.
+- Next gate: only deploy the merged dashboard after separate explicit user authorization; never dispatch production scans without approval.
+
+---
+
 # LATEST STATUS — Reference Opportunities workspace validation (2026-12-05)
 
 - **Purpose:** Validate private source PR #341 at its exact branch head without copying private source files, application data, CVs, credentials or scan outputs into this public runner repository.
