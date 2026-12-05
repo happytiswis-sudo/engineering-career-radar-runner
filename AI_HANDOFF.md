@@ -3329,3 +3329,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private candidate now advances to `8810371da061628411c21216a09db2aabe6c488c`. The preceding run #47571193191 passed all 755 Python tests and the Extension Discovery filter contract, but failed the scan-history quality contract because the redesigned history UI did not display persisted source-yield degradation. The candidate now maps the existing history quality fields and visibly labels `source_yield_degraded` as `Source yield below baseline · degraded`, including same-profile alert context.
 - Re-run exact-head regression for this candidate. Confirm the full Python suite, all frontend and Worker contracts, extension checks, runner workflow validation and public smoke pass. Do not merge or deploy on partial success.
+
+
+## Exact-head validation update 7 — 2026-12-05
+
+- Private candidate advances to `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571338095 passed all 755 Python tests, application prompt contracts and Extension Discovery filter contracts. It then failed only a string-level source-yield label assertion: the UI had the correct displayed label but used a double-quoted object key. The code now uses the exact existing contract literal `source_yield_degraded:'Source yield below baseline · degraded'`.
+- Trigger the next exact-head run and confirm all Python, Node/frontend, Worker, extension, runner workflow and smoke checks. Do not merge until green. No production deploy or scan is approved.
