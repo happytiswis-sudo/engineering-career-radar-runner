@@ -3184,3 +3184,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private candidate SHA `41305b2bf6b939a214df213153a4fc3d4e8f1e52` passed runner PR regression #47517806308: 757 Python tests, 0 failures/errors/skips, frontend and Worker syntax, route/API/CORS contracts, extension validations and non-publishing package build. Runner workflow validation #47517806346 and smoke #47517806310 passed.
 - Post-merge mainline private regression #47517934896 is running on this runner main SHA. Confirm PASS before creating a separate production deployment release PR.
 - No production deployment or data mutation occurred. Verified R2 snapshots, Supabase data, secrets and HF quota guard remain unchanged.
+
+
+## Opportunities workspace — pre-production release handoff (2026-12-05)
+- Private source main now contains the Opportunities workspace implementation (PR #335, merge `0c0d1d0922c096aec379d8f1249028434094292b`) plus handover updates (PR #336/#337). Runner coordination and handovers are merged (PR #271/#272; runner main `c0929621eadd601f25ce048cf2bbac8c92556db9`).
+- Exact private candidate `41305b2bf6b939a214df213153a4fc3d4e8f1e52` passed #47517806308: 757 Python tests, 0 failures/errors/skips; frontend and Worker syntax, four tabs/nine subtabs, same-origin API, CORS, Supabase Applications, extension contracts and retrieval checks. Mainline run #47518014948 passed; runner validation #47518014935 and smoke #47518014940 passed.
+- This branch is the separate release PR. Its title must contain `[cloro-ai-diagnostics-postmerge] [dashboard-deploy]` so PR validation targets private main and the merge commit triggers the existing Cloudflare deployment workflow. No deploy step runs on the PR itself.
+- Preserve existing Cloudflare encrypted secrets and bindings. Do not touch Supabase data/schema, production scans, publication, R2 objects, or recovery snapshots. Hugging Face mirror sync remains blocked by the existing 1 GB quota guard; do not delete or bypass.
+- Post-merge release gate: verify deployed Worker version/traffic, dashboard root and same-origin Bridge health, all 4 main tabs + 9 subtabs, backup-health readiness, and HF static origin CORS preflight. Then update both handovers with final deployment IDs and live acceptance evidence.
