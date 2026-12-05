@@ -3168,3 +3168,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private candidate now includes the default-route expectation update in both Python and JavaScript navigation contracts, and asserts the four top-level tabs plus all nine production subtabs. Current private branch head: `41305b2bf6b939a214df213153a4fc3d4e8f1e52`.
 - The previous candidate run confirmed all 757 Python tests passed (0 failures, 0 errors, 0 skipped). Frontend JS syntax passed; the navigation wiring test still expected the previous Search landing route. That assertion was updated to Discover → Results and expanded to cover all nine routes and four subtab groups. A fresh exact-head run is required.
 - Keep deployment separate and do not merge until the next full suite, frontend/API/extension checks and runner validation are all PASS.
+
+
+## Exact-head regression PASS — Opportunities workspace tabs (2026-12-05)
+- Private source candidate `happytiswis-sudo/engineering-career-radar@feat/opportunities-workspace-tabs-cors-20261205` validated at SHA `41305b2bf6b939a214df213153a4fc3d4e8f1e52`.
+- Runner private regression run `47517653415` completed SUCCESS. Full Python suite: 757 tests, 0 failures, 0 errors, 0 skipped. JavaScript syntax checks passed for frontend v3 and Dashboard Lock Worker. Frontend v3 contract, 4-tab/9-subtab navigation wiring, API/CORS diagnostics, Supabase Applications persistence, Results, CV/roles, extension API/schema/discovery and public retrieval-engine contract checks all passed. Chrome extension candidate packaged and uploaded as a non-publishing test artifact.
+- Runner workflow validation run `47517653414` completed SUCCESS, including exact private candidate routing and credential-presence gate. Public runner smoke run `47517653431` completed SUCCESS.
+- Earlier failed attempts were fully diagnosed: runner router shell if/elif typo corrected; stale Python and JS test expectations for the new Discover → Results default corrected. The final exact-head run above is clean.
+- No deployment occurred. No Supabase data/schema writes, production scans, vacancy publication, R2 object changes, secret changes, or Hugging Face quota bypass/deletion occurred. Verified recovery snapshots remain untouched.
+- Next gates: merge reviewed private PR #335, merge runner PR #271, then use a separate [dashboard-deploy] release PR and perform live Cloudflare UI/API/backup verification. HF Space mirror remains subject to the 1 GB quota guard; Cloudflare is the canonical production URL.
