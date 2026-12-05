@@ -3129,3 +3129,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## Release PR post-merge regression routing correction (2026-12-05)
 - The first corrected title included `[native-opportunities-workspace]`, which selected the already-merged feature branch. The runner's ephemeral merge of current private main into that historical candidate then correctly detected documentation overlap from private PR #332 and stopped before tests; no production deployment occurred.
 - Because PR #331 is already merged and its exact candidate passed run #558, the deployment-release PR should validate the current private main instead. Use the existing `[cloro-ai-diagnostics-postmerge]` router marker (maps to private `main`) together with `[dashboard-deploy]` (preserves the deployment workflow push trigger). Do not force-merge stale feature docs or weaken the three-way merge guard.
+
+
+## Native Opportunities workspace — production deployment completed (2026-12-05 11:47 UTC)
+- Release PR #268 merged as `27b67b11d5a9e3ebb65487e5d3737ddf80b08312`. Production deployment workflow run #47516151166 succeeded: private dashboard checkout, source/unlock-order validation, credential-presence gate, Dashboard Worker + public assets deploy, Bridge Worker deploy preserving encrypted secrets, cleanup.
+- Dashboard deployment `d0a192ea-a7cb-4392-83a7-c59e924b9249` routes 100% to `464f183b-614d-4abe-a5b9-756f42d96616`; Bridge deployment `b993b379-d7e3-4793-9749-be84576d9e9a` routes 100% to `443aabe2-ecb0-4621-b965-19b940202d3e`.
+- Regression #47516061628 on private main `0b3c5e4bdda019d4492e7985868a96bd592d9ea8` passed 757 private tests (0 failures/errors/skips), 120 public retrieval tests, frontend/API/Worker/Bridge/extension checks and extension packaging. Runner workflow validation #47516061625 and public smoke #47516151228 passed.
+- Cloudflare settings show Dashboard ASSETS + BRIDGE service + dashboard API key bindings; Bridge R2 ARCHIVES binding, rate limiters and expected existing secrets. Observability enabled; logs persisted and query strings redacted. No secret values accessed or changed.
+- Read-only R2 list reconfirmed immutable encrypted database backup (14,937,074 bytes) and manifest (7,803 bytes), matching existing recorded keys and ETags. No R2 writes/deletes/restores.
+- Guardian refresh run #47515563069: admitted=true, metrics_complete=true, observed_at=2026-12-05T11:39:23Z, no error. Live `GET /backup-health` and nine-route browser click-through still need direct end-to-end verification; do not mark full UX acceptance complete until performed.
+- HF Space quota guard remains in force (1 GB, 99.99% used); no sync bypass or file deletion. No scan, publication, Supabase mutation, secret rotation or snapshot mutation.
