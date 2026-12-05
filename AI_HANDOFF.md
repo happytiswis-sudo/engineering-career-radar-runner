@@ -3226,3 +3226,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow shell assertion now expects the reference application shell. Runner branch uses the same name to validate the exact private source branch via the existing `[validate-private-branch]` mechanism.
 - This is a validation checkpoint, not a release approval. Before production deployment, require all visible user actions to have persistent backend semantics, validate source/opportunity mapping, run exact-head private regression and complete live browser UX acceptance. Do not deploy from this checkpoint.
 - Existing deployment must remain separate from PR checks; no production scan, Supabase write/migration, R2 mutation, or secret change is authorized.
+
+
+### Validation result — first regression attempt (2026-12-05)
+- Runner PR #277 deployment validation correctly skipped all Cloudflare deployment/credential steps on the PR. The source-contract step failed on one brittle formatting-dependent assertion in `tests/search_api_contract.test.js`; that assertion has been corrected to validate the runner dispatch target semantically.
+- The private Python regression run reported 34 failures across legacy dashboard UI contracts (runner links, scan/filter controls, notifications, CV-password helper expectations, R2 archive detail/history controls, and source selection). These are not accepted as passing. The reference UI port still needs to preserve or intentionally reimplement these capabilities and update only tests whose security expectations changed (passwordless read-only result routes).
+- Do not merge or deploy either PR until exact-head full regression passes and browser acceptance confirms every visible action persists correctly.
