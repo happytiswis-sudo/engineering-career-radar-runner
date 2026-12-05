@@ -3210,3 +3210,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Canonical updated UI: `https://career-radar-dashboard.happytiswis.workers.dev/`. HF static origin CORS preflight is fixed and verified, but the HF asset mirror itself remains stale due its existing 1 GB quota guard. No Space files were deleted and no quota bypass was attempted.
 - No Supabase writes/schema migrations, production scans, vacancy publication, R2 mutations, recovery snapshot changes, or user data deletion occurred. Existing legacy application import remains preserved.
 - Only remaining user action: manually enter the existing private dashboard password in the UI to unlock Results, Scan history, Applications, Master CV, Role targets and Extension results. Never request that password in chat.
+
+
+## Reference Opportunities workspace parity — runner coordination (2026-12-05)
+- User confirmed the uploaded `opportunities-workspace.html` is the authoritative frontend reference and approved retaining Pipeline and Backups inside Applications and Scans.
+- Private source implementation branch: `feat/reference-opportunities-workspace-parity-20261205`. Keep runner work on a separate branch; no direct main edits.
+- Validate the new native Opportunities presentation against the private-source branch. Required checks include embedded frontend parity, zero prototype/mock seed data, all existing Bridge routes, same-origin API behavior, passwordless read-only result assessment only where safely authorized, protected CV/roles writes, and retained Applications/Pipeline and Backups/Guardian workflows.
+- Production deploy is a separate post-merge action using the existing `[dashboard-deploy]` release gate. Pull-request validation must not deploy. Keep Cloudflare secrets/bindings unchanged.
+- Hugging Face Space retirement is restricted to obsolete frontend files only after Cloudflare live acceptance. Preserve root data JSON, all `history/*.json`, and .gitattributes. No verified recovery snapshots or R2 objects may be deleted, overwritten or pruned.
+- Do not start production scans or modify Supabase data/schema, R2 objects, user CV/roles or extension records for visual parity work.
