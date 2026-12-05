@@ -3349,3 +3349,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate advances to `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The prior run #47571456051 passed all 755 Python tests, all frontend contracts, the extension discovery filter test, and dashboard role-catalogue checks, but failed the Extension API contract because the new reference dashboard had not yet reintroduced the dashboard-mediated extension token handshake.
 - The page now handles `CR_EXTENSION_CONNECT_REQUEST` only in the same-origin dashboard window, requires the existing in-memory `crPassword` from the CV editor, sends that password only to the private Worker `/extension/v1/connect` endpoint, and returns only the scoped token result. Extension scripts never receive or store the CV password. The contract test now checks the reference workspace's `crPassword` variable rather than the retired `S.cvPass` variable.
 - Run full exact-head validation again. Require 755+ Python tests, all frontend/Worker/extension API tests, extension package/schema checks, runner workflow validation and public smoke. No deployment or production scan is authorized.
+
+
+## Exact-head update 8 — 2026-12-05
+
+- Private source candidate is now `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The previous exact-head run #47571468726 passed 756 Python tests, extension filters and scan-history quality checks, then failed because that checkout predated the dashboard-mediated extension connection handshake.
+- The private candidate now restores the secure MAIN-world extension session handoff: the extension requests a nonce-bound connection, the dashboard page uses its in-memory `crPassword` only to call the protected `/extension/v1/connect` endpoint, and returns the short-lived result to the extension. The password is never sent into extension context or storage. The test contract is aligned with the reference dashboard and the embedded index is synchronized.
+- Re-run exact-head full regression and extension API contract tests on `00c51988a655a4769b20a17ce828c2ac31e6ac34`. No production deployment or scan from PR validation.
