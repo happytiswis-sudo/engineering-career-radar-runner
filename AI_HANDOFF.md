@@ -3438,3 +3438,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source PR #341 now points to e84bdc279cf86a831fcdde60a8082b4e00a4a4ea. Exact-head run #47572836608 passed 757 Python tests with zero failures, errors or skips; all frontend, role-catalogue, extension, schema, retrieval and extension packaging checks passed. Runner workflow validation #47572836609 and dashboard source/health/backup/CORS preflight #47572836209 passed; public smoke passed.
 - Private AI handover records the final validation result. This runner handover-only update must be checked by the next exact-head PR validation before merge. Do not deploy production or dispatch a production scan.
 - Production baseline and verified recovery snapshots remain unchanged. Canonical dashboard address: https://career-radar-dashboard.happytiswis.workers.dev/.
+
+
+## Exact-head validation update 14 — 2026-12-05
+
+- Private candidate advances to 38d2ed9cec71b2873715422e9c82682d5b299c6e. The previous exact candidate passed 758 Python tests, all frontend, extension, retrieval, packaging and runner workflow checks. A final review then removed the remaining local-only employer deletion handler/button and synchronized the embedded index with the standalone frontend. The real Supabase Applications deletion remains an explicit confirmed and CV-password-protected API action.
+- Regression now asserts no local-only opportunity/extension/scan/employer deletion functions remain, and verifies the protected Applications DELETE contract. Re-run exact-head validation on this candidate before merge.
+- No production deployment, production scan, Supabase schema/data mutation, R2 write/delete/restore, Hugging Face publication, secret change or recovery snapshot mutation is authorized.
