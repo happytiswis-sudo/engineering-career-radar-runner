@@ -3453,3 +3453,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Profile CV and roles editors are wired to protected /cv and /roles APIs with SHA checks. Extension imports and session management remain protected and server-backed. The embedded frontend JS/CSS are byte-for-byte synchronized with public/index.html; no mock data or simulated scan timer remains.
 - Re-run full exact-head regression and runner preflight against `a4f9e6f78c7edcdf1f71674adca91659f0d20a67`. PR validation remains non-publishing; do not run a production scan or deploy.
 - User authorized hosting, but actual deployment remains blocked by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate user authorization.
+
+
+## Exact-head update 15 — 2026-12-05
+
+- Full non-publishing regression run #47573247616 passed: **759 Python tests**, frontend/index/CSS parity, protected CV/roles and Applications mutations, Supabase-backed Results saves and application status/delete actions, no local-only record deletion, scan-history/archive integrity, extension token/session/filter/detail contracts, and Chrome extension package validation. Runner workflow validation #47573247589, Cloudflare deploy preflight #47573247588 and public runner smoke #47573247640 also passed.
+- The workflow log resolved private candidate `38d2ed9cec71b2873715422e9c82682d5b299c6e`. The private branch then received a docs-only AI_HANDOFF commit `a4f9e6f78c7edcdf1f71674adca91659f0d20a67` (parent exactly the tested code SHA); rerun once on this exact final head for traceability.
+- PR validation remained non-publishing. No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation or recovery-snapshot change occurred. Deployment still requires fresh signed R2 Guardian health; do not bypass or refresh it without separate authorization.
