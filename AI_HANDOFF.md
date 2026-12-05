@@ -3162,3 +3162,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - First runner validation attempt exposed a runner-router shell syntax error (missing `elif`); corrected on the dedicated runner branch. Runner workflow validation then passed on run `47517425415` after the correction.
 - Exact private branch checkout and candidate-SHA assertion passed on private regression run `47517425385`. The Python suite found one stale test expectation requiring Search as the initial route; the supplied workspace defaults to Discover → Results, so the test was updated to assert that intended behavior. The regression must be rerun against the new candidate SHA; no code/test failure remains uninvestigated.
 - No deployment or production data mutation has occurred. Keep PR #335 unmerged until a new exact-head full regression and frontend/API/extension validations pass.
+
+
+## Frontend contract follow-up — 2026-12-05
+- Exact private candidate now includes the default-route expectation update in both Python and JavaScript navigation contracts, and asserts the four top-level tabs plus all nine production subtabs. Current private branch head: `41305b2bf6b939a214df213153a4fc3d4e8f1e52`.
+- The previous candidate run confirmed all 757 Python tests passed (0 failures, 0 errors, 0 skipped). Frontend JS syntax passed; the navigation wiring test still expected the previous Search landing route. That assertion was updated to Discover → Results and expanded to cover all nine routes and four subtab groups. A fresh exact-head run is required.
+- Keep deployment separate and do not merge until the next full suite, frontend/API/extension checks and runner validation are all PASS.
