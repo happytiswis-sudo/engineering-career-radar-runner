@@ -56,6 +56,7 @@ jobs:
           node tests/dashboard_navigation_wiring.test.js
           node tests/application_auth_browser.test.js
           node tests/applications_kanban_contract.test.js
+          python -m unittest discover -s tests -p test_frontend_replacement_contract.py
           test -s public/index.html
           test -s public/frontend-v3.css
           test -s public/README.md
@@ -139,3 +140,5 @@ jobs:
         shell: bash
         run: rm -rf private-source
 # [r2-archive-history-sync] Production Hugging Face UI must receive the current R2-aware public/index.html and frontend assets.
+
+# [space-ui-sync] Sync merged frontend replacement PR #328 after Cloudflare release validation.
