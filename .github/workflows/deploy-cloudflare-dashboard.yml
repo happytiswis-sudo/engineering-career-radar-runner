@@ -1,3 +1,4 @@
+# [dashboard-deploy] Deploy native Opportunities workspace and Guardian-gated read-only R2 backup health from private PR #331 merge 171890ec924bf9eee5a29d8fb3c50e12fe3010b5; exact-head regression #558 passed and signed Guardian refreshed by #47515563069.
 # [dashboard-deploy] Release private PR #291 merge ed42a3a0349e2d38424aa652778bd171772bd970: private Bridge authentication and Hugging Face Space catalogue URL fix.
 name: Deploy Career Radar dashboard to Cloudflare (public runner)
 
