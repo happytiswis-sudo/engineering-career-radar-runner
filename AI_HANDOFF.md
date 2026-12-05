@@ -1,3 +1,13 @@
+# LATEST STATUS — Guardian refreshed; deployment retrigger still pending (2026-12-05)
+
+- User authorized Guardian refresh and deployment retry. Guardian refresh PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; signed R2 report was independently read back at `2026-12-05T22:37:10Z` with admitted=true, metrics_complete=true, zero unknown operations and no guardian error.
+- Deployment retry run #47575522426 attempt 2 passed the Guardian gate and successfully deployed Dashboard version `db4b340f-5d7d-4481-b2c3-b6adf45fa972` and Bridge version `1968484d-6b94-4c2f-8800-af53bda8ffbc`, each 100% traffic. Its post-deploy health/CORS smoke stopped because Bash `set -u` expanded `label` before local assignment.
+- PR #284 fixed that helper; merged as `3c0b80e8e25cef56aaa3f3b04767d60d28d735a6`. Exact candidate YAML validation, public smoke and private source regression passed.
+- Handover-only deployment marker PR #286 merged as `1b0abdaa0dfc0da5c39e76b2cb5e5442171adfd5`; its push deployment workflow was skipped because the workflow job's main-push condition evaluated false. The prior deployment versions remain the currently read-back deployed versions; do not infer the corrected smoke has passed.
+- Next: manually dispatch workflow ID `415840470` (name: Deploy Career Radar dashboard to Cloudflare (public runner)) using workflow_dispatch against main. Require the Guardian and health/CORS steps to complete. Do not change the job condition to bypass PR/push policy or deploy from a PR. No production scan, Supabase mutation, R2 history/archive changes, secret changes, Hugging Face publication, or verified recovery snapshot mutation. Only the Guardian latest report key was refreshed.
+
+---
+
 # LATEST STATUS — Dashboard deployment and verification (2026-12-05)
 
 - User explicitly authorized refreshing the signed R2 Guardian and retrying deployment. Guardian trigger PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; Guardian run #47577895282 succeeded with admitted=true, metrics_complete=true, zero unknown operations, Standard-only storage, and signed R2 read-back observed_at `2026-12-05T22:37:10Z`.
