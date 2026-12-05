@@ -3124,3 +3124,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## Release-PR validation routing correction (2026-12-05)
 - First validation attempt for runner PR #268 used title `[dashboard-deploy]` only. The private regression router correctly rejected the runner PR head SHA as a private-source ref (`fatal: upload-pack: not our ref 4f8f4de7a535148981be6722698b6d086f6fdedd`); this was a routing-selection failure, not a source-code regression. No tests were run against that invalid ref and no deployment occurred.
 - Corrected PR #268 title to include both recognized markers: `[native-opportunities-workspace]` (selects the exact private candidate branch) and `[dashboard-deploy]` (preserves the deployment trigger on merge). A documentation-only branch commit retriggers PR validation. Require the next run to verify the exact private candidate branch/SHA before merge; keep deployment steps skipped on PR events.
+
+
+## Release PR post-merge regression routing correction (2026-12-05)
+- The first corrected title included `[native-opportunities-workspace]`, which selected the already-merged feature branch. The runner's ephemeral merge of current private main into that historical candidate then correctly detected documentation overlap from private PR #332 and stopped before tests; no production deployment occurred.
+- Because PR #331 is already merged and its exact candidate passed run #558, the deployment-release PR should validate the current private main instead. Use the existing `[cloro-ai-diagnostics-postmerge]` router marker (maps to private `main`) together with `[dashboard-deploy]` (preserves the deployment workflow push trigger). Do not force-merge stale feature docs or weaken the three-way merge guard.
