@@ -1,3 +1,12 @@
+# LATEST STATUS — Dashboard release retry after Guardian refresh and health-smoke fix (2026-12-05)
+
+- R2 Guardian refresh PR #283 merged to runner main as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`. Guardian run #47577895282 succeeded; signed R2 object `career-radar/_guard/latest.json` read-back confirms observed_at `2026-12-05T22:37:10Z`, admitted=true, metrics_complete=true, zero unknown operations, Standard-only storage and guardian_error=null.
+- Dashboard deploy retry attempt 2 of run #47575522426 passed source/credential/Guardian gates and deployed Dashboard Worker version `db4b340f-5d7d-4481-b2c3-b6adf45fa972` plus Bridge Worker version `1968484d-6b94-4c2f-8800-af53bda8ffbc`, each at 100% traffic. The post-deploy smoke failed due to a strict-shell local-variable declaration bug, not a service assertion.
+- Runner PR #284 fixed the smoke helper by declaring the label before deriving the response-file path; merged as `3c0b80e8e25cef56aaa3f3b04767d60d28d735a6`. On exact PR head, runner workflow validation, public smoke, and private runner-source regression succeeded.
+- Next: dispatch a clean deployment run from corrected runner main and require live dashboard health, backup-health/Guardian freshness, Hugging Face CORS preflight, and full workflow success. Production scan and Supabase mutation remain unauthorized. Do not alter verified recovery snapshots or historical archive keys.
+
+---
+
 # LATEST STATUS — Reference Opportunities dashboard merged (2026-12-05)
 
 - Private source PR #341 merged to private main as f1586b41bfceab837a622e530f78dab72ec8b47d.
