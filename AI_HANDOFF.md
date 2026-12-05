@@ -3487,3 +3487,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full regression #47573407515 passed with **759 Python tests**, zero failures/errors, all frontend/Worker/Supabase Applications/extension/archive contracts and Chrome extension package validation. Runner workflow validation #47573407447, deploy preflight #47573407477 and public runner smoke #47573407479 passed.
 - The job resolved private SHA `4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8`; the private PR head then advanced to `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6`, whose sole parent-child delta is an AI_HANDOFF documentation update. Re-run exact head `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6` for final traceability.
 - All checks remain non-publishing. Production deployment remains gated by fresh signed R2 Guardian health. Do not bypass the gate, refresh/overwrite the Guardian object, alter recovery snapshots, or run a production scan without separate authorization.
+
+
+## Private source merge completed — 2026-12-05
+
+- Private dashboard PR #341 has been reviewed and squash-merged. Merge commit on private main: f1586b41bfceab837a622e530f78dab72ec8b47d. The feature branch remains available for the runner PR's exact-ref validation.
+- Source PR validation passed 759 Python tests with zero failures/errors/skips, all frontend/Worker/extension/retrieval/package checks, runner validation, dashboard preflight and smoke. Review comment recorded on PR #341.
+- Public runner PR #277 contains only the deploy preflight update and public handover; it does not contain private dashboard source or data. Validate this runner PR against the merged private main before merging.
+- No production deployment or scan occurred. Production deployment remains separately gated; no Supabase, R2, Hugging Face, secrets or recovery snapshots were modified.
