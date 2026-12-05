@@ -3296,3 +3296,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate advanced to `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. The previous full-suite run passed the Python regression and restored prompt contract, then exposed missing extension discovery filters in the reference UI.
 - The candidate now restores server-side extension discovery filtering (status, minimum score, query and session), readiness counts/claim blockers, the protected assessment-queue action, structured BA source evidence, separate canonical advert and external application links, and Supabase import with versioned vacancy metadata. The filter contract test now checks the reference UI and the current server-side RPC contract.
 - Re-run exact-head full regression and deployment preflight on `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. No production deployment or production scan is authorized until all checks pass and the reviewed PRs are merged in order.
+
+
+## Exact-head validation update 4 — 2026-12-05
+
+- Private dashboard PR #341 now points to exact candidate `744f5c51390ae85f2d36b112384716ee0aef965d`, based on private main `1b5213cdeaa3f50b969c9e721264921a3bf48901`. The candidate includes restored server-side Extension Discovery status filters, readiness counts, search/minimum-score/session pagination, manual assessment queue dispatch, and versioned vacancy snapshot metadata for extension imports. `public/index.html` embeds the exact `public/frontend-v3.js` content.
+- Previous run #47570572028 checked the earlier candidate and failed only after the 755/755 Python suite and preceding frontend contracts had passed: `tests/extension_discovery_filters.test.js` reported missing status filters. This is now implemented; do not weaken/remove the regression test.
+- Trigger a new exact-head run for this candidate. Confirm the 755+ Python suite, all frontend/Worker/extension contracts, runner YAML validation, public smoke, and non-publishing checks pass. The previous deploy-workflow preflight passed but is not production deployment authorization.
+- Production remains unchanged: no production scan, Worker deployment, Supabase mutation, R2 operation, HF publication, secret change, or snapshot mutation is authorized by this UI task.
