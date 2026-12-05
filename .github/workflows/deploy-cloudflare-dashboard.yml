@@ -56,6 +56,7 @@ jobs:
 # Contract suite includes scan archive, manual legacy-import and read-only CV result regressions.
 # Dashboard navigation shell assertion updated for the app/layout reference classes.
 # Browser auth contract now validates the reference shell and manual legacy import.
+# Revalidate all frontend Node contracts against the latest private-source commit.
           node --check cloudflare/dashboard-lock-worker.js
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
