@@ -3466,3 +3466,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private source PR #341 now points to 4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8. Exact-head run #47573247616 passed 759 Python tests with zero failures/errors/skips, plus all frontend, extension, retrieval and package checks. Runner validation #47573247589, dashboard preflight #47573247588 and smoke #47573247640 passed.
 - Private handover now records this exact final PASS. This runner handover-only update must be revalidated before merging. Production remains untouched and no production scan is authorized.
+
+
+## Exact-head update 16 — 2026-12-05
+
+- Private source candidate is now `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6`. Its exact parent code candidate `a4f9e6f78c7edcdf1f71674adca91659f0d20a67` passed full regression #47573288140: **759 Python tests**, zero failures/errors, frontend/index/CSS parity, Supabase-backed Results and Applications actions, protected CV/roles, extension and scan-history contracts, archive/R2 guard checks, and Chrome extension package validation.
+- Runner workflow validation #47573288121, Cloudflare deployment preflight #47573288163 and public runner smoke #47573288092 all passed. The only change after the tested code SHA is the private AI_HANDOFF validation record. Run once against exact head `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6` for final traceability.
+- PR validation remains non-publishing. Production deployment is user-authorized but still gated by fresh signed R2 Guardian health; do not bypass or refresh the Guardian object or alter recovery snapshots without separate authorization. No production scan.
