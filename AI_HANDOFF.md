@@ -3036,3 +3036,30 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge Worker deployment `2033e72b-3892-40ac-97b5-9879842707fb`, version `a460a53b-a34d-4864-87f8-effe89f51c34`, 100% traffic.
 - Cloudflare API read-back confirmed both deployment IDs and active version percentages. Deployment workflow preserved encrypted Bridge bindings; no secret values were read or changed.
 - No production scan, publication, Supabase write/migration, R2 archive mutation or recovery-snapshot modification. User-facing UX acceptance is still needed.
+
+
+## Exact-head validation request — private frontend replacement (2026-12-05)
+- Validate private source branch `feat/production-frontend-replacement-20261205` using the existing non-publishing `private-scanner-regression.yml` workflow.
+- This public PR uses the same branch name intentionally. The workflow's `[validate-private-branch]` marker resolves the private candidate from the public PR head branch name and checks out that private branch read-only.
+- Expected private candidate at PR creation: `6d35691e7dcb5c19fddbfe9d4039f5e1dc84e460`. The workflow must assert the resolved branch head and report the exact checkout SHA; do not substitute private main or a stale commit.
+- Scope is frontend assets + a private frontend contract test only. No production scan, publication, secret read, R2 write, Hugging Face sync or deployment is requested by this regression PR.
+- Public runner changes are documentation-only. Keep logs/artifacts aggregate-only and preserve private checkout cleanup.
+
+
+## Frontend candidate correction — rerun exact latest head (2026-12-05)
+- Previous run `47511976791` resolved the private branch before the latest accessibility/compatibility corrections and tested SHA `6d35691e7dcb5c19fddbfe9d4039f5e1dc84e460`. It ran 756 Python tests and reported two legacy dashboard shell assertions: the missing `workspaceShell.layout` wrapper and expected CV/Roles credential guidance. The workflow stopped before later frontend/Worker steps; no deployment or data write occurred.
+- Private source corrected both contracts and added explicit tests. Latest private branch head to validate now: `638f06ff68761569d14f174115461d5f37d9e272`. The exact-head assertion must resolve the same branch name `feat/production-frontend-replacement-20261205` from the private repository; do not use the previous SHA or private main as candidate.
+- This documentation-only PR update intentionally re-triggers the existing non-publishing private regression. Require full Python suite, frontend syntax/contracts, Worker/Bridge contracts, extension/API tests, public runner tests and private checkout cleanup. No production scan, publication, Cloudflare/HF deployment, secret read or recovery snapshot change.
+
+
+## Frontend candidate rerun — initial-title contract correction (2026-12-05)
+- Run `47512144946` resolved and verified private candidate SHA `638f06ff68761569d14f174115461d5f37d9e272`. It passed the full Python suite (756 tests, 0 failures/errors/skips) but failed the subsequent Node frontend contract on the existing static initial Results page-title assertion. Later Worker/extension checks were skipped by the workflow gate.
+- Private source restored the static Results label and added a regression assertion. Latest private branch head to validate: `2a1728fe00121001813ac483227e17ecd458089a`. Re-resolve the private branch `feat/production-frontend-replacement-20261205` and verify this exact SHA; do not test stale SHA `638f06f...`.
+- This update is documentation-only and intentionally re-triggers the existing non-publishing exact-head regression. Require full Python, frontend syntax/contract, Worker/Bridge, extension/API, public retrieval and runner smoke checks to pass. No production scan, publication, deployment, secret read or recovery snapshot change.
+
+
+## Frontend replacement — validation PASS and final docs-head rerun (2026-12-05)
+- Exact tested private candidate SHA `2a1728fe00121001813ac483227e17ecd458089a` on `feat/production-frontend-replacement-20261205`, base `6ac5e202829b2d43d8b248b912f057b1915503d3`.
+- Full regression run `47512282991` SUCCESS: 756 private Python tests (0 failures/errors/skips), frontend syntax/contracts, Search API, dashboard navigation, CV/Role credential boundary, Supabase Applications/Kanban/workflow contracts, role catalogue, extension scripts/API/discovery/schema, 119 public retrieval tests, extension package upload (artifact `15929243636`), and private checkout cleanup all passed. Runner smoke `47512282950` and workflow validation `47512282980` also succeeded.
+- Private handoff/operations/decision documentation was updated after validation; current private branch head is now `f374413242274a9472671594a7615f2c5c5ecfc7`. Those commits change documentation only; executable tree is unchanged from tested SHA `2a1728fe...`. Re-run exact-head regression against the current branch head for final release evidence.
+- This update is documentation-only and intentionally re-triggers the exact-head non-publishing regression. No production scan, publication, Cloudflare/HF deployment, secret read, data mutation or recovery snapshot change.
