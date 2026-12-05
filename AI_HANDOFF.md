@@ -3232,3 +3232,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #277 deployment validation correctly skipped all Cloudflare deployment/credential steps on the PR. The source-contract step failed on one brittle formatting-dependent assertion in `tests/search_api_contract.test.js`; that assertion has been corrected to validate the runner dispatch target semantically.
 - The private Python regression run reported 34 failures across legacy dashboard UI contracts (runner links, scan/filter controls, notifications, CV-password helper expectations, R2 archive detail/history controls, and source selection). These are not accepted as passing. The reference UI port still needs to preserve or intentionally reimplement these capabilities and update only tests whose security expectations changed (passwordless read-only result routes).
 - Do not merge or deploy either PR until exact-head full regression passes and browser acceptance confirms every visible action persists correctly.
+
+
+### Regression remediation checkpoint (2026-12-05)
+- Updated private dashboard UI contract tests to validate the uploaded Opportunities navigation, live read-only result/history paths, archive detail controls, runner launch/status/cancel, source selection, and protected private mutations.
+- Updated the source workflow dispatch contract to avoid whitespace/format-dependent matching.
+- Runner validation must now be rerun against the latest private branch head. Do not treat the earlier 34-failure run or earlier search API assertion failure as passing.
+- Production deployment remains prohibited until the exact-head full suite and browser UX acceptance pass.
