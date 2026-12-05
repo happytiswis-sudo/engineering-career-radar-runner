@@ -3282,3 +3282,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate advanced after the last runner validation to `126b41efa455eb0d8a50d4acf870eff799ba585f`. The previous run #47570354438 / #47570354467 checked out `9ddbf02bb01ddaeaec1467bf8d4a6630e65dd715`.
 - The deploy-workflow PR validation failure was in the private source's `tests/frontend_v3_contract.test.js`, which still expected the retired `passwordlessReadRoute` symbol. That contract now checks the current explicit `publicReadOnlyRequest` GET allowlist and the user-approved route set. No production deployment occurred from the failed PR validation.
 - Re-trigger validation after this note is committed. Confirm the full private suite passes on exactly `126b41efa455eb0d8a50d4acf870eff799ba585f`, then inspect all runner jobs and deployment preflight before merging either PR.
+
+
+## Exact-head update 3 — 2026-12-05
+
+- Private source candidate advanced to `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. The preceding exact-head run #47570449348 passed all 755 Python tests and the earlier frontend contracts, but its candidate-only prompt test had an incorrect extraction boundary; that test now extracts the restored `applicationPromptText` through the following `copyText` helper.
+- The PR deploy preflight also still expected the old `workspaceShell.layout` markup. Public runner branch `feat/reference-opportunities-workspace-parity-20261205` now validates the actual `workspaceShell.app.layout` reference shell. PR validation remains non-publishing.
+- Re-run the full exact-head suite and deploy preflight on `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. Do not merge until all required jobs pass.
