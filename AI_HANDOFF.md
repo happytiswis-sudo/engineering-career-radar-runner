@@ -3036,3 +3036,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge Worker deployment `2033e72b-3892-40ac-97b5-9879842707fb`, version `a460a53b-a34d-4864-87f8-effe89f51c34`, 100% traffic.
 - Cloudflare API read-back confirmed both deployment IDs and active version percentages. Deployment workflow preserved encrypted Bridge bindings; no secret values were read or changed.
 - No production scan, publication, Supabase write/migration, R2 archive mutation or recovery-snapshot modification. User-facing UX acceptance is still needed.
+
+
+## Exact-head validation request — private frontend replacement (2026-12-05)
+- Validate private source branch `feat/production-frontend-replacement-20261205` using the existing non-publishing `private-scanner-regression.yml` workflow.
+- This public PR uses the same branch name intentionally. The workflow's `[validate-private-branch]` marker resolves the private candidate from the public PR head branch name and checks out that private branch read-only.
+- Expected private candidate at PR creation: `6d35691e7dcb5c19fddbfe9d4039f5e1dc84e460`. The workflow must assert the resolved branch head and report the exact checkout SHA; do not substitute private main or a stale commit.
+- Scope is frontend assets + a private frontend contract test only. No production scan, publication, secret read, R2 write, Hugging Face sync or deployment is requested by this regression PR.
+- Public runner changes are documentation-only. Keep logs/artifacts aggregate-only and preserve private checkout cleanup.
