@@ -1,3 +1,15 @@
+# LATEST STATUS — Dashboard deployment and verification (2026-12-05)
+
+- User explicitly authorized refreshing the signed R2 Guardian and retrying deployment. Guardian trigger PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; Guardian run #47577895282 succeeded with admitted=true, metrics_complete=true, zero unknown operations, Standard-only storage, and signed R2 read-back observed_at `2026-12-05T22:37:10Z`.
+- Original deployment run #47575522426 attempt 2 passed the fresh Guardian gate, deployed Dashboard Worker version `db4b340f-5d7d-4481-b2c3-b6adf45fa972` and Bridge Worker version `1968484d-6b94-4c2f-8800-af53bda8ffbc` at 100%, then its smoke helper failed before HTTP assertions due to Bash local-variable expansion under `set -u`.
+- Smoke helper correction PR #284 merged as `3c0b80e8e25cef56aaa3f3b04767d60d28d735a6`. It split the URL/label declaration from response-file initialization. Exact-PR runner validation, public smoke, and private-source regression all passed.
+- A post-fix release marker is in PR #285 (handover-only); its deployment check correctly skipped because PR validation is non-publishing. Do not treat that PR check as a production deployment.
+- Current production Dashboard/Bridge Worker versions are `db4b340f-5d7d-4481-b2c3-b6adf45fa972` / `1968484d-6b94-4c2f-8800-af53bda8ffbc`, each at 100% traffic, from deployment run #47575522426.
+- Outstanding: verify live dashboard root, Bridge health, backup-health (ready=true and guardian_fresh=true), and CORS. The previous failed smoke did not execute its HTTP assertions because of the helper bug. Do not claim browser/health acceptance yet.
+- No production scan, Supabase mutation, R2 history-object mutation, Hugging Face publication, secret update, or verified recovery snapshot modification occurred. Guardian refresh updated only `career-radar/_guard/latest.json`; all verified recovery snapshots and scan history remain untouched.
+
+---
+
 # LATEST STATUS — Reference Opportunities dashboard merged (2026-12-05)
 
 - Private source PR #341 merged to private main as f1586b41bfceab837a622e530f78dab72ec8b47d.
