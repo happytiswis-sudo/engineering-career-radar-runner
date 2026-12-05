@@ -3589,3 +3589,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The health check currently has no explicit request timeout. A pending fetch can leave the button disabled until the request settles. This is a plausible failure mode, not yet confirmed.
 - Still required to distinguish: whether the visible button is disabled/greyed out or enabled but produces no visible response. No user-reported status/result is available yet.
 - No source code, deployment, Supabase record/schema, R2 object, verified recovery snapshot, or production scan was changed during this diagnostic step. Do not refresh Guardian or deploy without the separate required authorization and release gate.
+
+
+## Test connection click-handler fix candidate — 2026-12-05 23:01 UTC
+
+- User confirmed the visible **Test connection** button looked normal but did nothing.
+- Root cause confirmed by source inspection: the document-level capture-phase delegated click listener handled `testConn`, invoked `stopImmediatePropagation()`, and prevented the button's own target-phase listener from running. The same control had two competing handlers.
+- Private fix is isolated in PR #348: https://github.com/happytiswis-sudo/engineering-career-radar/pull/348 (branch `fix/test-connection-click-routing-20261205`). It removes the capture-phase `testConn` branch, leaves one direct button handler, shows `Testing…` / `Checking connection`, adds a 10-second AbortController timeout and restores the button after every outcome.
+- `public/index.html` embedded JavaScript was verified byte-for-byte equal to `public/frontend-v3.js` after the change. Regression tests were added to `tests/frontend_v3_contract.test.js` and `tests/dashboard_navigation_wiring.test.js`.
+- Companion validation-only PR #288 in the public runner repo mirrors the private branch name and routes the reusable full-private-suite against the exact private candidate: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/288. At this handover update, full-private-suite and runner-smoke checks are still running; no PASS is claimed yet.
+- No merge, production deployment, scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication has occurred. Keep deployment separate from validation and preserve all verified recovery snapshots.
