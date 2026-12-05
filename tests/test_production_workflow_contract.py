@@ -333,6 +333,11 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
         self.assertIn("tests/**", PRIVATE_REGRESSION_WORKFLOW)
         self.assertIn("unittest.defaultTestLoader.discover('tests'", PRIVATE_REGRESSION_WORKFLOW)
 
+    def test_dashboard_deploy_pr_uses_private_main_not_runner_commit_sha(self):
+        self.assertIn('PR_TITLE:-', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('== *"[dashboard-deploy]"*', PRIVATE_REGRESSION_WORKFLOW)
+        self.assertIn('candidate="main"', PRIVATE_REGRESSION_WORKFLOW)
+
     def test_all_private_huggingface_writers_share_production_scan_lock(self):
         group = "group: career-radar-production-scan"
         self.assertIn(group, PRODUCTION_SCAN_WORKFLOW)
