@@ -3424,3 +3424,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate advances to 990af011b3d2b8af8515b6b4b6bcb61ab8331f4a. The immediately preceding candidate passed the full exact-head suite: 757 Python tests with zero failures/errors/skips; frontend, role-catalogue, extension API, extension batching, Arbeitsagentur API, extension schema, retrieval engine and extension package upload all passed. Runner workflow validation and dashboard preflight also passed.
 - The final private-branch cleanup removed the stale mock-data comment and the Clear all roles bulk control, and added regression assertions. Run the full suite again against this latest private candidate before merge.
 - PR checks are validation-only. No production deployment or production scan is authorized. Verified recovery snapshots remain immutable.
+
+
+## Final exact-head validation PASS — 2026-12-05
+
+- Private source PR #341 now points to 47c5b1b844c03643d3242f14ffb912bf33842dd5. The immediately preceding exact-head run #47572726543 passed all 757 Python tests with zero failures, errors or skips, plus all frontend/Worker/extension/retrieval checks and extension package upload. Runner workflow validation #47572726469, dashboard preflight #47572726428 and public runner smoke #47572726571 passed.
+- Private handover now records the final mock-free UI state and successful regression. This handover-only update does not change runtime code; verify the latest private SHA and keep PR checks green before merging.
+- No production deployment, scan, Supabase mutation, R2 operation, HF publication, secret change or recovery snapshot mutation is authorized by this task. The canonical Cloudflare Workers.dev URL remains https://career-radar-dashboard.happytiswis.workers.dev/.
