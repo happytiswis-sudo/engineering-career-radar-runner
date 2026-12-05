@@ -3044,3 +3044,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Expected private candidate at PR creation: `6d35691e7dcb5c19fddbfe9d4039f5e1dc84e460`. The workflow must assert the resolved branch head and report the exact checkout SHA; do not substitute private main or a stale commit.
 - Scope is frontend assets + a private frontend contract test only. No production scan, publication, secret read, R2 write, Hugging Face sync or deployment is requested by this regression PR.
 - Public runner changes are documentation-only. Keep logs/artifacts aggregate-only and preserve private checkout cleanup.
+
+
+## Frontend candidate correction — rerun exact latest head (2026-12-05)
+- Previous run `47511976791` resolved the private branch before the latest accessibility/compatibility corrections and tested SHA `6d35691e7dcb5c19fddbfe9d4039f5e1dc84e460`. It ran 756 Python tests and reported two legacy dashboard shell assertions: the missing `workspaceShell.layout` wrapper and expected CV/Roles credential guidance. The workflow stopped before later frontend/Worker steps; no deployment or data write occurred.
+- Private source corrected both contracts and added explicit tests. Latest private branch head to validate now: `638f06ff68761569d14f174115461d5f37d9e272`. The exact-head assertion must resolve the same branch name `feat/production-frontend-replacement-20261205` from the private repository; do not use the previous SHA or private main as candidate.
+- This documentation-only PR update intentionally re-triggers the existing non-publishing private regression. Require full Python suite, frontend syntax/contracts, Worker/Bridge contracts, extension/API tests, public runner tests and private checkout cleanup. No production scan, publication, Cloudflare/HF deployment, secret read or recovery snapshot change.
