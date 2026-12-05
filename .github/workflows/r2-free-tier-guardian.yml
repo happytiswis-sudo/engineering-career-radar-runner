@@ -1,5 +1,7 @@
+# Refresh the signed R2 admission report after the native Opportunities dashboard backup-status integration (2026-12-05).
 name: R2 free-tier guardian
 # Re-run guardian after dedicated R2_GUARD_API_TOKEN configuration (2026-11-17).
+# Native Opportunities UI integration: refresh signed admission after release review (2026-12-05).
 on:
   push:
     branches:

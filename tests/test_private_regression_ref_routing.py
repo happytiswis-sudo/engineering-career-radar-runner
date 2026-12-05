@@ -3,6 +3,14 @@ import unittest
 
 
 class PrivateRegressionRefRoutingTests(unittest.TestCase):
+    def test_native_opportunities_workspace_pr_routes_to_exact_private_candidate(self):
+        workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
+        marker = '"[native-opportunities-workspace]"'
+        self.assertIn(marker, workflow)
+        start = workflow.index(marker)
+        end = workflow.index('elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[role-catalog-bridge-proxy]"* ]]; then', start)
+        self.assertIn('candidate="feat/native-opportunities-frontend-wiring-20261205"', workflow[start:end])
+
     def test_validate_private_branch_marker_uses_matching_private_branch_name(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
         self.assertIn("PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}", workflow)
