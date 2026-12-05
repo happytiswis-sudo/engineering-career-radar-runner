@@ -1,3 +1,16 @@
+# LATEST STATUS — Reference Opportunities workspace validation (2026-12-05)
+
+- **Purpose:** Validate private source PR #341 at its exact branch head without copying private source files, application data, CVs, credentials or scan outputs into this public runner repository.
+- **Private candidate:** `happytiswis-sudo/engineering-career-radar`, branch `feat/reference-opportunities-workspace-parity-20261205`. The public validation PR #277 uses the same branch name and must retain `[validate-private-branch]` in its title so the workflow checks out that exact private ref read-only.
+- **Current private base:** `1b5213cdeaa3f50b969c9e721264921a3bf48901`; the candidate branch has been reconciled onto this base. Re-check its exact head SHA before accepting any run.
+- **Prior validation:** Run #47523517944 reported 755 Python tests passing, but failed the legacy application-prompt contract; run #47523517825 failed YAML parsing because comments inside a `run: |` block were not indented. The private candidate now restores the evidence-led prompt contract and versioned application snapshot metadata. The public runner workflow is rebased to current `main` to remove the malformed block-scalar version.
+- **Deployment boundary:** Pull-request validation is non-publishing. No PR preview may change production. Production dashboard deployment is a separate, reviewed action after full exact-head regression passes.
+- **Cloudflare production baseline:** Dashboard Worker `career-radar-dashboard` deployment `ba579533-57c2-4b40-829b-d328219052b5`, version `f7a16daf-2c0a-40c8-aa86-e0a3b1ecbf7c`; Bridge Worker `career-radar-bridge` deployment `b94385a3-b88a-4efb-8483-a712d7d12467`, version `1d412814-8bf8-49eb-98d1-347c31be8719`; both 100% traffic. Dashboard URL: https://career-radar-dashboard.happytiswis.workers.dev/.
+- **Host mapping:** The Workers.dev URL is the Cloudflare Worker host. No custom Cloudflare zone or Worker custom domain is currently configured; do not invent a second hostname.
+- **Safety:** Do not dispatch production scans. Do not publish private-source data or mutate Supabase, R2, Hugging Face or verified recovery snapshots during UI validation. The public runner remains a read-only orchestrator and must not store private application/CV data.
+
+---
+
 # LATEST STATUS — Cloudflare production deployment (2026-11-25)
 
 - **Authorization:** Explicit user authorization received for the Cloudflare dashboard/Bridge deployment only. Do not infer authorization for a production scan.
@@ -3254,3 +3267,231 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge `/api/bridge/health` returned `ok=true, configured=true`. `/api/bridge/backup-health` returned 503 because the signed Guardian exceeded the 90-minute freshness window (`R2_GUARD_MAX_AGE_MS`). This is intentionally fail-closed. Do not refresh/overwrite the Guardian object or modify recovery snapshots during this task. CORS preflight did not run in the final deploy job after the Guardian check failed; prior approved-origin preflight passed and CORS code/bindings were unchanged.
 - Exact code regression PASS remains #47526470243 (757 tests, 0 failures/errors/skips), plus runner workflow validation #47526470259, deploy source validation #47526470264 and smoke #47526470305. The final production deploy workflow #47527132172 deployed both Workers but ended with a failed post-deploy backup-health check only; live dashboard data acceptance subsequently passed.
 - **Workflow hardening:** The prior `deploy-dashboard` job condition treated every push to main as a deployment, so docs-only runner PR #278 triggered an unnecessary deploy of the private source revision that existed at checkout time. This PR tightens the condition: PRs still validate; main pushes deploy only when the commit message includes `[dashboard-deploy]`; `workflow_dispatch` remains an explicit manual release path. This prevents future handover-only changes from deploying production.
+
+
+## Exact-head update — 2026-12-05
+
+- Private source PR #341 was rebased onto `1b5213cdeaa3f50b969c9e721264921a3bf48901` and then updated with compatibility fixes. Current private candidate head: `9ddbf02bb01ddaeaec1467bf8d4a6630e65dd715` (verify live before running).
+- The previous exact-head full-suite run #47570110595 used the earlier candidate and failed 23 contract assertions because legacy tests still expected the retired v3 `api()` frontend. Those contracts are now aligned to the reference workspace's `crApi()` adapter. The application prompt builder and vacancy snapshot metadata have also been restored.
+- Runner PR #277 is rebased onto current runner `main`; the malformed block-scalar workflow version was replaced by current `main` workflow YAML. The next run must be checked for YAML validation, exact private candidate SHA, full Python regression, frontend/Worker contracts and no-publish guarantees.
+- Do not merge or deploy until all exact-head checks pass. PR validation must remain non-publishing; deployment is a separate approved action. Production scans remain prohibited for this UI task.
+
+
+## Exact-head update 2 — 2026-12-05
+
+- Private source candidate advanced after the last runner validation to `126b41efa455eb0d8a50d4acf870eff799ba585f`. The previous run #47570354438 / #47570354467 checked out `9ddbf02bb01ddaeaec1467bf8d4a6630e65dd715`.
+- The deploy-workflow PR validation failure was in the private source's `tests/frontend_v3_contract.test.js`, which still expected the retired `passwordlessReadRoute` symbol. That contract now checks the current explicit `publicReadOnlyRequest` GET allowlist and the user-approved route set. No production deployment occurred from the failed PR validation.
+- Re-trigger validation after this note is committed. Confirm the full private suite passes on exactly `126b41efa455eb0d8a50d4acf870eff799ba585f`, then inspect all runner jobs and deployment preflight before merging either PR.
+
+
+## Exact-head update 3 — 2026-12-05
+
+- Private source candidate advanced to `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. The preceding exact-head run #47570449348 passed all 755 Python tests and the earlier frontend contracts, but its candidate-only prompt test had an incorrect extraction boundary; that test now extracts the restored `applicationPromptText` through the following `copyText` helper.
+- The PR deploy preflight also still expected the old `workspaceShell.layout` markup. Public runner branch `feat/reference-opportunities-workspace-parity-20261205` now validates the actual `workspaceShell.app.layout` reference shell. PR validation remains non-publishing.
+- Re-run the full exact-head suite and deploy preflight on `45e56cced8309f4a3e1f34ec7b7a54d1885bdda9`. Do not merge until all required jobs pass.
+
+
+## Exact-head update 4 — 2026-12-05
+
+- Private source candidate advanced to `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. The previous full-suite run passed the Python regression and restored prompt contract, then exposed missing extension discovery filters in the reference UI.
+- The candidate now restores server-side extension discovery filtering (status, minimum score, query and session), readiness counts/claim blockers, the protected assessment-queue action, structured BA source evidence, separate canonical advert and external application links, and Supabase import with versioned vacancy metadata. The filter contract test now checks the reference UI and the current server-side RPC contract.
+- Re-run exact-head full regression and deployment preflight on `c9830f46cd15c18dc68dfe198f1d7dc9dbac9e35`. No production deployment or production scan is authorized until all checks pass and the reviewed PRs are merged in order.
+
+
+## Exact-head validation update 4 — 2026-12-05
+
+- Private dashboard PR #341 now points to exact candidate `744f5c51390ae85f2d36b112384716ee0aef965d`, based on private main `1b5213cdeaa3f50b969c9e721264921a3bf48901`. The candidate includes restored server-side Extension Discovery status filters, readiness counts, search/minimum-score/session pagination, manual assessment queue dispatch, and versioned vacancy snapshot metadata for extension imports. `public/index.html` embeds the exact `public/frontend-v3.js` content.
+- Previous run #47570572028 checked the earlier candidate and failed only after the 755/755 Python suite and preceding frontend contracts had passed: `tests/extension_discovery_filters.test.js` reported missing status filters. This is now implemented; do not weaken/remove the regression test.
+- Trigger a new exact-head run for this candidate. Confirm the 755+ Python suite, all frontend/Worker/extension contracts, runner YAML validation, public smoke, and non-publishing checks pass. The previous deploy-workflow preflight passed but is not production deployment authorization.
+- Production remains unchanged: no production scan, Worker deployment, Supabase mutation, R2 operation, HF publication, secret change, or snapshot mutation is authorized by this UI task.
+
+
+## Exact-head update 5 — 2026-12-05
+
+- Private source candidate is now `744f5c51390ae85f2d36b112384716ee0aef965d`. This includes the restored extension status/score/session filters and evidence detail, explicit separation of the canonical BA advert URL from external application URL, versioned prompt snapshot metadata on extension imports, and a synchronized embedded frontend in `public/index.html`.
+- The prior full regression run was dispatched while the private branch was still advancing. Its checkout SHA must be read from the job log; do not treat it as exact-head validation for `744f5c51390ae85f2d36b112384716ee0aef965d`.
+- Re-trigger the complete private suite and all PR preflight jobs against this exact candidate. No production scan or production deployment may run from PR validation.
+
+
+## Exact-head validation update 5 — 2026-12-05
+
+- Private candidate now advances to `74889a84a960f98dd47d1ecf29fb5debb6e05413`. The previous exact-head run #47571083227 ran 755 Python tests and found one stale auth-contract assertion expecting the old fixed extension discoveries URL. The implementation now correctly sends the selected status, score, search and pagination parameters server-side; the test now asserts this filtered GET plus the extension session-list GET.
+- Trigger a fresh validation for this exact private branch head. Confirm 755+ Python tests, all Node/frontend/Worker/extension checks, runner workflow YAML checks, and public smoke pass. No publishing/deployment action is authorized by the PR.
+
+
+## Exact-head update 6 — 2026-12-05
+
+- Private source candidate advanced to `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior full-suite run checked the previous head and passed the other 754 tests; its single failure was an outdated auth contract expecting the old unfiltered extension-discoveries URL. The test now checks the new server-filter query string and the separate read-only extension-runs request.
+- Re-run full private regression, extension batching/schema contracts, frontend syntax/contracts and all runner preflight jobs on exactly `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior deploy preflight and public runner smoke passed; the new health retry workflow change remains non-publishing until merge.
+
+
+## Exact-head validation update 6 — 2026-12-05
+
+- Private candidate now advances to `8810371da061628411c21216a09db2aabe6c488c`. The preceding run #47571193191 passed all 755 Python tests and the Extension Discovery filter contract, but failed the scan-history quality contract because the redesigned history UI did not display persisted source-yield degradation. The candidate now maps the existing history quality fields and visibly labels `source_yield_degraded` as `Source yield below baseline · degraded`, including same-profile alert context.
+- Re-run exact-head regression for this candidate. Confirm the full Python suite, all frontend and Worker contracts, extension checks, runner workflow validation and public smoke pass. Do not merge or deploy on partial success.
+
+
+## Exact-head validation update 7 — 2026-12-05
+
+- Private candidate advances to `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571338095 passed all 755 Python tests, application prompt contracts and Extension Discovery filter contracts. It then failed only a string-level source-yield label assertion: the UI had the correct displayed label but used a double-quoted object key. The code now uses the exact existing contract literal `source_yield_degraded:'Source yield below baseline · degraded'`.
+- Trigger the next exact-head run and confirm all Python, Node/frontend, Worker, extension, runner workflow and smoke checks. Do not merge until green. No production deploy or scan is approved.
+
+
+## Exact-head update 7 — 2026-12-05
+
+- Private source candidate is now `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. The previous run #47571218014 checked an earlier checkout and failed while importing a transiently malformed version of `tests/test_private_dashboard_proxy_auth.py`; the branch has since corrected that file and synchronized the embedded frontend.
+- The candidate also restores scan-history source-yield degradation labels and keeps the embedded index in exact sync with `public/frontend-v3.js` and `public/frontend-v3.css`. Real scan state now uses an indeterminate live indicator, not a fixed fake 35% progress claim.
+- Re-run full exact-head regression, frontend/Worker contracts, extension discovery filters, scan-history quality tests, and deployment preflight on exactly `8e1f6fa3f46ea4da5ecd77577c78f54c2b1e1b3c`. Confirm the public runner workflow health-retry YAML is valid. PR validation remains non-publishing.
+
+
+## Exact-head validation update 8 — 2026-12-05
+
+- Private candidate advances to `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The prior run #47571456051 passed all 755 Python tests, all frontend contracts, the extension discovery filter test, and dashboard role-catalogue checks, but failed the Extension API contract because the new reference dashboard had not yet reintroduced the dashboard-mediated extension token handshake.
+- The page now handles `CR_EXTENSION_CONNECT_REQUEST` only in the same-origin dashboard window, requires the existing in-memory `crPassword` from the CV editor, sends that password only to the private Worker `/extension/v1/connect` endpoint, and returns only the scoped token result. Extension scripts never receive or store the CV password. The contract test now checks the reference workspace's `crPassword` variable rather than the retired `S.cvPass` variable.
+- Run full exact-head validation again. Require 755+ Python tests, all frontend/Worker/extension API tests, extension package/schema checks, runner workflow validation and public smoke. No deployment or production scan is authorized.
+
+
+## Exact-head update 8 — 2026-12-05
+
+- Private source candidate is now `00c51988a655a4769b20a17ce828c2ac31e6ac34`. The previous exact-head run #47571468726 passed 756 Python tests, extension filters and scan-history quality checks, then failed because that checkout predated the dashboard-mediated extension connection handshake.
+- The private candidate now restores the secure MAIN-world extension session handoff: the extension requests a nonce-bound connection, the dashboard page uses its in-memory `crPassword` only to call the protected `/extension/v1/connect` endpoint, and returns the short-lived result to the extension. The password is never sent into extension context or storage. The test contract is aligned with the reference dashboard and the embedded index is synchronized.
+- Re-run exact-head full regression and extension API contract tests on `00c51988a655a4769b20a17ce828c2ac31e6ac34`. No production deployment or scan from PR validation.
+
+
+## Exact-head validation update 9 — 2026-12-05
+
+- Private candidate advances to `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior run #47571633638 passed the 755-test Python suite, all reference frontend contracts, extension discovery filters, and role-catalogue checks. The Extension API contract then failed on legacy DOM/state identifiers from the old dashboard (`extensionMinScore`, `S.extensionDiscoveries`). The test now asserts the reference UI's real `extMinScore`, `state.extension`, and server-side score/status query wiring, without weakening the requirement that unassessed records are visible at threshold 0 and filtering precedes pagination.
+- Re-run exact-head regression and require every job green before merge. No production deployment or scan is authorized.
+
+
+## Exact-head update 9 — 2026-12-05
+
+- Private source candidate is now `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior exact-head run #47571633638 passed the 756-test Python suite, frontend replacement and extension discovery filter tests, then failed one extension API contract assertion that still expected the legacy `S.extensionDiscoveries`/old score-filter controls.
+- The extension API test now validates the reference UI's `extMinScore` default of 0, `state.extensionMinScore`, server-side `min_score` and status query parameters, and absence of client-side score filtering after pagination. The secure extension session handshake remains in the candidate.
+- Re-run the complete private suite and all runner preflight checks against exactly `13a71d9be53772bc0b68a07615617a2ae2d8cf43` before merge.
+
+
+## Exact-head validation update 10 — 2026-12-05
+
+- Private candidate advances to `0346be621fdacc41ffa5c059d0efcd670fb0bf21`. The previous run #47571772389 passed all 755 Python tests, frontend contracts, extension filters and secure dashboard-session handoff. It then reached later Extension API checks that still asserted the old dashboard's `api('/applications','POST')` and `S.jobs` UI identifiers.
+- The reference dashboard now explicitly imports extension opportunities through `crApi('/applications','POST')`, records canonical source `arbeitsagentur-extension`, stores the versioned vacancy snapshot and preserves external application/source evidence. Its details view reuses a matching real Results assessment where available and labels the assessment source. The contract assertions now target the actual reference workspace state and adapter, preserving the underlying requirements.
+- Run the full exact-head suite again; do not merge until all extension API, batching, schema, package, full Python, frontend and runner checks pass. Production remains untouched.
+
+
+## Exact-head update 10 — 2026-12-05
+
+- Private source candidate is now `7f3ef01cc43f2a555df93c7fba8e462a7d044bb8`. The previous candidate's extension API contracts are now aligned with the reference UI; the current UI also removes the fake in-memory extension importer/clearer and restores protected session management, stale-run recovery, full vacancy detail, matching main Results assessments, and protected Supabase application imports.
+- The embedded index script is synchronized with the current frontend. The candidate handover explicitly records user authorization to host the dashboard, but the production release gate remains blocked by the stale signed R2 Guardian report: Bridge `/health` was healthy, while `/backup-health` returned HTTP 503. The new deploy workflow retries and reports the response body but still requires fresh Guardian admission. Do not bypass or refresh the Guardian object as part of this task.
+- Re-run exact-head full regression, extension API/session/delete/detail contracts, frontend/index synchronization, runner validation, and deploy preflight on `7f3ef01cc43f2a555df93c7fba8e462a7d044bb8`. PR validation must remain non-publishing and must not run a production scan.
+
+
+## Exact-head validation update 11 — 2026-12-05
+
+- Private candidate advances to `2dbc4cc5c635eae17fec2babbd785989dfebf8d3`. The preceding exact-head run #47571998775 passed 755 Python tests, all frontend contracts and the extension connection/filter contracts. The Extension API suite then reached a dashboard session-management assertion.
+- The reference dashboard now retains explicit extension session selection and stop/delete controls. Deletion is user-initiated, confirmation-gated, protected by the existing CV password, and capped at 30 sessions per batch. No session/discovery was deleted while implementing. The test now verifies the reference frontend's actual protected route and confirmation path.
+- Run the full exact-head regression and require every Python, frontend, extension, schema, packaging and runner validation job to pass before merge. No production deployment or scan is authorized.
+
+
+## Exact-head update 11 — 2026-12-05
+
+- Private source candidate is now `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. The previous candidate was advanced with the final extension parity implementation: real Supabase bulk imports, no client-only fake extension importer/clearer, protected extension session list and stop/delete confirmation, stale-run recovery, and full advert/structured-evidence/assessment detail.
+- The exact embedded index script is byte-for-byte synchronized with `public/frontend-v3.js`; mock records and simulated scan timers are absent. The extension API test contract now follows the reference UI's real score/status filters, secure dashboard-to-extension handshake, import metadata, and session-management behavior.
+- Re-run all exact-head private regression and public runner preflight jobs against `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. Hosting is user-authorized, but actual production deployment must remain separate and cannot pass while the signed R2 Guardian report is stale. Do not refresh the Guardian object or alter recovery snapshots without separate user authorization. No production scan.
+
+
+## Exact-head validation update 12 — 2026-12-05
+
+- Private candidate advances to `9c2595e7e32de4ab0d7c09599401b84deca22e72`. The previous runner preflight found a prototype-only local `clearRoles` handler in the reference JS. It has been removed; real role changes remain backend-protected. The extension session deletion confirmation now explicitly states that immutable archived scan snapshots are not affected.
+- The previous run also verified the public runner smoke, while its private full suite had earlier reached the extension API checks. Re-run the exact candidate end-to-end, including the dashboard deployment preflight, Python suite, extension API contracts, schema/package checks and runner validation. Do not deploy production or run a scan.
+
+
+## Exact-head update 12 — 2026-12-05
+
+- Full regression run #47572227769 passed: 757 Python tests, frontend replacement and embedded-asset contracts, protected read-only/write API contracts, Applications Kanban and persistence contracts, extension score/status filtering, secure dashboard-to-extension handshake, extension session/import/detail contracts, scan-history quality, R2 guard contracts, and Chrome extension package validation. The deploy preflight and public runner smoke also passed.
+- The runner job log resolved private candidate `8bcff69457397990f14cab1202570c156af09321`. The private branch then received a documentation-only AI_HANDOFF update to `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`; rerun the full suite once on that exact final head for audit traceability.
+- No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation, or recovery-snapshot mutation occurred. The Cloudflare health-retry workflow remains PR-only and does not bypass the fresh Guardian gate.
+
+
+## Exact-head update 13 — 2026-12-05
+
+- Private source candidate is now `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f`; its immediately preceding code candidate `9c2595e7e32de4ab0d7c09599401b84deca22e72` passed full regression #47572346331 (757 Python tests and all frontend, Worker, extension, application, history, R2 guard and extension package contracts). Runner workflow validation #47572346479, deploy preflight #47572346316 and smoke #47572346347 also passed.
+- The only change after the tested code SHA is the private AI_HANDOFF regression/release-status note. Re-run against the exact final head `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f` for traceability. Keep PR validation non-publishing.
+- The user has authorized hosting, but deployment remains separately gated by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate authorization; do not start a production scan.
+
+
+## Exact-head validation update 13 — 2026-12-05
+
+- Private candidate advances to 990af011b3d2b8af8515b6b4b6bcb61ab8331f4a. The immediately preceding candidate passed the full exact-head suite: 757 Python tests with zero failures/errors/skips; frontend, role-catalogue, extension API, extension batching, Arbeitsagentur API, extension schema, retrieval engine and extension package upload all passed. Runner workflow validation and dashboard preflight also passed.
+- The final private-branch cleanup removed the stale mock-data comment and the Clear all roles bulk control, and added regression assertions. Run the full suite again against this latest private candidate before merge.
+- PR checks are validation-only. No production deployment or production scan is authorized. Verified recovery snapshots remain immutable.
+
+
+## Final exact-head validation PASS — 2026-12-05
+
+- Private source PR #341 now points to 47c5b1b844c03643d3242f14ffb912bf33842dd5. The immediately preceding exact-head run #47572726543 passed all 757 Python tests with zero failures, errors or skips, plus all frontend/Worker/extension/retrieval checks and extension package upload. Runner workflow validation #47572726469, dashboard preflight #47572726428 and public runner smoke #47572726571 passed.
+- Private handover now records the final mock-free UI state and successful regression. This handover-only update does not change runtime code; verify the latest private SHA and keep PR checks green before merging.
+- No production deployment, scan, Supabase mutation, R2 operation, HF publication, secret change or recovery snapshot mutation is authorized by this task. The canonical Cloudflare Workers.dev URL remains https://career-radar-dashboard.happytiswis.workers.dev/.
+
+
+## Exact final candidate PASS — 2026-12-05
+
+- Private source PR #341 now points to e84bdc279cf86a831fcdde60a8082b4e00a4a4ea. Exact-head run #47572836608 passed 757 Python tests with zero failures, errors or skips; all frontend, role-catalogue, extension, schema, retrieval and extension packaging checks passed. Runner workflow validation #47572836609 and dashboard source/health/backup/CORS preflight #47572836209 passed; public smoke passed.
+- Private AI handover records the final validation result. This runner handover-only update must be checked by the next exact-head PR validation before merge. Do not deploy production or dispatch a production scan.
+- Production baseline and verified recovery snapshots remain unchanged. Canonical dashboard address: https://career-radar-dashboard.happytiswis.workers.dev/.
+
+
+## Exact-head validation update 14 — 2026-12-05
+
+- Private candidate advances to 38d2ed9cec71b2873715422e9c82682d5b299c6e. The previous exact candidate passed 758 Python tests, all frontend, extension, retrieval, packaging and runner workflow checks. A final review then removed the remaining local-only employer deletion handler/button and synchronized the embedded index with the standalone frontend. The real Supabase Applications deletion remains an explicit confirmed and CV-password-protected API action.
+- Regression now asserts no local-only opportunity/extension/scan/employer deletion functions remain, and verifies the protected Applications DELETE contract. Re-run exact-head validation on this candidate before merge.
+- No production deployment, production scan, Supabase schema/data mutation, R2 write/delete/restore, Hugging Face publication, secret change or recovery snapshot mutation is authorized.
+
+
+## Exact-head update 14 — 2026-12-05
+
+- Private source candidate is now `a4f9e6f78c7edcdf1f71674adca91659f0d20a67`. Since the prior passing candidate, the dashboard now persists result saves, application status transitions and application deletion through the protected Supabase API; the Results drawer opens the vacancy instead of falsely marking it applied. Saved filters/counts derive from Supabase Applications. Local-only delete handlers for results, scan records, extension discoveries and employers were removed; archive/snapshot records remain untouched.
+- Profile CV and roles editors are wired to protected /cv and /roles APIs with SHA checks. Extension imports and session management remain protected and server-backed. The embedded frontend JS/CSS are byte-for-byte synchronized with public/index.html; no mock data or simulated scan timer remains.
+- Re-run full exact-head regression and runner preflight against `a4f9e6f78c7edcdf1f71674adca91659f0d20a67`. PR validation remains non-publishing; do not run a production scan or deploy.
+- User authorized hosting, but actual deployment remains blocked by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate user authorization.
+
+
+## Exact-head update 15 — 2026-12-05
+
+- Full non-publishing regression run #47573247616 passed: **759 Python tests**, frontend/index/CSS parity, protected CV/roles and Applications mutations, Supabase-backed Results saves and application status/delete actions, no local-only record deletion, scan-history/archive integrity, extension token/session/filter/detail contracts, and Chrome extension package validation. Runner workflow validation #47573247589, Cloudflare deploy preflight #47573247588 and public runner smoke #47573247640 also passed.
+- The workflow log resolved private candidate `38d2ed9cec71b2873715422e9c82682d5b299c6e`. The private branch then received a docs-only AI_HANDOFF commit `a4f9e6f78c7edcdf1f71674adca91659f0d20a67` (parent exactly the tested code SHA); rerun once on this exact final head for traceability.
+- PR validation remained non-publishing. No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation or recovery-snapshot change occurred. Deployment still requires fresh signed R2 Guardian health; do not bypass or refresh it without separate authorization.
+
+
+## Final regression PASS after no-local-delete cleanup — 2026-12-05
+
+- Private source PR #341 now points to 4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8. Exact-head run #47573247616 passed 759 Python tests with zero failures/errors/skips, plus all frontend, extension, retrieval and package checks. Runner validation #47573247589, dashboard preflight #47573247588 and smoke #47573247640 passed.
+- Private handover now records this exact final PASS. This runner handover-only update must be revalidated before merging. Production remains untouched and no production scan is authorized.
+
+
+## Exact-head update 16 — 2026-12-05
+
+- Private source candidate is now `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6`. Its exact parent code candidate `a4f9e6f78c7edcdf1f71674adca91659f0d20a67` passed full regression #47573288140: **759 Python tests**, zero failures/errors, frontend/index/CSS parity, Supabase-backed Results and Applications actions, protected CV/roles, extension and scan-history contracts, archive/R2 guard checks, and Chrome extension package validation.
+- Runner workflow validation #47573288121, Cloudflare deployment preflight #47573288163 and public runner smoke #47573288092 all passed. The only change after the tested code SHA is the private AI_HANDOFF validation record. Run once against exact head `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6` for final traceability.
+- PR validation remains non-publishing. Production deployment is user-authorized but still gated by fresh signed R2 Guardian health; do not bypass or refresh the Guardian object or alter recovery snapshots without separate authorization. No production scan.
+
+
+## Final source-head confirmation — 2026-12-05
+
+- Private PR #341 head is now a2ec739e41f7a9e4a71aa42b22c92681c3d973a6. The last exact code candidate passed 759 Python tests and all frontend, extension, retrieval, packaging, runner, smoke and dashboard preflight checks. The only commit after that validation is a documentation-only AI_HANDOFF update recording the pass; runtime source files are unchanged.
+- Triggered exact-head validation must still verify this documentation-only head before merge. Keep the source PR branch alive until runner validation is complete.
+- Production remains unchanged and separate. No production deployment or scan is authorized. Verified recovery snapshots remain immutable.
+
+
+## Exact-head update 17 — 2026-12-05
+
+- Full regression #47573407515 passed with **759 Python tests**, zero failures/errors, all frontend/Worker/Supabase Applications/extension/archive contracts and Chrome extension package validation. Runner workflow validation #47573407447, deploy preflight #47573407477 and public runner smoke #47573407479 passed.
+- The job resolved private SHA `4c5a4ddc7dd03d3de241c594b2176ae2a5ad00b8`; the private PR head then advanced to `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6`, whose sole parent-child delta is an AI_HANDOFF documentation update. Re-run exact head `a2ec739e41f7a9e4a71aa42b22c92681c3d973a6` for final traceability.
+- All checks remain non-publishing. Production deployment remains gated by fresh signed R2 Guardian health. Do not bypass the gate, refresh/overwrite the Guardian object, alter recovery snapshots, or run a production scan without separate authorization.
+
+
+## Private source merge completed — 2026-12-05
+
+- Private dashboard PR #341 has been reviewed and squash-merged. Merge commit on private main: f1586b41bfceab837a622e530f78dab72ec8b47d. The feature branch remains available for the runner PR's exact-ref validation.
+- Source PR validation passed 759 Python tests with zero failures/errors/skips, all frontend/Worker/extension/retrieval/package checks, runner validation, dashboard preflight and smoke. Review comment recorded on PR #341.
+- Public runner PR #277 contains only the deploy preflight update and public handover; it does not contain private dashboard source or data. Validate this runner PR against the merged private main before merging.
+- No production deployment or scan occurred. Production deployment remains separately gated; no Supabase, R2, Hugging Face, secrets or recovery snapshots were modified.
