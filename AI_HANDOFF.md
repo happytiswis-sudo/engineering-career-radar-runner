@@ -3431,3 +3431,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source PR #341 now points to 47c5b1b844c03643d3242f14ffb912bf33842dd5. The immediately preceding exact-head run #47572726543 passed all 757 Python tests with zero failures, errors or skips, plus all frontend/Worker/extension/retrieval checks and extension package upload. Runner workflow validation #47572726469, dashboard preflight #47572726428 and public runner smoke #47572726571 passed.
 - Private handover now records the final mock-free UI state and successful regression. This handover-only update does not change runtime code; verify the latest private SHA and keep PR checks green before merging.
 - No production deployment, scan, Supabase mutation, R2 operation, HF publication, secret change or recovery snapshot mutation is authorized by this task. The canonical Cloudflare Workers.dev URL remains https://career-radar-dashboard.happytiswis.workers.dev/.
+
+
+## Exact final candidate PASS — 2026-12-05
+
+- Private source PR #341 now points to e84bdc279cf86a831fcdde60a8082b4e00a4a4ea. Exact-head run #47572836608 passed 757 Python tests with zero failures, errors or skips; all frontend, role-catalogue, extension, schema, retrieval and extension packaging checks passed. Runner workflow validation #47572836609 and dashboard source/health/backup/CORS preflight #47572836209 passed; public smoke passed.
+- Private AI handover records the final validation result. This runner handover-only update must be checked by the next exact-head PR validation before merge. Do not deploy production or dispatch a production scan.
+- Production baseline and verified recovery snapshots remain unchanged. Canonical dashboard address: https://career-radar-dashboard.happytiswis.workers.dev/.
