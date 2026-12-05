@@ -3045,3 +3045,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Public runner documentation branch: `docs/frontend-replacement-handoff-20261205`. No runner workflow changes are authorized by this handoff-only milestone. Any later runner changes must be public-safe and separately reviewed.
 - Keep production scans disabled/not dispatched. Cloudflare/Hugging Face deployment is separate from code validation and must occur only after exact-head private scanner/frontend/Worker regression passes. Never publish private CV, applications, job data, secrets or raw provider logs.
 - Preserve verified recovery snapshots and archives. Post-work handoff must capture exact PR/commit/test/deployment evidence; never report a UI feature as functional without a real API/contract test or live smoke test.
+
+
+## Frontend replacement — implementation milestone (2026-12-05; validation pending)
+- Private source candidate branch: `feat/production-frontend-replacement-20261205` in `happytiswis-sudo/engineering-career-radar`. It is a frontend-only candidate; no scanner/runner code or public data assets are being changed.
+- Private source replaced its static prototype body with a production route shell and preserved the live v3 JavaScript/API implementation. A private contract test checks embedded/external asset parity, route coverage, mock-data removal, live API contract preservation, and browser-secret/magic-link exclusions.
+- This public runner repository has not been modified for execution behavior. Its regression workflow must validate the exact private PR head through the existing read-only checkout. Do not publish private data or run production scans.
+- Full exact-head regression, PR review/merge, Cloudflare deployment and live smoke remain pending. The user request is a frontend replacement; deployment is separate from validation and must use the existing dashboard deployment workflow after a genuine full-suite PASS.
+- No production scan, publication, Supabase write/migration, R2 archive mutation, secret read/change, Cloudflare deployment or recovery-snapshot mutation has occurred in this milestone.
