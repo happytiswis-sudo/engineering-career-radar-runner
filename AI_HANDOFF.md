@@ -3304,3 +3304,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous run #47570572028 checked the earlier candidate and failed only after the 755/755 Python suite and preceding frontend contracts had passed: `tests/extension_discovery_filters.test.js` reported missing status filters. This is now implemented; do not weaken/remove the regression test.
 - Trigger a new exact-head run for this candidate. Confirm the 755+ Python suite, all frontend/Worker/extension contracts, runner YAML validation, public smoke, and non-publishing checks pass. The previous deploy-workflow preflight passed but is not production deployment authorization.
 - Production remains unchanged: no production scan, Worker deployment, Supabase mutation, R2 operation, HF publication, secret change, or snapshot mutation is authorized by this UI task.
+
+
+## Exact-head update 5 — 2026-12-05
+
+- Private source candidate is now `744f5c51390ae85f2d36b112384716ee0aef965d`. This includes the restored extension status/score/session filters and evidence detail, explicit separation of the canonical BA advert URL from external application URL, versioned prompt snapshot metadata on extension imports, and a synchronized embedded frontend in `public/index.html`.
+- The prior full regression run was dispatched while the private branch was still advancing. Its checkout SHA must be read from the job log; do not treat it as exact-head validation for `744f5c51390ae85f2d36b112384716ee0aef965d`.
+- Re-trigger the complete private suite and all PR preflight jobs against this exact candidate. No production scan or production deployment may run from PR validation.
