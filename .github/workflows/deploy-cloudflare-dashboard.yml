@@ -52,6 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+# Revalidate the exact private reference-workspace branch; PR checks remain non-publishing.
           node --check cloudflare/dashboard-lock-worker.js
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
