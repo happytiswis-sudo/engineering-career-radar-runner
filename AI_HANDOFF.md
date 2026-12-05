@@ -3369,3 +3369,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior exact-head run #47571633638 passed the 756-test Python suite, frontend replacement and extension discovery filter tests, then failed one extension API contract assertion that still expected the legacy `S.extensionDiscoveries`/old score-filter controls.
 - The extension API test now validates the reference UI's `extMinScore` default of 0, `state.extensionMinScore`, server-side `min_score` and status query parameters, and absence of client-side score filtering after pagination. The secure extension session handshake remains in the candidate.
 - Re-run the complete private suite and all runner preflight checks against exactly `13a71d9be53772bc0b68a07615617a2ae2d8cf43` before merge.
+
+
+## Exact-head validation update 10 — 2026-12-05
+
+- Private candidate advances to `0346be621fdacc41ffa5c059d0efcd670fb0bf21`. The previous run #47571772389 passed all 755 Python tests, frontend contracts, extension filters and secure dashboard-session handoff. It then reached later Extension API checks that still asserted the old dashboard's `api('/applications','POST')` and `S.jobs` UI identifiers.
+- The reference dashboard now explicitly imports extension opportunities through `crApi('/applications','POST')`, records canonical source `arbeitsagentur-extension`, stores the versioned vacancy snapshot and preserves external application/source evidence. Its details view reuses a matching real Results assessment where available and labels the assessment source. The contract assertions now target the actual reference workspace state and adapter, preserving the underlying requirements.
+- Run the full exact-head suite again; do not merge until all extension API, batching, schema, package, full Python, frontend and runner checks pass. Production remains untouched.
