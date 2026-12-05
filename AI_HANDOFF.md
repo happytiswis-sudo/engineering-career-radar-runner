@@ -3311,3 +3311,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `744f5c51390ae85f2d36b112384716ee0aef965d`. This includes the restored extension status/score/session filters and evidence detail, explicit separation of the canonical BA advert URL from external application URL, versioned prompt snapshot metadata on extension imports, and a synchronized embedded frontend in `public/index.html`.
 - The prior full regression run was dispatched while the private branch was still advancing. Its checkout SHA must be read from the job log; do not treat it as exact-head validation for `744f5c51390ae85f2d36b112384716ee0aef965d`.
 - Re-trigger the complete private suite and all PR preflight jobs against this exact candidate. No production scan or production deployment may run from PR validation.
+
+
+## Exact-head validation update 5 — 2026-12-05
+
+- Private candidate now advances to `74889a84a960f98dd47d1ecf29fb5debb6e05413`. The previous exact-head run #47571083227 ran 755 Python tests and found one stale auth-contract assertion expecting the old fixed extension discoveries URL. The implementation now correctly sends the selected status, score, search and pagination parameters server-side; the test now asserts this filtered GET plus the extension session-list GET.
+- Trigger a fresh validation for this exact private branch head. Confirm 755+ Python tests, all Node/frontend/Worker/extension checks, runner workflow YAML checks, and public smoke pass. No publishing/deployment action is authorized by the PR.
