@@ -3219,3 +3219,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production deploy is a separate post-merge action using the existing `[dashboard-deploy]` release gate. Pull-request validation must not deploy. Keep Cloudflare secrets/bindings unchanged.
 - Hugging Face Space retirement is restricted to obsolete frontend files only after Cloudflare live acceptance. Preserve root data JSON, all `history/*.json`, and .gitattributes. No verified recovery snapshots or R2 objects may be deleted, overwritten or pruned.
 - Do not start production scans or modify Supabase data/schema, R2 objects, user CV/roles or extension records for visual parity work.
+
+
+### Implementation checkpoint — reference UI validation coordination (2026-12-05)
+- Private source branch `feat/reference-opportunities-workspace-parity-20261205` now contains the reference shell, embedded stylesheet/runtime, real backend read paths, passwordless read-only results, and preserved protected mutation APIs.
+- Runner workflow shell assertion now expects the reference application shell. Runner branch uses the same name to validate the exact private source branch via the existing `[validate-private-branch]` mechanism.
+- This is a validation checkpoint, not a release approval. Before production deployment, require all visible user actions to have persistent backend semantics, validate source/opportunity mapping, run exact-head private regression and complete live browser UX acceptance. Do not deploy from this checkpoint.
+- Existing deployment must remain separate from PR checks; no production scan, Supabase write/migration, R2 mutation, or secret change is authorized.
