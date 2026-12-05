@@ -3192,3 +3192,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This branch is the separate release PR. Its title must contain `[cloro-ai-diagnostics-postmerge] [dashboard-deploy]` so PR validation targets private main and the merge commit triggers the existing Cloudflare deployment workflow. No deploy step runs on the PR itself.
 - Preserve existing Cloudflare encrypted secrets and bindings. Do not touch Supabase data/schema, production scans, publication, R2 objects, or recovery snapshots. Hugging Face mirror sync remains blocked by the existing 1 GB quota guard; do not delete or bypass.
 - Post-merge release gate: verify deployed Worker version/traffic, dashboard root and same-origin Bridge health, all 4 main tabs + 9 subtabs, backup-health readiness, and HF static origin CORS preflight. Then update both handovers with final deployment IDs and live acceptance evidence.
+
+
+## Follow-up Cloudflare deployment trigger and post-deploy gate — 2026-12-05
+- Release PR #273 merged as `815ecc3aa24da812c294765e35580d193a848398`, but no deploy run was created because the existing workflow path filter only watched `.github/workflows/deploy-cloudflare-dashboard.yml` and the release PR changed only `AI_HANDOFF.md`. No production deployment occurred from that merge.
+- This follow-up release branch adds `AI_HANDOFF.md` to the workflow's push and pull-request path filters, while preserving the required `[dashboard-deploy]` commit-title guard. It also adds post-deployment checks for Dashboard health, Guardian-gated backup readiness, and a real OPTIONS preflight from the exact Hugging Face static origin requesting `content-type,x-cv-password`.
+- PR validation runs source/workflow checks only; deployment and live smoke checks are skipped on pull_request. After merge, the push event path and `[dashboard-deploy]` marker trigger the existing Dashboard + Bridge deployment.
+- Private main source has already passed 757 tests with zero failures/errors/skips. Keep all existing secrets/bindings and recovery snapshots untouched; no data writes or cleanup.

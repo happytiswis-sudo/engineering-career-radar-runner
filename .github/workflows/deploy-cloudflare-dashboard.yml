@@ -9,11 +9,13 @@ on:
       - main
     paths:
       - .github/workflows/deploy-cloudflare-dashboard.yml
+      - AI_HANDOFF.md
   push:
     branches:
       - main
     paths:
       - .github/workflows/deploy-cloudflare-dashboard.yml
+      - AI_HANDOFF.md
 
 permissions:
   contents: read
@@ -123,6 +125,24 @@ jobs:
           wranglerVersion: "4"
           workingDirectory: private-source/cloudflare
           command: deploy --config wrangler.bridge.jsonc
+
+      - name: Verify deployed dashboard health, backup readiness and Hugging Face CORS
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_URL="https://career-radar-dashboard.happytiswis.workers.dev"
+          health="$(curl -fsS "$BASE_URL/api/bridge/health")"
+          python -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("ok") is True and d.get("configured") is True, d' "$health"
+          backup="$(curl -fsS "$BASE_URL/api/bridge/backup-health")"
+          python -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("ready") is True and d.get("guardian_fresh") is True, d' "$backup"
+          preflight="$(curl -sS -i -X OPTIONS "$BASE_URL/api/bridge/health" -H "Origin: https://sidmed-engineering-career-radar.static.hf.space" -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: content-type,x-cv-password")"
+          printf '%s\n' "$preflight" | head -n 1 | grep -q '204'
+          grep -Fqi 'access-control-allow-origin: https://sidmed-engineering-career-radar.static.hf.space' <<<"$preflight"
+          grep -Eiq 'access-control-allow-methods:.*GET' <<<"$preflight"
+          grep -Eiq 'access-control-allow-headers:.*content-type' <<<"$preflight"
+          grep -Eiq 'access-control-allow-headers:.*x-cv-password' <<<"$preflight"
+          echo "Cloudflare dashboard health, Guardian-gated backup readiness and Hugging Face CORS preflight passed."
 
       - name: Remove private source checkout
         if: always()
