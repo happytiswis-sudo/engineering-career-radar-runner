@@ -3608,3 +3608,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Public runner suite: **122 tests passed**. Runner smoke, workflow validation and PR deployment-source validation all passed. The PR deployment job performed validation only; no Worker upload/deployment occurred.
 - Private PR #348 remains the code change under review. It is mergeable with a clean merge state. Do not infer that the production button has been verified after deployment: no deployment has occurred yet.
 - No production scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication occurred. Production deployment remains separate and must retain the signed Guardian gate.
+
+
+## Production deployment and live endpoint verification — 2026-12-05 23:05 UTC
+
+- Private Test connection fix PR #348 is merged to private `main` as `b1b784bb5c98594838074401fc2853546ab9fe2a`. The public runner release-handover PR #289 is merged as `633265a094853b64fba9d4b7969ec8ec135d4013` and triggered the separate production deployment workflow #47580315620.
+- Deployment **PASS**. Dashboard Worker version `d378c927-7f2c-42cd-a3fb-8b60e8eb6d67` is at 100% traffic; Bridge Worker version `7df7a3b9-1c1f-47ce-81f1-b054819c0004` is at 100% traffic. Cloudflare deployment inventory independently confirmed both latest active versions.
+- Signed R2 Guardian preflight passed before either upload. Post-deploy smoke passed: dashboard Bridge health, backup readiness with fresh Guardian, and Hugging Face CORS preflight. No R2 object or verified recovery snapshot was written, deleted, restored, or overwritten.
+- Fresh live raw-HTML inspection confirms the deployed inline frontend contains the new direct Test connection handler and 10-second timeout, and does not contain the old capture-phase `testConn` interception branch.
+- Read-only live API checks passed: `/api/bridge/health` returned `ok=true, configured=true`; `/api/bridge/supabase-jobs?limit=250&offset=0` returned a populated `jobs` array; `/api/bridge/supabase-history?limit=100` returned latest run `47090726104` with `persisted_job_count=525`. Production data remains intact.
+- A separate live browser automation run did not observe the status change from `Workspace ready` or a nonzero UI count. This is **inconclusive**, not a pass: the Test connection control is hidden by CSS at viewport widths ≤940px, so the automation may not have had a visible/clickable control. The user's already-open browser tab predates the deployment and must be hard-refreshed at desktop width before manual UX acceptance. Do not claim the UI is verified until the refreshed desktop page shows the connection result and opportunities.
+- No production scan, Supabase mutation, R2 operation, recovery-snapshot change, or Hugging Face publication occurred. Current release state: Worker deployment and backend endpoints PASS; browser UI acceptance pending.
