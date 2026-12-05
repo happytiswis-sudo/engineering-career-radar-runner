@@ -3362,3 +3362,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private candidate advances to `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior run #47571633638 passed the 755-test Python suite, all reference frontend contracts, extension discovery filters, and role-catalogue checks. The Extension API contract then failed on legacy DOM/state identifiers from the old dashboard (`extensionMinScore`, `S.extensionDiscoveries`). The test now asserts the reference UI's real `extMinScore`, `state.extension`, and server-side score/status query wiring, without weakening the requirement that unassessed records are visible at threshold 0 and filtering precedes pagination.
 - Re-run exact-head regression and require every job green before merge. No production deployment or scan is authorized.
+
+
+## Exact-head update 9 — 2026-12-05
+
+- Private source candidate is now `13a71d9be53772bc0b68a07615617a2ae2d8cf43`. The prior exact-head run #47571633638 passed the 756-test Python suite, frontend replacement and extension discovery filter tests, then failed one extension API contract assertion that still expected the legacy `S.extensionDiscoveries`/old score-filter controls.
+- The extension API test now validates the reference UI's `extMinScore` default of 0, `state.extensionMinScore`, server-side `min_score` and status query parameters, and absence of client-side score filtering after pagination. The secure extension session handshake remains in the candidate.
+- Re-run the complete private suite and all runner preflight checks against exactly `13a71d9be53772bc0b68a07615617a2ae2d8cf43` before merge.
