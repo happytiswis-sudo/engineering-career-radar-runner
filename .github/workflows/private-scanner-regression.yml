@@ -161,6 +161,7 @@ jobs:
           elif [[ "$EVENT_NAME" == "pull_request" && -z "${PRIVATE_REF:-}" ]]; then
             candidate="$PR_HEAD_SHA"
           elif [[ "$EVENT_NAME" == "push" && -z "${PRIVATE_REF:-}" ]]; then
+            if [[ "$HEAD_COMMIT_MESSAGE" == *"[dashboard-deploy]"* ]]; then candidate="main";
             if [[ "$HEAD_COMMIT_MESSAGE" == *"[r2-guardian]"* ]]; then candidate="main";
             elif [[ "$HEAD_COMMIT_MESSAGE" == *"[extension-results-workspace]"* ]]; then candidate="feat/extension-results-dashboard-autopilot-ux";
             elif [[ "$HEAD_COMMIT_MESSAGE" == *"[extension-autostart-rich-results-ux]"* ]]; then candidate="fix/extension-autostart-rich-results-ux";
