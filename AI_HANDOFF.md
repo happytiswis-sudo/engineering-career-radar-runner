@@ -3578,3 +3578,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Existing 525 stored opportunity rows and the `career_radar_get_scan_jobs` RPC response remain the known-good database baseline from the preceding investigation. Do not rerun a scan or mutate production rows.
 - Next diagnostic is a user-triggered `Test connection` on the live dashboard and reporting the exact `Connected` / `Connection issue` status. This causes a harmless GET `/api/bridge/health`; then re-query Worker telemetry and Supabase edge logs for that exact timestamp. If health succeeds but `supabase-jobs` still fails, inspect the Bridge route/RPC response and frontend error handling. If no Worker invocation appears, investigate the browser-to-dashboard request path/cache/hostname before editing code.
 - No production data, schema, R2 object, verified recovery snapshot, or scan was changed. Observability requests were read-only previews; no deployment or scan was initiated.
+
+
+## Test connection click-path report — 2026-12-05
+
+- User reports that clicking **Test connection** is not running; no Connected/Connection issue result has been observed yet.
+- Read-only source inspection of private `main`: `public/index.html` contains `<button type="button" id="testConn">Test connection</button>` at line 1616. The frontend is embedded inline in `public/index.html` (not loaded from a separate `frontend-v3.js` script tag).
+- The embedded frontend contains `backendHealthCheck()` at line 1770. It disables the button, requests `GET /api/bridge/health` via `crApi("/health")`, updates status text, and re-enables the button in `finally`.
+- A document-level capture-phase click listener at line 1771 checks `b.id === "testConn"` and calls `backendHealthCheck()`. The preceding capture listener for Kanban/application interactions does not target this button. Therefore the source markup and handler are present; static inspection alone does not prove the deployed browser has executed this script or that the click reaches the listener.
+- The health check currently has no explicit request timeout. A pending fetch can leave the button disabled until the request settles. This is a plausible failure mode, not yet confirmed.
+- Still required to distinguish: whether the visible button is disabled/greyed out or enabled but produces no visible response. No user-reported status/result is available yet.
+- No source code, deployment, Supabase record/schema, R2 object, verified recovery snapshot, or production scan was changed during this diagnostic step. Do not refresh Guardian or deploy without the separate required authorization and release gate.
