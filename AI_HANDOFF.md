@@ -3599,3 +3599,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - `public/index.html` embedded JavaScript was verified byte-for-byte equal to `public/frontend-v3.js` after the change. Regression tests were added to `tests/frontend_v3_contract.test.js` and `tests/dashboard_navigation_wiring.test.js`.
 - Companion validation-only PR #288 in the public runner repo mirrors the private branch name and routes the reusable full-private-suite against the exact private candidate: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/288. At this handover update, full-private-suite and runner-smoke checks are still running; no PASS is claimed yet.
 - No merge, production deployment, scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication has occurred. Keep deployment separate from validation and preserve all verified recovery snapshots.
+
+
+## Test connection fix regression outcome — 2026-12-05 23:02 UTC
+
+- Exact private candidate `fix/test-connection-click-routing-20261205` was checked out and SHA-verified by public runner PR #288's reusable private regression workflow.
+- Result: **PASS** — full private Python suite completed successfully; private frontend syntax/contract tests passed; `tests/frontend_v3_contract.test.js` passed; `tests/dashboard_navigation_wiring.test.js` passed; extension validation/package checks passed.
+- Public runner suite: **122 tests passed**. Runner smoke, workflow validation and PR deployment-source validation all passed. The PR deployment job performed validation only; no Worker upload/deployment occurred.
+- Private PR #348 remains the code change under review. It is mergeable with a clean merge state. Do not infer that the production button has been verified after deployment: no deployment has occurred yet.
+- No production scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication occurred. Production deployment remains separate and must retain the signed Guardian gate.
