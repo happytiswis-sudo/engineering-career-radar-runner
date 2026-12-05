@@ -3071,3 +3071,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - PR validation must run the deployment workflow in validation-only mode against private main and confirm the Cloudflare token/account variable are present without printing values. No deployment occurs on the PR event. After merge, the deploy workflow updates the dashboard and Bridge Workers; the UI-sync workflow uploads only its allowlisted UI assets after Hugging Face storage admission. No data deletion is allowed.
 - This PR changes only public runner workflow validation/trigger comments and this public-safe handoff. It does not change scanner code or start a production scan. Production release remains pending until the separate workflows and live read-back succeed.
 - Preserve all verified recovery snapshots. No production scan, publication, Supabase/R2 mutation, secret read/change or Cloudflare deployment has occurred in this preparation milestone.
+
+
+## Frontend replacement — production release outcome (2026-12-05)
+- Private source PR #328 merged as `33719025b79f89cc2ab57352c0316f7e53bacc2f`; public runner release PR #265 merged as `e6518a79731e968dd39132c5acea6239fe7960c3`.
+- Cloudflare dashboard/Bridge deployment workflow #47512752492 SUCCESS. Dashboard Worker version `d34825a3-88ff-45e9-a185-fce4f1b15219` and Bridge version `972ff20f-a312-4376-b899-c83b9c239960` are each at 100% traffic. Live dashboard health returned `ok:true,configured:true`; read-only smoke #a642b3b4 confirmed all 8 routes and Connected status.
+- Hugging Face sync workflow #47512752480 completed but skipped the UI upload because the target Space was at 99.99% of its 1GB repository quota; projected use exceeded quota. The capacity guard prevented writes; no Space data was deleted. Cloudflare is the updated production frontend; HF mirror remains unchanged until safe capacity/new Space is arranged.
+- Theme switched light→dark; the second click did not visibly restore light mode in the smoke test, so manual verification is still required. Password-gated pages were not unlocked or modified.
+- No production scan, vacancy publication, Supabase/R2 mutation, secret read/change or recovery-snapshot modification occurred.
