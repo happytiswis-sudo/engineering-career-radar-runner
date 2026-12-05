@@ -3410,3 +3410,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full regression run #47572227769 passed: 757 Python tests, frontend replacement and embedded-asset contracts, protected read-only/write API contracts, Applications Kanban and persistence contracts, extension score/status filtering, secure dashboard-to-extension handshake, extension session/import/detail contracts, scan-history quality, R2 guard contracts, and Chrome extension package validation. The deploy preflight and public runner smoke also passed.
 - The runner job log resolved private candidate `8bcff69457397990f14cab1202570c156af09321`. The private branch then received a documentation-only AI_HANDOFF update to `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`; rerun the full suite once on that exact final head for audit traceability.
 - No production deployment, production scan, Supabase data/schema mutation, R2 write/delete/restore, Hugging Face publication, secret rotation, or recovery-snapshot mutation occurred. The Cloudflare health-retry workflow remains PR-only and does not bypass the fresh Guardian gate.
+
+
+## Exact-head update 13 — 2026-12-05
+
+- Private source candidate is now `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f`; its immediately preceding code candidate `9c2595e7e32de4ab0d7c09599401b84deca22e72` passed full regression #47572346331 (757 Python tests and all frontend, Worker, extension, application, history, R2 guard and extension package contracts). Runner workflow validation #47572346479, deploy preflight #47572346316 and smoke #47572346347 also passed.
+- The only change after the tested code SHA is the private AI_HANDOFF regression/release-status note. Re-run against the exact final head `9ccd7d6b29ab4cf84ce459452ce39b60a1561f9f` for traceability. Keep PR validation non-publishing.
+- The user has authorized hosting, but deployment remains separately gated by the stale signed R2 Guardian report. Do not refresh/overwrite it or alter recovery snapshots without separate authorization; do not start a production scan.
