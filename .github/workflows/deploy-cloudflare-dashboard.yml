@@ -52,6 +52,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+# Revalidate the exact private reference-workspace branch; PR checks remain non-publishing.
+# Contract suite includes scan archive, manual legacy-import and read-only CV result regressions.
+# Dashboard navigation shell assertion updated for the app/layout reference classes.
+# Browser auth contract now validates the reference shell and manual legacy import.
+# Revalidate all frontend Node contracts against the latest private-source commit.
+# Include the Supabase-backed Kanban detail, reminder and drag/drop regression.
+# Revalidate workflow checklist and employer normalization persistence contracts.
+# Kanban board default state now matches the regression contract.
           node --check cloudflare/dashboard-lock-worker.js
           node --check tests/dashboard_role_catalog_asset.test.js
           node tests/dashboard_role_catalog_asset.test.js
@@ -80,7 +88,7 @@ jobs:
           html.index('id="embedded-frontend-v3-js"')
           gateway = Path("cloudflare/dashboard-lock-worker.js").read_text(encoding="utf-8").lower()
           bridge = Path("cloudflare/search-worker.js").read_text(encoding="utf-8").lower()
-          assert 'id="workspaceShell" class="layout"' in html, "Dashboard shell must be present at initial load"
+          assert 'id="workspaceShell" class="app layout"' in html, "Reference Opportunities dashboard shell must be present at initial load"
           assert 'id="embedded-frontend-v3"' in html, "Embedded dashboard CSS is missing"
           assert not any(token in html.lower() for token in (".workspace-gate", "workspace-locked", "workspacegate", "searchpassword", "search_password")), "Obsolete dashboard lock/password UI remains in the active HTML"
           assert not Path("public/dashboard-v4.js").exists(), "Obsolete password-gated dashboard frontend must be removed"

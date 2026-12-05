@@ -3210,3 +3210,32 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Canonical updated UI: `https://career-radar-dashboard.happytiswis.workers.dev/`. HF static origin CORS preflight is fixed and verified, but the HF asset mirror itself remains stale due its existing 1 GB quota guard. No Space files were deleted and no quota bypass was attempted.
 - No Supabase writes/schema migrations, production scans, vacancy publication, R2 mutations, recovery snapshot changes, or user data deletion occurred. Existing legacy application import remains preserved.
 - Only remaining user action: manually enter the existing private dashboard password in the UI to unlock Results, Scan history, Applications, Master CV, Role targets and Extension results. Never request that password in chat.
+
+
+## Reference Opportunities workspace parity — runner coordination (2026-12-05)
+- User confirmed the uploaded `opportunities-workspace.html` is the authoritative frontend reference and approved retaining Pipeline and Backups inside Applications and Scans.
+- Private source implementation branch: `feat/reference-opportunities-workspace-parity-20261205`. This runner branch intentionally uses the matching branch name so the private-branch validation workflow can check out the exact source branch. No direct main edits.
+- Validate the native Opportunities presentation against the private-source branch. Required checks include embedded frontend parity, zero prototype/mock seed data, all existing Bridge routes, same-origin API behavior, passwordless read-only result assessment only where safely authorized, protected CV/roles writes, and retained Applications/Pipeline and Backups/Guardian workflows.
+- Production deploy is a separate post-merge action using the existing `[dashboard-deploy]` release gate. Pull-request validation must not deploy. Keep Cloudflare secrets/bindings unchanged.
+- Hugging Face Space retirement is restricted to obsolete frontend files only after Cloudflare live acceptance. Preserve root data JSON, all `history/*.json`, and .gitattributes. No verified recovery snapshots or R2 objects may be deleted, overwritten or pruned.
+- Do not start production scans or modify Supabase data/schema, R2 objects, user CV/roles or extension records for visual parity work.
+
+
+### Implementation checkpoint — reference UI validation coordination (2026-12-05)
+- Private source branch `feat/reference-opportunities-workspace-parity-20261205` now contains the reference shell, embedded stylesheet/runtime, real backend read paths, passwordless read-only results, and preserved protected mutation APIs.
+- Runner workflow shell assertion now expects the reference application shell. Runner branch uses the same name to validate the exact private source branch via the existing `[validate-private-branch]` mechanism.
+- This is a validation checkpoint, not a release approval. Before production deployment, require all visible user actions to have persistent backend semantics, validate source/opportunity mapping, run exact-head private regression and complete live browser UX acceptance. Do not deploy from this checkpoint.
+- Existing deployment must remain separate from PR checks; no production scan, Supabase write/migration, R2 mutation, or secret change is authorized.
+
+
+### Validation result — first regression attempt (2026-12-05)
+- Runner PR #277 deployment validation correctly skipped all Cloudflare deployment/credential steps on the PR. The source-contract step failed on one brittle formatting-dependent assertion in `tests/search_api_contract.test.js`; that assertion has been corrected to validate the runner dispatch target semantically.
+- The private Python regression run reported 34 failures across legacy dashboard UI contracts (runner links, scan/filter controls, notifications, CV-password helper expectations, R2 archive detail/history controls, and source selection). These are not accepted as passing. The reference UI port still needs to preserve or intentionally reimplement these capabilities and update only tests whose security expectations changed (passwordless read-only result routes).
+- Do not merge or deploy either PR until exact-head full regression passes and browser acceptance confirms every visible action persists correctly.
+
+
+### Regression remediation checkpoint (2026-12-05)
+- Updated private dashboard UI contract tests to validate the uploaded Opportunities navigation, live read-only result/history paths, archive detail controls, runner launch/status/cancel, source selection, and protected private mutations.
+- Updated the source workflow dispatch contract to avoid whitespace/format-dependent matching.
+- Runner validation must now be rerun against the latest private branch head. Do not treat the earlier 34-failure run or earlier search API assertion failure as passing.
+- Production deployment remains prohibited until the exact-head full suite and browser UX acceptance pass.
