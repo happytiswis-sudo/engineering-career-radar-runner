@@ -246,3 +246,5 @@ jobs:
 # [dashboard-deploy] Deploy private PR #323 merge 1776fc29e8b7f76919f8a8810e551b810b87b6ec: Germany §81a cover-letter prompt and conditional family/rental wording.
 
 # [dashboard-deploy] Deploy merged frontend replacement PR #328 (private merge 33719025b79f89cc2ab57352c0316f7e53bacc2f; exact-head regression #47512433819).
+
+# Operational marker: retry deployment after approved Guardian refresh and strict-shell health-smoke correction.
