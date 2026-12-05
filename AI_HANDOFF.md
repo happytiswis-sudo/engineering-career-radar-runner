@@ -1,3 +1,15 @@
+# LATEST STATUS — Empty dashboard result investigation (2026-12-05 22:49 UTC)
+
+- User reports zero opportunities visible in the redesigned dashboard.
+- Supabase source of truth is intact: latest completed scan `47090726104` has 12,634 collected jobs and 525 stored/shortlisted rows. Direct read-only RPC `career_radar_get_scan_jobs(NULL,250,0)` returns the expected `jobs` array.
+- Supabase edge logs show successful job-results RPC calls at 22:32 UTC, before the 22:37 UTC Cloudflare deployment; no matching RPC calls after deployment.
+- Cloudflare production Dashboard Worker is version `db4b340f-5d7d-4481-b2c3-b6adf45fa972`, Bridge is `1968484d-6b94-4c2f-8800-af53bda8ffbc`, both at 100%. Observability requests view for `career-radar-dashboard` shows no invocations in the post-release window. Two `backup-health` 503s belong to the previous dashboard version `f7a16daf` at 22:08/22:12 UTC, before the Guardian refresh and release.
+- Likely next step is a hard reload/reopen of `https://career-radar-dashboard.happytiswis.workers.dev/` so the open browser session fetches the latest deployed HTML/inline JS. This is a hypothesis from missing post-release invocations, not a confirmed root cause. If results remain zero, collect fresh Worker telemetry and Supabase edge logs before code edits.
+- No production scan, Supabase mutation/schema change, R2 archive/history mutation, or recovery snapshot modification occurred.
+- Separate security item: Supabase project advisor reports 167 n8n-related public tables with RLS disabled and exposed to anon/authenticated roles. Do not apply a blanket RLS change without policies and n8n compatibility review.
+
+---
+
 # LATEST STATUS — Guardian refreshed; deployment retrigger still pending (2026-12-05)
 
 - User authorized Guardian refresh and deployment retry. Guardian refresh PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; signed R2 report was independently read back at `2026-12-05T22:37:10Z` with admitted=true, metrics_complete=true, zero unknown operations and no guardian error.
