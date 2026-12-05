@@ -165,7 +165,8 @@ jobs:
           set -euo pipefail
           BASE_URL="https://career-radar-dashboard.happytiswis.workers.dev"
           fetch_ready_json() {
-            local url="$1" label="$2" response_file="$RUNNER_TEMP/${label}.json" status=""
+            local url="$1" label="$2"
+            local response_file="$RUNNER_TEMP/${label}.json" status=""
             for attempt in {1..12}; do
               status="$(curl -sS --max-time 10 -o "$response_file" -w '%{http_code}' "$url" || true)"
               if [[ "$status" == "200" ]]; then
