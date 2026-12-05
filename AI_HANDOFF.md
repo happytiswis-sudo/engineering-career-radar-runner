@@ -3556,3 +3556,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The earlier read-only Guardian observation was 2026-12-05T20:36:24Z; by deployment it exceeded the 90-minute freshness window. Do not refresh the Guardian without explicit user authorization. No R2 object, verified recovery snapshot, Supabase record/schema, Hugging Face asset or production scan was changed.
 - Hosting: the connected Cloudflare account has Workers.dev enabled for both Workers but reports no custom Worker domains or DNS zones. Dashboard: https://career-radar-dashboard.happytiswis.workers.dev/; Bridge: https://career-radar-bridge.happytiswis.workers.dev/. Workers.dev is the current Cloudflare host. A second custom hostname requires a domain/zone to be connected.
 - Next authorized action required: user must explicitly authorize refreshing the signed R2 Guardian metrics report (without changing/deleting any recovery snapshot or backup object). Once a fresh, admitted, complete report exists, the merged deploy workflow can be retried. Production scan remains unauthorized.
+
+
+## [dashboard-deploy] Release Test connection click-routing fix — 2026-12-05
+
+- Private dashboard fix PR #348 merged to private `main`: `b1b784bb5c98594838074401fc2853546ab9fe2a`.
+- The merged private source `public/frontend-v3.js` and inline script in `public/index.html` were rechecked and are byte-for-byte synchronized.
+- Exact private candidate was validated before merge by public runner PR #288: full private Python regression PASS; frontend syntax/contract tests PASS; dashboard navigation wiring PASS; public runner 122 tests PASS; runner smoke/workflow validation PASS.
+- Production deployment is intentionally separate from this validation PR. On merge, use the `[dashboard-deploy]` marker to invoke the existing deployment workflow. That workflow must pass its signed R2 Guardian preflight before either Worker is uploaded, then verify Bridge health, backup readiness and Hugging Face CORS.
+- No production scan is authorized. Do not write/delete/restore any R2 object or verified recovery snapshot. No Supabase mutation is needed for this frontend-only release.
