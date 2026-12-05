@@ -3210,3 +3210,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Canonical updated UI: `https://career-radar-dashboard.happytiswis.workers.dev/`. HF static origin CORS preflight is fixed and verified, but the HF asset mirror itself remains stale due its existing 1 GB quota guard. No Space files were deleted and no quota bypass was attempted.
 - No Supabase writes/schema migrations, production scans, vacancy publication, R2 mutations, recovery snapshot changes, or user data deletion occurred. Existing legacy application import remains preserved.
 - Only remaining user action: manually enter the existing private dashboard password in the UI to unlock Results, Scan history, Applications, Master CV, Role targets and Extension results. Never request that password in chat.
+
+
+## Exact Opportunities frontend + Hugging Face legacy UI retirement — IN PROGRESS (2026-12-05)
+- Coordinate validation for private source branch `fix/opportunities-exact-ui-hf-sync-20261205`; matching runner branch created from runner main `7d31ba438536b3c9b6c60a5c631522dc19cbb01c`.
+- User reconfirmed `opportunities-workspace.html` is the authoritative presentation. Keep Pipeline and Backups functionality available; do not ship prototype mock data. Remove the obsolete HF frontend while preserving its data/history assets and recovery snapshots.
+- User wants result assessment viewing without the Master CV password. Validation must ensure only read-only assessment access is relaxed; keep CV editing and unrelated private writes protected unless an explicit secure backend design proves otherwise.
+- Do not deploy from PR validation. Run exact-head full regression first; merge only after PASS; deploy Cloudflare separately; then verify live Cloudflare and HF behavior. Never change secrets, production data, R2 objects, or snapshots.
