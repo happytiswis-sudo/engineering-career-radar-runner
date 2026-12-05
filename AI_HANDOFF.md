@@ -3224,3 +3224,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source currently has the passwordless four-section Opportunities shell and real API data. Existing regression contract preserves passwordless result browsing while keeping CV/Roles editing and server-side API authentication protected. Do not expose raw CV contents or mutation routes.
 - Hugging Face Space still has the legacy flat UI and obsolete UI assets beside real JSON/history data. A reviewed Space PR was attempted but the connected Hugging Face token returned `access denied for this token`; no Space changes were made. Preserve every data/history file and snapshot.
 - Dedicated source/runner branches and pre-work handover notes exist. HF sync and exact visual parity remain unverified. No production deploy or data mutation was performed. Next: obtain Hugging Face write authorization, submit/merge the Space PR, then run full private regression and a separate Cloudflare release only if source changes are needed.
+
+
+## Hugging Face reconnection retry — write authorization still blocked (2026-12-05)
+- User reconnected Hugging Face. Identity is Sidmed and OAuth reports `contribute-repos` / `read-repos`, but a reviewed PR write to the owned private Space still fails with `access denied for this token`.
+- No Space changes were committed; re-list confirms the same 35 paths. All JSON and scan history remain untouched. Space is at 999,931,761 bytes, so the eventual sync must atomically retire old UI assets while preserving all data and snapshots, subject to quota guard.
+- Cloudflare canonical production UI remains unchanged. Require effective write access to this private Space before the reviewed HF PR can proceed; do not expose tokens or bypass quota.
