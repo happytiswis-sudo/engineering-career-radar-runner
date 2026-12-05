@@ -3139,3 +3139,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Read-only R2 list reconfirmed immutable encrypted database backup (14,937,074 bytes) and manifest (7,803 bytes), matching existing recorded keys and ETags. No R2 writes/deletes/restores.
 - Guardian refresh run #47515563069: admitted=true, metrics_complete=true, observed_at=2026-12-05T11:39:23Z, no error. Live `GET /backup-health` and nine-route browser click-through still need direct end-to-end verification; do not mark full UX acceptance complete until performed.
 - HF Space quota guard remains in force (1 GB, 99.99% used); no sync bypass or file deletion. No scan, publication, Supabase mutation, secret rotation or snapshot mutation.
+
+
+## Live production UX acceptance — completed (2026-12-05 11:50 UTC)
+- Read-only live requests through Dashboard service binding: `GET /api/bridge/health` returned `{"ok":true,"configured":true}`; `GET /api/bridge/backup-health` returned HTTP success with `configured=true`, `guardian_fresh=true`, `ready=true`, admitted/complete Guardian, and `manifest_metadata_matches=true`.
+- Browser smoke run `b0aac8d6-d780-4788-a363-5cdc7a796a84`: Test connection clicked and showed green Connected / “Cloudflare health API returned success.” All nine navigation sections rendered without crash/page error: Search jobs, Results, Scan history, Applications, Master CV, Role targets, Employers, Extension results and Backups.
+- Backups UI displayed R2 connected, Guardian fresh/admitted, encrypted database backup present (14,937,074 bytes), manifest present (7,803 bytes), metadata match, and “No backup objects were changed.” The immutable recovery safety notice was present.
+- Results, Scan history and Applications displayed expected private-access notices because the Master CV unlock had not been entered. Master CV and Role targets displayed password prompts; Extension results also displayed editor-password prompt. No password was entered, guessed, retrieved or exposed. No scan, form submit, save, delete, settings change or data mutation occurred.
+- UX acceptance is PASS for navigation, public connection health and backup health. Authenticated private-data acceptance remains gated on the user entering their existing Master CV/editor password in the dashboard UI; this is a deliberate manual step, not a deployment failure.
