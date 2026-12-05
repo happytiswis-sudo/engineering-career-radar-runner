@@ -3397,3 +3397,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private source candidate is now `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. The previous candidate was advanced with the final extension parity implementation: real Supabase bulk imports, no client-only fake extension importer/clearer, protected extension session list and stop/delete confirmation, stale-run recovery, and full advert/structured-evidence/assessment detail.
 - The exact embedded index script is byte-for-byte synchronized with `public/frontend-v3.js`; mock records and simulated scan timers are absent. The extension API test contract now follows the reference UI's real score/status filters, secure dashboard-to-extension handshake, import metadata, and session-management behavior.
 - Re-run all exact-head private regression and public runner preflight jobs against `c56c2209a76ecc75c2b17f748dab4d25d72ec6ca`. Hosting is user-authorized, but actual production deployment must remain separate and cannot pass while the signed R2 Guardian report is stale. Do not refresh the Guardian object or alter recovery snapshots without separate user authorization. No production scan.
+
+
+## Exact-head validation update 12 — 2026-12-05
+
+- Private candidate advances to `9c2595e7e32de4ab0d7c09599401b84deca22e72`. The previous runner preflight found a prototype-only local `clearRoles` handler in the reference JS. It has been removed; real role changes remain backend-protected. The extension session deletion confirmation now explicitly states that immutable archived scan snapshots are not affected.
+- The previous run also verified the public runner smoke, while its private full suite had earlier reached the extension API checks. Re-run the exact candidate end-to-end, including the dashboard deployment preflight, Python suite, extension API contracts, schema/package checks and runner validation. Do not deploy production or run a scan.
