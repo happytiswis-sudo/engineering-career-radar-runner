@@ -3323,3 +3323,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private source candidate advanced to `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior full-suite run checked the previous head and passed the other 754 tests; its single failure was an outdated auth contract expecting the old unfiltered extension-discoveries URL. The test now checks the new server-filter query string and the separate read-only extension-runs request.
 - Re-run full private regression, extension batching/schema contracts, frontend syntax/contracts and all runner preflight jobs on exactly `4a366415157e1fa2fe952a7df8894cfaa29c09fd`. The prior deploy preflight and public runner smoke passed; the new health retry workflow change remains non-publishing until merge.
+
+
+## Exact-head validation update 6 — 2026-12-05
+
+- Private candidate now advances to `8810371da061628411c21216a09db2aabe6c488c`. The preceding run #47571193191 passed all 755 Python tests and the Extension Discovery filter contract, but failed the scan-history quality contract because the redesigned history UI did not display persisted source-yield degradation. The candidate now maps the existing history quality fields and visibly labels `source_yield_degraded` as `Source yield below baseline · degraded`, including same-profile alert context.
+- Re-run exact-head regression for this candidate. Confirm the full Python suite, all frontend and Worker contracts, extension checks, runner workflow validation and public smoke pass. Do not merge or deploy on partial success.
