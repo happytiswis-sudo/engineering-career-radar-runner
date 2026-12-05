@@ -3516,3 +3516,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The connected Cloudflare account currently reports Workers.dev enabled for career-radar-dashboard and career-radar-bridge, but no custom Worker domains or DNS zones. The canonical dashboard URL is https://career-radar-dashboard.happytiswis.workers.dev/; Bridge API host is https://career-radar-bridge.happytiswis.workers.dev/. Workers.dev is the current Cloudflare host; a second custom hostname requires an actual domain/zone to be connected.
 - This release PR adds a fail-closed pre-deployment Guardian check before either Worker upload. If /api/bridge/backup-health is unavailable or the signed Guardian is stale/not admitted/incomplete, deployment exits before changing either Worker. The post-deployment health/CORS verification remains in place. Production scans remain prohibited for this UI release.
 
+
+## Release gate recheck — 2026-12-05 22:08 UTC
+
+- The Guardian endpoint was rechecked immediately before release. The signed report had aged past its 90-minute freshness limit; the live endpoint returned HTTP 503 with guardian_fresh=false and ready=false. This is a real fail-closed block, not an application health failure.
+- The deployment PR adds a pre-deploy Guardian gate ahead of both Worker uploads. It will stop before modifying the dashboard or Bridge while the report is stale. Do not refresh the Guardian or modify any R2 object/snapshot without explicit user authorization.
+- Runner PR #281 currently includes the Guardian gate, its regression contract, and private-ref routing so public runner PRs validate private main rather than trying to checkout the runner commit SHA as a private-source ref. The exact current private main was validated at 6e70327720a764aad32e17cff83937a44245ee3a: 759 tests, zero failures/errors/skips.
+- No production deployment, production scan, R2 write/delete/restore, Supabase mutation or Hugging Face publication has occurred. The existing production Worker versions remain unchanged.
