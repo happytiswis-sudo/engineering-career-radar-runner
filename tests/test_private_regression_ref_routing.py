@@ -8,7 +8,7 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         marker = '"[native-opportunities-workspace]"'
         self.assertIn(marker, workflow)
         start = workflow.index(marker)
-        end = workflow.index('if [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[role-catalog-bridge-proxy]"* ]]; then', start)
+        end = workflow.index('elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[role-catalog-bridge-proxy]"* ]]; then', start)
         self.assertIn('candidate="feat/native-opportunities-frontend-wiring-20261205"', workflow[start:end])
 
     def test_validate_private_branch_marker_uses_matching_private_branch_name(self):
