@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 WORKFLOW = Path(".github/workflows/production-scan.yml").read_text(encoding="utf-8")
 CLORO_LIVE_SMOKE_WORKFLOW = Path(".github/workflows/cloro-live-auth-smoke.yml").read_text(encoding="utf-8")
+DASHBOARD_DEPLOY_WORKFLOW = Path(".github/workflows/deploy-cloudflare-dashboard.yml").read_text(encoding="utf-8")
 
 
 class ProductionWorkflowContractTests(unittest.TestCase):
@@ -328,3 +329,13 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DashboardDeployWorkflowContractTests(unittest.TestCase):
+    def test_main_push_requires_explicit_dashboard_deploy_marker(self):
+        self.assertIn("github.event_name == 'pull_request'", DASHBOARD_DEPLOY_WORKFLOW)
+        self.assertIn("github.event_name == 'workflow_dispatch'", DASHBOARD_DEPLOY_WORKFLOW)
+        self.assertIn("github.event_name == 'push' && contains(github.event.head_commit.message, '[dashboard-deploy]')", DASHBOARD_DEPLOY_WORKFLOW)
+        self.assertNotIn("github.event_name == 'push' ||", DASHBOARD_DEPLOY_WORKFLOW)
+        self.assertIn("AI_HANDOFF.md", DASHBOARD_DEPLOY_WORKFLOW)
+        self.assertIn("Verify deployed dashboard health, backup readiness and Hugging Face CORS", DASHBOARD_DEPLOY_WORKFLOW)
