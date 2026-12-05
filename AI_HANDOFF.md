@@ -1,3 +1,15 @@
+# LATEST STATUS — Empty dashboard result investigation (2026-12-05 22:49 UTC)
+
+- User reports zero opportunities visible in the redesigned dashboard.
+- Supabase source of truth is intact: latest completed scan `47090726104` has 12,634 collected jobs and 525 stored/shortlisted rows. Direct read-only RPC `career_radar_get_scan_jobs(NULL,250,0)` returns the expected `jobs` array.
+- Supabase edge logs show successful job-results RPC calls at 22:32 UTC, before the 22:37 UTC Cloudflare deployment; no matching RPC calls after deployment.
+- Cloudflare production Dashboard Worker is version `db4b340f-5d7d-4481-b2c3-b6adf45fa972`, Bridge is `1968484d-6b94-4c2f-8800-af53bda8ffbc`, both at 100%. Observability requests view for `career-radar-dashboard` shows no invocations in the post-release window. Two `backup-health` 503s belong to the previous dashboard version `f7a16daf` at 22:08/22:12 UTC, before the Guardian refresh and release.
+- Likely next step is a hard reload/reopen of `https://career-radar-dashboard.happytiswis.workers.dev/` so the open browser session fetches the latest deployed HTML/inline JS. This is a hypothesis from missing post-release invocations, not a confirmed root cause. If results remain zero, collect fresh Worker telemetry and Supabase edge logs before code edits.
+- No production scan, Supabase mutation/schema change, R2 archive/history mutation, or recovery snapshot modification occurred.
+- Separate security item: Supabase project advisor reports 167 n8n-related public tables with RLS disabled and exposed to anon/authenticated roles. Do not apply a blanket RLS change without policies and n8n compatibility review.
+
+---
+
 # LATEST STATUS — Guardian refreshed; deployment retrigger still pending (2026-12-05)
 
 - User authorized Guardian refresh and deployment retry. Guardian refresh PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; signed R2 report was independently read back at `2026-12-05T22:37:10Z` with admitted=true, metrics_complete=true, zero unknown operations and no guardian error.
@@ -3556,3 +3568,43 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The earlier read-only Guardian observation was 2026-12-05T20:36:24Z; by deployment it exceeded the 90-minute freshness window. Do not refresh the Guardian without explicit user authorization. No R2 object, verified recovery snapshot, Supabase record/schema, Hugging Face asset or production scan was changed.
 - Hosting: the connected Cloudflare account has Workers.dev enabled for both Workers but reports no custom Worker domains or DNS zones. Dashboard: https://career-radar-dashboard.happytiswis.workers.dev/; Bridge: https://career-radar-bridge.happytiswis.workers.dev/. Workers.dev is the current Cloudflare host. A second custom hostname requires a domain/zone to be connected.
 - Next authorized action required: user must explicitly authorize refreshing the signed R2 Guardian metrics report (without changing/deleting any recovery snapshot or backup object). Once a fresh, admitted, complete report exists, the merged deploy workflow can be retried. Production scan remains unauthorized.
+
+
+## Follow-up dashboard data-flow verification — 2026-12-05 22:52 UTC
+
+- Read-only browser-tab inspection of the two live dashboard tabs shows the deployed Opportunities and Scans views both render zero opportunities, zero saved scan history, and the empty-state message. This reproduces the user-visible failure; it is not merely a single stale counter.
+- Current `public/frontend-v3.js` boot sequence calls `Promise.all([crResults(), crHistory(), crEmployers(), crSearchDefaults()])`; `crResults()` paginates `GET /api/bridge/supabase-jobs?limit=250&offset=...`, requires a `jobs` array, then assigns `state.items` and renders. Any rejection in the parallel boot call is caught as a general live-data loading failure; the current DOM text does not expose that toast or the individual failing endpoint.
+- Read-only Supabase logs for 2026-12-05 22:37–23:00 UTC returned no `edge_logs` or `function_edge_logs` rows. Cloudflare Workers Observability read-only request query for the same interval returned an empty `invocations` object; the unfiltered events query also returned zero events. Therefore there is no positive telemetry evidence yet that the live dashboard/Bridge request reached the Workers or Supabase Edge Function during this window. This is not proof of a code defect or of a browser-only cache issue.
+- Existing 525 stored opportunity rows and the `career_radar_get_scan_jobs` RPC response remain the known-good database baseline from the preceding investigation. Do not rerun a scan or mutate production rows.
+- Next diagnostic is a user-triggered `Test connection` on the live dashboard and reporting the exact `Connected` / `Connection issue` status. This causes a harmless GET `/api/bridge/health`; then re-query Worker telemetry and Supabase edge logs for that exact timestamp. If health succeeds but `supabase-jobs` still fails, inspect the Bridge route/RPC response and frontend error handling. If no Worker invocation appears, investigate the browser-to-dashboard request path/cache/hostname before editing code.
+- No production data, schema, R2 object, verified recovery snapshot, or scan was changed. Observability requests were read-only previews; no deployment or scan was initiated.
+
+
+## Test connection click-path report — 2026-12-05
+
+- User reports that clicking **Test connection** is not running; no Connected/Connection issue result has been observed yet.
+- Read-only source inspection of private `main`: `public/index.html` contains `<button type="button" id="testConn">Test connection</button>` at line 1616. The frontend is embedded inline in `public/index.html` (not loaded from a separate `frontend-v3.js` script tag).
+- The embedded frontend contains `backendHealthCheck()` at line 1770. It disables the button, requests `GET /api/bridge/health` via `crApi("/health")`, updates status text, and re-enables the button in `finally`.
+- A document-level capture-phase click listener at line 1771 checks `b.id === "testConn"` and calls `backendHealthCheck()`. The preceding capture listener for Kanban/application interactions does not target this button. Therefore the source markup and handler are present; static inspection alone does not prove the deployed browser has executed this script or that the click reaches the listener.
+- The health check currently has no explicit request timeout. A pending fetch can leave the button disabled until the request settles. This is a plausible failure mode, not yet confirmed.
+- Still required to distinguish: whether the visible button is disabled/greyed out or enabled but produces no visible response. No user-reported status/result is available yet.
+- No source code, deployment, Supabase record/schema, R2 object, verified recovery snapshot, or production scan was changed during this diagnostic step. Do not refresh Guardian or deploy without the separate required authorization and release gate.
+
+
+## Test connection click-handler fix candidate — 2026-12-05 23:01 UTC
+
+- User confirmed the visible **Test connection** button looked normal but did nothing.
+- Root cause confirmed by source inspection: the document-level capture-phase delegated click listener handled `testConn`, invoked `stopImmediatePropagation()`, and prevented the button's own target-phase listener from running. The same control had two competing handlers.
+- Private fix is isolated in PR #348: https://github.com/happytiswis-sudo/engineering-career-radar/pull/348 (branch `fix/test-connection-click-routing-20261205`). It removes the capture-phase `testConn` branch, leaves one direct button handler, shows `Testing…` / `Checking connection`, adds a 10-second AbortController timeout and restores the button after every outcome.
+- `public/index.html` embedded JavaScript was verified byte-for-byte equal to `public/frontend-v3.js` after the change. Regression tests were added to `tests/frontend_v3_contract.test.js` and `tests/dashboard_navigation_wiring.test.js`.
+- Companion validation-only PR #288 in the public runner repo mirrors the private branch name and routes the reusable full-private-suite against the exact private candidate: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/288. At this handover update, full-private-suite and runner-smoke checks are still running; no PASS is claimed yet.
+- No merge, production deployment, scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication has occurred. Keep deployment separate from validation and preserve all verified recovery snapshots.
+
+
+## Test connection fix regression outcome — 2026-12-05 23:02 UTC
+
+- Exact private candidate `fix/test-connection-click-routing-20261205` was checked out and SHA-verified by public runner PR #288's reusable private regression workflow.
+- Result: **PASS** — full private Python suite completed successfully; private frontend syntax/contract tests passed; `tests/frontend_v3_contract.test.js` passed; `tests/dashboard_navigation_wiring.test.js` passed; extension validation/package checks passed.
+- Public runner suite: **122 tests passed**. Runner smoke, workflow validation and PR deployment-source validation all passed. The PR deployment job performed validation only; no Worker upload/deployment occurred.
+- Private PR #348 remains the code change under review. It is mergeable with a clean merge state. Do not infer that the production button has been verified after deployment: no deployment has occurred yet.
+- No production scan, Supabase mutation, R2 operation, verified recovery-snapshot change, or Hugging Face publication occurred. Production deployment remains separate and must retain the signed Guardian gate.
