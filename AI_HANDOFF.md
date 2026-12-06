@@ -3805,3 +3805,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - The real Chromium run reached scan preview rendering and showed `65 +` as expected. It failed on a stale expected string `62` left in the assertion array after moving the test to valid HTML step-5 score `65`.
 - Corrected the expected preview text. Full private suite and static contracts passed before the browser stage; rerun to exercise mocked scan dispatch and remaining controls.
+
+
+## Browser scan radius fixture corrected — 2026-12-06
+
+- Chromium passed the preview assertion with score 65, but form submission was still correctly blocked because test radius `28` violated the production input's `step=5`. Updated the fixture to radius `30` and adjusted expected preview and payload values.
+- This is test data correction, not a weakening of browser validation. Re-run the exact paired branch.
