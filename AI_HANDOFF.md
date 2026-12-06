@@ -3749,3 +3749,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Cloudflare's PR bot deployed the exact private candidate preview for PR #356 commit `2912aa3906b31392a86ccb54a133adefe86e23a1` at `https://6f82656f-career-radar-dashboard.happytiswis.workers.dev/` (preview deployment ID `6f82656f-1350-4138-99a8-5359507f009e`). Read-only markup extraction confirmed the candidate's single extension-session panel and unique session IDs, stable scan Check status/Cancel IDs, GitHub Actions button, and connection/theme controls.
 - This is a non-production PR preview only. Production remains Dashboard Worker version 550 at 100% traffic; no production deployment or data mutation occurred. Preserve all verified recovery snapshots.
+
+
+## Paired exact-branch browser validation — pending (2026-12-06)
+
+- Public runner branch `fix/live-dashboard-interactions-20261206` mirrors the private dashboard PR #356 branch name so the existing `[validate-private-branch]` routing checks out the matching private source branch, not the public runner PR SHA.
+- Added a bounded CI step that installs pinned Playwright `1.57.0`, installs Chromium and runs private `tests/frontend_boot.browser.test.js`. The test starts a local HTTP server and mocks every Bridge API response, including scan dispatch and cancellation. It does not call production APIs, launch a real scan, mutate Supabase/R2, or publish artifacts containing user data.
+- Browser test covers JavaScript boot with zero uncaught page errors, scan input updates and preview, no-active-run status, mock scan launch/cancel, Applications List/Board accessible state, extension session uniqueness, theme toggle and Test connection.
+- Private branch has corrected the five scan input listener IDs to match production HTML and added a Python DOM-binding contract. Full exact-head private suite and this paired browser regression are pending.
+- Runner PR title must start `[validate-private-branch]` and the head ref must exactly match the private source branch. No deployment steps run on a pull request. Preserve all verified recovery snapshots; no production deployment, scan, provider call, Supabase/R2 mutation, Hugging Face publication, Guardian refresh or secret change is authorized.
