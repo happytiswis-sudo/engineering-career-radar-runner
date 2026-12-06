@@ -3712,3 +3712,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous full private suite on the earlier head ran 764 tests and identified four compatibility failures: the stable `check`/`cancel` IDs and exact protected cancellation API contract were expected by existing runner-link/single-search/proxy tests, plus one HTML attribute-order assertion. These are now corrected while retaining active-run validation before cancel.
 - Static source checks on the corrected code head: JS syntax PASS, embedded script parity PASS, all 63 static buttons routed, five forms routed, no duplicate IDs. The full private suite must be rerun against the new exact head; prior failure is not a release pass.
 - Deployment workflow production credentials/Guardian/upload/post-deploy steps were skipped on the PR. No production action or recovery-snapshot change is permitted.
+
+
+## Final initial-view-state markup correction — exact head refreshed (2026-12-06)
+
+- Private PR #356 and validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `9c5ae4d354ceb13a9ead95421a2349819a609c1d`.
+- Second exact-head suite `47632564720` ran 764 tests and found one remaining issue: the application-view JavaScript state update was present, but the initial HTML button tag had not received its initial aria attributes because the replacement expected a different attribute order. The actual tag is now corrected and the embedded script synchronized.
+- The next run must validate this exact head. The deployment workflow stopped at source validation; credentials, signed Guardian, Worker upload and post-deploy steps remained skipped. No production actions or recovery-snapshot changes.
