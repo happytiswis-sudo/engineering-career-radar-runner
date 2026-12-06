@@ -3697,3 +3697,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The runner PR #298 must validate this updated exact private head, not the earlier source-only SHA. The public runner branch remains `validate-live-dashboard-interactions-20261206` and contains only AI_HANDOFF documentation.
 - Source-level audit remains PASS: JS parses, embedded JS matches standalone source, all 63 static buttons have routed interactions, five forms are wired, and no duplicate HTML IDs remain. Full exact-head private suite and runner checks are still pending.
 - No production deployment, scan, provider call, Supabase/R2 write, HF publication, Guardian refresh or recovery-snapshot mutation. Keep production deployment separate and preserve all verified recovery snapshots.
+
+
+## Exact-head rerun after frontend contract correction — 2026-12-06
+
+- Initial run `47632245351` exposed one attribute-order assumption in the new view-toggle assertion; the production source control itself was correctly marked up and the remaining focused frontend contract tests passed. The test now matches attributes independent of order.
+- Private PR #356 and private validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `010dcb5837f5b0d5610788a1e99cb1f283ace2eb`. The previous run is not a release pass; this updated head requires a complete rerun.
+- The deploy workflow's credential, signed Guardian, Worker upload and post-deploy steps were skipped because this is a PR. Keep all production actions separate and preserve all verified recovery snapshots.
