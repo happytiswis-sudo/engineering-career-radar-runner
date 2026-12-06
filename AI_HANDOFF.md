@@ -3743,3 +3743,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private frontend syntax/contracts, Dashboard role-catalogue asset regression, extension scripts/manifest/API/discovery batching/schema, Arbeitsagentur API, public retrieval-engine regression and extension package artifact creation/upload passed. Public runner workflow validation run `47634318859` (run #800) and public smoke run `47634318930` (run #1469) passed.
 - Deployment workflow validation run `47634318919` (run #201) passed source validation and credential presence only. Signed Guardian, Dashboard Worker upload, Bridge Worker upload and post-deploy verification were skipped. No production deployment occurred.
 - Production remains Dashboard Worker version 550 at 100% traffic. No production scan, provider call, Supabase/R2 mutation, Hugging Face publication, Guardian refresh, secret change or recovery-snapshot mutation. Preserve all verified recovery snapshots. Production deployment remains a separate explicit authorization gate.
+
+
+## Exact candidate preview confirmation — 2026-12-06
+
+- Cloudflare's PR bot deployed the exact private candidate preview for PR #356 commit `2912aa3906b31392a86ccb54a133adefe86e23a1` at `https://6f82656f-career-radar-dashboard.happytiswis.workers.dev/` (preview deployment ID `6f82656f-1350-4138-99a8-5359507f009e`). Read-only markup extraction confirmed the candidate's single extension-session panel and unique session IDs, stable scan Check status/Cancel IDs, GitHub Actions button, and connection/theme controls.
+- This is a non-production PR preview only. Production remains Dashboard Worker version 550 at 100% traffic; no production deployment or data mutation occurred. Preserve all verified recovery snapshots.
