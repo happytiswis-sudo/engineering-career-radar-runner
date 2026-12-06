@@ -3758,3 +3758,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Browser test covers JavaScript boot with zero uncaught page errors, scan input updates and preview, no-active-run status, mock scan launch/cancel, Applications List/Board accessible state, extension session uniqueness, theme toggle and Test connection.
 - Private branch has corrected the five scan input listener IDs to match production HTML and added a Python DOM-binding contract. Full exact-head private suite and this paired browser regression are pending.
 - Runner PR title must start `[validate-private-branch]` and the head ref must exactly match the private source branch. No deployment steps run on a pull request. Preserve all verified recovery snapshots; no production deployment, scan, provider call, Supabase/R2 mutation, Hugging Face publication, Guardian refresh or secret change is authorized.
+
+
+## Chromium runner compatibility correction — 2026-12-06
+
+- First paired run 47636320532 passed the full private Python suite and private frontend syntax/contract checks, but Chromium setup failed because Playwright 1.57.0 does not support dependency installation on the runner's Ubuntu 26.04 image.
+- Changed the isolated full-private-suite job to Ubuntu 24.04, which is supported by the pinned Playwright version. The browser test also now rewrites the production Bridge URL to the local mock API at page initialization; external network requests are blocked. This prevents all test scan/cancel calls from reaching production.
+- New exact-head validation pending. The companion runner PR must remain paired to the private branch name and run full suite, browser test, runner validation and smoke. No production deployment or data mutation; preserve verified recovery snapshots.
