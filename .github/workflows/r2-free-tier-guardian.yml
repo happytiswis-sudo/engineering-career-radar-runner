@@ -1,3 +1,4 @@
+# [authorized-guardian-refresh-2026-12-06] User-approved one-time signed metrics refresh; no recovery snapshot or archive object mutation.
 # Refresh the signed R2 admission report after the native Opportunities dashboard backup-status integration (2026-12-05).
 name: R2 free-tier guardian
 # Re-run guardian after dedicated R2_GUARD_API_TOKEN configuration (2026-11-17).

@@ -3608,3 +3608,26 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner main push deploy workflow `47626987499` was skipped. No production deployment, scan, Supabase/R2 write, Hugging Face publication or recovery snapshot change occurred.
 - The previous signed R2 Guardian observation `2026-12-05T20:36:24Z` is older than the 90-minute release freshness window. Wait for explicit user authorization to refresh Guardian metrics; then require a fresh admitted report before a separate production deployment. Do not deploy or refresh Guardian without that authorization.
 - The source code is merged and regression-tested; production browser/viewport acceptance is pending the separately authorized deployment. Preserve all verified recovery snapshots and private data.
+
+
+# AUTHORIZED RELEASE OPERATION — signed R2 Guardian refresh (2026-12-06)
+
+- User explicitly authorized refreshing the signed R2 Guardian metrics report and, only if every fail-closed safety condition passes, deploying the already-merged responsive dashboard frontend to Cloudflare.
+- The existing `r2-free-tier-guardian.yml` workflow runs `scripts/r2_free_tier_guard.py`. It performs account-wide Cloudflare R2 analytics/current-storage reads and publishes a short-lived HMAC-signed admission report to the existing private Bridge `/archives/guardian` endpoint. No recovery snapshot/archive object is deleted, overwritten, restored or modified by this process. Preserve all verified recovery snapshots.
+- Required admission: complete metrics, admitted=true, no unknown operations, Standard-only storage, fresh account samples; then production `/api/bridge/backup-health` must return HTTP 200 with configured=true, ready=true, guardian_fresh=true, guardian.admitted=true, guardian.metrics_complete=true, guardian.fresh=true. Any missing, stale, incomplete, over-budget or denied evidence blocks deployment.
+- Deployment is a distinct follow-up action only after the new signed report is verified. Use the existing reviewed deploy workflow, preserve Worker secrets/bindings, and do not run production scans or mutate Supabase data/schema, Hugging Face assets, R2 backup/archive objects or recovery snapshots.
+- Pre-operation handover recorded before refresh. Append exact Guardian run ID, report timestamp/admission, deployment run and post-deploy health verification.
+
+
+# GUARDIAN PR VALIDATION CORRECTION — stale private regression pin (2026-12-06)
+
+- The first PR validation of the authorized Guardian refresh change exposed a pre-existing stale pinned private revision in `.github/workflows/r2-guardian-private-regression.yml` (`2cf1f9fc...`). That historical revision lacks `tests/application_workflow_features.test.js` and `tests/test_tinyfish_enrichment_candidate_rank.py`, causing 499 Python tests to pass but the frontend contract step to fail with a missing module/file.
+- Corrected the validation workflow's pinned private ref/base to the current private main containing the expected files: `f4d73f01ae986f5c3d317caa613fd8befc9fb2c3`. This changes only which private source revision the runner regression checks out; no production runtime or Guardian script behavior changed.
+- Re-run the full Guardian-private regression and runner validation on this updated PR before merging the one-time Guardian trigger. No production Guardian refresh has run yet; no backup/recovery object has been changed.
+
+
+# VALIDATION ROUTING CORRECTION — documentation PR title (2026-12-06)
+
+- The first workflow-validation attempt resolved the public runner PR commit SHA as a private-source checkout candidate because the PR title began `chore:`; that SHA belongs only to the runner repository. No private source branch or production resource was modified by the failed checkout.
+- PR #292 title was changed to `docs: trigger authorized signed R2 Guardian refresh`, matching the reusable regression router's explicit documentation-PR rule so validation uses private `main` rather than the runner PR SHA.
+- A handover-only synchronization commit is added to request a fresh PR validation run with the corrected routing. The Guardian workflow itself remains unchanged apart from the reviewed one-time trigger comment and updated regression pin. Production Guardian has not yet been triggered.
