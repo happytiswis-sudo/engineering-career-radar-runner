@@ -3886,3 +3886,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The undefined `dt()` runtime defect was confirmed and fixed. In runner run 47656477754, Chromium passed Test connection and extension session rendering and advanced into Discover.
 - The next failure was the new opportunity drawer evidence-section assertion. Added the actual rendered drawer text to the diagnostic message; next run must determine fixture mismatch vs actual frontend rendering defect. Do not weaken the evidence-section acceptance criterion without evidence.
 - Full private Python and frontend syntax/contracts plus extension API/schema static checks passed on the candidate. Public retrieval regression was skipped after Chromium failed. No production deployment.
+
+
+## Drawer heading assertion normalization — 2026-12-06
+
+- Paired private candidate before handover refresh: `bfaac71c22d96733f466c2027a5b3849cb9aea1c`.
+- Browser test reached the opportunity drawer and failed a case-sensitive assertion. CSS intentionally transforms fit headings to uppercase, while the test expected title case from `innerText`. Normalized the rendered text before checking both evidence headings; production drawer markup is unchanged.
+- Rerun the full private suite and Chromium journey on the new private branch head. No deployment.
