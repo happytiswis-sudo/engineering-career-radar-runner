@@ -3793,3 +3793,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Real Chromium identified why scan launch never reached the mock API: the source checkbox has `data-provider`, but its `data-name` lives on the parent `.source` label. `crScan()` read `data-name` from the input, generated an empty source array, and returned at validation without dispatching.
 - Private candidate now reads the provider name from `.source`, writes validation errors into the visible scan status as well as the toast, and syncs the embedded script. Browser test asserts checked BA maps to `ba` and Employment to `employment` in the mocked payload.
 - Run exact private branch full suite + genuine Chromium test again. Merge remains blocked until all browser interactions pass. Production deployment remains separate and unauthorized.
+
+
+## Chromium test form validity corrected — 2026-12-06
+
+- The latest browser run confirmed provider names are now read correctly from their parent `.source` labels and Employment is checked. It then exposed a test fixture issue: the test used score `62` while the number input declares `step=5`, so Chromium correctly blocked form submission before the submit handler. This is native form validation, not an app dispatch regression.
+- Updated the test to use score `65` (a valid 5-point increment) and changed preview/payload expectations. Next paired run must verify `/search` reaches the local mock with BA and Employment selections. Do not weaken the browser gate.
