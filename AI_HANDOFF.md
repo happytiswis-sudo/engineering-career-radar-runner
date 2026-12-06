@@ -3624,3 +3624,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The first PR validation of the authorized Guardian refresh change exposed a pre-existing stale pinned private revision in `.github/workflows/r2-guardian-private-regression.yml` (`2cf1f9fc...`). That historical revision lacks `tests/application_workflow_features.test.js` and `tests/test_tinyfish_enrichment_candidate_rank.py`, causing 499 Python tests to pass but the frontend contract step to fail with a missing module/file.
 - Corrected the validation workflow's pinned private ref/base to the current private main containing the expected files: `f4d73f01ae986f5c3d317caa613fd8befc9fb2c3`. This changes only which private source revision the runner regression checks out; no production runtime or Guardian script behavior changed.
 - Re-run the full Guardian-private regression and runner validation on this updated PR before merging the one-time Guardian trigger. No production Guardian refresh has run yet; no backup/recovery object has been changed.
+
+
+# VALIDATION ROUTING CORRECTION — documentation PR title (2026-12-06)
+
+- The first workflow-validation attempt resolved the public runner PR commit SHA as a private-source checkout candidate because the PR title began `chore:`; that SHA belongs only to the runner repository. No private source branch or production resource was modified by the failed checkout.
+- PR #292 title was changed to `docs: trigger authorized signed R2 Guardian refresh`, matching the reusable regression router's explicit documentation-PR rule so validation uses private `main` rather than the runner PR SHA.
+- A handover-only synchronization commit is added to request a fresh PR validation run with the corrected routing. The Guardian workflow itself remains unchanged apart from the reviewed one-time trigger comment and updated regression pin. Production Guardian has not yet been triggered.
