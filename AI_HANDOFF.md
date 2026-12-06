@@ -3811,3 +3811,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Chromium passed the preview assertion with score 65, but form submission was still correctly blocked because test radius `28` violated the production input's `step=5`. Updated the fixture to radius `30` and adjusted expected preview and payload values.
 - This is test data correction, not a weakening of browser validation. Re-run the exact paired branch.
+
+
+## Applications empty-list test semantics corrected — 2026-12-06
+
+- Chromium passed scan launch and cancellation, then failed only because Playwright `isVisible()` returns false for the empty `#appList` container when there are no saved applications (zero-size box). The control had set `appList.hidden=false`, `board.hidden=true`, and the separate `#appEmpty` panel remains visible.
+- Browser test now asserts hidden properties for List/Board and visibility of the existing empty-state panel. This is a test assertion correction; no product code change.
