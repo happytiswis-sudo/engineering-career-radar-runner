@@ -3936,3 +3936,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Chrome extension package uploaded as Actions artifact `15991217270` with 14-day retention; ZIP SHA-256 `ca47a0f81874c0e7e3099f5d15dc4bf0ac220372526b8eb6d5df352a3bf3ab25`.
 - Deployment workflow source validation succeeded; signed Guardian, Dashboard/Bridge uploads and post-deploy verification were skipped. No production deployment or data mutation. Production Dashboard remains `65fda243-b507-46db-912e-cea911403a50`, Bridge `f0f9f4bd-ca44-4553-904d-56ee5e93b2d4`, both previously 100% traffic.
 - PRs #359 and #305 remain open. Reconcile current main/base before merging, validate merged main, and keep Cloudflare deployment separate until explicitly authorized. Preserve verified recovery snapshots.
+
+
+## Private frontend PR merged; validate merged main — 2026-12-06
+
+- Private dashboard PR #359 was squash-merged to private main as `8683635b4fd70c20b17e92334dbd188422ab98b1`.
+- Runner PR #305 title is now `[cloro-ai-diagnostics-postmerge]`, which routes the reusable private regression to private `main` rather than the feature branch. Require exact-main checkout assertion, full Python suite, frontend contracts, genuine Chromium, public retrieval regression, runner workflow validation and public smoke.
+- Feature-branch candidate passed all tests previously; post-merge main validation is pending.
+- The deployment workflow remains PR-only/source-validation. Guardian, Dashboard/Bridge uploads and post-deploy checks must be skipped. No production deployment or data mutation. Preserve verified recovery snapshots.
