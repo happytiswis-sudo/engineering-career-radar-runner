@@ -3565,3 +3565,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private candidate was validated before merge by public runner PR #288: full private Python regression PASS; frontend syntax/contract tests PASS; dashboard navigation wiring PASS; public runner 122 tests PASS; runner smoke/workflow validation PASS.
 - Production deployment is intentionally separate from this validation PR. On merge, use the `[dashboard-deploy]` marker to invoke the existing deployment workflow. That workflow must pass its signed R2 Guardian preflight before either Worker is uploaded, then verify Bridge health, backup readiness and Hugging Face CORS.
 - No production scan is authorized. Do not write/delete/restore any R2 object or verified recovery snapshot. No Supabase mutation is needed for this frontend-only release.
+
+
+# LATEST STATUS — Companion validation for responsive dashboard/API wiring (2026-12-06)
+
+- Companion branch `validate-private-branch-responsive-dashboard-api-wiring-20261206` is isolated from runner main `633265a094853b64fba4d9b7969ec8ec135d4013` and pairs with private candidate `fix/responsive-dashboard-api-wiring-20261206`.
+- Purpose: run the established read-only exact-private-branch regression, frontend syntax/contracts and public runner checks. The public runner must not receive private application data, CVs, credentials, production scan outputs or secret values.
+- Validation must not deploy Cloudflare Workers, dispatch a production scan, publish to Hugging Face, write Supabase/R2 data, or alter recovery snapshots. Production deployment remains separate and requires its own release gate.
+- Scope of the private candidate: preserve the current dashboard visual identity, repair responsive visibility/layout, and strengthen existing API bootstrap/error/status behavior using existing backend routes only.
+- Pre-implementation handover recorded before source edits. Append exact candidate SHA, validation run IDs/results, and any unresolved deployment or user-acceptance gate after the paired PR is complete.
