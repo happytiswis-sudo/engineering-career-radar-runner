@@ -3727,3 +3727,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation `47632754698` and public smoke `47632754718` passed. Deployment workflow source/asset validation `47632754790` passed; Guardian, Worker uploads and post-deploy verification were skipped because this PR is validation-only.
 - Private handover has now been updated with these results. The exact private validation alias `validate-live-dashboard-interactions-20261206` is moved to the resulting final private head `a7a999818078b8a3b14b528be38089d290f40057`; the runner PR must rerun against this final handover-inclusive head before merge.
 - No production deployment, scan, provider call, Supabase/R2 write, Hugging Face publication, Guardian refresh or recovery-snapshot change. Preserve all verified recovery snapshots.
+
+
+## Exact-head live dashboard interaction validation rerun — 2026-12-06
+
+- Paired private implementation PR #356 is at exact candidate commit `2912aa3906b31392a86ccb54a133adefe86e23a1` after its pre-validation handover update. Private main is unchanged from base `089b0ac74f66828ddc189a4f6a22611be0d2bd6b`.
+- Matching private validation alias: `validate-live-dashboard-interactions-rerun-20261206`. This runner branch deliberately uses the identical branch name so the established `[validate-private-branch]` workflow checks out the exact private alias, not the runner PR SHA or a stale candidate.
+- Previous 764-test pass was on the older alias head `a7a999818078b8a3b14b528be38089d290f40057`; this PR requests a fresh complete non-publishing private suite against `2912aa3906b31392a86ccb54a133adefe86e23a1`, plus public runner validation. Do not treat the previous pass as this rerun.
+- Runner PR changes only this public handover. It must not copy private CV/application data, secrets, scan results, recovery snapshots or any other private content. No Cloudflare deployment, production scan, provider call, Supabase/R2 mutation, Hugging Face publication, Guardian refresh or secret change is authorized. Preserve all verified recovery snapshots.
