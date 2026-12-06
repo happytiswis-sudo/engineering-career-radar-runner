@@ -248,3 +248,4 @@ jobs:
 # [dashboard-deploy] Deploy merged frontend replacement PR #328 (private merge 33719025b79f89cc2ab57352c0316f7e53bacc2f; exact-head regression #47512433819).
 
 # Operational marker: retry deployment after approved Guardian refresh and strict-shell health-smoke correction.
+# [dashboard-deploy] Explicit path-filter retry after approved responsive dashboard merge; runtime deploy logic unchanged.
