@@ -3817,3 +3817,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Chromium passed scan launch and cancellation, then failed only because Playwright `isVisible()` returns false for the empty `#appList` container when there are no saved applications (zero-size box). The control had set `appList.hidden=false`, `board.hidden=true`, and the separate `#appEmpty` panel remains visible.
 - Browser test now asserts hidden properties for List/Board and visibility of the existing empty-state panel. This is a test assertion correction; no product code change.
+
+
+## Final scan initialization and Chromium regression gate — 2026-12-06
+
+- Runner PR #303 merged as `faf8adaee6a98830c39d6fe2b5f73f9915461c6d` (`Merge [validate-private-branch] Chromium dashboard regression gate`). The runner workflow now runs the private source's genuine Playwright 1.57.0 / Chromium browser test on Ubuntu 24.04 in the non-publishing private scanner regression job.
+- Paired private dashboard PR #356 merged as `4a7dacb046b1c5da28998c0da51b3ee8f4771aa5`; exact tested PR head `d52baed82d3dacac63dacbb7b02d5cbb835a81b8`. Main push rerun verified private main SHA `4a7dacb046b1c5da28998c0da51b3ee8f4771aa5`.
+- Browser test passed on both the exact PR head and post-merge private main: 0 uncaught page errors, 23 local mock API requests, one mocked scan dispatch and one mocked cancellation. It covers boot, scan form/preview and payload, no-active-run status, active cancellation, Applications board/list and empty-state, extension-session uniqueness, theme, and connection test.
+- Fixed five scan input IDs to match production HTML; fixed provider-name lookup to read `data-name` from parent `.source`; made validation messages visible; defined escaped extension empty-state helper; kept embedded JS synchronized. Added Python DOM-binding contract and Chromium interaction regression.
+- Full private Python suite, frontend syntax/contracts, role-catalogue, extension scripts/manifest, extension API, discovery batching, Arbeitsagentur API, extension schema, and public retrieval regression all passed. Public runner smoke and runner workflow validation passed.
+- The production deploy job is deliberately separate: on the PR and main-push validation events, Guardian gate, Worker deploy steps and production verification were skipped. No production Worker version change, scan, provider call, Supabase/R2 mutation, Hugging Face publication, secret/Guardian change, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
