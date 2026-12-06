@@ -4012,3 +4012,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Empty BA city input is unrestricted at the result-filter level. Because the BA endpoint requires a `wo` parameter, the scanner uses region-specific BA seed centres only for retrieval; the selected geographic region remains the result boundary. Explicit city input continues to narrow those BA centres.
 - Added Node search-API contract and Python search-filter-default regression tests. Runner PR should be titled with `[validate-private-branch]` to run the full private regression against the exact paired branch.
 - No production scan, deployment, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification is authorized by this code change. Preserve verified recovery snapshots. Production deployment remains separate and Guardian-gated.
+
+
+## EMPTY SCAN FILTERS MEAN ALL — EXACT CANDIDATE REGRESSION PASS — 2026-12-06
+
+- Paired implementation PR #366 merged to private `main` as `90307000cc8288455b19fefc6293bf20d44f4217`. This runner handover PR #312 merged as `198817e9eace119a7bef3d54777c8757e04810b6`.
+- Full private regression workflow #47660613637 verified exact private candidate SHA `8436ee572dcc73962bf5b10bac8744e6a49c448d`; the exact-ref checkout assertion and integration reconciliation passed.
+- Private Python suite, frontend syntax/contracts, public role catalogue, extension scripts/manifest, extension API, discovery batching, Arbeitsagentur API and extension schema checks passed.
+- Genuine Chromium dashboard regression passed with 45 mocked API requests, zero uncaught page errors, one mocked scan dispatch and one mocked cancellation. Public retrieval regression passed 122 tests.
+- Runner workflow validation #47660613638, public smoke #47660613744 and dashboard deployment source/preflight #47660613592 all succeeded; no production publish was performed by those PR checks.
+- User-facing semantics: empty optional role/city/track fields mean all within the selected region; empty provider/opportunity-type selections expand to all supported options. Omitted legacy fields preserve prior defaults and invalid non-empty provider selection fails closed. BA uses regional city seed centres only to satisfy its required `wo` query parameter; selected region remains the actual result boundary.
+- No production scan, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification occurred. Preserve all verified recovery snapshots.
+- Production deployment remains separate and Guardian-gated; do not bypass the live signed backup-health gate or refresh Guardian without explicit authorization.
