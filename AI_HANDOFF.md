@@ -3727,3 +3727,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation `47632754698` and public smoke `47632754718` passed. Deployment workflow source/asset validation `47632754790` passed; Guardian, Worker uploads and post-deploy verification were skipped because this PR is validation-only.
 - Private handover has now been updated with these results. The exact private validation alias `validate-live-dashboard-interactions-20261206` is moved to the resulting final private head `a7a999818078b8a3b14b528be38089d290f40057`; the runner PR must rerun against this final handover-inclusive head before merge.
 - No production deployment, scan, provider call, Supabase/R2 write, Hugging Face publication, Guardian refresh or recovery-snapshot change. Preserve all verified recovery snapshots.
+
+
+## Cloudflare PR preview clarification — 2026-12-06
+
+- Cloudflare Git integration automatically built a non-production preview for private PR #356 at `https://3e9b642f-career-radar-dashboard.happytiswis.workers.dev/` (preview deployment ID `3e9b642f-cb81-4940-8ae3-81bae378aff8`, private source commit `a7a999818078b8a3b14b528be38089d290f40057`). Read-only page retrieval confirmed the updated scan status/cancel controls, GitHub workflow action and unique extension-session panel are present.
+- This preview is not the production Worker release and does not change production traffic. The explicit deployment workflow's signed Guardian gate, production Dashboard/Bridge uploads and post-deploy verification remained skipped.
+- Private handover has a preview clarification appended; the exact private alias `validate-live-dashboard-interactions-20261206` now points to the resulting final handover-inclusive head `1675b8eafdc3c349f096ac36b0430fc979e3606d`. Re-run exact-head validation before merge. No production or recovery-snapshot changes.
