@@ -3660,3 +3660,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Post-deploy production verification passed: `GET /api/bridge/health` returned `ok=true, configured=true`; `GET /api/bridge/backup-health` returned `configured=true, ready=true, guardian_fresh=true`, with Guardian admitted/complete/fresh; Hugging Face CORS preflight passed. Direct live checks after deployment returned the same healthy status.
 - Existing encrypted backup and manifest remained present and metadata matched. Backup date remains `20261120`. Guardian and deployment workflows did not overwrite, delete, restore or otherwise mutate any recovery snapshot or archive/backup object. Existing Worker secrets remained encrypted and unchanged. No Supabase schema/data mutation, Hugging Face publication or production scan occurred.
 - Manual browser viewport/interaction acceptance remains with the user. Production URL: `https://career-radar-dashboard.happytiswis.workers.dev/`.
+
+
+# FINAL WORKER VERSION RECONCILIATION — latest rollout verified (2026-12-06)
+
+- A second, identical production deployment was automatically triggered by the reviewed workflow-path retry PR #295 after the first successful rollout. The second rollout completed SUCCESS in runner workflow `47628759146` at `2026-12-06T08:37:07Z`; it again passed the fresh Guardian preflight, Dashboard and Bridge uploads, and all post-deploy health/backup/CORS verification.
+- The first successful rollout was run `47628537331` (versions Dashboard `b575a424-c0f8-4324-a917-16ea085ac7cc`, Bridge `e279057a-c17c-4c3e-ba0b-a693e1aa00bd`). It has been superseded by the latest identical release; use the following latest IDs as the active production state.
+- Latest Dashboard Worker `career-radar-dashboard`: version `65fda243-b507-46db-912e-cea911403a50`, deployment `206ee6fa-b162-4aea-a5bd-08310a0d5fd9`, 100% traffic, created `2026-12-06T08:36:56.882028Z`.
+- Latest Bridge Worker `career-radar-bridge`: version `f0f9f4bd-ca44-4553-904d-56ee5e93b2d4`, deployment `ce53e4c7-e631-4282-b283-02b9a3776715`, 100% traffic, created `2026-12-06T08:37:01.852613Z`.
+- Latest deployment workflow run `47628759146` completed SUCCESS; its post-deploy checks confirmed Bridge health, Guardian-gated backup readiness and Hugging Face CORS. The production backup-health endpoint still reports configured=true, ready=true, guardian_fresh=true; Guardian report `2026-12-06T08:29:19Z` remains admitted and complete.
+- Both rollouts used the same reviewed private main source and no data/schema changes. No R2 recovery snapshot, archive or backup object was deleted, overwritten, restored or mutated. Worker secrets remained encrypted. No production scan, Supabase mutation or Hugging Face publication occurred.
+- The final active versions above supersede the first rollout IDs recorded in the preceding post-deployment section. Manual mobile/tablet/desktop interaction acceptance remains the user's final UX check.
