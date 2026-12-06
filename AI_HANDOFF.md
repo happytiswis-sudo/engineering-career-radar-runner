@@ -3631,3 +3631,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The first workflow-validation attempt resolved the public runner PR commit SHA as a private-source checkout candidate because the PR title began `chore:`; that SHA belongs only to the runner repository. No private source branch or production resource was modified by the failed checkout.
 - PR #292 title was changed to `docs: trigger authorized signed R2 Guardian refresh`, matching the reusable regression router's explicit documentation-PR rule so validation uses private `main` rather than the runner PR SHA.
 - A handover-only synchronization commit is added to request a fresh PR validation run with the corrected routing. The Guardian workflow itself remains unchanged apart from the reviewed one-time trigger comment and updated regression pin. Production Guardian has not yet been triggered.
+
+
+# RELEASE GATE — fresh signed R2 Guardian admitted (2026-12-06)
+
+- User explicitly authorized the Guardian refresh and conditional Cloudflare deployment.
+- Guardian workflow run `47628125441` completed SUCCESS at `2026-12-06T08:29:24Z`. Signed report observed_at `2026-12-06T08:29:19Z`; admitted=true, metrics_complete=true, guardian_error=null, unknown_operation_count=0, account_bucket_count=1, storage peak upper bound 0.15394 GB, Class A=37 and Class B=97 month-to-date.
+- Fresh production `GET /api/bridge/backup-health` response verified: HTTP 200; configured=true, ready=true, guardian_fresh=true, guardian.admitted=true, guardian.metrics_complete=true, guardian.fresh=true. Existing backup and manifest objects are present and manifest metadata matches. Existing backup date is 20261120; Guardian refresh did not modify it.
+- Every signed Guardian admission check passed. A separate reviewed PR with commit title marker `[dashboard-deploy]` will trigger the existing deployment workflow for current private main. The workflow deploys the Dashboard Worker and existing Bridge Worker, preserves encrypted secrets, then verifies dashboard/Bridge health, backup readiness/Guardian freshness and Hugging Face CORS.
+- Do not run a production scan or mutate Supabase, Hugging Face assets, R2 backup/archive objects or verified recovery snapshots. No recovery snapshot has been overwritten, deleted or restored.
+- Pre-deployment handover updated before deployment; append exact deployment run, Worker versions/IDs and post-deploy health verification afterward.
