@@ -3827,3 +3827,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Fixed five scan input IDs to match production HTML; fixed provider-name lookup to read `data-name` from parent `.source`; made validation messages visible; defined escaped extension empty-state helper; kept embedded JS synchronized. Added Python DOM-binding contract and Chromium interaction regression.
 - Full private Python suite, frontend syntax/contracts, role-catalogue, extension scripts/manifest, extension API, discovery batching, Arbeitsagentur API, extension schema, and public retrieval regression all passed. Public runner smoke and runner workflow validation passed.
 - The production deploy job is deliberately separate: on the PR and main-push validation events, Guardian gate, Worker deploy steps and production verification were skipped. No production Worker version change, scan, provider call, Supabase/R2 mutation, Hugging Face publication, secret/Guardian change, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+
+## Full dashboard functional acceptance — paired validation work started 2026-12-06
+
+- Paired private dashboard branch: `feat/full-dashboard-functional-acceptance-20261206`, based on private main `b6f89b24f2deda01916eacc3c752e5986ab5b9fd`. Runner validation branch: `validate-full-dashboard-functional-acceptance-20261206`, based on runner main `69a354a8d513b33938097a1203c8168858f1bfb1`.
+- Extend the established non-publishing private regression workflow to run comprehensive Playwright/Chromium acceptance for the exact paired private branch. The test must use a local HTTP server, deterministic mocked Bridge endpoints, and block all external traffic. It must never launch a real scan or mutate production Supabase, R2, Hugging Face, secrets, or recovery snapshots.
+- Cover the complete user-facing journeys: Discover, extension discovery/import, employer follow, scan history/archive, Applications board/list/details/checklists/reminders, protected Master CV/Role editing, theme/navigation, responsive layouts and keyboard/accessibility behavior. Preserve the existing PR #356 scan/interaction regression.
+- Require full private suite, Chromium, public retrieval regression, runner workflow validation and smoke to pass on the exact paired source SHA before approving merge. Production deployment workflow must remain skipped during validation; production rollout is a separate gate.
+- Preserve all verified recovery snapshots; do not use TinyFish for GitHub; direct GitHub connector is the source of truth.
