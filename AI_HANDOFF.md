@@ -3719,3 +3719,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #356 and validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `9c5ae4d354ceb13a9ead95421a2349819a609c1d`.
 - Second exact-head suite `47632564720` ran 764 tests and found one remaining issue: the application-view JavaScript state update was present, but the initial HTML button tag had not received its initial aria attributes because the replacement expected a different attribute order. The actual tag is now corrected and the embedded script synchronized.
 - The next run must validate this exact head. The deployment workflow stopped at source validation; credentials, signed Guardian, Worker upload and post-deploy steps remained skipped. No production actions or recovery-snapshot changes.
+
+
+## Exact-head validation pass recorded — 2026-12-06
+
+- Private PR #356 source candidate `9c5ae4d354ceb13a9ead95421a2349819a609c1d` passed the full private Python suite: **764 tests, zero failures/errors** (run `47632754731`). Frontend syntax/contracts, dashboard navigation, Applications persistence, extension, BA API and retrieval regressions passed.
+- Runner workflow validation `47632754698` and public smoke `47632754718` passed. Deployment workflow source/asset validation `47632754790` passed; Guardian, Worker uploads and post-deploy verification were skipped because this PR is validation-only.
+- Private handover has now been updated with these results. The exact private validation alias `validate-live-dashboard-interactions-20261206` is moved to the resulting final private head `a7a999818078b8a3b14b528be38089d290f40057`; the runner PR must rerun against this final handover-inclusive head before merge.
+- No production deployment, scan, provider call, Supabase/R2 write, Hugging Face publication, Guardian refresh or recovery-snapshot change. Preserve all verified recovery snapshots.
