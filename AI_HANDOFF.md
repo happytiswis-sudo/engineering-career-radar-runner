@@ -3869,3 +3869,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous Chromium run showed the Test connection action returned `Connection issue`; all expected local mock endpoints were requested, with no uncaught browser errors or failed requests. The exact caught toast error was not in the log.
 - Added toast text to the failure diagnostics. Re-run exact candidate and use the captured message to fix the underlying fixture/runtime issue; keep the success assertion intact. Full private Python and frontend syntax/contracts passed on the preceding candidate.
 - No deployment. Preserve verified recovery snapshots.
+
+
+## Extension session date formatter defect — 2026-12-06
+
+- Paired private source candidate before handover refresh: `1f5260355126f6b1305874ccc419407ea9c62e94`.
+- Chromium diagnostics proved a real frontend defect: `renderExtensionRunList()` referenced an undefined `dt()` function. The missing formatter threw `ReferenceError: dt is not defined` and broke extension session rendering / Test connection refresh.
+- Private frontend now defines a safe locale date formatter with an invalid-date fallback; the embedded HTML script is synchronized and exact parity was verified. Contract and browser assertions require valid extension session date rendering.
+- Rerun all full private and Chromium checks against the updated private branch head. Previous full Python suite and static frontend contracts passed; the new Chromium result is pending.
+- Production Workers unchanged; deployment remains separate. Preserve verified recovery snapshots.
