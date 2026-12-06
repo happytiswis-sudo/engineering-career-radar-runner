@@ -3893,3 +3893,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Paired private candidate before handover refresh: `bfaac71c22d96733f466c2027a5b3849cb9aea1c`.
 - Browser test reached the opportunity drawer and failed a case-sensitive assertion. CSS intentionally transforms fit headings to uppercase, while the test expected title case from `innerText`. Normalized the rendered text before checking both evidence headings; production drawer markup is unchanged.
 - Rerun the full private suite and Chromium journey on the new private branch head. No deployment.
+
+
+## Discover save/open-vacancy fixes — 2026-12-06
+
+- Paired private candidate before handover refresh: `cd0d909da0f032044e0056345bf5d085ebf8e742`.
+- Found and fixed two more user-facing action mismatches: the drawer's “Open vacancy” button incorrectly created an application with status `applied` without opening the employer page; result-card save POSTed directly but did not refresh backend Applications, leaving the control active and allowing duplicates.
+- “Open vacancy” now validates and opens the verified URL in a new tab without claiming submission. Result save now uses the shared protected helper, refreshes backend Applications, and updates card/drawer state.
+- Chromium and source contract tests now cover both. Standalone/embedded JS parity verified. Full end-to-end suite pending; no production deployment.
