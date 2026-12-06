@@ -3591,3 +3591,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private repository also has the validation alias branch `validate-private-branch-responsive-dashboard-api-wiring-20261206` pointing to that exact same commit. This is required because the runner's `[validate-private-branch]` PR routing checks out the public PR head branch name in the private repository.
 - An earlier run passed all 122 Python tests and frontend syntax/contracts at the prior alias SHA `1c82f2fa1e77253b7ae4e8359e8080275bb267b4`, but it preceded the final Employers navigation error-handler correction. The runner PR is being updated now to trigger validation of the exact final head above.
 - Validation-only: no Worker deployment, production scan, Supabase/R2 mutation, Hugging Face publication or recovery snapshot change. Preserve all verified recovery snapshots.
+
+
+# VALIDATION MILESTONE — responsive dashboard source regression passed (2026-12-06)
+
+- Private PR #349 branch `fix/responsive-dashboard-api-wiring-20261206` source head `41212f10a67628d5160000f9ebf6a567c1b0f9a5` passed 122 Python tests and all frontend syntax/contract, role-catalogue, extension and retrieval regression steps in run `47626731315`. Runner workflow/safety validation `47626731316` passed.
+- Dashboard deploy-workflow source preflight `47626731280` passed; the production Guardian and deploy steps were skipped because this is a PR. No production deployment or scan occurred.
+- The private AI handover now has a documentation-only final validation note and advances the private PR head to `6163751c5656d51b78795fe09a643be139bdfb91`. Private alias `validate-private-branch-responsive-dashboard-api-wiring-20261206` was moved to that exact SHA. A final exact-head validation rerun is required before merge.
+- Validation only: do not deploy, launch scans, mutate Supabase/R2, publish to Hugging Face or change recovery snapshots.
