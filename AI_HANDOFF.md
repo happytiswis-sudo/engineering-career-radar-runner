@@ -3641,3 +3641,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Every signed Guardian admission check passed. A separate reviewed PR with commit title marker `[dashboard-deploy]` will trigger the existing deployment workflow for current private main. The workflow deploys the Dashboard Worker and existing Bridge Worker, preserves encrypted secrets, then verifies dashboard/Bridge health, backup readiness/Guardian freshness and Hugging Face CORS.
 - Do not run a production scan or mutate Supabase, Hugging Face assets, R2 backup/archive objects or verified recovery snapshots. No recovery snapshot has been overwritten, deleted or restored.
 - Pre-deployment handover updated before deployment; append exact deployment run, Worker versions/IDs and post-deploy health verification afterward.
+
+
+# DEPLOYMENT TRIGGER RETRY — Guardian admitted, workflow event missing (2026-12-06)
+
+- Fresh signed Guardian workflow #47628125441 passed: report observed_at `2026-12-06T08:29:19Z`, admitted=true, metrics_complete=true, unknown_operation_count=0, no Guardian error. Production backup-health returned HTTP 200 with configured=true, ready=true, guardian_fresh=true, guardian.admitted=true, guardian.metrics_complete=true, guardian.fresh=true. Existing encrypted backup and manifest were present and matched.
+- Release PR #293 merged as `e9218fb1ff4100a9e73fc59d401697f078991fb0` with `[dashboard-deploy]`, but Actions API returned zero push workflow runs for that merge SHA. Therefore no Cloudflare Worker deployment has happened yet.
+- New retry PR changes only a comment in `.github/workflows/deploy-cloudflare-dashboard.yml` plus this handover, so the explicit workflow path filter is guaranteed to match. Its squash merge title will contain `[dashboard-deploy]`; the existing deployment workflow then revalidates the fresh signed Guardian gate before uploading Workers.
+- Preserve all verified recovery snapshots and existing R2 backup/archive objects. Keep Worker secrets encrypted and unchanged. No production scan, Supabase mutation or Hugging Face publication.
