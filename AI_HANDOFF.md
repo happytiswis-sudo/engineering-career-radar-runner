@@ -3765,3 +3765,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - First paired run 47636320532 passed the full private Python suite and private frontend syntax/contract checks, but Chromium setup failed because Playwright 1.57.0 does not support dependency installation on the runner's Ubuntu 26.04 image.
 - Changed the isolated full-private-suite job to Ubuntu 24.04, which is supported by the pinned Playwright version. The browser test also now rewrites the production Bridge URL to the local mock API at page initialization; external network requests are blocked. This prevents all test scan/cancel calls from reaching production.
 - New exact-head validation pending. The companion runner PR must remain paired to the private branch name and run full suite, browser test, runner validation and smoke. No production deployment or data mutation; preserve verified recovery snapshots.
+
+
+## First Chromium boot failure — diagnostics strengthened (2026-12-06)
+
+- Ubuntu 24.04 + Playwright 1.57.0 + Chromium installation passed. Private Python suite and frontend syntax/contracts passed. The genuine browser test failed at its initial Connected-state wait; it did not reach interaction assertions.
+- Private browser test now reports the status text, page errors, console errors, failed requests and mock API request log when boot fails. Rerun against latest private branch after this diagnostic-only test update.
+- Do not weaken the boot gate. Production API calls are redirected to the local mock server and all other external requests are blocked. No production deployment or data mutation.
