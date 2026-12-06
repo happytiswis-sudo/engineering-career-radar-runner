@@ -3861,3 +3861,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Root cause of the previous Chromium test failure: Node-only state (`apiRequests`, `applications`, `roleCatalog`) was referenced inside Playwright `page.waitForFunction` callbacks, which execute in the browser context. The test harness—not the dashboard—was invalid at those points.
 - Added a Node-side polling helper and replaced all Node-state browser callbacks with DOM assertions plus Node-side fixture checks. Retained diagnostics around Test connection. Rerun full private suite and genuine Chromium journeys against the exact updated SHA.
 - Production deployment remains separate and skipped; preserve recovery snapshots.
+
+
+## Test connection error-message capture — 2026-12-06
+
+- Private candidate branch `feat/full-dashboard-functional-acceptance-20261206` advanced to `01f262f65a4d89c84b018e22ed0d736611878ca1`.
+- Previous Chromium run showed the Test connection action returned `Connection issue`; all expected local mock endpoints were requested, with no uncaught browser errors or failed requests. The exact caught toast error was not in the log.
+- Added toast text to the failure diagnostics. Re-run exact candidate and use the captured message to fix the underlying fixture/runtime issue; keep the success assertion intact. Full private Python and frontend syntax/contracts passed on the preceding candidate.
+- No deployment. Preserve verified recovery snapshots.
