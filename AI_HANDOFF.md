@@ -3837,3 +3837,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private Chromium test has been expanded to cover Discover search/filter/details/save; history and immutable archive read; extension discovery/filter/import/session controls; browser-local employer follow; Applications filters, List stage changes, checklist and reminders; protected Master CV and roles; keyboard and responsive viewport checks.
 - Trigger this workflow only with a paired PR title containing `[validate-private-branch]`. Keep browser API requests on the local mock server; block external traffic. Do not allow live scan dispatch, provider calls, real Supabase/R2 mutations, session deletion, Hugging Face publication or recovery snapshot changes.
 - Exact-head full suite and Chromium results are pending. Production deploy workflow remains skipped; production rollout is separate. Preserve verified recovery snapshots.
+
+
+## CI assertion correction and rerun required — 2026-12-06
+
+- Private source branch `feat/full-dashboard-functional-acceptance-20261206` advanced to exact candidate `49afb5bb681f3e6a2af3a7bd381e159ccb6efe53` after fixing a Python contract-test NameError caused by accidentally evaluating a JavaScript template expression inside a Python assertion.
+- First paired run 47655660113 failed at the private frontend contract stage for that test-only error. The test now checks the dynamic data-attribute tokens literally. Re-run all stages, including real Chromium, against the updated exact SHA.
+- Deployment validation run 47655660097 stopped at the same source-validation gate. Credentials, signed Guardian, Dashboard/Bridge uploads and post-deployment verification were skipped; no production deployment occurred.
+- No test result for the corrected candidate is yet available. Preserve verified recovery snapshots and keep deployment separate.
