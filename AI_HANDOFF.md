@@ -4003,3 +4003,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Public runner smoke workflow run 47659298921 SUCCESS, including hosted runner execution and privacy-safe retrieval intelligence.
 - No production scan was launched; no provider call, Supabase mutation, R2 backup/archive/snapshot mutation, HF Space publication, secret change or recovery snapshot modification occurred. All verified recovery snapshots remain untouched.
 - Dashboard and Bridge production deployment is complete. Do not initiate a production scan unless separately authorized.
+
+
+## PRIVATE CANDIDATE VALIDATION — EMPTY SCAN FILTERS MEAN ALL — 2026-12-06
+
+- Paired private candidate branch: `fix/empty-scan-filters-mean-all-20261206`. This runner branch intentionally uses the same branch name so the existing `[validate-private-branch]` PR route validates that exact private ref.
+- User requirement: no role is required; empty role/city/track and optional filter values mean all within the selected scope. The private candidate updates frontend launch validation/summary, the Cloudflare search bridge's empty source/type normalization, and deep-search profile normalization. Missing legacy fields keep existing defaults; invalid non-empty source selections still fail closed.
+- Empty BA city input is unrestricted at the result-filter level. Because the BA endpoint requires a `wo` parameter, the scanner uses region-specific BA seed centres only for retrieval; the selected geographic region remains the result boundary. Explicit city input continues to narrow those BA centres.
+- Added Node search-API contract and Python search-filter-default regression tests. Runner PR should be titled with `[validate-private-branch]` to run the full private regression against the exact paired branch.
+- No production scan, deployment, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification is authorized by this code change. Preserve verified recovery snapshots. Production deployment remains separate and Guardian-gated.
