@@ -3649,3 +3649,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Release PR #293 merged as `e9218fb1ff4100a9e73fc59d401697f078991fb0` with `[dashboard-deploy]`, but Actions API returned zero push workflow runs for that merge SHA. Therefore no Cloudflare Worker deployment has happened yet.
 - New retry PR changes only a comment in `.github/workflows/deploy-cloudflare-dashboard.yml` plus this handover, so the explicit workflow path filter is guaranteed to match. Its squash merge title will contain `[dashboard-deploy]`; the existing deployment workflow then revalidates the fresh signed Guardian gate before uploading Workers.
 - Preserve all verified recovery snapshots and existing R2 backup/archive objects. Keep Worker secrets encrypted and unchanged. No production scan, Supabase mutation or Hugging Face publication.
+
+
+# POST-DEPLOYMENT STATUS — responsive dashboard/API wiring live (2026-12-06)
+
+- Production deployment workflow run `47628537331` completed SUCCESS at `2026-12-06T08:34:29Z`, triggered by runner commit `e9218fb1ff4100a9e73fc59d401697f078991fb0` (release PR #293). It passed source validation, Cloudflare credential preflight, fresh signed Guardian preflight, Dashboard Worker upload, Bridge Worker upload and all post-deploy verification steps.
+- Guardian gate passed in the deployment workflow. Fresh signed report #47628125441 observed at `2026-12-06T08:29:19Z`: admitted=true, metrics_complete=true, no unknown operations, Standard-only storage, 0.15394 GB upper-bound footprint, Class A=37 and Class B=97.
+- Dashboard Worker `career-radar-dashboard`: version `b575a424-c0f8-4324-a917-16ea085ac7cc` (version number 549), deployment `27dce610-eda8-4b5e-ad23-62d7e0275824`, 100% traffic.
+- Bridge Worker `career-radar-bridge`: version `e279057a-c17c-4c3e-ba0b-a693e1aa00bd` (version number 122), deployment `b4fa69b0-b0f7-4350-87a6-24119b0ef168`, 100% traffic.
+- Post-deploy production verification passed: `GET /api/bridge/health` returned `ok=true, configured=true`; `GET /api/bridge/backup-health` returned `configured=true, ready=true, guardian_fresh=true`, with Guardian admitted/complete/fresh; Hugging Face CORS preflight passed. Direct live checks after deployment returned the same healthy status.
+- Existing encrypted backup and manifest remained present and metadata matched. Backup date remains `20261120`. Guardian and deployment workflows did not overwrite, delete, restore or otherwise mutate any recovery snapshot or archive/backup object. Existing Worker secrets remained encrypted and unchanged. No Supabase schema/data mutation, Hugging Face publication or production scan occurred.
+- Manual browser viewport/interaction acceptance remains with the user. Production URL: `https://career-radar-dashboard.happytiswis.workers.dev/`.
