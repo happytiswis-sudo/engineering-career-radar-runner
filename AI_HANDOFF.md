@@ -3617,3 +3617,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Required admission: complete metrics, admitted=true, no unknown operations, Standard-only storage, fresh account samples; then production `/api/bridge/backup-health` must return HTTP 200 with configured=true, ready=true, guardian_fresh=true, guardian.admitted=true, guardian.metrics_complete=true, guardian.fresh=true. Any missing, stale, incomplete, over-budget or denied evidence blocks deployment.
 - Deployment is a distinct follow-up action only after the new signed report is verified. Use the existing reviewed deploy workflow, preserve Worker secrets/bindings, and do not run production scans or mutate Supabase data/schema, Hugging Face assets, R2 backup/archive objects or recovery snapshots.
 - Pre-operation handover recorded before refresh. Append exact Guardian run ID, report timestamp/admission, deployment run and post-deploy health verification.
+
+
+# GUARDIAN PR VALIDATION CORRECTION — stale private regression pin (2026-12-06)
+
+- The first PR validation of the authorized Guardian refresh change exposed a pre-existing stale pinned private revision in `.github/workflows/r2-guardian-private-regression.yml` (`2cf1f9fc...`). That historical revision lacks `tests/application_workflow_features.test.js` and `tests/test_tinyfish_enrichment_candidate_rank.py`, causing 499 Python tests to pass but the frontend contract step to fail with a missing module/file.
+- Corrected the validation workflow's pinned private ref/base to the current private main containing the expected files: `f4d73f01ae986f5c3d317caa613fd8befc9fb2c3`. This changes only which private source revision the runner regression checks out; no production runtime or Guardian script behavior changed.
+- Re-run the full Guardian-private regression and runner validation on this updated PR before merging the one-time Guardian trigger. No production Guardian refresh has run yet; no backup/recovery object has been changed.
