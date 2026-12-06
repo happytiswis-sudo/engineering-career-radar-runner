@@ -3599,3 +3599,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Dashboard deploy-workflow source preflight `47626731280` passed; the production Guardian and deploy steps were skipped because this is a PR. No production deployment or scan occurred.
 - The private AI handover now has a documentation-only final validation note and advances the private PR head to `6163751c5656d51b78795fe09a643be139bdfb91`. Private alias `validate-private-branch-responsive-dashboard-api-wiring-20261206` was moved to that exact SHA. A final exact-head validation rerun is required before merge.
 - Validation only: do not deploy, launch scans, mutate Supabase/R2, publish to Hugging Face or change recovery snapshots.
+
+
+# POST-MERGE STATUS — responsive frontend/API wiring (2026-12-06)
+
+- Private dashboard PR #349 merged to private main as `9b54d797819edca8019d19dcad2bf4ccfc28f0f4`. Exact candidate `6163751c5656d51b78795fe09a643be139bdfb91` passed 122 Python tests and frontend syntax/contract checks in private regression run `47626865007`.
+- Companion runner PR #290 merged to runner main as `e7cfc72d964600c641859d62bb42583642effba0`. Runner validation `47626864981` and public smoke `47626865017` passed. PR deployment source preflight `47626865038` passed while Guardian/deploy steps were skipped.
+- Runner main push deploy workflow `47626987499` was skipped. No production deployment, scan, Supabase/R2 write, Hugging Face publication or recovery snapshot change occurred.
+- The previous signed R2 Guardian observation `2026-12-05T20:36:24Z` is older than the 90-minute release freshness window. Wait for explicit user authorization to refresh Guardian metrics; then require a fresh admitted report before a separate production deployment. Do not deploy or refresh Guardian without that authorization.
+- The source code is merged and regression-tested; production browser/viewport acceptance is pending the separately authorized deployment. Preserve all verified recovery snapshots and private data.
