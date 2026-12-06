@@ -3925,3 +3925,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner run 47657396029 passed the full private Python suite and frontend contracts. Chromium passed Discover, save/open-vacancy, scan history, Recovery backups readiness and immutable archive detail browsing.
 - Extension filter assertion failed because the test server recorded URL pathname but omitted the query string. The frontend request was sent; updated mock request records to include `url.search` and now assert `q=Aero` against that field. No product-code change.
 - Continue remaining Chromium journeys and public retrieval regression on the updated exact private head. No deployment.
+
+
+## Paired frontend acceptance completed — 2026-12-06
+
+- Paired private PR #359 exact head: `bc26e070d9a2d8fd763afd0f53770e25b889a57a`. Runner PR #305 head: `ee5738ad1a4943ddc9f93a99d64e1fe4345a629b`. Exact private candidate checkout assertion passed.
+- Full private Python regression suite and frontend syntax/DOM contracts: PASS.
+- Genuine Chromium dashboard regression: PASS; 45 mocked API requests, zero uncaught page errors, one mocked scan dispatch and one mocked cancellation. All workflows passed: scan configuration/preview/launch/status/cancel; Discover search/filter/details/save and verified vacancy opening; scan history and immutable archive read; extension discovery/filter/import/session controls; employer follow; Applications filters, Board/List stage updates, details, checklist and reminders; protected Master CV/roles; keyboard and responsive widths; theme and Test connection.
+- Public retrieval regression: 122 tests PASS. Runner workflow validation PASS. Public runner smoke PASS.
+- Chrome extension package uploaded as Actions artifact `15991217270` with 14-day retention; ZIP SHA-256 `ca47a0f81874c0e7e3099f5d15dc4bf0ac220372526b8eb6d5df352a3bf3ab25`.
+- Deployment workflow source validation succeeded; signed Guardian, Dashboard/Bridge uploads and post-deploy verification were skipped. No production deployment or data mutation. Production Dashboard remains `65fda243-b507-46db-912e-cea911403a50`, Bridge `f0f9f4bd-ca44-4553-904d-56ee5e93b2d4`, both previously 100% traffic.
+- PRs #359 and #305 remain open. Reconcile current main/base before merging, validate merged main, and keep Cloudflare deployment separate until explicitly authorized. Preserve verified recovery snapshots.
