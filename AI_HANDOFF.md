@@ -3680,3 +3680,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Scope under validation: correct scan status/cancel button routing; provide a real safe destination for the GitHub workflow button; remove duplicate extension-session IDs and keep session selection/delete controls synchronized; test static and dynamically rendered buttons, navigation, tabs, filters, theme, results, applications and protected CV/Roles interactions; preserve HTML/JS/CSS parity.
 - Do not deploy Cloudflare Workers, launch a production scan, call providers, publish to Hugging Face, mutate Supabase/R2, refresh Guardian metrics or alter verified recovery snapshots. Production deployment remains a separate user-authorization gate.
 - Record exact private candidate SHA, runner branch/PR, exact-head full-suite result and any remaining release/UX acceptance gate in the post-implementation handover update.
+
+
+## Exact private candidate for live dashboard interaction validation — 2026-12-06
+
+- Private source PR #356: `fix/live-dashboard-interactions-20261206`, exact current candidate head `5dcefdbea59c22a7955b3c48499d45a3f7c5ce97`, based on private main `089b0ac74f66828ddc189a4f6a22611be0d2bd6b`.
+- Private validation alias `validate-live-dashboard-interactions-20261206` has been moved to the exact same private commit so the established `[validate-private-branch]` runner workflow can check out and test the candidate. The companion runner branch uses the same name and is based on runner main `267291d86bcd2426e374bb8f6e0a6da925ea14cf`.
+- Pre-validation source checks: JavaScript syntax PASS; embedded frontend script parity PASS; static HTML contains 63 buttons, all 23 ID-based buttons have explicit routes, all five forms have submission routes, no unrouted static buttons and no duplicate static HTML IDs. Scan status/cancel IDs now match the delegated router; cancellation verifies an active run before issuing the cancel API call.
+- The runner PR must invoke only the exact-private-branch non-publishing regression and public runner workflow validation. Do not deploy Cloudflare Workers, launch scans, call providers, mutate Supabase/R2, publish to Hugging Face, expose private data or modify recovery snapshots.
+- This candidate has not been deployed. Preserve all verified recovery snapshots; production deployment remains a separate explicit user-authorization and signed Guardian gate.
