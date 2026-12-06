@@ -2935,3 +2935,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner main advanced to `0f429f56f534c5e2fb4ae180c561143b8c79f3cb` through the merged documentation-only handover from PR #245. Runner PR #248 feature branch is still based on prior main `ad43f5b6f350320153a8917d5804fccc4f1511dc`, so it requires a feature-branch merge of new main before final validation. Do not update main directly or force push.
 - R2 cooldown restoration remains a runner-only feature: refresh Guardian before private R2 reads; list latest prior `history/run-<id>.json`; validate archive run/schema; restore only minimal 404/429 state into ephemeral `private/previous_board_failure_state.json`; leave R2 and snapshots untouched. No production scan/secret access/production data mutation has been performed by this PR.
 - The feature PR is #248; paired private docs PR #315 uses the same branch name for exact source regression routing. Await exact-head runner validation after branch reconciliation.
+
+
+## Final exact private candidate validation — 2026-12-06
+
+- Private dashboard PR #356 is at exact handover-inclusive candidate `67481fc999cc330788056dcd0aa0d4b31808e52d`; matching private validation alias `validate-live-dashboard-interactions-final-20261206` points to that exact SHA.
+- Runner validation PR #298 has already merged at `f3d2b3ee446cc2f8c1d6495b05f140192f6c0ae1`. This new companion PR #299 exists only because the private AI handover was updated afterward to record the merge and clarify the automatic Cloudflare PR preview.
+- Previous exact source candidate passed 764 private tests (zero failures/errors); this docs-only handover extension requires a fresh exact-head rerun. The Cloudflare PR preview at `https://3e9b642f-career-radar-dashboard.happytiswis.workers.dev/` is non-production. Production Guardian, Worker uploads and post-deploy checks remain separate and skipped.
+- No private user data or secrets are copied into the runner. No production deployment, scan, provider call, Supabase/R2 write, Hugging Face publication, Guardian refresh or recovery-snapshot change. Preserve all verified recovery snapshots.
