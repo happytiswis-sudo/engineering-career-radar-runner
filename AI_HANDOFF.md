@@ -3704,3 +3704,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Initial run `47632245351` exposed one attribute-order assumption in the new view-toggle assertion; the production source control itself was correctly marked up and the remaining focused frontend contract tests passed. The test now matches attributes independent of order.
 - Private PR #356 and private validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `010dcb5837f5b0d5610788a1e99cb1f283ace2eb`. The previous run is not a release pass; this updated head requires a complete rerun.
 - The deploy workflow's credential, signed Guardian, Worker upload and post-deploy steps were skipped because this is a PR. Keep all production actions separate and preserve all verified recovery snapshots.
+
+
+## Exact-head rerun after compatibility fixes — 2026-12-06
+
+- Private candidate PR #356 and validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `eae0accec059e969aa8a77d34c22a8fd0cd5a4ce`.
+- Previous full private suite on the earlier head ran 764 tests and identified four compatibility failures: the stable `check`/`cancel` IDs and exact protected cancellation API contract were expected by existing runner-link/single-search/proxy tests, plus one HTML attribute-order assertion. These are now corrected while retaining active-run validation before cancel.
+- Static source checks on the corrected code head: JS syntax PASS, embedded script parity PASS, all 63 static buttons routed, five forms routed, no duplicate IDs. The full private suite must be rerun against the new exact head; prior failure is not a release pass.
+- Deployment workflow production credentials/Guardian/upload/post-deploy steps were skipped on the PR. No production action or recovery-snapshot change is permitted.
