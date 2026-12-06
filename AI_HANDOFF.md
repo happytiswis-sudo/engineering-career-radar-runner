@@ -3827,3 +3827,120 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Fixed five scan input IDs to match production HTML; fixed provider-name lookup to read `data-name` from parent `.source`; made validation messages visible; defined escaped extension empty-state helper; kept embedded JS synchronized. Added Python DOM-binding contract and Chromium interaction regression.
 - Full private Python suite, frontend syntax/contracts, role-catalogue, extension scripts/manifest, extension API, discovery batching, Arbeitsagentur API, extension schema, and public retrieval regression all passed. Public runner smoke and runner workflow validation passed.
 - The production deploy job is deliberately separate: on the PR and main-push validation events, Guardian gate, Worker deploy steps and production verification were skipped. No production Worker version change, scan, provider call, Supabase/R2 mutation, Hugging Face publication, secret/Guardian change, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+
+## Paired full dashboard frontend acceptance — 2026-12-06
+
+- Paired private source branch: `feat/full-dashboard-functional-acceptance-20261206`. This runner branch deliberately uses the identical branch name because the established `[validate-private-branch]` PR workflow resolves the private candidate from the runner PR head ref.
+- Private candidate SHA recorded when this handover was updated: `ea8c47a55a92728ca319767093bd30907d73eec7`. The exact SHA must be refreshed from the PR head before any validation claim.
+- Private changes fix Applications employer filtering, shared active/closed filters across Board and List, missing List stage controls and delete/detail actions, missing follow-up reminder rendering, and the already-open checklist dialog reopen exception. Standalone and embedded frontend scripts must remain identical.
+- Private Chromium test has been expanded to cover Discover search/filter/details/save; history and immutable archive read; extension discovery/filter/import/session controls; browser-local employer follow; Applications filters, List stage changes, checklist and reminders; protected Master CV and roles; keyboard and responsive viewport checks.
+- Trigger this workflow only with a paired PR title containing `[validate-private-branch]`. Keep browser API requests on the local mock server; block external traffic. Do not allow live scan dispatch, provider calls, real Supabase/R2 mutations, session deletion, Hugging Face publication or recovery snapshot changes.
+- Exact-head full suite and Chromium results are pending. Production deploy workflow remains skipped; production rollout is separate. Preserve verified recovery snapshots.
+
+
+## CI assertion correction and rerun required — 2026-12-06
+
+- Private source branch `feat/full-dashboard-functional-acceptance-20261206` advanced to exact candidate `49afb5bb681f3e6a2af3a7bd381e159ccb6efe53` after fixing a Python contract-test NameError caused by accidentally evaluating a JavaScript template expression inside a Python assertion.
+- First paired run 47655660113 failed at the private frontend contract stage for that test-only error. The test now checks the dynamic data-attribute tokens literally. Re-run all stages, including real Chromium, against the updated exact SHA.
+- Deployment validation run 47655660097 stopped at the same source-validation gate. Credentials, signed Guardian, Dashboard/Bridge uploads and post-deployment verification were skipped; no production deployment occurred.
+- No test result for the corrected candidate is yet available. Preserve verified recovery snapshots and keep deployment separate.
+
+
+## Chromium connection-check failure and diagnostics — 2026-12-06
+
+- Private candidate advanced to `e9b7957eeadedb49348e3e011865c5d08169b6dd` with diagnostic reporting around the browser Test connection action.
+- Full private Python suite and frontend syntax/contracts passed in run 47655753698; all subsequent static extension/API/schema checks through extension schema also passed.
+- Chromium run 47655753698 timed out at the Test connection wait before the expanded journey assertions ran. Replaced the blind wait with a bounded wait for Connected/Connection issue and an assertion that emits status, local API request trace, page errors and failed requests. Investigate the actual cause from the next browser run; do not weaken the assertion.
+- Public runner workflow validation and smoke passed. Deployment source validation passed, but signed Guardian and all production Worker deployment/post-deploy steps were skipped. No production deployment.
+
+
+## Browser harness isolation correction — 2026-12-06
+
+- Paired private source branch `feat/full-dashboard-functional-acceptance-20261206` advanced to `ced18241d97095dd15fe506f4c93b9a2be70cfd9`.
+- Root cause of the previous Chromium test failure: Node-only state (`apiRequests`, `applications`, `roleCatalog`) was referenced inside Playwright `page.waitForFunction` callbacks, which execute in the browser context. The test harness—not the dashboard—was invalid at those points.
+- Added a Node-side polling helper and replaced all Node-state browser callbacks with DOM assertions plus Node-side fixture checks. Retained diagnostics around Test connection. Rerun full private suite and genuine Chromium journeys against the exact updated SHA.
+- Production deployment remains separate and skipped; preserve recovery snapshots.
+
+
+## Test connection error-message capture — 2026-12-06
+
+- Private candidate branch `feat/full-dashboard-functional-acceptance-20261206` advanced to `01f262f65a4d89c84b018e22ed0d736611878ca1`.
+- Previous Chromium run showed the Test connection action returned `Connection issue`; all expected local mock endpoints were requested, with no uncaught browser errors or failed requests. The exact caught toast error was not in the log.
+- Added toast text to the failure diagnostics. Re-run exact candidate and use the captured message to fix the underlying fixture/runtime issue; keep the success assertion intact. Full private Python and frontend syntax/contracts passed on the preceding candidate.
+- No deployment. Preserve verified recovery snapshots.
+
+
+## Extension session date formatter defect — 2026-12-06
+
+- Paired private source candidate before handover refresh: `1f5260355126f6b1305874ccc419407ea9c62e94`.
+- Chromium diagnostics proved a real frontend defect: `renderExtensionRunList()` referenced an undefined `dt()` function. The missing formatter threw `ReferenceError: dt is not defined` and broke extension session rendering / Test connection refresh.
+- Private frontend now defines a safe locale date formatter with an invalid-date fallback; the embedded HTML script is synchronized and exact parity was verified. Contract and browser assertions require valid extension session date rendering.
+- Rerun all full private and Chromium checks against the updated private branch head. Previous full Python suite and static frontend contracts passed; the new Chromium result is pending.
+- Production Workers unchanged; deployment remains separate. Preserve verified recovery snapshots.
+
+
+## Chromium now passes connection/session rendering; Discover drawer check pending — 2026-12-06
+
+- Paired private candidate before handover refresh: `96c38bc03930c2e5b6bf993b3bbdb870044573fe`.
+- The undefined `dt()` runtime defect was confirmed and fixed. In runner run 47656477754, Chromium passed Test connection and extension session rendering and advanced into Discover.
+- The next failure was the new opportunity drawer evidence-section assertion. Added the actual rendered drawer text to the diagnostic message; next run must determine fixture mismatch vs actual frontend rendering defect. Do not weaken the evidence-section acceptance criterion without evidence.
+- Full private Python and frontend syntax/contracts plus extension API/schema static checks passed on the candidate. Public retrieval regression was skipped after Chromium failed. No production deployment.
+
+
+## Drawer heading assertion normalization — 2026-12-06
+
+- Paired private candidate before handover refresh: `bfaac71c22d96733f466c2027a5b3849cb9aea1c`.
+- Browser test reached the opportunity drawer and failed a case-sensitive assertion. CSS intentionally transforms fit headings to uppercase, while the test expected title case from `innerText`. Normalized the rendered text before checking both evidence headings; production drawer markup is unchanged.
+- Rerun the full private suite and Chromium journey on the new private branch head. No deployment.
+
+
+## Discover save/open-vacancy fixes — 2026-12-06
+
+- Paired private candidate before handover refresh: `cd0d909da0f032044e0056345bf5d085ebf8e742`.
+- Found and fixed two more user-facing action mismatches: the drawer's “Open vacancy” button incorrectly created an application with status `applied` without opening the employer page; result-card save POSTed directly but did not refresh backend Applications, leaving the control active and allowing duplicates.
+- “Open vacancy” now validates and opens the verified URL in a new tab without claiming submission. Result save now uses the shared protected helper, refreshes backend Applications, and updates card/drawer state.
+- Chromium and source contract tests now cover both. Standalone/embedded JS parity verified. Full end-to-end suite pending; no production deployment.
+
+
+## Chromium Discover workflow passed; recovery panel assertion synchronized — 2026-12-06
+
+- Paired private candidate before handover refresh: `14e30eac28ad07ffeb3e5f9a9f221350b1086fe7`.
+- Runner run 47657018177 passed the full private Python suite and frontend syntax/contracts. Chromium passed connection refresh, extension session dates, Discover search/filter/details, verified vacancy opening, and saved-result Supabase refresh.
+- It reached scan history and found the scan record; the test asserted Recovery backups before the separate `/backup-health` request had finished. Updated the test to wait for the Ready badge, rather than reading the initial loading state. This is test synchronization only; no backup data or recovery snapshots were changed.
+- Remaining Chromium journeys and public retrieval regression are pending. No production deployment.
+
+
+## Recovery readiness assertion normalization — 2026-12-06
+
+- Paired private candidate before handover refresh: `d16f23a27a858c1fddeee71bc9c1ddc3e19919e1`.
+- Runner run 47657202193 passed the full private Python suite and frontend syntax/contracts. Chromium passed through Discover and scan history; the Ready badge was present after waiting for the backup health response.
+- The assertion compared title-case text against CSS-transformed uppercase `innerText`. Changed it to `textContent` after waiting for the badge, preserving the actual readiness check. No recovery snapshot or backup data was changed.
+- Rerun the full private and Chromium suites; remaining journeys and public retrieval regression are pending. No deployment.
+
+
+## Chromium passed archive browsing; mock query trace corrected — 2026-12-06
+
+- Paired private candidate before handover refresh: `f266d9aa980c408bfe9aec49158e0c55b4964e97`.
+- Runner run 47657396029 passed the full private Python suite and frontend contracts. Chromium passed Discover, save/open-vacancy, scan history, Recovery backups readiness and immutable archive detail browsing.
+- Extension filter assertion failed because the test server recorded URL pathname but omitted the query string. The frontend request was sent; updated mock request records to include `url.search` and now assert `q=Aero` against that field. No product-code change.
+- Continue remaining Chromium journeys and public retrieval regression on the updated exact private head. No deployment.
+
+
+## Paired frontend acceptance completed — 2026-12-06
+
+- Paired private PR #359 exact head: `bc26e070d9a2d8fd763afd0f53770e25b889a57a`. Runner PR #305 head: `ee5738ad1a4943ddc9f93a99d64e1fe4345a629b`. Exact private candidate checkout assertion passed.
+- Full private Python regression suite and frontend syntax/DOM contracts: PASS.
+- Genuine Chromium dashboard regression: PASS; 45 mocked API requests, zero uncaught page errors, one mocked scan dispatch and one mocked cancellation. All workflows passed: scan configuration/preview/launch/status/cancel; Discover search/filter/details/save and verified vacancy opening; scan history and immutable archive read; extension discovery/filter/import/session controls; employer follow; Applications filters, Board/List stage updates, details, checklist and reminders; protected Master CV/roles; keyboard and responsive widths; theme and Test connection.
+- Public retrieval regression: 122 tests PASS. Runner workflow validation PASS. Public runner smoke PASS.
+- Chrome extension package uploaded as Actions artifact `15991217270` with 14-day retention; ZIP SHA-256 `ca47a0f81874c0e7e3099f5d15dc4bf0ac220372526b8eb6d5df352a3bf3ab25`.
+- Deployment workflow source validation succeeded; signed Guardian, Dashboard/Bridge uploads and post-deploy verification were skipped. No production deployment or data mutation. Production Dashboard remains `65fda243-b507-46db-912e-cea911403a50`, Bridge `f0f9f4bd-ca44-4553-904d-56ee5e93b2d4`, both previously 100% traffic.
+- PRs #359 and #305 remain open. Reconcile current main/base before merging, validate merged main, and keep Cloudflare deployment separate until explicitly authorized. Preserve verified recovery snapshots.
+
+
+## Private frontend PR merged; validate merged main — 2026-12-06
+
+- Private dashboard PR #359 was squash-merged to private main as `8683635b4fd70c20b17e92334dbd188422ab98b1`.
+- Runner PR #305 title is now `[cloro-ai-diagnostics-postmerge]`, which routes the reusable private regression to private `main` rather than the feature branch. Require exact-main checkout assertion, full Python suite, frontend contracts, genuine Chromium, public retrieval regression, runner workflow validation and public smoke.
+- Feature-branch candidate passed all tests previously; post-merge main validation is pending.
+- The deployment workflow remains PR-only/source-validation. Guardian, Dashboard/Bridge uploads and post-deploy checks must be skipped. No production deployment or data mutation. Preserve verified recovery snapshots.
