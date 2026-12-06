@@ -3671,3 +3671,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Latest deployment workflow run `47628759146` completed SUCCESS; its post-deploy checks confirmed Bridge health, Guardian-gated backup readiness and Hugging Face CORS. The production backup-health endpoint still reports configured=true, ready=true, guardian_fresh=true; Guardian report `2026-12-06T08:29:19Z` remains admitted and complete.
 - Both rollouts used the same reviewed private main source and no data/schema changes. No R2 recovery snapshot, archive or backup object was deleted, overwritten, restored or mutated. Worker secrets remained encrypted. No production scan, Supabase mutation or Hugging Face publication occurred.
 - The final active versions above supersede the first rollout IDs recorded in the preceding post-deployment section. Manual mobile/tablet/desktop interaction acceptance remains the user's final UX check.
+
+
+## Companion validation for live dashboard interaction audit — pre-implementation handover (2026-12-06)
+
+- Paired private source work will repair dashboard interactions to match the user-supplied Opportunities workspace reference while retaining the live Career Radar backend. Reference-only mock records and simulated scan timers must not enter production.
+- Candidate must be validated through the existing exact-private-head non-publishing regression path. The runner PR must contain only workflow validation/routing and public handover material; never copy private application data, CV content, credentials, scan outputs, secrets or recovery snapshots into the runner repository.
+- Scope under validation: correct scan status/cancel button routing; provide a real safe destination for the GitHub workflow button; remove duplicate extension-session IDs and keep session selection/delete controls synchronized; test static and dynamically rendered buttons, navigation, tabs, filters, theme, results, applications and protected CV/Roles interactions; preserve HTML/JS/CSS parity.
+- Do not deploy Cloudflare Workers, launch a production scan, call providers, publish to Hugging Face, mutate Supabase/R2, refresh Guardian metrics or alter verified recovery snapshots. Production deployment remains a separate user-authorization gate.
+- Record exact private candidate SHA, runner branch/PR, exact-head full-suite result and any remaining release/UX acceptance gate in the post-implementation handover update.
