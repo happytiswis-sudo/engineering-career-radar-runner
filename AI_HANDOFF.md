@@ -3689,3 +3689,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Pre-validation source checks: JavaScript syntax PASS; embedded frontend script parity PASS; static HTML contains 63 buttons, all 23 ID-based buttons have explicit routes, all five forms have submission routes, no unrouted static buttons and no duplicate static HTML IDs. Scan status/cancel IDs now match the delegated router; cancellation verifies an active run before issuing the cancel API call.
 - The runner PR must invoke only the exact-private-branch non-publishing regression and public runner workflow validation. Do not deploy Cloudflare Workers, launch scans, call providers, mutate Supabase/R2, publish to Hugging Face, expose private data or modify recovery snapshots.
 - This candidate has not been deployed. Preserve all verified recovery snapshots; production deployment remains a separate explicit user-authorization and signed Guardian gate.
+
+
+## Private candidate implementation milestone — exact head refreshed (2026-12-06)
+
+- Private PR #356 implementation and post-implementation handover are now on exact private commit `1b4f2ba651019275efeff813aa0b41a59a015927`; the matching private validation alias `validate-live-dashboard-interactions-20261206` has been fast-forwarded to the same SHA.
+- The runner PR #298 must validate this updated exact private head, not the earlier source-only SHA. The public runner branch remains `validate-live-dashboard-interactions-20261206` and contains only AI_HANDOFF documentation.
+- Source-level audit remains PASS: JS parses, embedded JS matches standalone source, all 63 static buttons have routed interactions, five forms are wired, and no duplicate HTML IDs remain. Full exact-head private suite and runner checks are still pending.
+- No production deployment, scan, provider call, Supabase/R2 write, HF publication, Guardian refresh or recovery-snapshot mutation. Keep production deployment separate and preserve all verified recovery snapshots.
