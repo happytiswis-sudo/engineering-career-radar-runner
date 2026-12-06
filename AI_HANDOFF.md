@@ -3786,3 +3786,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - After defining the missing escaped empty-state renderer, genuine Chromium passed dashboard boot and proceeded through the scan preview field updates and no-active-run check. It failed at the mocked scan launch because the scan status did not become queued.
 - The private browser test now emits the form state, provider/opportunity checked states, scan status, mocked API calls and page errors on launch failure. Re-run paired exact-branch suite and use this diagnostic before changing application event wiring.
 - All preceding full Python/frontend/static and extension checks passed. Browser gate is still red; do not merge PR #356 or claim release readiness.
+
+
+## Scan launch provider extraction defect fixed — 2026-12-06
+
+- Real Chromium identified why scan launch never reached the mock API: the source checkbox has `data-provider`, but its `data-name` lives on the parent `.source` label. `crScan()` read `data-name` from the input, generated an empty source array, and returned at validation without dispatching.
+- Private candidate now reads the provider name from `.source`, writes validation errors into the visible scan status as well as the toast, and syncs the embedded script. Browser test asserts checked BA maps to `ba` and Employment to `employment` in the mocked payload.
+- Run exact private branch full suite + genuine Chromium test again. Merge remains blocked until all browser interactions pass. Production deployment remains separate and unauthorized.
