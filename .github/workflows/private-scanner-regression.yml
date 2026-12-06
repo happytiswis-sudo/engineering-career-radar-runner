@@ -508,6 +508,23 @@ jobs:
           cd private-source
           timeout --signal=TERM --kill-after=10s 120s node tests/extension_schema_contract.test.js
 
+      - name: Install Chromium for genuine dashboard browser regression
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/career-radar-playwright" --no-save --no-package-lock playwright@1.57.0
+          "$RUNNER_TEMP/career-radar-playwright/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Run genuine Chromium dashboard boot and interaction regression
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          PLAYWRIGHT_MODULE_PATH="$RUNNER_TEMP/career-radar-playwright/node_modules/playwright" \
+            timeout --signal=TERM --kill-after=10s 240s node tests/frontend_boot.browser.test.js
+
       - name: Run public retrieval-engine regression tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
