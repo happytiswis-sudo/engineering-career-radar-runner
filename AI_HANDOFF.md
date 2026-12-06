@@ -3853,3 +3853,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full private Python suite and frontend syntax/contracts passed in run 47655753698; all subsequent static extension/API/schema checks through extension schema also passed.
 - Chromium run 47655753698 timed out at the Test connection wait before the expanded journey assertions ran. Replaced the blind wait with a bounded wait for Connected/Connection issue and an assertion that emits status, local API request trace, page errors and failed requests. Investigate the actual cause from the next browser run; do not weaken the assertion.
 - Public runner workflow validation and smoke passed. Deployment source validation passed, but signed Guardian and all production Worker deployment/post-deploy steps were skipped. No production deployment.
+
+
+## Browser harness isolation correction — 2026-12-06
+
+- Paired private source branch `feat/full-dashboard-functional-acceptance-20261206` advanced to `ced18241d97095dd15fe506f4c93b9a2be70cfd9`.
+- Root cause of the previous Chromium test failure: Node-only state (`apiRequests`, `applications`, `roleCatalog`) was referenced inside Playwright `page.waitForFunction` callbacks, which execute in the browser context. The test harness—not the dashboard—was invalid at those points.
+- Added a Node-side polling helper and replaced all Node-state browser callbacks with DOM assertions plus Node-side fixture checks. Retained diagnostics around Test connection. Rerun full private suite and genuine Chromium journeys against the exact updated SHA.
+- Production deployment remains separate and skipped; preserve recovery snapshots.
