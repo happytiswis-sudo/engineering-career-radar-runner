@@ -3671,3 +3671,59 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Latest deployment workflow run `47628759146` completed SUCCESS; its post-deploy checks confirmed Bridge health, Guardian-gated backup readiness and Hugging Face CORS. The production backup-health endpoint still reports configured=true, ready=true, guardian_fresh=true; Guardian report `2026-12-06T08:29:19Z` remains admitted and complete.
 - Both rollouts used the same reviewed private main source and no data/schema changes. No R2 recovery snapshot, archive or backup object was deleted, overwritten, restored or mutated. Worker secrets remained encrypted. No production scan, Supabase mutation or Hugging Face publication occurred.
 - The final active versions above supersede the first rollout IDs recorded in the preceding post-deployment section. Manual mobile/tablet/desktop interaction acceptance remains the user's final UX check.
+
+
+## Companion validation for live dashboard interaction audit — pre-implementation handover (2026-12-06)
+
+- Paired private source work will repair dashboard interactions to match the user-supplied Opportunities workspace reference while retaining the live Career Radar backend. Reference-only mock records and simulated scan timers must not enter production.
+- Candidate must be validated through the existing exact-private-head non-publishing regression path. The runner PR must contain only workflow validation/routing and public handover material; never copy private application data, CV content, credentials, scan outputs, secrets or recovery snapshots into the runner repository.
+- Scope under validation: correct scan status/cancel button routing; provide a real safe destination for the GitHub workflow button; remove duplicate extension-session IDs and keep session selection/delete controls synchronized; test static and dynamically rendered buttons, navigation, tabs, filters, theme, results, applications and protected CV/Roles interactions; preserve HTML/JS/CSS parity.
+- Do not deploy Cloudflare Workers, launch a production scan, call providers, publish to Hugging Face, mutate Supabase/R2, refresh Guardian metrics or alter verified recovery snapshots. Production deployment remains a separate user-authorization gate.
+- Record exact private candidate SHA, runner branch/PR, exact-head full-suite result and any remaining release/UX acceptance gate in the post-implementation handover update.
+
+
+## Exact private candidate for live dashboard interaction validation — 2026-12-06
+
+- Private source PR #356: `fix/live-dashboard-interactions-20261206`, exact current candidate head `5dcefdbea59c22a7955b3c48499d45a3f7c5ce97`, based on private main `089b0ac74f66828ddc189a4f6a22611be0d2bd6b`.
+- Private validation alias `validate-live-dashboard-interactions-20261206` has been moved to the exact same private commit so the established `[validate-private-branch]` runner workflow can check out and test the candidate. The companion runner branch uses the same name and is based on runner main `267291d86bcd2426e374bb8f6e0a6da925ea14cf`.
+- Pre-validation source checks: JavaScript syntax PASS; embedded frontend script parity PASS; static HTML contains 63 buttons, all 23 ID-based buttons have explicit routes, all five forms have submission routes, no unrouted static buttons and no duplicate static HTML IDs. Scan status/cancel IDs now match the delegated router; cancellation verifies an active run before issuing the cancel API call.
+- The runner PR must invoke only the exact-private-branch non-publishing regression and public runner workflow validation. Do not deploy Cloudflare Workers, launch scans, call providers, mutate Supabase/R2, publish to Hugging Face, expose private data or modify recovery snapshots.
+- This candidate has not been deployed. Preserve all verified recovery snapshots; production deployment remains a separate explicit user-authorization and signed Guardian gate.
+
+
+## Private candidate implementation milestone — exact head refreshed (2026-12-06)
+
+- Private PR #356 implementation and post-implementation handover are now on exact private commit `1b4f2ba651019275efeff813aa0b41a59a015927`; the matching private validation alias `validate-live-dashboard-interactions-20261206` has been fast-forwarded to the same SHA.
+- The runner PR #298 must validate this updated exact private head, not the earlier source-only SHA. The public runner branch remains `validate-live-dashboard-interactions-20261206` and contains only AI_HANDOFF documentation.
+- Source-level audit remains PASS: JS parses, embedded JS matches standalone source, all 63 static buttons have routed interactions, five forms are wired, and no duplicate HTML IDs remain. Full exact-head private suite and runner checks are still pending.
+- No production deployment, scan, provider call, Supabase/R2 write, HF publication, Guardian refresh or recovery-snapshot mutation. Keep production deployment separate and preserve all verified recovery snapshots.
+
+
+## Exact-head rerun after frontend contract correction — 2026-12-06
+
+- Initial run `47632245351` exposed one attribute-order assumption in the new view-toggle assertion; the production source control itself was correctly marked up and the remaining focused frontend contract tests passed. The test now matches attributes independent of order.
+- Private PR #356 and private validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `010dcb5837f5b0d5610788a1e99cb1f283ace2eb`. The previous run is not a release pass; this updated head requires a complete rerun.
+- The deploy workflow's credential, signed Guardian, Worker upload and post-deploy steps were skipped because this is a PR. Keep all production actions separate and preserve all verified recovery snapshots.
+
+
+## Exact-head rerun after compatibility fixes — 2026-12-06
+
+- Private candidate PR #356 and validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `eae0accec059e969aa8a77d34c22a8fd0cd5a4ce`.
+- Previous full private suite on the earlier head ran 764 tests and identified four compatibility failures: the stable `check`/`cancel` IDs and exact protected cancellation API contract were expected by existing runner-link/single-search/proxy tests, plus one HTML attribute-order assertion. These are now corrected while retaining active-run validation before cancel.
+- Static source checks on the corrected code head: JS syntax PASS, embedded script parity PASS, all 63 static buttons routed, five forms routed, no duplicate IDs. The full private suite must be rerun against the new exact head; prior failure is not a release pass.
+- Deployment workflow production credentials/Guardian/upload/post-deploy steps were skipped on the PR. No production action or recovery-snapshot change is permitted.
+
+
+## Final initial-view-state markup correction — exact head refreshed (2026-12-06)
+
+- Private PR #356 and validation alias `validate-live-dashboard-interactions-20261206` are now pinned to exact private head `9c5ae4d354ceb13a9ead95421a2349819a609c1d`.
+- Second exact-head suite `47632564720` ran 764 tests and found one remaining issue: the application-view JavaScript state update was present, but the initial HTML button tag had not received its initial aria attributes because the replacement expected a different attribute order. The actual tag is now corrected and the embedded script synchronized.
+- The next run must validate this exact head. The deployment workflow stopped at source validation; credentials, signed Guardian, Worker upload and post-deploy steps remained skipped. No production actions or recovery-snapshot changes.
+
+
+## Exact-head validation pass recorded — 2026-12-06
+
+- Private PR #356 source candidate `9c5ae4d354ceb13a9ead95421a2349819a609c1d` passed the full private Python suite: **764 tests, zero failures/errors** (run `47632754731`). Frontend syntax/contracts, dashboard navigation, Applications persistence, extension, BA API and retrieval regressions passed.
+- Runner workflow validation `47632754698` and public smoke `47632754718` passed. Deployment workflow source/asset validation `47632754790` passed; Guardian, Worker uploads and post-deploy verification were skipped because this PR is validation-only.
+- Private handover has now been updated with these results. The exact private validation alias `validate-live-dashboard-interactions-20261206` is moved to the resulting final private head `a7a999818078b8a3b14b528be38089d290f40057`; the runner PR must rerun against this final handover-inclusive head before merge.
+- No production deployment, scan, provider call, Supabase/R2 write, Hugging Face publication, Guardian refresh or recovery-snapshot change. Preserve all verified recovery snapshots.
