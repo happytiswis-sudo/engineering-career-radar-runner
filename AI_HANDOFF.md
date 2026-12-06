@@ -3574,3 +3574,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Validation must not deploy Cloudflare Workers, dispatch a production scan, publish to Hugging Face, write Supabase/R2 data, or alter recovery snapshots. Production deployment remains separate and requires its own release gate.
 - Scope of the private candidate: preserve the current dashboard visual identity, repair responsive visibility/layout, and strengthen existing API bootstrap/error/status behavior using existing backend routes only.
 - Pre-implementation handover recorded before source edits. Append exact candidate SHA, validation run IDs/results, and any unresolved deployment or user-acceptance gate after the paired PR is complete.
+
+
+# LATEST STATUS — Responsive dashboard/API wiring candidate queued for exact-head validation (2026-12-06)
+
+- Companion validation branch: `validate-private-branch-responsive-dashboard-api-wiring-20261206`, based on runner main `633265a094853b64fba4d9b7969ec8ec135d4013`; paired private candidate branch: `fix/responsive-dashboard-api-wiring-20261206`.
+- Private candidate source head before final handover synchronization: `3b97880146bf5c2ac4bf0799bf967ec3af06f5d3`. Its changes preserve the existing UI design and update mobile responsiveness, API request timeouts, independent initial data loading and Test connection refresh. No private user data, CV content, credentials or scan outputs are copied into this repository.
+- The public runner PR is intended only to invoke `runner-workflow-validation.yml` and the reusable exact-private-branch regression for the matching private branch. It must not deploy Workers, launch production scans, mutate Supabase/R2, publish to Hugging Face, or change recovery snapshots.
+- Local source checks completed: JavaScript parse PASS; embedded HTML/JS/CSS parity PASS; responsive/API contract assertions added. Full exact-head regression pending Actions.
+- Preserve all verified recovery snapshots. Production deployment remains a separate release gate and is not part of this validation.
