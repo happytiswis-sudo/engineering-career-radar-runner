@@ -3901,3 +3901,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Found and fixed two more user-facing action mismatches: the drawer's “Open vacancy” button incorrectly created an application with status `applied` without opening the employer page; result-card save POSTed directly but did not refresh backend Applications, leaving the control active and allowing duplicates.
 - “Open vacancy” now validates and opens the verified URL in a new tab without claiming submission. Result save now uses the shared protected helper, refreshes backend Applications, and updates card/drawer state.
 - Chromium and source contract tests now cover both. Standalone/embedded JS parity verified. Full end-to-end suite pending; no production deployment.
+
+
+## Chromium Discover workflow passed; recovery panel assertion synchronized — 2026-12-06
+
+- Paired private candidate before handover refresh: `14e30eac28ad07ffeb3e5f9a9f221350b1086fe7`.
+- Runner run 47657018177 passed the full private Python suite and frontend syntax/contracts. Chromium passed connection refresh, extension session dates, Discover search/filter/details, verified vacancy opening, and saved-result Supabase refresh.
+- It reached scan history and found the scan record; the test asserted Recovery backups before the separate `/backup-health` request had finished. Updated the test to wait for the Ready badge, rather than reading the initial loading state. This is test synchronization only; no backup data or recovery snapshots were changed.
+- Remaining Chromium journeys and public retrieval regression are pending. No production deployment.
