@@ -3878,3 +3878,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private frontend now defines a safe locale date formatter with an invalid-date fallback; the embedded HTML script is synchronized and exact parity was verified. Contract and browser assertions require valid extension session date rendering.
 - Rerun all full private and Chromium checks against the updated private branch head. Previous full Python suite and static frontend contracts passed; the new Chromium result is pending.
 - Production Workers unchanged; deployment remains separate. Preserve verified recovery snapshots.
+
+
+## Chromium now passes connection/session rendering; Discover drawer check pending — 2026-12-06
+
+- Paired private candidate before handover refresh: `96c38bc03930c2e5b6bf993b3bbdb870044573fe`.
+- The undefined `dt()` runtime defect was confirmed and fixed. In runner run 47656477754, Chromium passed Test connection and extension session rendering and advanced into Discover.
+- The next failure was the new opportunity drawer evidence-section assertion. Added the actual rendered drawer text to the diagnostic message; next run must determine fixture mismatch vs actual frontend rendering defect. Do not weaken the evidence-section acceptance criterion without evidence.
+- Full private Python and frontend syntax/contracts plus extension API/schema static checks passed on the candidate. Public retrieval regression was skipped after Chromium failed. No production deployment.
