@@ -4033,3 +4033,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The user's feature request is complete; the project's standing instruction is to carry implementation through tests, merge and deployment. This PR is the separate production release trigger for the existing `[dashboard-deploy]` workflow.
 - Deploy Dashboard and Bridge only. The existing workflow must independently require live backup-health HTTP 200, ready=true, guardian_fresh=true, and signed Guardian admitted/metrics_complete/fresh before any Worker upload. If any gate fails, stop; do not bypass it and do not refresh Guardian without separate authorization.
 - Do not run a production scan/provider call. No Supabase write, R2 backup/archive/snapshot mutation, HF publication, secret change or recovery-snapshot mutation is authorized. Preserve all verified recovery snapshots.
+
+
+## EMPTY SCAN FILTERS — PRODUCTION DEPLOYMENT PASS — 2026-12-06
+
+- Private implementation PR #366 merged as `90307000cc8288455b19fefc6293bf20d44f4217`; exact private main regression #47660910203 passed. Runner workflow validation #47660910472 and public smoke #47660910192 passed before release.
+- The separate [dashboard-deploy] production workflow run #47661282726 completed SUCCESS on runner main commit `b1989536658fe7c8abbd449e4d35d8cd028d264e`.
+- Live signed R2 Guardian/backup-health gate passed before either Worker upload. Dashboard Worker `https://career-radar-dashboard.happytiswis.workers.dev` deployed version `b3ff8744-0faa-47d1-8072-774ed93003da`; Bridge Worker `https://career-radar-bridge.happytiswis.workers.dev` deployed version `4a28c52c-160d-4d97-a605-5554473cb740`.
+- Post-deployment health passed: Bridge `ok=true/configured=true`; backup-health `ready=true/guardian_fresh=true`; exact Hugging Face Space CORS OPTIONS preflight returned HTTP 204 and allowed the exact origin, GET, `content-type` and `x-cv-password` headers. Final workflow log confirmed Dashboard health, Guardian-gated backup readiness and Hugging Face CORS all passed.
+- Public runner smoke #47661282756 passed. Existing encrypted Bridge secrets were preserved.
+- No production scan/provider call, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification occurred. Preserve every verified recovery snapshot.
+- Release is complete. Empty role/city/track filters mean all within the selected region; empty provider/opportunity-type selections mean all supported choices; omitted legacy fields preserve previous defaults. The BA adapter uses regional search centres only because its API requires a `wo` parameter; those seeds are not post-retrieval city filters.
