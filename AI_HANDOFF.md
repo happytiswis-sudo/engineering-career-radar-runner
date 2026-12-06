@@ -3799,3 +3799,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - The latest browser run confirmed provider names are now read correctly from their parent `.source` labels and Employment is checked. It then exposed a test fixture issue: the test used score `62` while the number input declares `step=5`, so Chromium correctly blocked form submission before the submit handler. This is native form validation, not an app dispatch regression.
 - Updated the test to use score `65` (a valid 5-point increment) and changed preview/payload expectations. Next paired run must verify `/search` reaches the local mock with BA and Employment selections. Do not weaken the browser gate.
+
+
+## Browser preview expectation corrected — 2026-12-06
+
+- The real Chromium run reached scan preview rendering and showed `65 +` as expected. It failed on a stale expected string `62` left in the assertion array after moving the test to valid HTML step-5 score `65`.
+- Corrected the expected preview text. Full private suite and static contracts passed before the browser stage; rerun to exercise mocked scan dispatch and remaining controls.
