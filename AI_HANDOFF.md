@@ -3749,3 +3749,71 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Cloudflare's PR bot deployed the exact private candidate preview for PR #356 commit `2912aa3906b31392a86ccb54a133adefe86e23a1` at `https://6f82656f-career-radar-dashboard.happytiswis.workers.dev/` (preview deployment ID `6f82656f-1350-4138-99a8-5359507f009e`). Read-only markup extraction confirmed the candidate's single extension-session panel and unique session IDs, stable scan Check status/Cancel IDs, GitHub Actions button, and connection/theme controls.
 - This is a non-production PR preview only. Production remains Dashboard Worker version 550 at 100% traffic; no production deployment or data mutation occurred. Preserve all verified recovery snapshots.
+
+
+## Paired exact-branch browser validation — pending (2026-12-06)
+
+- Public runner branch `fix/live-dashboard-interactions-20261206` mirrors the private dashboard PR #356 branch name so the existing `[validate-private-branch]` routing checks out the matching private source branch, not the public runner PR SHA.
+- Added a bounded CI step that installs pinned Playwright `1.57.0`, installs Chromium and runs private `tests/frontend_boot.browser.test.js`. The test starts a local HTTP server and mocks every Bridge API response, including scan dispatch and cancellation. It does not call production APIs, launch a real scan, mutate Supabase/R2, or publish artifacts containing user data.
+- Browser test covers JavaScript boot with zero uncaught page errors, scan input updates and preview, no-active-run status, mock scan launch/cancel, Applications List/Board accessible state, extension session uniqueness, theme toggle and Test connection.
+- Private branch has corrected the five scan input listener IDs to match production HTML and added a Python DOM-binding contract. Full exact-head private suite and this paired browser regression are pending.
+- Runner PR title must start `[validate-private-branch]` and the head ref must exactly match the private source branch. No deployment steps run on a pull request. Preserve all verified recovery snapshots; no production deployment, scan, provider call, Supabase/R2 mutation, Hugging Face publication, Guardian refresh or secret change is authorized.
+
+
+## Chromium runner compatibility correction — 2026-12-06
+
+- First paired run 47636320532 passed the full private Python suite and private frontend syntax/contract checks, but Chromium setup failed because Playwright 1.57.0 does not support dependency installation on the runner's Ubuntu 26.04 image.
+- Changed the isolated full-private-suite job to Ubuntu 24.04, which is supported by the pinned Playwright version. The browser test also now rewrites the production Bridge URL to the local mock API at page initialization; external network requests are blocked. This prevents all test scan/cancel calls from reaching production.
+- New exact-head validation pending. The companion runner PR must remain paired to the private branch name and run full suite, browser test, runner validation and smoke. No production deployment or data mutation; preserve verified recovery snapshots.
+
+
+## First Chromium boot failure — diagnostics strengthened (2026-12-06)
+
+- Ubuntu 24.04 + Playwright 1.57.0 + Chromium installation passed. Private Python suite and frontend syntax/contracts passed. The genuine browser test failed at its initial Connected-state wait; it did not reach interaction assertions.
+- Private browser test now reports the status text, page errors, console errors, failed requests and mock API request log when boot fails. Rerun against latest private branch after this diagnostic-only test update.
+- Do not weaken the boot gate. Production API calls are redirected to the local mock server and all other external requests are blocked. No production deployment or data mutation.
+
+
+## Second frontend boot defect found and patched — 2026-12-06
+
+- Chromium diagnostics on the previous run identified `ReferenceError: empty is not defined` inside `renderExtensionRunList`, invoked during initial backend boot. The app remained in `Loading live data`; this was a genuine runtime regression, not a test-only failure.
+- Private candidate now defines an escaped shared empty-state renderer and syncs the embedded HTML script with the standalone frontend JS. The paired runner validation must retest exact current private SHA with full suite and real Chromium boot/interaction assertions.
+- Browser API remains local-mock only; no production API, deployment, scan, Supabase/R2 mutation or recovery snapshot change.
+
+
+## Chromium boot green; scan dispatch still failing (2026-12-06)
+
+- After defining the missing escaped empty-state renderer, genuine Chromium passed dashboard boot and proceeded through the scan preview field updates and no-active-run check. It failed at the mocked scan launch because the scan status did not become queued.
+- The private browser test now emits the form state, provider/opportunity checked states, scan status, mocked API calls and page errors on launch failure. Re-run paired exact-branch suite and use this diagnostic before changing application event wiring.
+- All preceding full Python/frontend/static and extension checks passed. Browser gate is still red; do not merge PR #356 or claim release readiness.
+
+
+## Scan launch provider extraction defect fixed — 2026-12-06
+
+- Real Chromium identified why scan launch never reached the mock API: the source checkbox has `data-provider`, but its `data-name` lives on the parent `.source` label. `crScan()` read `data-name` from the input, generated an empty source array, and returned at validation without dispatching.
+- Private candidate now reads the provider name from `.source`, writes validation errors into the visible scan status as well as the toast, and syncs the embedded script. Browser test asserts checked BA maps to `ba` and Employment to `employment` in the mocked payload.
+- Run exact private branch full suite + genuine Chromium test again. Merge remains blocked until all browser interactions pass. Production deployment remains separate and unauthorized.
+
+
+## Chromium test form validity corrected — 2026-12-06
+
+- The latest browser run confirmed provider names are now read correctly from their parent `.source` labels and Employment is checked. It then exposed a test fixture issue: the test used score `62` while the number input declares `step=5`, so Chromium correctly blocked form submission before the submit handler. This is native form validation, not an app dispatch regression.
+- Updated the test to use score `65` (a valid 5-point increment) and changed preview/payload expectations. Next paired run must verify `/search` reaches the local mock with BA and Employment selections. Do not weaken the browser gate.
+
+
+## Browser preview expectation corrected — 2026-12-06
+
+- The real Chromium run reached scan preview rendering and showed `65 +` as expected. It failed on a stale expected string `62` left in the assertion array after moving the test to valid HTML step-5 score `65`.
+- Corrected the expected preview text. Full private suite and static contracts passed before the browser stage; rerun to exercise mocked scan dispatch and remaining controls.
+
+
+## Browser scan radius fixture corrected — 2026-12-06
+
+- Chromium passed the preview assertion with score 65, but form submission was still correctly blocked because test radius `28` violated the production input's `step=5`. Updated the fixture to radius `30` and adjusted expected preview and payload values.
+- This is test data correction, not a weakening of browser validation. Re-run the exact paired branch.
+
+
+## Applications empty-list test semantics corrected — 2026-12-06
+
+- Chromium passed scan launch and cancellation, then failed only because Playwright `isVisible()` returns false for the empty `#appList` container when there are no saved applications (zero-size box). The control had set `appList.hidden=false`, `board.hidden=true`, and the separate `#appEmpty` panel remains visible.
+- Browser test now asserts hidden properties for List/Board and visibility of the existing empty-state panel. This is a test assertion correction; no product code change.
