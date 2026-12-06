@@ -3909,3 +3909,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner run 47657018177 passed the full private Python suite and frontend syntax/contracts. Chromium passed connection refresh, extension session dates, Discover search/filter/details, verified vacancy opening, and saved-result Supabase refresh.
 - It reached scan history and found the scan record; the test asserted Recovery backups before the separate `/backup-health` request had finished. Updated the test to wait for the Ready badge, rather than reading the initial loading state. This is test synchronization only; no backup data or recovery snapshots were changed.
 - Remaining Chromium journeys and public retrieval regression are pending. No production deployment.
+
+
+## Recovery readiness assertion normalization — 2026-12-06
+
+- Paired private candidate before handover refresh: `d16f23a27a858c1fddeee71bc9c1ddc3e19919e1`.
+- Runner run 47657202193 passed the full private Python suite and frontend syntax/contracts. Chromium passed through Discover and scan history; the Ready badge was present after waiting for the backup health response.
+- The assertion compared title-case text against CSS-transformed uppercase `innerText`. Changed it to `textContent` after waiting for the badge, preserving the actual readiness check. No recovery snapshot or backup data was changed.
+- Rerun the full private and Chromium suites; remaining journeys and public retrieval regression are pending. No deployment.
