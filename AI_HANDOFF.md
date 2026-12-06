@@ -3779,3 +3779,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Chromium diagnostics on the previous run identified `ReferenceError: empty is not defined` inside `renderExtensionRunList`, invoked during initial backend boot. The app remained in `Loading live data`; this was a genuine runtime regression, not a test-only failure.
 - Private candidate now defines an escaped shared empty-state renderer and syncs the embedded HTML script with the standalone frontend JS. The paired runner validation must retest exact current private SHA with full suite and real Chromium boot/interaction assertions.
 - Browser API remains local-mock only; no production API, deployment, scan, Supabase/R2 mutation or recovery snapshot change.
+
+
+## Chromium boot green; scan dispatch still failing (2026-12-06)
+
+- After defining the missing escaped empty-state renderer, genuine Chromium passed dashboard boot and proceeded through the scan preview field updates and no-active-run check. It failed at the mocked scan launch because the scan status did not become queued.
+- The private browser test now emits the form state, provider/opportunity checked states, scan status, mocked API calls and page errors on launch failure. Re-run paired exact-branch suite and use this diagnostic before changing application event wiring.
+- All preceding full Python/frontend/static and extension checks passed. Browser gate is still red; do not merge PR #356 or claim release readiness.
