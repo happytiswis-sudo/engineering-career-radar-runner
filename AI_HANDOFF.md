@@ -3827,3 +3827,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Fixed five scan input IDs to match production HTML; fixed provider-name lookup to read `data-name` from parent `.source`; made validation messages visible; defined escaped extension empty-state helper; kept embedded JS synchronized. Added Python DOM-binding contract and Chromium interaction regression.
 - Full private Python suite, frontend syntax/contracts, role-catalogue, extension scripts/manifest, extension API, discovery batching, Arbeitsagentur API, extension schema, and public retrieval regression all passed. Public runner smoke and runner workflow validation passed.
 - The production deploy job is deliberately separate: on the PR and main-push validation events, Guardian gate, Worker deploy steps and production verification were skipped. No production Worker version change, scan, provider call, Supabase/R2 mutation, Hugging Face publication, secret/Guardian change, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+
+## Paired full dashboard frontend acceptance — 2026-12-06
+
+- Paired private source branch: `feat/full-dashboard-functional-acceptance-20261206`. This runner branch deliberately uses the identical branch name because the established `[validate-private-branch]` PR workflow resolves the private candidate from the runner PR head ref.
+- Private candidate SHA recorded when this handover was updated: `ea8c47a55a92728ca319767093bd30907d73eec7`. The exact SHA must be refreshed from the PR head before any validation claim.
+- Private changes fix Applications employer filtering, shared active/closed filters across Board and List, missing List stage controls and delete/detail actions, missing follow-up reminder rendering, and the already-open checklist dialog reopen exception. Standalone and embedded frontend scripts must remain identical.
+- Private Chromium test has been expanded to cover Discover search/filter/details/save; history and immutable archive read; extension discovery/filter/import/session controls; browser-local employer follow; Applications filters, List stage changes, checklist and reminders; protected Master CV and roles; keyboard and responsive viewport checks.
+- Trigger this workflow only with a paired PR title containing `[validate-private-branch]`. Keep browser API requests on the local mock server; block external traffic. Do not allow live scan dispatch, provider calls, real Supabase/R2 mutations, session deletion, Hugging Face publication or recovery snapshot changes.
+- Exact-head full suite and Chromium results are pending. Production deploy workflow remains skipped; production rollout is separate. Preserve verified recovery snapshots.
