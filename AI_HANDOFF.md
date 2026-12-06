@@ -3917,3 +3917,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner run 47657202193 passed the full private Python suite and frontend syntax/contracts. Chromium passed through Discover and scan history; the Ready badge was present after waiting for the backup health response.
 - The assertion compared title-case text against CSS-transformed uppercase `innerText`. Changed it to `textContent` after waiting for the badge, preserving the actual readiness check. No recovery snapshot or backup data was changed.
 - Rerun the full private and Chromium suites; remaining journeys and public retrieval regression are pending. No deployment.
+
+
+## Chromium passed archive browsing; mock query trace corrected — 2026-12-06
+
+- Paired private candidate before handover refresh: `f266d9aa980c408bfe9aec49158e0c55b4964e97`.
+- Runner run 47657396029 passed the full private Python suite and frontend contracts. Chromium passed Discover, save/open-vacancy, scan history, Recovery backups readiness and immutable archive detail browsing.
+- Extension filter assertion failed because the test server recorded URL pathname but omitted the query string. The frontend request was sent; updated mock request records to include `url.search` and now assert `q=Aero` against that field. No product-code change.
+- Continue remaining Chromium journeys and public retrieval regression on the updated exact private head. No deployment.
