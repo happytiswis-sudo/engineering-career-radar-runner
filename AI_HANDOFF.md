@@ -4024,3 +4024,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - User-facing semantics: empty optional role/city/track fields mean all within the selected region; empty provider/opportunity-type selections expand to all supported options. Omitted legacy fields preserve prior defaults and invalid non-empty provider selection fails closed. BA uses regional city seed centres only to satisfy its required `wo` query parameter; selected region remains the actual result boundary.
 - No production scan, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification occurred. Preserve all verified recovery snapshots.
 - Production deployment remains separate and Guardian-gated; do not bypass the live signed backup-health gate or refresh Guardian without explicit authorization.
+
+
+## EMPTY SCAN FILTERS — PRODUCTION DEPLOYMENT GATE — 2026-12-06
+
+- Private implementation PR #366 merged as `90307000cc8288455b19fefc6293bf20d44f4217`; private documentation closeout PR #367 merged as `066e8b48be39293313eaea271a84518ac226f52e`.
+- Exact merged executable private main SHA `90307000cc8288455b19fefc6293bf20d44f4217` passed post-merge full private regression run #47660910203. Chromium dashboard journey passed with 45 mocked API requests and zero uncaught errors; public retrieval regression passed 122 tests. Runner workflow validation #47660910472 and public smoke #47660910192 passed.
+- The user's feature request is complete; the project's standing instruction is to carry implementation through tests, merge and deployment. This PR is the separate production release trigger for the existing `[dashboard-deploy]` workflow.
+- Deploy Dashboard and Bridge only. The existing workflow must independently require live backup-health HTTP 200, ready=true, guardian_fresh=true, and signed Guardian admitted/metrics_complete/fresh before any Worker upload. If any gate fails, stop; do not bypass it and do not refresh Guardian without separate authorization.
+- Do not run a production scan/provider call. No Supabase write, R2 backup/archive/snapshot mutation, HF publication, secret change or recovery-snapshot mutation is authorized. Preserve all verified recovery snapshots.
