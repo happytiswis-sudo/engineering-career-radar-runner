@@ -3583,3 +3583,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The public runner PR is intended only to invoke `runner-workflow-validation.yml` and the reusable exact-private-branch regression for the matching private branch. It must not deploy Workers, launch production scans, mutate Supabase/R2, publish to Hugging Face, or change recovery snapshots.
 - Local source checks completed: JavaScript parse PASS; embedded HTML/JS/CSS parity PASS; responsive/API contract assertions added. Full exact-head regression pending Actions.
 - Preserve all verified recovery snapshots. Production deployment remains a separate release gate and is not part of this validation.
+
+
+# FINAL VALIDATION TARGET — exact private PR head synchronized (2026-12-06)
+
+- Private dashboard PR #349 final candidate branch: `fix/responsive-dashboard-api-wiring-20261206`, head `41212f10a67628d5160000f9ebf6a567c1b0f9a5`.
+- The private repository also has the validation alias branch `validate-private-branch-responsive-dashboard-api-wiring-20261206` pointing to that exact same commit. This is required because the runner's `[validate-private-branch]` PR routing checks out the public PR head branch name in the private repository.
+- An earlier run passed all 122 Python tests and frontend syntax/contracts at the prior alias SHA `1c82f2fa1e77253b7ae4e8359e8080275bb267b4`, but it preceded the final Employers navigation error-handler correction. The runner PR is being updated now to trigger validation of the exact final head above.
+- Validation-only: no Worker deployment, production scan, Supabase/R2 mutation, Hugging Face publication or recovery snapshot change. Preserve all verified recovery snapshots.
