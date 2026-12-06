@@ -40,3 +40,4 @@ jobs:
         run: python scripts/r2_free_tier_guard.py
 
 # Operational trigger: reviewed release refresh of the signed admission report; runtime policy unchanged.
+# Authorized second signed Guardian refresh (2026-12-06); preserve all recovery snapshots and backup objects.
