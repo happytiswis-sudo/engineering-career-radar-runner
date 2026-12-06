@@ -3845,3 +3845,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - First paired run 47655660113 failed at the private frontend contract stage for that test-only error. The test now checks the dynamic data-attribute tokens literally. Re-run all stages, including real Chromium, against the updated exact SHA.
 - Deployment validation run 47655660097 stopped at the same source-validation gate. Credentials, signed Guardian, Dashboard/Bridge uploads and post-deployment verification were skipped; no production deployment occurred.
 - No test result for the corrected candidate is yet available. Preserve verified recovery snapshots and keep deployment separate.
+
+
+## Chromium connection-check failure and diagnostics — 2026-12-06
+
+- Private candidate advanced to `e9b7957eeadedb49348e3e011865c5d08169b6dd` with diagnostic reporting around the browser Test connection action.
+- Full private Python suite and frontend syntax/contracts passed in run 47655753698; all subsequent static extension/API/schema checks through extension schema also passed.
+- Chromium run 47655753698 timed out at the Test connection wait before the expanded journey assertions ran. Replaced the blind wait with a bounded wait for Connected/Connection issue and an assertion that emits status, local API request trace, page errors and failed requests. Investigate the actual cause from the next browser run; do not weaken the assertion.
+- Public runner workflow validation and smoke passed. Deployment source validation passed, but signed Guardian and all production Worker deployment/post-deploy steps were skipped. No production deployment.
