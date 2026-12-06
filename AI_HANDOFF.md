@@ -3772,3 +3772,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Ubuntu 24.04 + Playwright 1.57.0 + Chromium installation passed. Private Python suite and frontend syntax/contracts passed. The genuine browser test failed at its initial Connected-state wait; it did not reach interaction assertions.
 - Private browser test now reports the status text, page errors, console errors, failed requests and mock API request log when boot fails. Rerun against latest private branch after this diagnostic-only test update.
 - Do not weaken the boot gate. Production API calls are redirected to the local mock server and all other external requests are blocked. No production deployment or data mutation.
+
+
+## Second frontend boot defect found and patched — 2026-12-06
+
+- Chromium diagnostics on the previous run identified `ReferenceError: empty is not defined` inside `renderExtensionRunList`, invoked during initial backend boot. The app remained in `Loading live data`; this was a genuine runtime regression, not a test-only failure.
+- Private candidate now defines an escaped shared empty-state renderer and syncs the embedded HTML script with the standalone frontend JS. The paired runner validation must retest exact current private SHA with full suite and real Chromium boot/interaction assertions.
+- Browser API remains local-mock only; no production API, deployment, scan, Supabase/R2 mutation or recovery snapshot change.
