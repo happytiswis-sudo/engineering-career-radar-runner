@@ -1,4 +1,6 @@
 import importlib.util
+import os
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -157,6 +159,54 @@ class R2FreeTierGuardianTests(unittest.TestCase):
         query = request.call_args.args[3]["query"]
         self.assertIn('datetime_geq: "2026-01-01T00:00:00Z"', query)
         self.assertIn('datetime_geq: "2026-01-01T00:00:00Z"', query)
+
+
+    def test_guardian_publication_network_failure_denies_r2_without_failing_scan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "github-output"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "account",
+                "R2_GUARD_API_TOKEN": "cloudflare-test-token",
+                "ARCHIVE_CI_TOKEN": "archive-test-token",
+                "DASHBOARD_API_KEY": "dashboard-test-key",
+                "BRIDGE_URL": "https://career-radar-bridge.happytiswis.workers.dev",
+                "GITHUB_OUTPUT": str(output),
+            }
+            with patch.dict(os.environ, env, clear=True), \
+                 patch.object(GUARD, "graphql_query", return_value=([], [])), \
+                 patch.object(GUARD, "classify_operations", return_value=(1, 1, [])), \
+                 patch.object(GUARD, "storage_peak_bytes", return_value=(100, GUARD.iso(GUARD.utc_now()), 1)), \
+                 patch.object(GUARD, "current_account_storage", return_value=(100, 0)), \
+                 patch.object(GUARD, "publish_report", side_effect=GUARD.urllib.error.URLError("DNS unavailable")):
+                result = GUARD.main()
+            self.assertEqual(result, 0)
+            values = output.read_text(encoding="utf-8")
+            self.assertIn("r2_write_admitted=false", values)
+            self.assertIn("r2_guardian_status=publication_failed", values)
+
+    def test_guardian_denial_is_explicit_and_nonfatal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "github-output"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "account",
+                "R2_GUARD_API_TOKEN": "cloudflare-test-token",
+                "ARCHIVE_CI_TOKEN": "archive-test-token",
+                "DASHBOARD_API_KEY": "dashboard-test-key",
+                "BRIDGE_URL": "https://career-radar-bridge.happytiswis.workers.dev",
+                "GITHUB_OUTPUT": str(output),
+            }
+            with patch.dict(os.environ, env, clear=True), \
+                 patch.object(GUARD, "graphql_query", return_value=([], [])), \
+                 patch.object(GUARD, "classify_operations", return_value=(1, 1, ["UnknownOperation"])), \
+                 patch.object(GUARD, "storage_peak_bytes", return_value=(100, GUARD.iso(GUARD.utc_now()), 1)), \
+                 patch.object(GUARD, "current_account_storage", return_value=(100, 0)), \
+                 patch.object(GUARD, "publish_report"):
+                result = GUARD.main()
+            self.assertEqual(result, 0)
+            values = output.read_text(encoding="utf-8")
+            self.assertIn("r2_write_admitted=false", values)
+            self.assertIn("r2_guardian_status=denied", values)
+
 
 
 if __name__ == "__main__":
