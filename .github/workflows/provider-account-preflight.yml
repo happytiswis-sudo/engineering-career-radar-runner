@@ -1,5 +1,5 @@
 name: Read-only AI provider account preflight
-run-name: Provider account preflight — read-only
+run-name: Provider entitlement and structured-output preflight — read-only
 
 on:
   workflow_dispatch:
