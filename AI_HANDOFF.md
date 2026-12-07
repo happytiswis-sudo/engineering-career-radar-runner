@@ -4611,3 +4611,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production verification remains **HOLD** until NaraRouter credits are restored and the merged synthetic workflow produces valid Mercury JSON-mode output (and NaraRouter model response if it remains a required provider). No production scan, live production vacancy retrieval, Supabase application write, R2 archive/snapshot mutation, Hugging Face upload, Cloudflare deployment, provider credential/settings change, or recovery-snapshot mutation occurred. Preserve all verified recovery snapshots and immutable historical baselines.
 
 ---
+
+
+## 2026-12-07 — Paired validation for free-first deterministic assessment branch
+
+- Paired private scanner PR #400 (`happytiswis-sudo/engineering-career-radar`, branch `feat/free-deterministic-assessment-mode-20261207`, head `0eaf5f455ecd50624ce8b5e9f0379b957b42eeb8`) proposes default `assessment_mode=deterministic_free`, optional-only external LLM routing, a provider-free evidence assessment module, extension deterministic fallback, accurate UI labels, tests and architecture/handover updates.
+- The private scanner already has 54 deterministic evidence specialists (36 + 18) and deterministic scoring; the change makes that free path the explicit default and prevents NaraRouter/OpenRouter/Mercury keys from being used unless `assessment_mode=optional_llm` is deliberately selected. No top-up is needed; no LLM is a production prerequisite.
+- Paired runner PR uses the exact same branch name and `[validate-private-branch]` marker so `private-scanner-regression.yml` checks out the private candidate branch by matching ref, not a public runner commit SHA. Run exact-head private regression, frontend contracts, extension checks and Chromium UI regression before merge. Keep production deployment separate; no deployment or scan authorized by this validation PR.
+- Preserve all verified recovery snapshots and immutable historical baselines. No provider calls, provider setting/secret changes, production scan, production data writes, R2 changes, Hugging Face publication or Cloudflare production deployment are part of this work.
+
+---
