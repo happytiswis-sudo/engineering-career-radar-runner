@@ -1,3 +1,37 @@
+## 2026-12-07 — Exact-head regression trigger refresh
+
+- Runner PR #344 was opened with the paired private candidate branch. This documentation-only commit refreshes the pull_request synchronize event so the configured `[validate-private-branch]` workflow path filter executes.
+- The runner must validate private branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` against current private main. Do not use the earlier separate PR #391 or #384 regression runs as a substitute for the integrated exact-head suite.
+- No production deployment or scan.
+
+---
+
+## 2026-12-07 — Integrated Mercury 3 JSON mode + provider diagnostics candidate
+
+- New private candidate branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` is based on current private `main` `b68891da94a13eed17b65936026a1227f3232bf2`.
+- PR #384 could not merge directly: GitHub rejected it with HTTP 405 due to merge conflicts after main advanced. Its diagnostics changes have been ported with a three-way line merge from common base `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`; the merge detected no overlapping edits in `radar.py`.
+- Integrated runtime retains metadata-only diagnostics for malformed provider envelopes, assistant JSON, refusal/empty output, truncation, OpenRouter quota-source attribution and byNara Error 1010 classification. No raw provider bodies or CV/job content are logged.
+- JSON mode now applies only to exact Inception Mercury 3 provider name/model/official HTTPS host/path. OpenRouter's existing JSON mode remains. Mercury 2.5, NaraRouter and other gateways remain prompt-only.
+- Integrated tests include the full provider diagnostics suite (11 tests) and Mercury 3 request-shape/fail-closed suite. Full exact-head paired regression has not yet run on this integrated branch.
+- Strict JSON/schema validation, seniority/education gates and fail-closed assessment acceptance remain unchanged.
+- User explicitly authorized merge/deploy without waiting for independent PR review. Keep production isolated until exact-head integrated regression passes.
+- Paired runner branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` is created from current runner main and will validate this exact private candidate.
+- No production scan/deployment, live provider requests, secrets/settings changes, Supabase/R2 writes, Hugging Face publication or recovery-snapshot mutation.
+
+---
+
+## 2026-12-07 — Authorized integration to merge and deploy Mercury JSON mode
+
+- User explicitly authorized proceeding without waiting for independent PR review. This supersedes the earlier pending-review hold for this release.
+- Attempted to merge provider diagnostics PR #384 first; GitHub rejected it with HTTP 405 because its branch conflicts with current main. No merge occurred.
+- Three-way source comparison shows the diagnostics branch's `radar.py` edits are independent of the three commits currently on private main: common base `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`, current main `b68891da94a13eed17b65936026a1227f3232bf2`, and no overlapping line edits in `radar.py`. Integration will apply the diagnostics delta to a fresh branch from current main, then layer the exact Mercury 3-only JSON-mode condition and both test suites.
+- New private integration branch: `fix/mercury-provider-diagnostics-jsonmode-integration-20261207`, created from current private main. Paired runner branch uses the same name and will validate the exact private ref.
+- Preserve strict parsing, schema validation, seniority/education gates, and fail-closed acceptance. Do not touch production settings/secrets or recovery snapshots during integration.
+- Previous exact-head Mercury run #927 passed 786 tests, but it did not include diagnostics PR #384. Previous diagnostics PR #384 run #902 passed 790 tests, but it did not include Mercury JSON mode. The integrated code must obtain a fresh exact-head full-suite pass before merging.
+- No production deployment or scan has occurred.
+
+---
+
 ## 2026-12-07 — Paired private ref for read-only provider preflight PR
 
 - Runner PR #326 adds only a manual, read-only provider account preflight workflow. To satisfy the existing paired-branch regression contract, a same-named private scanner ref was created at current private `main` SHA `e609fcdb444196dafc8625c7881684e933159b24`; no scanner source was changed.
