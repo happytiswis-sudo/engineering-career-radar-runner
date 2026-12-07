@@ -403,6 +403,42 @@ jobs:
               sys.exit(1)
           PY
 
+      - name: Run synthetic Phase 2 retrieval benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          python benchmark_phase2.py > "$RUNNER_TEMP/phase2-intelligence-benchmark.json"
+          python - "$RUNNER_TEMP/phase2-intelligence-benchmark.json" <<'PY'
+          import json, os, sys
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              result = json.load(handle)
+          if result.get("privacy") != "synthetic-only-no-candidate-or-live-vacancy-data":
+              raise SystemExit("Refusing to publish benchmark summary from a non-synthetic dataset.")
+          lines = [
+              "### Phase 2 synthetic retrieval benchmark",
+              "",
+              f"- Dataset: {result['dataset']}",
+              f"- Cases: {result['case_count']}",
+              "- This is a synthetic retrieval comparison, not a general-AI superiority claim.",
+              "",
+              "| Language | Cases | BM25 nDCG@10 | Hybrid nDCG@10 | Delta | BM25 MRR | Hybrid MRR |",
+              "|---|---:|---:|---:|---:|---:|---:|",
+          ]
+          for language, metrics in sorted(result["language_summary"].items()):
+              bm = metrics["bm25"]
+              hy = metrics["hybrid"]
+              delta = hy["ndcg_at_k"] - bm["ndcg_at_k"]
+              lines.append(
+                  f"| {language} | {metrics['cases']} | {bm['ndcg_at_k']:.4f} | "
+                  f"{hy['ndcg_at_k']:.4f} | {delta:+.4f} | {bm['mrr']:.4f} | {hy['mrr']:.4f} |"
+              )
+          summary = "\\n".join(lines) + "\\n"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write(summary)
+          PY
+
       - name: Diagnose private regression failures (sanitized)
         if: failure() && steps.private-refs.outcome == 'success'
         shell: bash
