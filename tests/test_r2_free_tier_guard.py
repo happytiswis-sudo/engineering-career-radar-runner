@@ -172,17 +172,25 @@ class R2FreeTierGuardianTests(unittest.TestCase):
                 "BRIDGE_URL": "https://career-radar-bridge.happytiswis.workers.dev",
                 "GITHUB_OUTPUT": str(output),
             }
+            from contextlib import redirect_stderr
+            from io import StringIO
+            stderr = StringIO()
             with patch.dict(os.environ, env, clear=True), \
                  patch.object(GUARD, "graphql_query", return_value=([], [])), \
                  patch.object(GUARD, "classify_operations", return_value=(1, 1, [])), \
                  patch.object(GUARD, "storage_peak_bytes", return_value=(100, GUARD.iso(GUARD.utc_now()), 1)), \
                  patch.object(GUARD, "current_account_storage", return_value=(100, 0)), \
-                 patch.object(GUARD, "publish_report", side_effect=GUARD.urllib.error.URLError("DNS unavailable")):
+                 patch.object(GUARD, "publish_report", side_effect=GUARD.urllib.error.URLError("DNS unavailable")), \
+                 redirect_stderr(stderr):
                 result = GUARD.main()
             self.assertEqual(result, 0)
             values = output.read_text(encoding="utf-8")
             self.assertIn("r2_write_admitted=false", values)
             self.assertIn("r2_guardian_status=publication_failed", values)
+            warning = stderr.getvalue()
+            self.assertIn("network str host=career-radar-bridge.happytiswis.workers.dev", warning)
+            self.assertIn("reason=DNS unavailable", warning)
+            self.assertNotIn("ARCHIVE_CI_TOKEN", warning)
 
     def test_guardian_denial_is_explicit_and_nonfatal(self):
         with tempfile.TemporaryDirectory() as directory:
