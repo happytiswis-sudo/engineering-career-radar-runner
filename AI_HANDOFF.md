@@ -4342,3 +4342,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Integrates SmartRecruiters, Workday, Jobicy, Remotive, Himalayas, Workable, Nomado24, Pinpoint, SerpApi Google Jobs and The Muse. It does not scrape around access denial or persist raw/unrecognized provider payloads.
 - Fixtures cover nested Workday/SmartRecruiters fields and SerpApi highlights; unknown/private fields must not be copied. Validate exact private ref, full Python suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
 - No production scan/deployment, provider account request, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation.
+
+
+## 2026-12-07 — Paired validation target: reconciled provider diagnostics
+
+- Paired private scanner branch: `fix/provider-diagnostic-evidence-reconciled-20261207`. It is based on current private main and preserves the merged transparent User-Agent and existing provider usage/response metadata while adding metadata-only JSON-envelope/parser diagnostics and safe OpenRouter/NaraRouter HTTP evidence.
+- Exact private branch head will be recorded after the handover append; runner validation must check out this same-named private ref, assert its exact SHA, reconcile current private main only in the ephemeral runner workspace, then run the full Python suite, frontend/extension contracts, genuine Chromium dashboard interaction, public retrieval tests, cleanup, runner validation and public smoke.
+- New tests distinguish malformed Mercury envelope vs assistant JSON vs likely truncation; verify OpenRouter upstream quota/limit-source attribution; and verify byNara Error 1010 classification without retaining challenge HTML. Strict assessment schema and no-Mercury-response_format compatibility remain enforced.
+- No live provider calls, production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
