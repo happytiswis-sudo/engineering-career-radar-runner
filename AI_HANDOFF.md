@@ -1,3 +1,15 @@
+## Root-cause confirmation from production run #46 logs — 2026-12-07
+
+- Inspected the actual Actions job logs for run `47785069191`, job `146513150933`.
+- The first Guardian check (before ATS cooldown-state restore) received the incorrect URL `https://career-radar-bridge.happytis.workers.dev` and failed with `Could not publish the signed R2 guardian report: URLError` (step exit 1). This confirms the misspelled fallback hostname as the direct cause of that failure.
+- Later in the same scan, the second Guardian check (before archive upload) used `https://career-radar-bridge.happytiswis.workers.dev`, completed with `admitted: true`, `guardian_error: null`, and zero unknown operations. The subsequent R2 archive `history/run-47785069191.json` was stored and verified (492,480 bytes).
+- Therefore run #46's first state-restore Guardian publication failed, but the later Guardian refresh and R2 archive publication succeeded. Do not describe the entire run as lacking a Guardian report or R2 archive.
+- Current patch corrects both fallback references, emits sanitized actionable network diagnostics, and degrades unexpected Guardian publication failures to an explicit warning while keeping R2 access fail-closed and Supabase results available.
+- External unauthenticated `/health` probe returned 401, expected because Bridge auth is enforced before route dispatch. Cloudflare Worker secret bindings `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` are present by name; secret values were not accessed.
+- Latest runner PR branch is being validated against the latest scanner candidate; no production deployment or scan was run.
+
+---
+
 ## Scanner candidate advanced — 2026-12-07
 
 - The scanner branch has one final governor correction: the shared `request_json` retry loop now calls the Workday pacing callback before every HTTP attempt, including retries. The lock is released before network I/O.
