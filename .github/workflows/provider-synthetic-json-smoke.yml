@@ -210,7 +210,7 @@ jobs:
               except Exception as exc:
                   REPORT["nara_catalog"] = {"error_type": type(exc).__name__}
                   entitled = set()
-              for model in CANDIDATES:
+              for candidate_index, model in enumerate(CANDIDATES):
                   if model not in entitled:
                       REPORT["results"].append({
                           "provider": "NaraRouter (" + provider + ")",
@@ -227,10 +227,26 @@ jobs:
                   status, payload, elapsed, error = request_json(
                       base + "/chat/completions", nara_key, body
                   )
-                  REPORT["results"].append(assess_result(
+                  result = assess_result(
                       "NaraRouter (" + provider + ")", model, "prompt_only_current_app",
                       status, payload, elapsed, error
-                  ))
+                  )
+                  REPORT["results"].append(result)
+                  error_message = str((error or {}).get("message", "")).lower()
+                  insufficient_credits = (
+                      status == 402
+                      or (status == 429 and "insufficient credit" in error_message)
+                  )
+                  if insufficient_credits:
+                      REPORT["nara_catalog"]["completion_blocked"] = "insufficient_credits"
+                      for skipped_model in CANDIDATES[candidate_index + 1:]:
+                          if skipped_model in entitled:
+                              REPORT["results"].append({
+                                  "provider": "NaraRouter (" + provider + ")",
+                                  "requested_model": skipped_model,
+                                  "status": "skipped_insufficient_credits"
+                              })
+                      break
           else:
               REPORT["nara_catalog"] = {"configured": False}
 
