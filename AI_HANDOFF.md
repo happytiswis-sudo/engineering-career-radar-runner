@@ -4750,3 +4750,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Fixed it to inspect all shared graph claims when no subset is supplied; added a test for unsupported claims and the bounded retry.
 - New exact private PR #404 head and matching source validation branch: `dd57103769814a8e7c74910c4055c3be6ab95312`.
 - Previous exact-head run passed 843 tests before this last hardening change. A fresh exact-head full regression is mandatory.
+
+## 2026-12-07 — Phase 2 implementation merged; exact-head regression PASS
+
+- Private implementation PR #404 merged: `b971a3a683f8cb7162d9bfb253331e608242ea77`.
+- Runner paired validation PR #360 merged: `708951f5feff6280a79e1c489550b43c974564d4`.
+- Exact source SHA tested by private scanner regression #846: `f5f5cba4d57846554112227eee0ceee10cfbbaf5`.
+- Run #846 passed 844 Python tests, zero failures/errors/skips; Python compile, synthetic Phase 2 benchmark, frontend/extension contracts, Chromium dashboard interaction, public retrieval and extension packaging/upload all passed.
+- Runner workflow validation #974 and public smoke #1685 passed.
+- The 13-case synthetic benchmark demonstrated ontology-hybrid cross-language retrieval gains on five deliberate hard fixtures. It does not establish broad general-AI superiority.
+- Cloudflare deploy job #412 completed with production Guardian, Worker deploy, Bridge deploy and health verification steps skipped. A separate read-only Cloudflare deployment-history check showed no new production deployment after the Phase 2 merge; latest active production deployment remained the pre-existing version 552 from 2026-12-06.
+- The private verified-outcome migration is not applied; no live outcome training occurred. E5 remains optional/local-only; no model weights were downloaded or published.
+- No production scan, Supabase/R2 write, recovery snapshot mutation or Hugging Face publication.
