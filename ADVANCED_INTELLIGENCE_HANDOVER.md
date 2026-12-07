@@ -16,3 +16,6 @@
 - Final candidate integration now includes `advanced_intelligence` in the provider-free assessment result; legacy score and hard eligibility gates remain unchanged.
 - Additional engines added: risk/cost-weighted Dijkstra career transition planning with explicit prerequisites; Beta-posterior source reliability; vacancy duplicate-candidate and monthly cohort analytics; deterministic UCB1 search allocation.
 - Latest private source branch head for paired regression: `3006ec686bc54e92c20180d9c83573bb6cf1ecf9`.
+
+- Regression correction: Pareto fixture now correctly expects candidate C to dominate A; candidate B remains dominated. Prior run #954 exposed this test-fixture expectation error (private suite 816/817 passed; one test assertion failed).
+- Current exact private candidate to validate after correction: `549ba892d60357d852a0da29d10f6a4bc590a881`.
