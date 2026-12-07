@@ -1,3 +1,9 @@
+## 2026-12-07 — Provider diagnostics CI correction
+
+- Runner PR #321 run #754 failed before test execution because scanner `radar.py` had a literal escaped newline in the new invalid-response classification branch; the same parser syntax error cascaded across 29 test imports.
+- Scanner correction is committed as `155b3bdb07cb6ccecba41c728fbe0efae76a0efa`. File scan found no other escaped-newline code continuations. Trigger a fresh exact-branch regression run; do not merge until full Python, frontend, Chromium and public retrieval gates pass.
+- Provider response metadata remains privacy-safe: no raw output, prompt, CV/vacancy content or credentials stored.
+
 ## 2026-12-07 — Paired provider diagnostics candidate
 
 - Scanner branch `fix/ai-provider-response-diagnostics-20261207` adds privacy-safe provider response diagnostics. Exact parser/request implementation commit: `dc43fa1e4325e975abc3d23a2117c429ed2a9716`.
