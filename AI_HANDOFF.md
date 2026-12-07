@@ -4743,3 +4743,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Final exact private PR head: `eef0c2f95b3a93b82a74f507b3e9088e8850355d`.
 - This runner branch name exactly matches a private source branch `feat/phase2-exact-head-20261207` created at that exact commit, so the existing `[validate-private-branch]` workflow can assert the PR #404 candidate SHA rather than validating an equivalent branch.
 - Full exact-head regression required before merge. Production deployment, production scan, migration application, model publication/download, Supabase/R2 writes and recovery-snapshot changes remain separate and prohibited.
+
+## 2026-12-07 — Final adversarial evidence-coverage correction
+
+- Code review found that the evidence challenger received an empty claim-ID list from the orchestrator and therefore did not inspect shared graph claims by default.
+- Fixed it to inspect all shared graph claims when no subset is supplied; added a test for unsupported claims and the bounded retry.
+- New exact private PR #404 head and matching source validation branch: `dd57103769814a8e7c74910c4055c3be6ab95312`.
+- Previous exact-head run passed 843 tests before this last hardening change. A fresh exact-head full regression is mandatory.
