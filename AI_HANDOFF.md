@@ -4353,3 +4353,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - After this PR passes runner validation and the paired private full suite, owner should manually dispatch the enhanced preflight once to collect the exact entitled catalog. Then review a model appropriate for structured vacancy/CV assessment and set `NARAROUTER_MODEL` only through an explicitly authorized account/repository variable change. Never infer a model ID from the model count or invent an entitlement.
 - OpenRouter has a positive daily allowance but this metadata-only check does not prove completion reliability. Preserve strict JSON validation and Mercury 3 fail-closed behavior.
 - Do not launch the separately authorized production verification scan until the configured model is entitled and a controlled provider test demonstrates valid assessment output. Production scan must remain non-publishing; no Hugging Face publication. Preserve all verified recovery snapshots and historical run baselines.
+
+
+## 2026-12-07 — Provider preflight PR paired-private regression routing correction
+
+- PR #337 first regression attempt #787 failed before test execution because the generic PR-title routing treated the public runner head SHA as a private scanner commit. The private repo correctly does not contain that unrelated SHA; this was a workflow-routing failure, not a source test failure.
+- PR title now carries the existing `[validate-private-branch]` routing marker so the runner selects the same-named private candidate branch, independently of the public runner SHA. The private candidate branch is `fix/narouter-model-entitlement-diagnostics-20261207`; its base is private `main`. The isolated workflow must verify exact private branch checkout and merge current private base in its temporary workspace only.
+- Do not merge PR #337 until a fresh exact-ref full-private-suite run passes and review is completed. Do not use the earlier baseline-main regression as evidence for this candidate.
