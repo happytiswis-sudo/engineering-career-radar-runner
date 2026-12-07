@@ -1,3 +1,12 @@
+## Post-merge validation completed — 2026-12-07
+
+- Post-merge private regression run `47827875387` verified exact private candidate `main` at `9307a061557859ed12e85d597725077ac751d570`, with merge base equal to that main SHA.
+- Full private Python suite: 775 tests, 0 errors, 0 failures, 0 skipped. Frontend contracts, public role-catalogue assets, extension checks, Arbeitsagentur tests, Chromium dashboard boot/interaction, and public retrieval-engine regression all passed.
+- The runner's post-merge runner-smoke passed, including authenticated Bridge canary. The R2 Guardian workflow run `47827875075` published a signed report successfully at `13:11:42Z`: `admitted=true`, `guardian_error=null`, `metrics_complete=true`, `unknown_operation_count=0`.
+- Production dashboard and Bridge deploy steps remained skipped; Cloudflare Worker `modified_on` timestamps remained unchanged. No production scan was started.
+
+---
+
 # POST-MERGE HANDOVER — R2 Guardian and paired scanner changes (2026-12-07)
 
 ## Merged changes
