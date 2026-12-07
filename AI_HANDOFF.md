@@ -4350,3 +4350,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private branch head will be recorded after the handover append; runner validation must check out this same-named private ref, assert its exact SHA, reconcile current private main only in the ephemeral runner workspace, then run the full Python suite, frontend/extension contracts, genuine Chromium dashboard interaction, public retrieval tests, cleanup, runner validation and public smoke.
 - New tests distinguish malformed Mercury envelope vs assistant JSON vs likely truncation; verify OpenRouter upstream quota/limit-source attribution; and verify byNara Error 1010 classification without retaining challenge HTML. Strict assessment schema and no-Mercury-response_format compatibility remain enforced.
 - No live provider calls, production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
+
+
+## 2026-12-07 — Provider diagnostics compatibility correction after exact-head run #779
+
+- First paired exact-head run #779 reached the full private Python suite and found 2 failures, 0 errors in existing compatibility assertions: `test_narouter_cloudflare_1010_keeps_ray_id_without_html_body` and `test_openrouter_429_keeps_rate_limit_evidence_without_credentials`. Exact ref assertion, clean merge-base reconciliation and focused TinyFish diagnostic tests passed.
+- Root cause: the new safe-evidence wrapper did not preserve the legacy sanitized metadata string contract already established by merged PR #377. Corrected it to preserve allowlisted reason/limit-source/provider code, request ID (including body fallback), rate-limit headers and the literal Cloudflare 1010 classification while still excluding raw HTML and raw provider bodies.
+- Added the existing `openrouter_free_model` limit-source value to the bounded allowlist. No secrets, raw challenge HTML, prompt/CV/vacancy text or provider response body are persisted.
+- Updated private candidate head: `a9c15969ab5c2aeabb92afb2f205ec21ded720ca`. Paired runner PR must rerun the exact updated private SHA; prior run #779 is a failed regression and must not be treated as PASS.
+- No provider calls, production scan/deployment, Supabase/R2 writes, Hugging Face publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
