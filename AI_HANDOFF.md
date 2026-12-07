@@ -1,3 +1,15 @@
+## 2026-12-07 — Authorized integration to merge and deploy Mercury JSON mode
+
+- User explicitly authorized proceeding without waiting for independent PR review. This supersedes the earlier pending-review hold for this release.
+- Attempted to merge provider diagnostics PR #384 first; GitHub rejected it with HTTP 405 because its branch conflicts with current main. No merge occurred.
+- Three-way source comparison shows the diagnostics branch's `radar.py` edits are independent of the three commits currently on private main: common base `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`, current main `b68891da94a13eed17b65936026a1227f3232bf2`, and no overlapping line edits in `radar.py`. Integration will apply the diagnostics delta to a fresh branch from current main, then layer the exact Mercury 3-only JSON-mode condition and both test suites.
+- New private integration branch: `fix/mercury-provider-diagnostics-jsonmode-integration-20261207`, created from current private main. Paired runner branch uses the same name and will validate the exact private ref.
+- Preserve strict parsing, schema validation, seniority/education gates, and fail-closed acceptance. Do not touch production settings/secrets or recovery snapshots during integration.
+- Previous exact-head Mercury run #927 passed 786 tests, but it did not include diagnostics PR #384. Previous diagnostics PR #384 run #902 passed 790 tests, but it did not include Mercury JSON mode. The integrated code must obtain a fresh exact-head full-suite pass before merging.
+- No production deployment or scan has occurred.
+
+---
+
 ## 2026-12-07 — Paired private ref for read-only provider preflight PR
 
 - Runner PR #326 adds only a manual, read-only provider account preflight workflow. To satisfy the existing paired-branch regression contract, a same-named private scanner ref was created at current private `main` SHA `e609fcdb444196dafc8625c7881684e933159b24`; no scanner source was changed.
