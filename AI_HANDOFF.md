@@ -4762,3 +4762,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare deploy job #412 completed with production Guardian, Worker deploy, Bridge deploy and health verification steps skipped. A separate read-only Cloudflare deployment-history check showed no new production deployment after the Phase 2 merge; latest active production deployment remained the pre-existing version 552 from 2026-12-06.
 - The private verified-outcome migration is not applied; no live outcome training occurred. E5 remains optional/local-only; no model weights were downloaded or published.
 - No production scan, Supabase/R2 write, recovery snapshot mutation or Hugging Face publication.
+
+## 2026-12-07 — Post-merge main regression and final handover
+
+- Runner post-merge handover PR #361 merged as `32ac0586294ee2e6189b12b24ae20e05d904565d`.
+- Its private scanner regression #848 checked out private `main` at exact SHA `b971a3a683f8cb7162d9bfb253331e608242ea77` and passed 844 Python tests, zero failures/errors/skips; Python compile, synthetic benchmark, frontend, extension, Chromium, public retrieval and packaging all passed.
+- Runner smoke #1687 and workflow validation #975 passed.
+- Deploy workflow #414 completed successfully as a workflow, but its R2 Guardian, Worker deploy, Bridge deploy and health verification steps were all skipped. No production deployment was made.
+- Phase 2 remains code-only in production: migration unapplied, embeddings disabled unless explicitly opted in, no model weights downloaded, no outcome training on unverified tracker states, no recovery snapshot changes.
+- Next product follow-up is dashboard UX integration for career-path simulation and verified-outcome workflows, then real adjudicated benchmark expansion.
