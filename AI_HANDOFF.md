@@ -4384,3 +4384,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - PR #337 merged successfully at runner main commit `b5404104cce638972b13077e1872e9b9fffdbf97`. The merge added the workflow's main-push trigger, but GitHub did not create a new run for the initial addition of this workflow file. Existing preflight runs #1 and #2 predate the enhanced model-catalog output and are not substitutes.
 - Follow-up branch `ops/retrigger-provider-account-preflight-20261207` changes only the workflow run-name metadata to create a subsequent update to the now-existing workflow. On merge, the existing push-to-main/path trigger should execute the enhanced GET-only preflight and expose the entitled model catalog. No prompt is sent.
 - Do not merge the follow-up until runner workflow validation/smoke pass. This does not change provider settings/secrets or production application data. Preserve verified recovery snapshots; no production scan/deployment or HF publication is authorized by this metadata preflight.
+
+
+- Follow-up PR #338 uses the existing paired-private-branch validation marker. Re-run the paired private full suite against the same-named private documentation branch and runner workflow validation before merging this trigger-only follow-up.
