@@ -4368,3 +4368,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The job still performs only OpenRouter account metadata and NaraRouter model-catalog GET requests; it sends no completion prompts, changes no provider settings/secrets, and writes no application data. Output includes provider-published model IDs/names/context lengths only.
 - The PR candidate changed after the first exact-ref suite started; require the latest head SHA to complete a fresh full-private-suite and runner validation before merge. The earlier candidate run is useful evidence but does not validate the latest SHA.
 - Production scan remains held until an entitled model is selected and controlled structured-output tests pass. No production deployment, scan, Supabase/R2 write, HF publication, secret access/change, or recovery-snapshot mutation. Preserve all verified recovery snapshots and historical run baselines.
+
+
+## 2026-12-07 — Entitled model catalog enriched for structured-output selection
+
+- Enhanced read-only NaraRouter model catalog output now includes optional provider-returned `reasoning`, `supported_parameters`, and prompt/completion pricing metadata in addition to model IDs, names and context lengths. Values are type-checked, list lengths are bounded, and only provider-published model metadata is emitted.
+- This is necessary to evaluate structured JSON capability and cost without guessing based on model names. A model will not be labeled JSON-capable unless the provider catalog or an actual controlled API response supports that conclusion.
+- NaraRouter public developer docs describe an OpenAI-compatible `/v1/chat/completions` endpoint and state that authenticated `/v1/models` returns aliases entitled to the key. The docs reviewed do not themselves establish per-model JSON-mode support; verify it using catalog metadata where present and a controlled synthetic response-format request before changing the model variable.
+- The preflight also triggers on merge push to main when its workflow file changes, remaining read-only and prompt-free. Require the latest runner head and paired private candidate SHA to pass all tests before merge.
+- No provider settings/secrets, production data, production scan/deployment, Supabase/R2, HF publication, or recovery snapshots have been changed. Preserve all verified snapshots and historical run baselines.
