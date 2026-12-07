@@ -1,0 +1,119 @@
+name: Read-only AI provider account preflight
+run-name: Provider account preflight — read-only
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-provider-account-preflight
+  cancel-in-progress: false
+
+jobs:
+  provider-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check provider account quotas and model entitlement without sending prompts
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NARAROUTER_API_KEY: ${{ secrets.NARAROUTER_API_KEY }}
+          NARAROUTER_PROVIDER: ${{ vars.NARAROUTER_PROVIDER }}
+          NARAROUTER_MODEL: ${{ vars.NARAROUTER_MODEL }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error, re
+
+          UA = "EngineeringCareerRadar/1.0 (+https://github.com/happytiswis-sudo/engineering-career-radar)"
+
+          def safe_request(label, url, key, method="GET"):
+              if not key:
+                  print(json.dumps({"provider": label, "configured": False}))
+                  return None
+              req = urllib.request.Request(url, headers={
+                  "Authorization": "Bearer " + key,
+                  "Accept": "application/json",
+                  "User-Agent": UA,
+              }, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      raw = response.read(256 * 1024)
+                      payload = json.loads(raw.decode("utf-8", "replace"))
+                      return (response.status, response.headers, payload)
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read(4096).decode("utf-8", "replace")
+                  headers = exc.headers or {}
+                  cloudflare_1010 = bool(re.search(r"(?i)(error\s*1010|browser.signature)", raw))
+                  safe = {
+                      "provider": label, "configured": True, "http_status": exc.code,
+                      "content_type": headers.get("Content-Type", ""),
+                      "server": headers.get("Server", ""),
+                      "cf_ray": headers.get("cf-ray", ""),
+                      "cloudflare_error_1010": cloudflare_1010,
+                  }
+                  try:
+                      body = json.loads(raw)
+                      error = body.get("error", {}) if isinstance(body, dict) else {}
+                      if isinstance(error, dict):
+                          safe["error_type"] = error.get("type") or error.get("code")
+                          safe["request_id"] = error.get("request_id")
+                          safe["message"] = str(error.get("message") or "")[:160]
+                  except Exception:
+                      pass
+                  print(json.dumps(safe, sort_keys=True))
+                  return None
+              except Exception as exc:
+                  print(json.dumps({"provider": label, "configured": True,
+                                    "transport_error": type(exc).__name__}))
+                  return None
+
+          result = safe_request("OpenRouter", "https://openrouter.ai/api/v1/key",
+                                os.environ.get("OPENROUTER_API_KEY", "").strip())
+          if result:
+              status, headers, payload = result
+              data = payload.get("data", {}) if isinstance(payload, dict) else {}
+              free = data.get("free_model_daily_requests", {}) if isinstance(data, dict) else {}
+              out = {"provider": "OpenRouter", "configured": True, "http_status": status}
+              for key in ("is_free_tier", "limit", "usage", "limit_remaining", "limit_reset"):
+                  if key in data and isinstance(data[key], (str, int, float, bool)):
+                      out[key] = data[key]
+              if isinstance(free, dict):
+                  out["free_model_daily_requests"] = {
+                      key: free[key] for key in ("limit", "usage", "remaining", "reset")
+                      if key in free and isinstance(free[key], (str, int, float, bool))
+                  }
+              out["rate_limit_headers"] = {
+                  key.lower(): headers.get(key) for key in
+                  ("X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset")
+                  if headers.get(key) is not None
+              }
+              print(json.dumps(out, sort_keys=True))
+
+          nara_key = os.environ.get("NARAROUTER_API_KEY", "").strip()
+          choice = os.environ.get("NARAROUTER_PROVIDER", "").strip().lower()
+          if nara_key.startswith("sk-nry-"):
+              choice = "bynara"
+          elif choice not in ("naraya", "bynara"):
+              choice = "naraya"
+          if choice == "bynara":
+              base_url = "https://router.bynara.id/v1"
+              model = os.environ.get("NARAROUTER_MODEL", "").strip() or "laguna-s-2.1"
+          else:
+              base_url = "https://router.naraya.ai/v1"
+              model = os.environ.get("NARAROUTER_MODEL", "").strip() or "auto/naraya.ai"
+          result = safe_request("NaraRouter (" + choice + ")", base_url + "/models", nara_key)
+          if result:
+              status, headers, payload = result
+              rows = payload.get("data", []) if isinstance(payload, dict) else []
+              ids = [row.get("id") for row in rows if isinstance(row, dict) and isinstance(row.get("id"), str)]
+              print(json.dumps({
+                  "provider": "NaraRouter (" + choice + ")",
+                  "configured": True, "http_status": status,
+                  "model_count": len(ids), "configured_model": model,
+                  "configured_model_entitled": model in ids,
+                  "cf_ray": headers.get("cf-ray", ""),
+              }, sort_keys=True))
+          print("Read-only preflight complete: no chat/completion prompts sent; no provider settings, secrets, or application data changed.")
+          PY
