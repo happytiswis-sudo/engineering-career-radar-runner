@@ -216,6 +216,7 @@ class R2FreeTierGuardianTests(unittest.TestCase):
         self.assertIn("steps.r2-guardian-before-state-restore.outputs.r2_write_admitted == 'true'", workflow)
         self.assertIn("steps.r2-guardian-before-refresh.outputs.r2_write_admitted == 'true'", workflow)
         self.assertIn("Warn when the R2 Guardian state-restore check cannot run", workflow)
+        self.assertIn("Warn when the R2 Guardian archive admission check cannot run", workflow)
         self.assertIn("Warn when the R2 Guardian refresh cannot be verified", workflow)
 
 
