@@ -1,3 +1,9 @@
+## 2026-12-07 — Provider diagnostics regression compatibility fixes
+
+- Paired run #755 identified two compatibility expectations for the old parser error phrase and a malformed test fixture that was valid JSON but schema-incomplete.
+- Scanner now preserves the established `valid assessment JSON` message for invalid JSON/shape/truncation and the new Mercury fixture is syntactically malformed. No schema validation was weakened.
+- Latest scanner code/test commits: `73aeb88bcc555536e8f4e56911a1b391ad006f77` / `248d3af5070807158ed013a68caa84b8351406bd`. Re-run exact branch fully, including Chromium.
+
 ## 2026-12-07 — Provider diagnostics CI correction
 
 - Runner PR #321 run #754 failed before test execution because scanner `radar.py` had a literal escaped newline in the new invalid-response classification branch; the same parser syntax error cascaded across 29 test imports.
