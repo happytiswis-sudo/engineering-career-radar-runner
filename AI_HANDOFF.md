@@ -1,3 +1,12 @@
+## Paired scanner candidate refreshed — 2026-12-07
+
+- The scanner feature branch has advanced with a Workday governor concurrency correction and its regression test. Current scanner candidate must be read from `fix/workday-query-resilience-and-shortlist-funnel` at CI runtime; the latest known SHA is `c28ef18a47090539e3da7ada322d67d7c4027658`.
+- The reusable `full-private-regression` caller passes the branch name explicitly. The called workflow initializes `candidate` from `PRIVATE_REF`; the PR-title fallback is now guarded by `-z "${PRIVATE_REF:-}"`, so explicit candidate inputs are preserved.
+- The latest runner PR head has runner-smoke, validate and paired private suite pending. Runner-smoke previously passed after correcting the assertion path. Confirm the dedicated job log shows the exact scanner SHA before treating it as candidate-validated.
+- No production scan, production deployment, private data write, R2 mutation or recovery snapshot modification.
+
+---
+
 ## Bridge network probe and diagnostic refinement — 2026-12-07
 
 - Deployed Bridge Worker script `career-radar-bridge` uses canonical host `career-radar-bridge.happytiswis.workers.dev`.
