@@ -4713,3 +4713,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added static assertions for the source-only verified-outcome migration security properties (private schema, RLS, revokes, service-role grants, composite owner/application FK, hashed evidence and cascade delete). The migration is not applied by CI.
 - Latest source feature test commit: `a91033ba63f897e908cc0576626cd85da8f2684d`; validation alias commit: `de0d93ca7bbd93b70b6e38b88323932bd2b1fcf5`.
 - A new exact-head runner validation is required after this addition. No production deployment, scan, migration application or recovery snapshot mutation.
+
+## 2026-12-07 — Phase 2 Arabic and cross-language benchmark expansion
+
+- Initial 8-case synthetic benchmark showed no nDCG improvement over BM25 (both nDCG@10 0.9173; MRR 1.0000 across the original EN/DE/FR fixtures). We recorded this negative result instead of claiming an uplift.
+- Private source now adds Arabic engineering terminology and five cross-language query/document fixtures to the synthetic benchmark (13 cases total across ar/de/en/fr).
+- The five hard cases assert BM25 MRR 0 and ontology-hybrid MRR 1; this must be confirmed by the new exact-head CI run before any uplift claim.
+- Exact source code head: `a2e5249002871471b3cd11f3e8817e8f971d7284`; validation alias: `5a314bab22f0bac38c4116bfb2318117ff201798`.
+- Keep all production and migration actions separate.
