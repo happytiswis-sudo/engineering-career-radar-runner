@@ -1,3 +1,13 @@
+## 2026-12-07 — Revalidate corrected provider HTTP diagnostics
+
+- Exact private scanner candidate branch: `fix/provider-http-error-diagnostics-20261207`.
+- Exact private scanner SHA: `ddd71651b57b3700e84d50f7c6d714192955c897`.
+- First paired run #762 verified exact checkout and clean integration but found three unit-test issues in diagnostic header prioritization and legacy HTTP 429 equality assertions. The candidate was corrected; this PR now pins the updated SHA for a fresh full regression.
+- Require exact-ref assertion, current-main integration, full private Python suite, frontend/extension contracts, Chromium interaction, public retrieval, runner workflow validation/smoke and cleanup. No live provider calls.
+- No production scan/deployment, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation. Preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Validate provider HTTP diagnostics and explicit client identity
 
 - Exact private scanner candidate branch: `fix/provider-http-error-diagnostics-20261207`.
