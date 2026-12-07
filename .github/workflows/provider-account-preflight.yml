@@ -127,6 +127,22 @@ jobs:
                       item["name"] = row["name"][:120]
                   if isinstance(row.get("context_length"), (int, float)):
                       item["context_length"] = row["context_length"]
+                  if isinstance(row.get("reasoning"), bool):
+                      item["reasoning"] = row["reasoning"]
+                  supported = row.get("supported_parameters")
+                  if isinstance(supported, list):
+                      item["supported_parameters"] = sorted(
+                          value[:80] for value in supported
+                          if isinstance(value, str) and value.strip()
+                      )[:40]
+                  pricing = row.get("pricing")
+                  if isinstance(pricing, dict):
+                      safe_pricing = {
+                          key: pricing[key] for key in ("prompt", "completion")
+                          if isinstance(pricing.get(key), (str, int, float))
+                      }
+                      if safe_pricing:
+                          item["pricing"] = safe_pricing
                   catalog.append(item)
               catalog.sort(key=lambda item: item["id"].casefold())
               print(json.dumps({
