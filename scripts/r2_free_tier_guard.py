@@ -343,18 +343,36 @@ def main() -> int:
         report["unknown_operations"] = ["guardian_error:" + type(exc).__name__]
         print("R2 guardian denied admission: " + diagnostic, file=sys.stderr)
 
-    if not ci_token:
-        raise SystemExit("ARCHIVE_CI_TOKEN is required to publish the fail-closed guardian report")
+    admitted = evaluate(report)
+    publication_error = None
     try:
+        if not ci_token:
+            raise RuntimeError("ARCHIVE_CI_TOKEN is missing")
         publish_report(bridge, ci_token, dashboard_key, report)
     except Exception as exc:
-        raise SystemExit("Could not publish the signed R2 guardian report: " + type(exc).__name__) from exc
+        # Guardian publication is a separate admission control. If it is
+        # unreachable, explicitly deny R2 access but do not turn a completed
+        # Supabase-backed scan into a failed scan.
+        if isinstance(exc, urllib.error.HTTPError):
+            publication_error = "HTTP " + str(exc.code)
+        elif isinstance(exc, urllib.error.URLError):
+            publication_error = "network " + type(exc.reason).__name__
+        else:
+            publication_error = type(exc).__name__
+        admitted = False
 
-    admitted = evaluate(report)
+    status = "admitted" if admitted else ("publication_failed" if publication_error else "denied")
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as stream:
             stream.write("r2_write_admitted=" + ("true" if admitted else "false") + "\n")
+            stream.write("r2_guardian_status=" + status + "\n")
+    if publication_error:
+        print("::warning::R2 Guardian report publication failed (" + publication_error +
+              "). R2 access remains denied; the scan can continue with Supabase results.", file=sys.stderr)
+    elif not admitted:
+        print("::warning::R2 Guardian denied R2 access. Private R2 operations will be skipped; "
+              "Supabase remains the authoritative results store.", file=sys.stderr)
     print(json.dumps({
         "admitted": admitted,
         "metrics_complete": report["metrics_complete"],
@@ -366,7 +384,7 @@ def main() -> int:
         "account_bucket_count": report["account_bucket_count"],
         "observed_at": report["observed_at"],
     }, sort_keys=True))
-    return 0 if admitted else 1
+    return 0
 
 
 if __name__ == "__main__":
