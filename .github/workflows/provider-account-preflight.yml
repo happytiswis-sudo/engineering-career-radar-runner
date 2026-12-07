@@ -45,7 +45,7 @@ jobs:
               except urllib.error.HTTPError as exc:
                   raw = exc.read(4096).decode("utf-8", "replace")
                   headers = exc.headers or {}
-                  cloudflare_1010 = bool(re.search(r"(?i)(error\\s*1010|browser.signature)", raw))
+                  cloudflare_1010 = bool(re.search(r"(?i)(error\s*1010|browser.signature)", raw))
                   safe = {
                       "provider": label, "configured": True, "http_status": exc.code,
                       "content_type": headers.get("Content-Type", ""),
