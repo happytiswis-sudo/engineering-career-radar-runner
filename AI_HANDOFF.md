@@ -1,3 +1,13 @@
+## 2026-12-07 — Read-only provider account preflight workflow candidate
+
+- Candidate branch `feat/provider-account-preflight-20261207`; workflow head before this handover update: `5e4e282e51c941ccfb9cdffb3de482843170fc54`.
+- Adds a manual-only, read-only GitHub Actions workflow. OpenRouter uses `GET /api/v1/key` to report account/key usage and free-model daily quota metadata. NaraRouter/byNara uses `GET /v1/models` to confirm the configured model is entitled and captures only status/Cloudflare ray ID on denial.
+- It sends no chat/completion prompts, performs no account changes, writes no application data, and never prints API keys or raw error bodies. It uses the transparent EngineeringCareerRadar User-Agent.
+- This workflow is needed because the connector can inspect and validate workflow runs but cannot dispatch a new `workflow_dispatch` run. After merge, the user must click Run workflow once; results can then be inspected through Actions logs.
+- No production scan/deployment, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation. Preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Mercury response diagnostics exact-head validation PASS
 
 - Private scanner candidate branch `fix/mercury-response-shape-diagnostics-20261207`, exact executable SHA `b72c101a4ea3b85410a9f2e062ab51503f2c575b`.
