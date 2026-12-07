@@ -4342,3 +4342,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Integrates SmartRecruiters, Workday, Jobicy, Remotive, Himalayas, Workable, Nomado24, Pinpoint, SerpApi Google Jobs and The Muse. It does not scrape around access denial or persist raw/unrecognized provider payloads.
 - Fixtures cover nested Workday/SmartRecruiters fields and SerpApi highlights; unknown/private fields must not be copied. Validate exact private ref, full Python suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
 - No production scan/deployment, provider account request, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation.
+
+
+## 2026-12-07 — Complete vacancy details merged; production deployment gate
+
+- Scanner UI PR #380 merged as `4da691368b2a93d8d1cc68d83564de728a3a02ca`; provider metadata capture PR #381 merged as `bc0f43c82edc9b444f917ea6e46195106278de16`.
+- Paired exact-head private regression runner #774 passed: 784 tests, 0 failures, 0 errors, 0 skipped; frontend parity/contracts, Chromium, public retrieval, extension package and cleanup passed; runner validation #896 and public smoke #1590 passed. Runner validation PR #332 merged as `a07ab10ee9adfc019669362da209e6f657801f7e`.
+- UI now maps provider-supplied facts and always shows honest missing-source states. Public source adapters now capture bounded allowlisted provider-native details when available. Existing database rows are not backfilled; no synthetic facts are added.
+- Live dashboard backup Guardian check immediately before deployment staging: `ready=true`, `guardian_fresh=true`, `admitted=true`, `metrics_complete=true`; encrypted recovery snapshot date `2026-11-20`, database and manifest objects present, manifest metadata matches. Do not overwrite/delete this or any verified snapshot.
+- Next action: separate dashboard-only production deployment using commit marker `[dashboard-deploy]`. Deployment workflow must independently re-check Guardian and credentials before upload. No production scan or public job publication is included.
+- Provider account preflight remains a manual-only workflow (OpenRouter GET key quota; NaraRouter/byNara GET models). The owner must run it, complete any required account-side repairs, then separately dispatch the production scan with `enable_production_publish=false`, private archive/telemetry/results enabled. Do not bypass provider restrictions.
+- No production scan, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation occurred in this milestone.
