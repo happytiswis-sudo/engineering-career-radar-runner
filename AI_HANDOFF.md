@@ -4684,3 +4684,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate adds source-only migration `20261207235900_verified_application_outcome_learning.sql`; do NOT apply it in this validation. Current feedback table has zero rows and only two application status records; neither is adequate verified training data.
 - Run full private Python suite, public retrieval suite, frontend/extension contracts and genuine Chromium dashboard regression. Public runner artifacts/logs must contain no private CV/application/vacancy data.
 - Do not deploy production, start a scan, upload a model, apply the migration, write Supabase/R2 data or modify verified recovery snapshots.
+
+## 2026-12-07 — Phase 2 exact-head correction and rerun
+
+- First private candidate suite #835 / run `47939635510` failed only two newly added Phase 2 tests: one missing French terminology alias and one flawed test-double assertion about separate query/passage embedding batches. Existing ref reconciliation succeeded.
+- Both defects are corrected in private source branch `feat/advanced-intelligence-phase2-20261207`, exact head `999ede5e6cebd6a69b53f38bdc32baafa889b56f`.
+- The current paired runner PR update will trigger a new full regression. Keep deployment, production scan, migration application and publication separate.
+- The paired deploy workflow was triggered by the runner PR but completed with actual Cloudflare deployment steps skipped. No production deployment occurred.
