@@ -4592,3 +4592,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Implementation update: the synthetic-only Mercury 3 JSON-mode probe now removes the legacy 900-token `max_tokens` cap and sends `max_completion_tokens=8192` only on the JSON-mode request. The prompt-only baseline remains at its existing 900-token cap. The sanitized result records `completion_token_budget=8192`. This isolates the diagnostic budget correction and does not change production request code or provider settings. Await exact-head CI and PR review before merge; do not dispatch the provider workflow until the owner authorizes a new synthetic run.
+
+
+- CI routing issue found during validation: runner-only PR #351 initially caused the private scanner regression workflow to try checking out the public runner commit SHA from the separate private scanner repository (`fatal: upload-pack: not our ref`). The runner workflow validator itself passed. Added an explicit `test:*` PR-title route to validate private `main` for runner-side test/workflow changes, plus a regression unit test; this prevents cross-repository SHA confusion without weakening exact-candidate checks for paired private candidate PRs. The rerun must validate this routing change before merge.
