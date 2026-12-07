@@ -1,3 +1,13 @@
+## 2026-12-07 — Exact v2 provider HTTP diagnostics regression
+
+- Exact private scanner candidate branch: `fix/provider-http-error-diagnostics-20261207-v2`.
+- Exact private scanner SHA: `ddd71651b57b3700e84d50f7c6d714192955c897`.
+- The prior paired PR #325 run #762 found three test issues in the first draft; these were corrected in the private candidate at `fix/provider-http-error-diagnostics-20261207` and are carried unchanged into this v2 ref. v2 exists to trigger a clean exact-head workflow run because the connector's branch update did not retrigger the original PR workflow.
+- Require exact-ref checkout, clean current-main integration, full private suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup. No live provider calls.
+- No production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation.
+
+---
+
 ## 2026-12-07 — Mercury response diagnostics exact-head validation PASS
 
 - Private scanner candidate branch `fix/mercury-response-shape-diagnostics-20261207`, exact executable SHA `b72c101a4ea3b85410a9f2e062ab51503f2c575b`.
