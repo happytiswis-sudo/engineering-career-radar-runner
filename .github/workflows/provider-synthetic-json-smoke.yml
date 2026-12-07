@@ -1,0 +1,278 @@
+name: Provider synthetic JSON and Mercury 3 diagnostics (non-production)
+run-name: Provider synthetic JSON smoke — read-only data boundary
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: provider-synthetic-json-smoke
+  cancel-in-progress: false
+
+jobs:
+  provider-synthetic-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Run synthetic provider response checks (no CV or production vacancy data)
+        env:
+          NARAROUTER_API_KEY: ${{ secrets.NARAROUTER_API_KEY }}
+          NARAROUTER_PROVIDER: ${{ vars.NARAROUTER_PROVIDER }}
+          INCEPTION_API_KEY: ${{ secrets.INCEPTION_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+
+          REPORT = {"mode": "synthetic_only", "production_data_used": False,
+                    "provider_settings_changed": False, "secret_values_logged": False,
+                    "results": []}
+          CANDIDATES = [
+              "deepseek-v4-pro",
+              "glm-5.4",
+              "kimi-k3.1-pro",
+              "claude-opus-5.5",
+              "gpt-6-astra",
+          ]
+          POSTING = (
+              "Aerospace Systems Engineer. Non-senior individual-contributor role. "
+              "Requirements: BSc in Aerospace or Mechanical Engineering; at least "
+              "2 years of systems integration experience; MATLAB. CATIA is preferred. "
+              "The posting does not state work-authorisation or visa-sponsorship policy."
+          )
+          SYNTHETIC_CANDIDATE = (
+              "Synthetic candidate only: BSc Aerospace Engineering; 3 years of "
+              "aerospace systems integration; practical MATLAB and CATIA experience. "
+              "No citizenship, work permit, or visa facts are supplied."
+          )
+          SYSTEM = (
+              "You are validating an engineering vacancy assessment pipeline. "
+              "Use only the synthetic facts in the user message. Return exactly one "
+              "JSON object and no Markdown. Required keys: fit_score (integer 0-100), "
+              "recommendation (Apply, Stretch, or Skip), summary (string), strengths "
+              "(array of strings), gaps (array of strings), work_authorization_note "
+              "(string), degree_requirement (one of bachelor accepted, master required, "
+              "master preferred, not stated, unclear), requirement_evidence (array of "
+              "short exact quotations from the posting), confidence (high, medium, low), "
+              "seniority_assessment (string). Never invent a visa/work-permit fact."
+          )
+          USER = (
+              "Assess this synthetic candidate against this synthetic posting. "
+              "Candidate: " + SYNTHETIC_CANDIDATE + "\nPosting: " + POSTING +
+              "\nReturn strict JSON only."
+          )
+
+          def content_text(value):
+              if isinstance(value, str):
+                  return value
+              if isinstance(value, list):
+                  return "".join(
+                      part.get("text", "") for part in value
+                      if isinstance(part, dict) and isinstance(part.get("text"), str)
+                  )
+              return ""
+
+          def parse_output(text):
+              raw = text.strip()
+              strict = False
+              try:
+                  parsed = json.loads(raw)
+                  strict = True
+              except Exception:
+                  parsed = None
+              if parsed is None:
+                  fenced = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw,
+                                  flags=re.IGNORECASE)
+                  try:
+                      parsed = json.loads(fenced)
+                  except Exception:
+                      parsed = None
+              if not isinstance(parsed, dict):
+                  return strict, False, None
+              required = {
+                  "fit_score", "recommendation", "summary", "strengths", "gaps",
+                  "work_authorization_note", "degree_requirement",
+                  "requirement_evidence", "confidence", "seniority_assessment"
+              }
+              valid = (
+                  required.issubset(parsed)
+                  and isinstance(parsed.get("fit_score"), int)
+                  and 0 <= parsed["fit_score"] <= 100
+                  and parsed.get("recommendation") in ("Apply", "Stretch", "Skip")
+                  and isinstance(parsed.get("summary"), str)
+                  and isinstance(parsed.get("strengths"), list)
+                  and isinstance(parsed.get("gaps"), list)
+                  and isinstance(parsed.get("work_authorization_note"), str)
+                  and parsed.get("degree_requirement") in (
+                      "bachelor accepted", "master required", "master preferred",
+                      "not stated", "unclear"
+                  )
+                  and isinstance(parsed.get("requirement_evidence"), list)
+                  and all(isinstance(q, str) and q in POSTING
+                          for q in parsed.get("requirement_evidence", []))
+                  and parsed.get("confidence") in ("high", "medium", "low")
+                  and isinstance(parsed.get("seniority_assessment"), str)
+              )
+              return strict, bool(valid), parsed
+
+          def request_json(url, key, body):
+              req = urllib.request.Request(
+                  url, data=json.dumps(body).encode("utf-8"),
+                  headers={"Authorization": "Bearer " + key,
+                           "Content-Type": "application/json",
+                           "Accept": "application/json",
+                           "User-Agent": "EngineeringCareerRadar/1.0"},
+                  method="POST"
+              )
+              started = time.monotonic()
+              try:
+                  with urllib.request.urlopen(req, timeout=75) as response:
+                      payload = json.loads(response.read(1024 * 1024).decode("utf-8", "replace"))
+                      return response.status, payload, round(time.monotonic() - started, 3), None
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read(8192).decode("utf-8", "replace")
+                  try:
+                      error = json.loads(raw).get("error", {})
+                  except Exception:
+                      error = {}
+                  safe_error = {
+                      "type": error.get("type") if isinstance(error, dict) else None,
+                      "code": error.get("code") if isinstance(error, dict) else None,
+                      "request_id": error.get("request_id") if isinstance(error, dict) else None,
+                      "message": str(error.get("message") or "")[:180]
+                          if isinstance(error, dict) else ""
+                  }
+                  return exc.code, None, round(time.monotonic() - started, 3), safe_error
+              except Exception as exc:
+                  return None, None, round(time.monotonic() - started, 3), {
+                      "type": type(exc).__name__, "message": str(exc)[:160]
+                  }
+
+          def assess_result(provider, model, status, payload, elapsed, error):
+              result = {"provider": provider, "requested_model": model,
+                        "http_status": status, "latency_seconds": elapsed}
+              if error:
+                  result["error"] = error
+                  result["strict_json"] = False
+                  result["schema_valid"] = False
+                  return result
+              choices = payload.get("choices", []) if isinstance(payload, dict) else []
+              choice = choices[0] if choices and isinstance(choices[0], dict) else {}
+              message = choice.get("message", {}) if isinstance(choice, dict) else {}
+              text = content_text(message.get("content") if isinstance(message, dict) else None)
+              strict, valid, parsed = parse_output(text)
+              result.update({
+                  "returned_model": payload.get("model"),
+                  "response_id": payload.get("id"),
+                  "finish_reason": choice.get("finish_reason"),
+                  "usage": payload.get("usage") if isinstance(payload.get("usage"), dict) else {},
+                  "content_chars": len(text),
+                  "strict_json": strict,
+                  "schema_valid": valid,
+                  "parsed_assessment": parsed if valid else None,
+              })
+              if not choices:
+                  result["error"] = {"type": "missing_choices"}
+              return result
+
+          nara_key = os.environ.get("NARAROUTER_API_KEY", "").strip()
+          if nara_key:
+              provider = os.environ.get("NARAROUTER_PROVIDER", "").strip().lower()
+              if nara_key.startswith("sk-nry-"):
+                  provider = "bynara"
+              if provider not in ("bynara", "naraya"):
+                  provider = "naraya"
+              base = "https://router.bynara.id/v1" if provider == "bynara" else "https://router.naraya.ai/v1"
+              try:
+                  req = urllib.request.Request(
+                      base + "/models",
+                      headers={"Authorization": "Bearer " + nara_key,
+                               "Accept": "application/json",
+                               "User-Agent": "EngineeringCareerRadar/1.0"}
+                  )
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      catalog = json.loads(response.read(512 * 1024).decode("utf-8", "replace"))
+                  entitled = {row.get("id") for row in catalog.get("data", [])
+                              if isinstance(row, dict) and isinstance(row.get("id"), str)}
+                  REPORT["nara_catalog"] = {
+                      "http_status": 200, "model_count": len(entitled),
+                      "provider": provider
+                  }
+              except urllib.error.HTTPError as exc:
+                  REPORT["nara_catalog"] = {"http_status": exc.code}
+                  entitled = set()
+              except Exception as exc:
+                  REPORT["nara_catalog"] = {"error_type": type(exc).__name__}
+                  entitled = set()
+              for model in CANDIDATES:
+                  if model not in entitled:
+                      REPORT["results"].append({
+                          "provider": "NaraRouter (" + provider + ")",
+                          "requested_model": model, "status": "not_entitled_or_not_listed"
+                      })
+                      continue
+                  body = {
+                      "model": model,
+                      "messages": [{"role": "system", "content": SYSTEM},
+                                   {"role": "user", "content": USER}],
+                      "temperature": 0,
+                      "max_tokens": 900
+                  }
+                  status, payload, elapsed, error = request_json(
+                      base + "/chat/completions", nara_key, body
+                  )
+                  REPORT["results"].append(assess_result(
+                      "NaraRouter (" + provider + ")", model,
+                      status, payload, elapsed, error
+                  ))
+          else:
+              REPORT["nara_catalog"] = {"configured": False}
+
+          inception_key = (os.environ.get("INCEPTION_API_KEY") or "").strip()
+          if inception_key:
+              body = {
+                  "model": "mercury-3",
+                  "messages": [{"role": "system", "content": SYSTEM},
+                               {"role": "user", "content": USER}],
+                  "temperature": 0,
+                  "max_tokens": 900
+              }
+              status, payload, elapsed, error = request_json(
+                  "https://api.inceptionlabs.ai/v1/chat/completions",
+                  inception_key, body
+              )
+              REPORT["results"].append(assess_result(
+                  "Inception Mercury 3", "mercury-3",
+                  status, payload, elapsed, error
+              ))
+          else:
+              REPORT["mercury_3"] = {"configured": False}
+
+          for result in REPORT["results"]:
+              print(json.dumps(result, sort_keys=True))
+          with open("provider-synthetic-smoke-report.json", "w", encoding="utf-8") as f:
+              json.dump(REPORT, f, indent=2, sort_keys=True)
+          successes = [r for r in REPORT["results"] if r.get("schema_valid") is True]
+          print(json.dumps({
+              "synthetic_tests": len(REPORT["results"]),
+              "schema_valid_responses": len(successes),
+              "nara_catalog_count": REPORT.get("nara_catalog", {}).get("model_count"),
+              "production_data_used": False,
+              "provider_settings_changed": False
+          }, sort_keys=True))
+          PY
+
+      - name: Upload sanitized synthetic provider report
+        if: always() && hashFiles('provider-synthetic-smoke-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-synthetic-smoke-report
+          path: provider-synthetic-smoke-report.json
+          if-no-files-found: error
+          retention-days: 7
