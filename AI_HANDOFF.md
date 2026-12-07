@@ -4589,3 +4589,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Run YAML/syntax/static checks, review PR diff, and inspect exact-head Actions validation before merge. After merge, update both private scanner and runner AI handovers with final evidence. No production scan, provider payment, settings/secret change, deployment, production data write, or recovery snapshot mutation is authorized by this work.
 
 ---
+
+
+- Implementation update: the synthetic-only Mercury 3 JSON-mode probe now removes the legacy 900-token `max_tokens` cap and sends `max_completion_tokens=8192` only on the JSON-mode request. The prompt-only baseline remains at its existing 900-token cap. The sanitized result records `completion_token_budget=8192`. This isolates the diagnostic budget correction and does not change production request code or provider settings. Await exact-head CI and PR review before merge; do not dispatch the provider workflow until the owner authorizes a new synthetic run.
