@@ -1,3 +1,16 @@
+## 2026-12-07 — Mercury 3 JSON-mode exact-head regression PASS
+
+- Exact private candidate ref verified by runner workflow run `47909840526` (Runner workflow validation #927): `fix/mercury-3-json-mode-compat-20261207` at `7d36e721db0607c2d1b5cc61f680cec87dc5d6c1`; private `main` base `b68891da94a13eed17b65936026a1227f3232bf2`; merge base exactly equals current main. Candidate integration was performed only in the ephemeral runner workspace.
+- Full private Python suite: **786 tests, 0 failures, 0 errors, 0 skipped**.
+- Frontend syntax/contracts, public role-catalogue assets, extension scripts/manifest/API/discovery/schema, Arbeitsagentur tests, genuine Chromium dashboard boot/interaction, public retrieval-engine regression and extension packaging/upload all passed.
+- Runner workflow validation #927 passed; public runner smoke #1624 passed. Tested extension artifact ID `16097864534` is a CI artifact only.
+- Cloudflare dashboard deployment workflow #359 completed with Guardian gate, dashboard deploy, Bridge deploy and post-deploy verification all skipped. No production deployment occurred.
+- The earlier run #926 / #805 failure (786 tests, one KeyError) was a test-isolation issue: the global assessment cache bypassed the mocked transport. Request-shape tests now patch the cache to guarantee the HTTP request is observed. Fresh exact-head run #927 confirms the correction.
+- Independent review requested from `Sidkd007` on private PR #391 and paired runner PR #343; no review response has been recorded yet. Do not merge until review is complete and the latest exact-head regression is green.
+- No live provider requests, provider settings/secret changes, production scan, Supabase/R2 writes, Hugging Face publication or recovery-snapshot mutation. Keep production acceptance HOLD.
+
+---
+
 ## 2026-12-07 — Mercury JSON-mode regression correction
 
 - First paired full-suite attempt #805 / #926 ran 786 tests and found one test error in `test_mercury_3_request_uses_verified_json_mode_and_validates_assessment`: the test's global assessment cache could return a prior assessment before the mocked HTTP request, leaving no captured request body. The sanitized diagnostic identified the test and line; no application runtime failure was established by that attempt.
