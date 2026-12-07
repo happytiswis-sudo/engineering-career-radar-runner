@@ -54,7 +54,9 @@ jobs:
               data=b'{}',
               headers={'X-Dashboard-Key':dashboard_key,
                        'X-Archive-CI-Token':archive_token,
-                       'Content-Type':'application/json'},
+                       'Content-Type':'application/json',
+                       'Accept':'application/json',
+                       'User-Agent':'CareerRadar-R2-Guardian/1.0'},
               method='POST')
           try:
               with urllib.request.urlopen(request,timeout=20) as response:
@@ -68,7 +70,8 @@ jobs:
               raise SystemExit('Authenticated Bridge canary transport failed: '+type(error.reason).__name__)
           expected='Guardian report schema or account identity is invalid'
           if status!=400 or payload.get('error')!=expected:
-              raise SystemExit('Authenticated Bridge canary failed: HTTP '+str(status)+'; expected authenticated schema-validation HTTP 400.')
+              detail=str(payload.get('error') or 'non-JSON/edge response')[:120]
+              raise SystemExit('Authenticated Bridge canary failed: HTTP '+str(status)+'; response='+detail)
           host=urllib.parse.urlsplit(bridge).hostname
           print(json.dumps({'status':'PASS','bridge_host':host,
                             'http_status':status,'dashboard_auth':'accepted',
