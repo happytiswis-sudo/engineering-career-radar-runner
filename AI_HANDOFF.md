@@ -4522,3 +4522,20 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - After the manual smoke finishes, compare only catalog-entitled candidates using strict JSON/schema validity, semantic correctness, latency, and actual provider pricing. Diagnose Mercury 3 prompt-only vs isolated JSON-mode response. Change only `NARAROUTER_MODEL` after a verified winner; never rotate or rewrite `NARAROUTER_API_KEY`.
 - Production scan remains held until model selection and Mercury diagnostics pass. Then run the separately authorized non-publishing production verification scan and inspect actual Workday and score-band diagnostics. Do not deploy/publish as part of this verification.
 - No secrets, provider settings, Supabase/R2 application data, Hugging Face publication, or verified recovery snapshots changed. Preserve run #6 and historical baselines.
+
+
+## 2026-12-07 — Workday circuit-open board propagation fix candidate
+
+- Production scan attempt #49 (runner run `47921714339`, private scanner base SHA `4180316c1a4a4a4c74e7ec2b7a2ebc9b7032a3ec`) failed when a Workday board with no successful queries re-raised `WorkdayRateLimitCircuitOpen` after another board had already opened the run-wide 429 circuit.
+- Root cause is now confirmed in code: `workday()` correctly records later circuit-held query units as `skipped`, but its final `if successful_queries==0 and last_error: raise last_error` also re-raises the intentional `WorkdayRateLimitCircuitOpen`. The exception then escapes the public-source adapter and aborts the whole scan. The runner sanitizer's suffix-only exception matcher also does not recognize this custom class, which explains `UnknownError`.
+- Candidate branch `fix/workday-circuit-open-board-abort-20261207` changes only the terminal Workday propagation rule: re-raise genuine board-local errors (including the original HTTP 429) when no query succeeded, but return already-collected results (possibly empty) when the only terminal condition is the run-wide circuit-open sentinel. The existing query outcomes remain explicitly `skipped/rate_limit_circuit_open`; the global circuit remains closed to further network requests and request pacing is unchanged.
+- Adds a deterministic regression test: after another board opens the circuit, a second board sends zero requests, returns an empty result, and records all its query units as skipped rather than aborting.
+- Exact-head paired private regression and runner validation are required before merge. No production scan, provider call, deployment, Supabase/R2 write, Hugging Face publication, secret/settings change or recovery-snapshot mutation is authorized by this code candidate. Preserve all verified recovery snapshots.
+
+---
+
+
+- Candidate refinement before merge: circuit-held boards with zero successful query starts now carry `workday_board_status=skipped`; scanner board-level source outcomes and counters also record them as skipped rather than falsely succeeded. Boards that obtained any successful query remain successful partial boards, and the board that receives the actual HTTP 429 remains a failure. Regression coverage asserts both the adapter marker and board-level status reconciliation.
+
+
+- Validation correction: the first exact-head run after the telemetry refinement exposed a syntax error in the newly added test's multi-context-manager continuation (the scanner implementation was not reached; `test_public_source_adapters` failed to import). Replaced it with nested context managers. The candidate must pass a fresh exact-head full regression; the earlier run is not a valid pass.
