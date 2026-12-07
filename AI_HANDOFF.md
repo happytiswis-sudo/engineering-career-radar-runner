@@ -4665,3 +4665,88 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private source code head `4527c0d7ae6810efc42971d1e692c72d4da1d415` passed full private regression #959 / run `47936711835`; public runner smoke #1668 / run `47936711719` passed.
 - No production scan, Cloudflare deployment, public publication, provider request/payment, database write or recovery-snapshot mutation was performed.
 - Future private source changes must keep the paired exact-head regression. Public runner artifacts and logs must never contain CVs, private vacancy payloads, credentials or raw scan history.
+
+## 2026-12-07 — Phase 2 Deep Reasoning and Learning (paired validation in progress)
+
+- Isolated paired branch: `feat/advanced-intelligence-phase2-20261207`; public runner main base `8bb76b604ca3a6474e53d404889cc8aec5c52227`.
+- Private source candidate branch has the same name. PR title marker `[validate-private-branch]` routes the full read-only private regression to that exact branch.
+- Phase 2 will add optional local E5 embeddings, expanded engineering concept graph, atomic constraints, explicitly verified-outcome learning, career-path scenario simulation, independent adversarial challenge/retry and benchmark metrics.
+- Local embedding model is not deployed or downloaded by CI; no paid or hosted inference is allowed in the baseline.
+- Historical feedback table currently contains zero rows; application tracker aggregate shows only one applied and one offer record. These are not sufficient to claim a learned outcome model. Training must use explicit verified outcome labels and enforce minimum sample counts.
+- Public runner must never receive CVs, private application records, raw vacancy text/URLs, credentials or scan history.
+- No production scan, deployment, publication, Supabase/R2 write or recovery snapshot mutation.
+
+## 2026-12-07 — Phase 2 exact private candidate validation request
+
+- Paired private feature branch: `feat/advanced-intelligence-phase2-20261207`; source candidate head at PR opening: `bb54f844d6be817a4a7e4858c8221140dd783e76`.
+- Runner PR title uses `[validate-private-branch]` so the existing read-only regression checks out that exact private branch, not a public runner SHA.
+- Candidate contains optional local-only multilingual E5 embeddings, a 58-concept multilingual engineering graph, atomic constraints, privacy-minimised verified-outcome learning, scenario-based career path comparisons, independent adversarial challenge/retry and synthetic benchmark metrics.
+- Candidate adds source-only migration `20261207235900_verified_application_outcome_learning.sql`; do NOT apply it in this validation. Current feedback table has zero rows and only two application status records; neither is adequate verified training data.
+- Run full private Python suite, public retrieval suite, frontend/extension contracts and genuine Chromium dashboard regression. Public runner artifacts/logs must contain no private CV/application/vacancy data.
+- Do not deploy production, start a scan, upload a model, apply the migration, write Supabase/R2 data or modify verified recovery snapshots.
+
+## 2026-12-07 — Phase 2 exact-head correction and rerun
+
+- First private candidate suite #835 / run `47939635510` failed only two newly added Phase 2 tests: one missing French terminology alias and one flawed test-double assertion about separate query/passage embedding batches. Existing ref reconciliation succeeded.
+- Both defects are corrected in private source branch `feat/advanced-intelligence-phase2-20261207`, exact head `999ede5e6cebd6a69b53f38bdc32baafa889b56f`.
+- The current paired runner PR update will trigger a new full regression. Keep deployment, production scan, migration application and publication separate.
+- The paired deploy workflow was triggered by the runner PR but completed with actual Cloudflare deployment steps skipped. No production deployment occurred.
+
+## 2026-12-07 — Phase 2 regression attempt 2 and exact-head refresh
+
+- Runner private regression run #835 attempt 2 passed: 840 private Python tests (0 failures/errors/skips), frontend and extension contracts, genuine Chromium dashboard boot/interaction, public retrieval regression, and extension package upload.
+- That attempt validated the branch before the latest historical-outcome refinement.
+- Latest private source commit: `fb6ca80a918151005e50bd222667a0b3d21633ef`; matching private validation alias: `feat/phase2-validation-20261207`.
+- New paired runner PR uses the same alias name and marker `[validate-private-branch]` so the workflow checks out the exact latest source branch.
+- The latest refinement selects one latest verified status per application and hashes application IDs before calibration, preventing lifecycle events from inflating sample counts.
+- Do not merge until the fresh exact-head validation completes. Production scan/deployment, model publication, database migration application and recovery-snapshot changes remain prohibited in this validation.
+
+## 2026-12-07 — Phase 2 outcome deduplication test fixture correction
+
+- Fresh run #837 / `47940595156` passed source checkout/ref reconciliation, then found one failure in the new privacy-adapter test.
+- Sanitized diagnosis: the synthetic row omitted its application ID while asserting the generated pseudonymous application hash. Corrected the fixture; no production records were accessed.
+- Exact private validation alias now contains test fix commit `668b34cdf8d6ffd5428143cef2028ec7bee9123f` (source code test fix `0b13ac98932c3ed6e3de7e48776e123668522987`).
+- Re-run the complete private suite on the latest alias before any merge. Deployment and production actions remain separate.
+
+## 2026-12-07 — Phase 2 private migration guard tests
+
+- Added static assertions for the source-only verified-outcome migration security properties (private schema, RLS, revokes, service-role grants, composite owner/application FK, hashed evidence and cascade delete). The migration is not applied by CI.
+- Latest source feature test commit: `a91033ba63f897e908cc0576626cd85da8f2684d`; validation alias commit: `de0d93ca7bbd93b70b6e38b88323932bd2b1fcf5`.
+- A new exact-head runner validation is required after this addition. No production deployment, scan, migration application or recovery snapshot mutation.
+
+## 2026-12-07 — Phase 2 Arabic and cross-language benchmark expansion
+
+- Initial 8-case synthetic benchmark showed no nDCG improvement over BM25 (both nDCG@10 0.9173; MRR 1.0000 across the original EN/DE/FR fixtures). We recorded this negative result instead of claiming an uplift.
+- Private source now adds Arabic engineering terminology and five cross-language query/document fixtures to the synthetic benchmark (13 cases total across ar/de/en/fr).
+- The five hard cases assert BM25 MRR 0 and ontology-hybrid MRR 1; this must be confirmed by the new exact-head CI run before any uplift claim.
+- Exact source code head: `a2e5249002871471b3cd11f3e8817e8f971d7284`; validation alias: `5a314bab22f0bac38c4116bfb2318117ff201798`.
+- Keep all production and migration actions separate.
+
+## 2026-12-07 — Migration-test syntax correction and Arabic alias unit tests
+
+- Run #840 failed during Python test discovery due to malformed inserted test syntax; the migration itself was not applied or executed.
+- Replaced the migration static test with a clean block and added explicit Arabic alias unit coverage.
+- Latest private source feature test head: `97fbea454411a7d129a6a7a1cd6640b337e28882`; validation alias: `c9683ffb4de5e016a691f6a49bd6ca8ff2d75c4c`.
+- Run the full suite and synthetic benchmark against the updated alias before merge.
+
+## 2026-12-07 — Phase 2 compile gate and cross-language benchmark assertions
+
+- Latest source test commit: `af72c674030da0740c7287365da5bb3f4b8d7622`; validation alias: `9848e1d819b92dd95899d7707fbbcf5a515ed2ec`.
+- Runner workflow now runs `py_compile` on every new Phase 2 module and test file before the private suite, making syntax failures actionable.
+- Benchmark assertions cover 13 synthetic cases and five cross-language retrieval challenges. The exact-head run must confirm BM25 MRR 0 and ontology-hybrid MRR 1 on those five cases before any improvement claim.
+- Keep production scan/deployment, migration application, model publication and recovery snapshots separate.
+
+## 2026-12-07 — Final exact-PR-head validation
+
+- Prior paired run #843 passed on the equivalent validation alias: 843 Python tests, zero failures/errors/skips; Python compile, synthetic benchmark, frontend/extension contracts, Chromium dashboard interaction, public retrieval and packaging all passed.
+- Synthetic 13-case benchmark results are recorded in the private source AI handover and architecture document. It demonstrates a narrow cross-language ontology retrieval gain on five synthetic cases, not broad real-world or general-AI superiority.
+- Final exact private PR head: `eef0c2f95b3a93b82a74f507b3e9088e8850355d`.
+- This runner branch name exactly matches a private source branch `feat/phase2-exact-head-20261207` created at that exact commit, so the existing `[validate-private-branch]` workflow can assert the PR #404 candidate SHA rather than validating an equivalent branch.
+- Full exact-head regression required before merge. Production deployment, production scan, migration application, model publication/download, Supabase/R2 writes and recovery-snapshot changes remain separate and prohibited.
+
+## 2026-12-07 — Final adversarial evidence-coverage correction
+
+- Code review found that the evidence challenger received an empty claim-ID list from the orchestrator and therefore did not inspect shared graph claims by default.
+- Fixed it to inspect all shared graph claims when no subset is supplied; added a test for unsupported claims and the bounded retry.
+- New exact private PR #404 head and matching source validation branch: `dd57103769814a8e7c74910c4055c3be6ab95312`.
+- Previous exact-head run passed 843 tests before this last hardening change. A fresh exact-head full regression is mandatory.
