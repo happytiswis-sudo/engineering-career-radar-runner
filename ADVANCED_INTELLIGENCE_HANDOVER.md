@@ -8,3 +8,7 @@
 - No private CV, vacancy content/URLs, credentials, history or raw scan output may enter this public runner.
 - This milestone is documentation-only. Future runtime changes must be validated at the exact private source SHA by the paired full regression workflow.
 - No production scan, workflow dispatch, live provider request, deployment, publication, Supabase/R2 write, HF upload, settings/secrets change or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+- Implementation is now present on the private source branch at exact head `84c2f71057ad37a012e105867fb29d7bb1b248b1`.
+- New kernel module: `intelligence_kernel.py`; shared graph, typed provenance, contradiction ledger, requirement ensemble, BM25/RRF hybrid retrieval, transfer graph, three-valued constraint engine, Pareto ranking, adversarial verifier and orchestrator.
+- The free deterministic assessment now includes additive `advanced_intelligence` output. Legacy scoring and hard eligibility gates remain unchanged.
+- Added focused kernel unit tests and a deterministic-assessment integration test. The runner PR title routes the reusable private regression to the exact same-named private branch; synchronize this runner branch to trigger it.
