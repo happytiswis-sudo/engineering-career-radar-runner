@@ -76,6 +76,9 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
         # JSON mode is added to a copied body for a separate diagnostic request;
         # the production-shaped Mercury request above must remain prompt-only.
         self.assertIn("json_mode_body = dict(body)", self.script)
+        self.assertIn('json_mode_body.pop("max_tokens", None)', self.script)
+        self.assertIn('json_mode_body["max_completion_tokens"] = 8192', self.script)
+        self.assertIn('json_mode_result["completion_token_budget"]', self.script)
         self.assertIn(
             'json_mode_body["response_format"] = {"type": "json_object"}',
             self.script,
@@ -87,6 +90,14 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
         self.assertLess(json_mode_copy, json_mode_request)
         self.assertIn('"response_format_json_object_probe"', self.script)
         self.assertIn('"prompt_only_current_app"', self.script)
+
+    def test_nara_stops_repeating_requests_after_insufficient_credits(self):
+        self.assertIn("for candidate_index, model in enumerate(CANDIDATES):", self.script)
+        self.assertIn("status == 402", self.script)
+        self.assertIn('"insufficient credit" in error_message', self.script)
+        self.assertIn('"completion_blocked"] = "insufficient_credits"', self.script)
+        self.assertIn('"status": "skipped_insufficient_credits"', self.script)
+        self.assertIn("break", self.script)
 
     def test_artifact_is_short_lived_and_synthetic_only(self):
         self.assertIn("name: provider-synthetic-smoke-report", self.workflow_text)

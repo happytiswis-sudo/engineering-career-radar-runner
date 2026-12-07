@@ -210,7 +210,7 @@ jobs:
               except Exception as exc:
                   REPORT["nara_catalog"] = {"error_type": type(exc).__name__}
                   entitled = set()
-              for model in CANDIDATES:
+              for candidate_index, model in enumerate(CANDIDATES):
                   if model not in entitled:
                       REPORT["results"].append({
                           "provider": "NaraRouter (" + provider + ")",
@@ -227,10 +227,26 @@ jobs:
                   status, payload, elapsed, error = request_json(
                       base + "/chat/completions", nara_key, body
                   )
-                  REPORT["results"].append(assess_result(
+                  result = assess_result(
                       "NaraRouter (" + provider + ")", model, "prompt_only_current_app",
                       status, payload, elapsed, error
-                  ))
+                  )
+                  REPORT["results"].append(result)
+                  error_message = str((error or {}).get("message", "")).lower()
+                  insufficient_credits = (
+                      status == 402
+                      or (status == 429 and "insufficient credit" in error_message)
+                  )
+                  if insufficient_credits:
+                      REPORT["nara_catalog"]["completion_blocked"] = "insufficient_credits"
+                      for skipped_model in CANDIDATES[candidate_index + 1:]:
+                          if skipped_model in entitled:
+                              REPORT["results"].append({
+                                  "provider": "NaraRouter (" + provider + ")",
+                                  "requested_model": skipped_model,
+                                  "status": "skipped_insufficient_credits"
+                              })
+                      break
           else:
               REPORT["nara_catalog"] = {"configured": False}
 
@@ -255,15 +271,24 @@ jobs:
               # accepts OpenAI JSON mode. Production code remains unchanged unless
               # this exact provider-side probe succeeds and passes the same schema.
               json_mode_body = dict(body)
+              # Mercury 3 counts reasoning tokens against the completion budget.
+              # The previous 900-token cap was exhausted by reasoning alone, so
+              # the probe could not determine whether JSON mode returns the schema.
+              # Use the current max_completion_tokens field and leave the
+              # prompt-only baseline request unchanged.
+              json_mode_body.pop("max_tokens", None)
+              json_mode_body["max_completion_tokens"] = 8192
               json_mode_body["response_format"] = {"type": "json_object"}
               status, payload, elapsed, error = request_json(
                   "https://api.inceptionlabs.ai/v1/chat/completions",
                   inception_key, json_mode_body
               )
-              REPORT["results"].append(assess_result(
+              json_mode_result = assess_result(
                   "Inception Mercury 3", "mercury-3", "response_format_json_object_probe",
                   status, payload, elapsed, error
-              ))
+              )
+              json_mode_result["completion_token_budget"] = json_mode_body["max_completion_tokens"]
+              REPORT["results"].append(json_mode_result)
           else:
               REPORT["mercury_3"] = {"configured": False}
 

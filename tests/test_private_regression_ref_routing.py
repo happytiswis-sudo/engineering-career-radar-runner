@@ -54,6 +54,17 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         docs_route = workflow[docs_start:docs_end]
         self.assertIn('candidate="main"', docs_route)
         self.assertLess(docs_start, workflow.index('PR_HEAD_SHA', docs_end))
+    def test_test_only_runner_prs_route_private_regression_to_main(self):
+        workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
+        test_marker = 'PR_TITLE" == test:*'
+        fallback_marker = 'candidate="$PR_HEAD_SHA"'
+        self.assertIn(test_marker, workflow)
+        test_start = workflow.index(test_marker)
+        test_end = workflow.index(fallback_marker, test_start)
+        test_route = workflow[test_start:test_end]
+        self.assertIn('candidate="main"', test_route)
+        self.assertLess(test_start, workflow.index('PR_HEAD_SHA', test_end))
+
 
 
 if __name__ == "__main__":
