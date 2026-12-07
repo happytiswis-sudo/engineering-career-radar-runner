@@ -1,3 +1,34 @@
+## 2026-12-07 — HTTP provider quota/access diagnostics
+
+- Scanner candidate now captures safe metadata from HTTP error envelopes: upstream provider, error code/type/category, OpenRouter limit_source, byNara 1010 classification, response MIME/status, provider request ID or cf-ray, model identity.
+- Raw provider bodies/messages are parsed in memory only and excluded from persisted ai_error_details. Existing attempt outcome strings and retry/cooldown behavior remain compatible.
+- New tests exercise nested OpenRouter quota errors and byNara HTTP 403/1010 edge denials without persisting raw bodies. Validate exact scanner branch with full private suite, frontend, Chromium and public retrieval gates.
+
+## 2026-12-07 — Provider diagnostics MIME metadata correction
+
+- Run #756 found that the parser call site overwrote the HTTP MIME type with the assistant content's Python type. The fix preserves `content_type=application/json` and records the latter separately as `assistant_content_type`, plus provider/model identity.
+- Scanner fix commit: `c535e66d0cc73f6a7cb0c3a7fda54d20f4ca7ba1`. Trigger and pass the full exact-branch suite plus Chromium before merge.
+
+## 2026-12-07 — Provider diagnostics regression compatibility fixes
+
+- Paired run #755 identified two compatibility expectations for the old parser error phrase and a malformed test fixture that was valid JSON but schema-incomplete.
+- Scanner now preserves the established `valid assessment JSON` message for invalid JSON/shape/truncation and the new Mercury fixture is syntactically malformed. No schema validation was weakened.
+- Latest scanner code/test commits: `73aeb88bcc555536e8f4e56911a1b391ad006f77` / `248d3af5070807158ed013a68caa84b8351406bd`. Re-run exact branch fully, including Chromium.
+
+## 2026-12-07 — Provider diagnostics CI correction
+
+- Runner PR #321 run #754 failed before test execution because scanner `radar.py` had a literal escaped newline in the new invalid-response classification branch; the same parser syntax error cascaded across 29 test imports.
+- Scanner correction is committed as `155b3bdb07cb6ccecba41c728fbe0efae76a0efa`. File scan found no other escaped-newline code continuations. Trigger a fresh exact-branch regression run; do not merge until full Python, frontend, Chromium and public retrieval gates pass.
+- Provider response metadata remains privacy-safe: no raw output, prompt, CV/vacancy content or credentials stored.
+
+## 2026-12-07 — Paired provider diagnostics candidate
+
+- Scanner branch `fix/ai-provider-response-diagnostics-20261207` adds privacy-safe provider response diagnostics. Exact parser/request implementation commit: `dc43fa1e4325e975abc3d23a2117c429ed2a9716`.
+- It records only provider/model, HTTP status/MIME, request ID, finish reason, byte/character counts, JSON error position and stage. It never stores raw response content, prompts, CV/vacancy text, or credentials. Strict validation stays fail-closed; Mercury does not receive unsupported `response_format`.
+- Scanner tests added for invalid assistant JSON, truncation and malformed response envelope. Paired PR must check out same-named scanner branch and pass full private suite, frontend syntax/contracts, Chromium and public retrieval regression.
+- OpenRouter quota exhaustion and NaraRouter/byNara HTTP 403/error 1010 remain account-owner remediation. No provider credentials can be read/changed from this workflow. Do not start production verification until provider owner confirms restored quota and authorized byNara account access.
+- Mercury provider response IDs/headers are newly captured only for future attempts; historical response bodies from Run #46 were not persisted and are unrecoverable. No production scan/deploy, provider call, Supabase/R2 write or recovery-snapshot change has been performed.
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
