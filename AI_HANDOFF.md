@@ -4326,3 +4326,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This paired runner PR must check out the same-named private scanner ref and verify that exact SHA, then run the complete private Python suite, frontend syntax/contracts, extension checks, genuine Chromium dashboard interaction, public retrieval suite, runner validation/smoke and cleanup.
 - Pre-merge exact executable candidate `3871d9288d68a9a6890d1412923724a465c93602` already passed 781 tests with zero failures/errors/skips; this run validates the actual merged main state.
 - No provider requests, production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation. Preserve run #46 and all verified recovery snapshots.
+
+
+## 2026-12-07 — Final exact-head vacancy detail regression target
+
+- Previous run #772 passed 782 tests against private candidate SHA `89409bb9e55c8bc40735a684f9c3b99b735e7cfb`, but final structured-object normalization was added afterward; do not treat #772 as validation of the final code.
+- Exact final private v2 branch: `fix/job-details-complete-role-facts-20261207-v2`. Require fresh exact-ref checkout, full private suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
+- Final frontend asset commit before this handover append: `8113ea6aaee3f47db856aa71a8defc53431fe9b6`. Embedded HTML JS and standalone JS must remain byte-identical.
+- No production scan/deployment, provider requests, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation.
