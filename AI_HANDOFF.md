@@ -4376,3 +4376,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Run #779 attempt 2 includes the OpenRouter `openrouter_free_tier_daily` and `free_model_daily_requests` refinement, legacy OpenRouter quota compatibility and byNara Error 1010/Ray-ID privacy assertions. No raw provider body or challenge HTML is persisted.
 - Runner workflow validation #902 and public smoke #1597 passed. Deployment-workflow PR validation #329 passed in pull_request mode only; production deployment remains a separate Guardian-gated release PR #334 and was not executed.
 - Provider account preflight and non-publishing production scan remain manual workflow_dispatch steps; no provider account state was read or modified in this session. Preserve immutable run #46 and all verified recovery snapshots.
+
+
+## 2026-12-07 — Production Worker read-back and release boundary
+
+- Read-only Cloudflare API showed the current 100% production Dashboard Worker version is `b3ff8744-0faa-47d1-8072-774ed93003da` (created 2026-12-06T14:31:19Z) and Bridge Worker version is `4a28c52c-160d-4d97-a605-5554473cb740` (created 2026-12-06T14:31:24Z). Both predate the merged private PRs #380/#381, so the full details UI/provider-native fields are not yet confirmed live.
+- Separate runner release PR #334 carries `[dashboard-deploy]` and has independent review requested from `Sidkd007`. On merge, only the existing runner workflow may deploy, and only after its fresh signed R2 Guardian/backup-health gate plus post-deployment health/CORS checks. Its PR validation runs #328 and public smoke #1596 passed; pull_request mode correctly did not deploy.
+- No direct Cloudflare API deployment, production scan, provider request, Supabase/R2 write, Hugging Face publication, secret change or recovery-snapshot mutation was performed. Preserve all verified recovery snapshots.
