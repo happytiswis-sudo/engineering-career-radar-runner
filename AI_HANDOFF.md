@@ -4595,3 +4595,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - CI routing issue found during validation: runner-only PR #351 initially caused the private scanner regression workflow to try checking out the public runner commit SHA from the separate private scanner repository (`fatal: upload-pack: not our ref`). The runner workflow validator itself passed. Added an explicit `test:*` PR-title route to validate private `main` for runner-side test/workflow changes, plus a regression unit test; this prevents cross-repository SHA confusion without weakening exact-candidate checks for paired private candidate PRs. The rerun must validate this routing change before merge.
+
+
+- Additional safe diagnostic behavior: after a NaraRouter HTTP 402 or HTTP 429 explicitly stating insufficient credits, the synthetic workflow now stops issuing further paid completion requests for that provider and records remaining entitled candidates as `skipped_insufficient_credits`. This avoids repeated known-failing requests while preserving a per-candidate report. Added workflow-contract coverage for both this fail-fast behavior and the explicit Mercury 8192-token JSON-mode budget. No retry/payment/account change is performed.
