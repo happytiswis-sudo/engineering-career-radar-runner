@@ -4621,3 +4621,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Preserve all verified recovery snapshots and immutable historical baselines. No provider calls, provider setting/secret changes, production scan, production data writes, R2 changes, Hugging Face publication or Cloudflare production deployment are part of this work.
 
 ---
+
+
+- First exact-head regression run #353 / run ID `47929320544` exposed one test-loader error only: `IndentationError` in the newly added `test_agent_architecture.py` assertion method. The other 803 tests reported no failures; focused TinyFish diagnostics were clean. Corrected the method indentation in commit `dc6d6645fcdc75f881982d0e2599098eddc8bd93`. This is a test-only syntax correction; rerun the full suite on the new exact head before considering merge. No runtime code change or production action resulted from this CI failure.
