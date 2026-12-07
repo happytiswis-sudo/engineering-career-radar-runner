@@ -4707,3 +4707,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Sanitized diagnosis: the synthetic row omitted its application ID while asserting the generated pseudonymous application hash. Corrected the fixture; no production records were accessed.
 - Exact private validation alias now contains test fix commit `668b34cdf8d6ffd5428143cef2028ec7bee9123f` (source code test fix `0b13ac98932c3ed6e3de7e48776e123668522987`).
 - Re-run the complete private suite on the latest alias before any merge. Deployment and production actions remain separate.
+
+## 2026-12-07 — Phase 2 private migration guard tests
+
+- Added static assertions for the source-only verified-outcome migration security properties (private schema, RLS, revokes, service-role grants, composite owner/application FK, hashed evidence and cascade delete). The migration is not applied by CI.
+- Latest source feature test commit: `a91033ba63f897e908cc0576626cd85da8f2684d`; validation alias commit: `de0d93ca7bbd93b70b6e38b88323932bd2b1fcf5`.
+- A new exact-head runner validation is required after this addition. No production deployment, scan, migration application or recovery snapshot mutation.
