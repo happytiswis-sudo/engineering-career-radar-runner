@@ -1,3 +1,12 @@
+## Scanner candidate advanced — 2026-12-07
+
+- The scanner branch has one final governor correction: the shared `request_json` retry loop now calls the Workday pacing callback before every HTTP attempt, including retries. The lock is released before network I/O.
+- Latest scanner candidate SHA: `3beddac21470558cdba1b472a8b950a079f7570f`.
+- The prior exact-candidate regression had completed candidate checkout, merge-base integration and Python tests, but Chromium interaction checks were still running when the scanner branch advanced. That result does not validate this latest SHA.
+- The next paired run must confirm exact scanner SHA `3beddac21470558cdba1b472a8b950a079f7570f` and complete all private regression stages. No production deployment or scan.
+
+---
+
 ## Scanner candidate revision for paired regression — 2026-12-07
 
 - Scanner branch includes a telemetry mapping correction so `query_error_category` from Workday board outcomes is consumed by provider-track aggregation, plus a matching test. Latest known scanner SHA: `82913c6f960a95a6bdd8bbb56ec8a2d52363c990`.
