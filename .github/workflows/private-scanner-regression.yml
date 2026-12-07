@@ -378,6 +378,13 @@ jobs:
           PY
           exit 0
 
+      - name: Compile Phase 2 intelligence modules and tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          python -m py_compile local_embedding_engine.py engineering_knowledge_graph.py phase2_intelligence.py verified_outcome_repository.py intelligence_kernel.py benchmark_phase2.py tests/test_phase2_intelligence.py
+
       - name: Run private full Python suite without printing private test output
         shell: bash
         run: |
