@@ -4638,3 +4638,22 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cost scope: this removes paid AI inference as a dependency. It does not promise unlimited zero-cost third-party job-board access, hosted compute, GitHub Actions, Supabase, Cloudflare or Hugging Face; their free tiers, quotas, and source rate limits still apply. Do not bypass provider/source restrictions or silently introduce paid services.
 
 ---
+
+## 2026-12-07 — Advanced multi-engine intelligence kernel
+
+- Paired private source PR #402: advanced Career Radar intelligence kernel, isolated branch `feat/advanced-intelligence-kernel-20261207`.
+- Exact private source head under validation: `4527c0d7ae6810efc42971d1e692c72d4da1d415`.
+- Added provider-free `intelligence_kernel.py`, integrated additively into `build_deterministic_assessment`.
+- Engines: shared evidence/claim graph and contradiction ledger; multilingual requirement interpretation and ontology concept extraction; BM25 + ontology retrieval with reciprocal-rank fusion; capability transfer graph; three-valued constraint reasoning; unknown-aware Pareto ranking; Dijkstra career path planning; vacancy cohort/repost analytics; Beta-posterior source reliability; UCB1 search allocation; adversarial verification.
+- Existing 54 narrow deterministic specialists remain intact. Existing legacy fit score, recommendation and mandatory qualification/seniority gates remain unchanged. Unknown is not treated as false; adjacent capabilities are not presented as proven competence.
+- No paid LLM, hosted inference, external network dependency or new runtime package is required.
+- Runner validation #959 is validating the exact private candidate read-only. No production scan, deployment, publication, live provider request, Supabase/R2 write, Hugging Face upload, credential mutation or recovery-snapshot modification.
+- Preserve every verified recovery snapshot; production rollout requires separate authorization after full regression and PR review.
+
+## 2026-12-07 — Advanced intelligence exact-head regression passed
+
+- Private source PR #402 validated exact source code head `4527c0d7ae6810efc42971d1e692c72d4da1d415`.
+- Runner workflow validation #959 / run `47936711835` passed: private Python suite, frontend syntax/contracts, role catalogue, extension API/discovery/Arbeitsagentur/schema, genuine Chromium dashboard boot/interaction, public retrieval regression and extension packaging/upload.
+- Public runner smoke #1668 / run `47936711719` passed.
+- The subsequent private and public AI handover updates are documentation-only; no runtime code changed after the passing source validation.
+- PR #355 is the paired public-safe handover and validation record. Do not deploy production or start scans as part of this merge.
