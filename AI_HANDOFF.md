@@ -4359,3 +4359,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added the existing `openrouter_free_model` limit-source value to the bounded allowlist. No secrets, raw challenge HTML, prompt/CV/vacancy text or provider response body are persisted.
 - Updated private candidate head: `a9c15969ab5c2aeabb92afb2f205ec21ded720ca`. Paired runner PR must rerun the exact updated private SHA; prior run #779 is a failed regression and must not be treated as PASS.
 - No provider calls, production scan/deployment, Supabase/R2 writes, Hugging Face publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
+
+
+## 2026-12-07 — Provider diagnostic exact-head PASS and daily quota follow-up
+
+- Paired private candidate head `f2d59b70a18821281a0eb99acd69c1c62c273a6c` passed runner full private suite #780: 789 tests, 0 failures/errors/skips. Clean current-main reconciliation, frontend contracts, public role catalogue, extension scripts/API/discovery/schema, Arbeitsagentur, genuine Chromium dashboard boot/interaction, public retrieval and extension package/upload all passed. Artifact ID `16072696439`.
+- Run #779 is a failed earlier compatibility attempt and must not be cited as PASS. Run #780 validated the correction restoring the merged PR #377 compatibility contract for OpenRouter daily metadata and byNara 1010/Ray ID without raw bodies/HTML.
+- Private code then added explicit `openrouter_free_tier_daily` allowlisting and `free_model_daily_requests` category handling plus a focused test. That follow-up is beyond run #780 and requires the next exact-head run before merge.
+- Preserve non-publishing behavior, no provider calls, no secret access/change, no production scan/deployment, no Supabase/R2 writes, no Hugging Face publication, and all verified recovery snapshots.
