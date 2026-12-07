@@ -1,3 +1,11 @@
+## 2026-12-07 — Run #46 shortlist-threshold reconciliation (read-only)
+
+- Compared private Supabase telemetry for run `47785069191` with the three preceding recorded runs. Run #46's `search_request_summary` explicitly records `depth=deep`, `region=west`, `support=all`, `capacity=maximum_safe`, `freshness=all`, `min_score=70`, no explicit city/role/track selection, and 24 selected sources.
+- Run #46 retrieved 13,987 collected postings; 247 reached the user-filter stage; 240 were first blocked by the configured minimum score; seven remained in the shortlist. The separate `seniority_excluded=78` and multiple-rejection counters overlap and must not be added to the 240 first-blocker count.
+- The three preceding rows show 525/526/529 shortlisted results, but their persisted request summaries have null minimum-score metadata and no recorded score rejections. They are not like-for-like comparisons; do not infer a retrieval regression from the shortlist-size difference.
+- Run #46 predates scanner PR #370's score-band/near-miss diagnostics: its `safe_event.diagnostics` has no `score_band_summary`. The merged code will provide that aggregate in a future scan; do not reconstruct or invent historical score bands.
+- Do not lower the user's configured 70 threshold automatically. Review the next authorized scan's score-band evidence before recommending any threshold change. Run #46, its seven stored records, and all verified recovery snapshots remain immutable. No code, settings, production data, or deployment was changed during this comparison.
+
 ## 2026-12-07 — Run #46 AI-provider gate and Supabase access review (read-only)
 
 - Re-read the actual private Supabase telemetry for run `47785069191` (scan commit `97975c10d93ca3283cbd2794ee36729bc7273ac5`). Seven shortlisted jobs were queued for AI assessment; only 2/7 completed valid assessments (28.57% coverage). Thirteen provider attempts reconciled as two valid responses plus eleven failed attempts. No AI deadline skip or token/cost-budget exhaustion was recorded.
