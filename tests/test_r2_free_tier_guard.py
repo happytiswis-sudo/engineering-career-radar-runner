@@ -208,6 +208,18 @@ class R2FreeTierGuardianTests(unittest.TestCase):
             self.assertIn("r2_guardian_status=denied", values)
 
 
+    def test_production_workflow_uses_canonical_bridge_and_keeps_guardian_nonfatal(self):
+        workflow = (Path(__file__).resolve().parents[1] /
+                    ".github" / "workflows" / "production-scan.yml").read_text(encoding="utf-8")
+        self.assertNotIn("career-radar-bridge.happytis.workers.dev", workflow)
+        self.assertIn("career-radar-bridge.happytiswis.workers.dev", workflow)
+        self.assertIn("steps.r2-guardian-before-state-restore.outputs.r2_write_admitted == 'true'", workflow)
+        self.assertIn("steps.r2-guardian-before-refresh.outputs.r2_write_admitted == 'true'", workflow)
+        self.assertIn("Warn when the R2 Guardian state-restore check cannot run", workflow)
+        self.assertIn("Warn when the R2 Guardian refresh cannot be verified", workflow)
+
+
+
 
 if __name__ == "__main__":
     unittest.main()
