@@ -1,3 +1,9 @@
+## 2026-12-07 — HTTP provider quota/access diagnostics
+
+- Scanner candidate now captures safe metadata from HTTP error envelopes: upstream provider, error code/type/category, OpenRouter limit_source, byNara 1010 classification, response MIME/status, provider request ID or cf-ray, model identity.
+- Raw provider bodies/messages are parsed in memory only and excluded from persisted ai_error_details. Existing attempt outcome strings and retry/cooldown behavior remain compatible.
+- New tests exercise nested OpenRouter quota errors and byNara HTTP 403/1010 edge denials without persisting raw bodies. Validate exact scanner branch with full private suite, frontend, Chromium and public retrieval gates.
+
 ## 2026-12-07 — Provider diagnostics MIME metadata correction
 
 - Run #756 found that the parser call site overwrote the HTTP MIME type with the assistant content's Python type. The fix preserves `content_type=application/json` and records the latter separately as `assistant_content_type`, plus provider/model identity.
