@@ -1,3 +1,14 @@
+## Bridge network probe and diagnostic refinement — 2026-12-07
+
+- Deployed Bridge Worker script `career-radar-bridge` uses canonical host `career-radar-bridge.happytiswis.workers.dev`.
+- Unauthenticated external GET `/health` returned HTTP 401. This is expected: the Worker applies `X-Dashboard-Key` authentication before routing health and archive APIs. It proves the hostname/Worker is reachable at HTTP level, not that authenticated Guardian publication succeeds.
+- Cloudflare Worker settings confirm the required secret bindings exist by name and type: `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` (secret values were not read). The publisher sends both headers. Archive route also enforces the archive CI token.
+- Guardian error diagnostics now preserve sanitized DNS/TLS/timeout reason and hostname while excluding request headers, tokens, URLs and response bodies. Added a unit test for DNS failure reporting.
+- Runner smoke test passed on the previous CI head; current exact head `99e0191f3507d7d4a6be29f3171c101406427047` has runner-smoke and validate passing. Full private regression remains in progress; wait for exact candidate verification and full suite.
+- No production deployment or production scan. Existing R2 objects and verified recovery snapshots untouched.
+
+---
+
 ## CI correction — 2026-12-07
 
 - Runner PR #316 latest branch head before this note: `c634d1a634cbe9b9f3eb5a0bd05ad3f474adfc8d`.
