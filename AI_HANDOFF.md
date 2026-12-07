@@ -4728,3 +4728,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Replaced the migration static test with a clean block and added explicit Arabic alias unit coverage.
 - Latest private source feature test head: `97fbea454411a7d129a6a7a1cd6640b337e28882`; validation alias: `c9683ffb4de5e016a691f6a49bd6ca8ff2d75c4c`.
 - Run the full suite and synthetic benchmark against the updated alias before merge.
+
+## 2026-12-07 — Phase 2 compile gate and cross-language benchmark assertions
+
+- Latest source test commit: `af72c674030da0740c7287365da5bb3f4b8d7622`; validation alias: `9848e1d819b92dd95899d7707fbbcf5a515ed2ec`.
+- Runner workflow now runs `py_compile` on every new Phase 2 module and test file before the private suite, making syntax failures actionable.
+- Benchmark assertions cover 13 synthetic cases and five cross-language retrieval challenges. The exact-head run must confirm BM25 MRR 0 and ontology-hybrid MRR 1 on those five cases before any improvement claim.
+- Keep production scan/deployment, migration application, model publication and recovery snapshots separate.
