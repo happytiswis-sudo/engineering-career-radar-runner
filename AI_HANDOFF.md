@@ -4408,3 +4408,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Added explicit runner regression coverage for the new workflow: `tests/test_provider_synthetic_json_workflow.py` asserts manual-only trigger, read-only token permissions, provider-secret scoping/no echo, catalog-gated candidate shortlist, prompt-only Nara request shape, separate Mercury 3 JSON-mode diagnostic, no production persistence/publication gates, and seven-day synthetic-only artifact retention. `runner-workflow-validation.yml` now executes this test. This test runs as part of the manual validation on the feature branch before merge.
+
+
+## 2026-12-07 — Synthetic provider diagnostics regression repaired and validated
+
+- Runner PR #340 review found a brittle test assertion: the Mercury 3 diagnostic correctly adds `response_format={type: json_object}` to a copied request body, while the test incorrectly required an inline dictionary literal. Reworked the test to verify a separate copied body and ordering of the prompt-only request versus the JSON-mode diagnostic request; production-shaped Mercury request remains unchanged.
+- Removed the test's PyYAML dependency because the paired private regression environment does not install PyYAML. The test now inspects the workflow YAML text and extracts the embedded Python script using only the standard library. Secret mapping assertions check variable names and secret references without printing values.
+- Final runner head for this validation: `77d2bcd3762af7dba535dc31246a238b11509363`. Runner workflow validation run `47905731199` passed, including the six synthetic-workflow tests and the full private regression gate. Separate private regression run `47905731341` passed. Public runner smoke run `47905731178` passed.
+- PR #340 remains open pending final paired review/merge. Manual synthetic provider workflow has NOT yet been run; no chat/completion tests have been sent, no candidate model has been selected, and `NARAROUTER_MODEL` remains unchanged.
+- PR-triggered Cloudflare deploy workflow job completed its validation path, but its fresh signed R2 Guardian gate and both deployment steps were skipped; no production Worker, asset bundle, or Bridge Worker deployment occurred. No production scan or publication occurred.
+- No API key/secret changes, Supabase/R2 writes, Hugging Face publication, production scan/deployment, or recovery snapshot changes. Preserve run #6 and all verified snapshots.
