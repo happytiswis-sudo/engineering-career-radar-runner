@@ -1,3 +1,14 @@
+## 2026-12-07 — Revalidate final job-details UI candidate
+
+- Scanner source repository: `happytiswis-sudo/engineering-career-radar`.
+- Exact private candidate branch: `fix/job-details-evidence-rendering-20261207`.
+- Exact candidate SHA to validate: `07e595e14b5ebc686430894e237a8e3359e6307f`.
+- Earlier paired runner PR #320 validated SHA `2b7acd6c0fe30806b8c77ca851b6ba352ae00ad4` (778 private Python tests and all frontend/extension/Chromium/public retrieval stages passed). That run does NOT validate the final 07e595e UI heading/asset-sync commit.
+- This PR exists only to trigger a fresh exact-head non-publishing private regression against current private `main`. Confirm the runner log checks out the exact SHA above and all full Python, frontend, extension, Chromium, and public retrieval stages pass.
+- No production scan, provider request, production deployment, Supabase/R2 write, Hugging Face publication, secret read/change, or recovery-snapshot mutation is authorized by this validation PR. Keep all verified recovery snapshots immutable.
+
+---
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
