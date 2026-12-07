@@ -4691,3 +4691,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Both defects are corrected in private source branch `feat/advanced-intelligence-phase2-20261207`, exact head `999ede5e6cebd6a69b53f38bdc32baafa889b56f`.
 - The current paired runner PR update will trigger a new full regression. Keep deployment, production scan, migration application and publication separate.
 - The paired deploy workflow was triggered by the runner PR but completed with actual Cloudflare deployment steps skipped. No production deployment occurred.
+
+## 2026-12-07 — Phase 2 regression attempt 2 and exact-head refresh
+
+- Runner private regression run #835 attempt 2 passed: 840 private Python tests (0 failures/errors/skips), frontend and extension contracts, genuine Chromium dashboard boot/interaction, public retrieval regression, and extension package upload.
+- That attempt validated the branch before the latest historical-outcome refinement.
+- Latest private source commit: `fb6ca80a918151005e50bd222667a0b3d21633ef`; matching private validation alias: `feat/phase2-validation-20261207`.
+- New paired runner PR uses the same alias name and marker `[validate-private-branch]` so the workflow checks out the exact latest source branch.
+- The latest refinement selects one latest verified status per application and hashes application IDs before calibration, preventing lifecycle events from inflating sample counts.
+- Do not merge until the fresh exact-head validation completes. Production scan/deployment, model publication, database migration application and recovery-snapshot changes remain prohibited in this validation.
