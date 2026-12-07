@@ -4367,3 +4367,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Run #779 is a failed earlier compatibility attempt and must not be cited as PASS. Run #780 validated the correction restoring the merged PR #377 compatibility contract for OpenRouter daily metadata and byNara 1010/Ray ID without raw bodies/HTML.
 - Private code then added explicit `openrouter_free_tier_daily` allowlisting and `free_model_daily_requests` category handling plus a focused test. That follow-up is beyond run #780 and requires the next exact-head run before merge.
 - Preserve non-publishing behavior, no provider calls, no secret access/change, no production scan/deployment, no Supabase/R2 writes, no Hugging Face publication, and all verified recovery snapshots.
+
+
+## 2026-12-07 — Final provider diagnostic exact-head PASS
+
+- Runner run #779 attempt 2 validated private candidate HEAD `2c1a45b1117866f1e76087e7fdd9281360d0d36a` against current private main `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`; clean merge-base reconciliation. Full private Python suite: 790 tests, 0 failures/errors/skips.
+- Frontend syntax/contracts, role-catalogue assets, extension scripts/manifest/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction, public retrieval, extension packaging and artifact upload all passed. Artifact ID `16072840836`.
+- Run #779 attempt 2 includes the OpenRouter `openrouter_free_tier_daily` and `free_model_daily_requests` refinement, legacy OpenRouter quota compatibility and byNara Error 1010/Ray-ID privacy assertions. No raw provider body or challenge HTML is persisted.
+- Runner workflow validation #902 and public smoke #1597 passed. Deployment-workflow PR validation #329 passed in pull_request mode only; production deployment remains a separate Guardian-gated release PR #334 and was not executed.
+- Provider account preflight and non-publishing production scan remain manual workflow_dispatch steps; no provider account state was read or modified in this session. Preserve immutable run #46 and all verified recovery snapshots.
