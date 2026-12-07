@@ -1,3 +1,14 @@
+## 2026-12-07 — Mercury response diagnostics exact-head validation PASS
+
+- Private scanner candidate branch `fix/mercury-response-shape-diagnostics-20261207`, exact executable SHA `b72c101a4ea3b85410a9f2e062ab51503f2c575b`.
+- Runner PR #324 workflow run #760 confirmed exact branch/SHA and clean current-main integration against `7ed3a8dff9022d311d0e83ec3c21edd104296fbb`.
+- Full private Python suite: 779 passed, 0 failures, 0 errors, 0 skipped. Frontend syntax/contracts, public role catalogue, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction, and public retrieval-engine regression all passed. Runner workflow validation #882 and runner smoke #1571 passed.
+- Dashboard production deployment job was skipped. No live provider requests, production scan, Supabase/R2 write, HF publication, secret access/change, or recovery-snapshot mutation.
+- Scanner PR #376 now carries the validated Mercury response-shape diagnostics. Current main already includes job-details UI PR #374; this regression covered it as part of the integrated candidate.
+- OpenRouter quota and NaraRouter/byNara 403/error 1010 remain provider-owner actions; no credential or account mutation is authorized or performed. Production scan remains held until provider remediation and separate manual workflow dispatch.
+
+---
+
 ## 2026-12-07 — Validate privacy-safe Mercury response diagnostics
 
 - Exact private scanner candidate branch: `fix/mercury-response-shape-diagnostics-20261207`.
