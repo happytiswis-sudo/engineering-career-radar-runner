@@ -4344,30 +4344,50 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production scan/deployment, provider account request, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation.
 
 
-## 2026-12-07 — Provider account gate and full job-details request continuation
+## 2026-12-07 — Paired validation target: reconciled provider diagnostics
 
-- Re-read both canonical handovers and reconciled the current repositories before continuing. Private main at start of this handover update: `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`; runner main: `a07ab10ee9adfc019669362da209e6f657801f7e`.
-- Confirmed job-details UI PR #380 merged as `4da691368b2a93d8d1cc68d83564de728a3a02ca` and provider-native vacancy metadata PR #381 merged as `bc0f43c82edc9b444f917ea6e46195106278de16`. Paired runner #774 passed 784 tests with 0 failures/errors/skips, including frontend parity/contracts, genuine Chromium, public retrieval, extension packaging, and cleanup. Role facts, benefits, hiring process and employer contact sections render consistently; absent fields are explicitly identified as not provided by the source. Existing records are not fabricated or backfilled.
-- Confirmed privacy-safe Mercury response diagnostics PR #376 merged as `e609fcdb444196dafc8625c7881684e933159b24`; provider HTTP quota/access diagnostics PR #377 merged as `a95a6bc31dbcc437497318de431dea8d0d359ecb`. These retain bounded allowlisted metadata only; raw provider bodies, challenge HTML, prompts, CV/vacancy content and credentials remain excluded. Mercury's run #46 raw responses cannot be reconstructed.
-- Confirmed Workday retry pacing and score-band/near-miss diagnostics PR #370 are already merged. Run #46 remains an immutable historical baseline; it predates `score_band_summary`, so do not invent historical score bands or lower the configured minimum score of 70. A fresh scan is required for empirical validation.
-- Confirmed runner PR #326 merged the manual-only read-only provider preflight workflow `.github/workflows/provider-account-preflight.yml`. It calls OpenRouter `GET /api/v1/key` and NaraRouter/byNara `GET /v1/models` only; it sends no completion prompts and changes no provider settings or secrets. The connected GitHub integration has no workflow_dispatch action, so the workflow has not been run by this session. The account owner must manually start it from GitHub Actions, then the sanitized logs can establish OpenRouter quota/free-model daily allowance and NaraRouter model entitlement/403 correlation metadata.
-- Provider account remediation is not yet confirmed: OpenRouter quota/allowance must be restored in the authorized account if the preflight confirms exhaustion; NaraRouter/byNara 403/Error 1010 requires authorized account/model entitlement and provider-side Cloudflare access review. No access-policy bypass, impersonation, secret read/rotation or account mutation is permitted. Do not dispatch the verification scan until both account gates pass.
-- PR #375 remains an open, stale-base diagnostics candidate (head `b151c73015dfc410df46469e1d6f78884092205d`, PR base SHA `7ed3a8dff9022d311d0e83ec3c21edd104296fbb` while current private main has advanced). Its Cloudflare check is a preview build, not a production deployment; do not merge it without a fresh diff reconciliation and exact-head regression. Already-merged PRs #376/#377 and #380/#381 are the authoritative merged implementations.
-- The requested production verification scan has NOT been dispatched. Once provider preflight is clean and provider-owner remediation is complete, run the separately authorized production verification workflow with public/Hugging Face publication explicitly disabled and private Supabase/R2 destinations only. Validate provider attempt outcomes, valid AI assessments, Workday success/failure/empty counts, score-band distribution, shortlisted result persistence and dashboard parity.
-- No production scan, provider completion request, production deployment, Supabase write, R2 mutation, Hugging Face publication, secret read/change, or recovery-snapshot mutation was performed in this continuation. Preserve immutable run #46 and every verified recovery snapshot.
+- Paired private scanner branch: `fix/provider-diagnostic-evidence-reconciled-20261207`. It is based on current private main and preserves the merged transparent User-Agent and existing provider usage/response metadata while adding metadata-only JSON-envelope/parser diagnostics and safe OpenRouter/NaraRouter HTTP evidence.
+- Exact private branch head will be recorded after the handover append; runner validation must check out this same-named private ref, assert its exact SHA, reconcile current private main only in the ephemeral runner workspace, then run the full Python suite, frontend/extension contracts, genuine Chromium dashboard interaction, public retrieval tests, cleanup, runner validation and public smoke.
+- New tests distinguish malformed Mercury envelope vs assistant JSON vs likely truncation; verify OpenRouter upstream quota/limit-source attribution; and verify byNara Error 1010 classification without retaining challenge HTML. Strict assessment schema and no-Mercury-response_format compatibility remain enforced.
+- No live provider calls, production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
 
 
-## 2026-12-07 — Production deployment read-back after job-details merge
+## 2026-12-07 — Provider diagnostics compatibility correction after exact-head run #779
 
-- Read-only Cloudflare deployment API confirmed the current 100% production Dashboard Worker version is `b3ff8744-0faa-47d1-8072-774ed93003da` (created 2026-12-06T14:31:19Z) and Bridge Worker version is `4a28c52c-160d-4d97-a605-5554473cb740` (created 2026-12-06T14:31:24Z).
-- These production versions predate the 2026-12-07 merges of job-details UI PR #380 and provider-native metadata PR #381. Therefore the complete details UI and provider capture changes are merged and regression-tested in source, but are NOT yet confirmed live in the production dashboard/scanner runtime.
-- Production deployment is controlled by runner workflow `.github/workflows/deploy-cloudflare-dashboard.yml`, not the retired private workflow. The runner workflow is manual/marker-triggered and requires fresh signed R2 Guardian/backup-health readiness before either Worker upload. Do not deploy directly through Cloudflare API or bypass the workflow gate.
-- This session did not deploy. The connected GitHub integration has no workflow_dispatch operation. Keep deployment separate from scanner/provider validation; require an independently reviewed deployment-trigger PR or owner dispatch, then verify both new Worker versions and post-deployment health/CORS checks.
-- No production traffic, data, backup objects, secrets or recovery snapshots were changed by the read-only deployment inspection. Preserve all verified recovery snapshots.
+- First paired exact-head run #779 reached the full private Python suite and found 2 failures, 0 errors in existing compatibility assertions: `test_narouter_cloudflare_1010_keeps_ray_id_without_html_body` and `test_openrouter_429_keeps_rate_limit_evidence_without_credentials`. Exact ref assertion, clean merge-base reconciliation and focused TinyFish diagnostic tests passed.
+- Root cause: the new safe-evidence wrapper did not preserve the legacy sanitized metadata string contract already established by merged PR #377. Corrected it to preserve allowlisted reason/limit-source/provider code, request ID (including body fallback), rate-limit headers and the literal Cloudflare 1010 classification while still excluding raw HTML and raw provider bodies.
+- Added the existing `openrouter_free_model` limit-source value to the bounded allowlist. No secrets, raw challenge HTML, prompt/CV/vacancy text or provider response body are persisted.
+- Updated private candidate head: `a9c15969ab5c2aeabb92afb2f205ec21ded720ca`. Paired runner PR must rerun the exact updated private SHA; prior run #779 is a failed regression and must not be treated as PASS.
+- No provider calls, production scan/deployment, Supabase/R2 writes, Hugging Face publication, secret access/change or recovery-snapshot mutation. Preserve immutable run #46 and all verified recovery snapshots.
 
 
-## 2026-12-07 — Separate dashboard deployment trigger prepared
+## 2026-12-07 — Provider diagnostic exact-head PASS and daily quota follow-up
 
-- Prepared runner PR #334 with title marker `[dashboard-deploy]` so its merge, after independent review, will trigger the existing dedicated deployment workflow. It contains only append-only handover documentation; no production deployment is triggered by the PR validation itself.
-- Requested independent review from `Sidkd007`. Do not self-approve or merge. On merge, the runner workflow must perform its fresh signed Guardian/backup-health gate and post-deployment health/CORS checks. If the gate fails, leave production unchanged.
-- PR #383 is the paired private append-only handover update and also has independent review requested from `Sidkd007`. Neither handover PR is merged at this checkpoint.
+- Paired private candidate head `f2d59b70a18821281a0eb99acd69c1c62c273a6c` passed runner full private suite #780: 789 tests, 0 failures/errors/skips. Clean current-main reconciliation, frontend contracts, public role catalogue, extension scripts/API/discovery/schema, Arbeitsagentur, genuine Chromium dashboard boot/interaction, public retrieval and extension package/upload all passed. Artifact ID `16072696439`.
+- Run #779 is a failed earlier compatibility attempt and must not be cited as PASS. Run #780 validated the correction restoring the merged PR #377 compatibility contract for OpenRouter daily metadata and byNara 1010/Ray ID without raw bodies/HTML.
+- Private code then added explicit `openrouter_free_tier_daily` allowlisting and `free_model_daily_requests` category handling plus a focused test. That follow-up is beyond run #780 and requires the next exact-head run before merge.
+- Preserve non-publishing behavior, no provider calls, no secret access/change, no production scan/deployment, no Supabase/R2 writes, no Hugging Face publication, and all verified recovery snapshots.
+
+
+## 2026-12-07 — Final provider diagnostic exact-head PASS
+
+- Runner run #779 attempt 2 validated private candidate HEAD `2c1a45b1117866f1e76087e7fdd9281360d0d36a` against current private main `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`; clean merge-base reconciliation. Full private Python suite: 790 tests, 0 failures/errors/skips.
+- Frontend syntax/contracts, role-catalogue assets, extension scripts/manifest/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction, public retrieval, extension packaging and artifact upload all passed. Artifact ID `16072840836`.
+- Run #779 attempt 2 includes the OpenRouter `openrouter_free_tier_daily` and `free_model_daily_requests` refinement, legacy OpenRouter quota compatibility and byNara Error 1010/Ray-ID privacy assertions. No raw provider body or challenge HTML is persisted.
+- Runner workflow validation #902 and public smoke #1597 passed. Deployment-workflow PR validation #329 passed in pull_request mode only; production deployment remains a separate Guardian-gated release PR #334 and was not executed.
+- Provider account preflight and non-publishing production scan remain manual workflow_dispatch steps; no provider account state was read or modified in this session. Preserve immutable run #46 and all verified recovery snapshots.
+
+
+## 2026-12-07 — Production Worker read-back and release boundary
+
+- Read-only Cloudflare API showed the current 100% production Dashboard Worker version is `b3ff8744-0faa-47d1-8072-774ed93003da` (created 2026-12-06T14:31:19Z) and Bridge Worker version is `4a28c52c-160d-4d97-a605-5554473cb740` (created 2026-12-06T14:31:24Z). Both predate the merged private PRs #380/#381, so the full details UI/provider-native fields are not yet confirmed live.
+- Separate runner release PR #334 carries `[dashboard-deploy]` and has independent review requested from `Sidkd007`. On merge, only the existing runner workflow may deploy, and only after its fresh signed R2 Guardian/backup-health gate plus post-deployment health/CORS checks. Its PR validation runs #328 and public smoke #1596 passed; pull_request mode correctly did not deploy.
+- No direct Cloudflare API deployment, production scan, provider request, Supabase/R2 write, Hugging Face publication, secret change or recovery-snapshot mutation was performed. Preserve all verified recovery snapshots.
+
+
+## 2026-12-07 — Dedicated Dashboard production release trigger
+
+- Runner PR #334 is the separate `[dashboard-deploy]` release trigger for private PRs #380/#381, which are already merged and passed paired regression #774 (784 tests, 0 failures/errors/skips).
+- PR validation: runner private-suite run #778 PASS, dashboard deployment workflow validation #328 PASS in pull_request mode (production deploy skipped), and public smoke #1596 PASS.
+- On merge, the existing runner `.github/workflows/deploy-cloudflare-dashboard.yml` must run its fresh signed R2 Guardian/backup-health admission gate before either Worker upload, then dashboard health, backup readiness and Hugging Face CORS checks. If any gate fails, do not deploy or bypass the gate.
+- This release does not trigger the production scan or provider completion requests, change provider account settings/secrets, write Supabase/R2 scan data, publish vacancies to Hugging Face, or mutate verified recovery snapshots. Independent review requested from `Sidkd007`; no self-approval or self-merge.
