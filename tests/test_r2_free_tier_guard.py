@@ -1,4 +1,6 @@
 import importlib.util
+import os
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -157,6 +159,75 @@ class R2FreeTierGuardianTests(unittest.TestCase):
         query = request.call_args.args[3]["query"]
         self.assertIn('datetime_geq: "2026-01-01T00:00:00Z"', query)
         self.assertIn('datetime_geq: "2026-01-01T00:00:00Z"', query)
+
+
+    def test_guardian_publication_network_failure_denies_r2_without_failing_scan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "github-output"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "account",
+                "R2_GUARD_API_TOKEN": "cloudflare-test-token",
+                "ARCHIVE_CI_TOKEN": "archive-test-token",
+                "DASHBOARD_API_KEY": "dashboard-test-key",
+                "BRIDGE_URL": "https://career-radar-bridge.happytiswis.workers.dev",
+                "GITHUB_OUTPUT": str(output),
+            }
+            from contextlib import redirect_stderr
+            from io import StringIO
+            stderr = StringIO()
+            with patch.dict(os.environ, env, clear=True), \
+                 patch.object(GUARD, "graphql_query", return_value=([], [])), \
+                 patch.object(GUARD, "classify_operations", return_value=(1, 1, [])), \
+                 patch.object(GUARD, "storage_peak_bytes", return_value=(100, GUARD.iso(GUARD.utc_now()), 1)), \
+                 patch.object(GUARD, "current_account_storage", return_value=(100, 0)), \
+                 patch.object(GUARD, "publish_report", side_effect=GUARD.urllib.error.URLError("DNS unavailable")), \
+                 redirect_stderr(stderr):
+                result = GUARD.main()
+            self.assertEqual(result, 0)
+            values = output.read_text(encoding="utf-8")
+            self.assertIn("r2_write_admitted=false", values)
+            self.assertIn("r2_guardian_status=publication_failed", values)
+            warning = stderr.getvalue()
+            self.assertIn("network str host=career-radar-bridge.happytiswis.workers.dev", warning)
+            self.assertIn("reason=DNS unavailable", warning)
+            self.assertNotIn("ARCHIVE_CI_TOKEN", warning)
+
+    def test_guardian_denial_is_explicit_and_nonfatal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "github-output"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "account",
+                "R2_GUARD_API_TOKEN": "cloudflare-test-token",
+                "ARCHIVE_CI_TOKEN": "archive-test-token",
+                "DASHBOARD_API_KEY": "dashboard-test-key",
+                "BRIDGE_URL": "https://career-radar-bridge.happytiswis.workers.dev",
+                "GITHUB_OUTPUT": str(output),
+            }
+            with patch.dict(os.environ, env, clear=True), \
+                 patch.object(GUARD, "graphql_query", return_value=([], [])), \
+                 patch.object(GUARD, "classify_operations", return_value=(1, 1, ["UnknownOperation"])), \
+                 patch.object(GUARD, "storage_peak_bytes", return_value=(100, GUARD.iso(GUARD.utc_now()), 1)), \
+                 patch.object(GUARD, "current_account_storage", return_value=(100, 0)), \
+                 patch.object(GUARD, "publish_report"):
+                result = GUARD.main()
+            self.assertEqual(result, 0)
+            values = output.read_text(encoding="utf-8")
+            self.assertIn("r2_write_admitted=false", values)
+            self.assertIn("r2_guardian_status=denied", values)
+
+
+    def test_production_workflow_uses_canonical_bridge_and_keeps_guardian_nonfatal(self):
+        workflow = (Path(__file__).resolve().parents[1] /
+                    ".github" / "workflows" / "production-scan.yml").read_text(encoding="utf-8")
+        self.assertNotIn("career-radar-bridge.happytis.workers.dev", workflow)
+        self.assertIn("career-radar-bridge.happytiswis.workers.dev", workflow)
+        self.assertIn("steps.r2-guardian-before-state-restore.outputs.r2_write_admitted == 'true'", workflow)
+        self.assertIn("steps.r2-guardian-before-refresh.outputs.r2_write_admitted == 'true'", workflow)
+        self.assertIn("Warn when the R2 Guardian state-restore check cannot run", workflow)
+        self.assertIn("Warn when the R2 Guardian archive admission check cannot run", workflow)
+        self.assertIn("Warn when the R2 Guardian refresh cannot be verified", workflow)
+
+
 
 
 if __name__ == "__main__":

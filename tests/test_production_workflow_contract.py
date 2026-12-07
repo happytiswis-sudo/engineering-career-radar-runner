@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 WORKFLOW = Path(".github/workflows/production-scan.yml").read_text(encoding="utf-8")
 CLORO_LIVE_SMOKE_WORKFLOW = Path(".github/workflows/cloro-live-auth-smoke.yml").read_text(encoding="utf-8")
+RUNNER_SMOKE_WORKFLOW = Path(".github/workflows/runner-smoke.yml").read_text(encoding="utf-8")
 
 
 class ProductionWorkflowContractTests(unittest.TestCase):
@@ -344,6 +345,21 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
         self.assertIn(group, PRODUCTION_SCAN_WORKFLOW)
         self.assertIn(group, REGISTRY_RECONCILE_WORKFLOW)
         self.assertIn(group, SPACE_UI_WORKFLOW)
+
+
+    def test_runner_smoke_authenticates_guardian_bridge_without_r2_write(self):
+        self.assertIn("Verify authenticated Bridge Guardian route without writing to R2", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytiswis.workers.dev'", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("ARCHIVE_CI_TOKEN: ${{ secrets.ARCHIVE_CI_TOKEN }}", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("bridge+'/archives/guardian'", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("data=b'{}'", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("'X-Dashboard-Key':dashboard_key", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("'X-Archive-CI-Token':archive_token", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("'User-Agent':'CareerRadar-R2-Guardian/1.0'", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("Guardian report schema or account identity is invalid", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("'r2_write':'none'", RUNNER_SMOKE_WORKFLOW)
+
 
 
 if __name__ == "__main__":

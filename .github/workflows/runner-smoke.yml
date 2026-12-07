@@ -35,6 +35,48 @@ jobs:
           assert pathlib.Path("README.md").is_file()
           print(json.dumps({"status":"PASS","python":platform.python_version(),"platform":platform.platform()},sort_keys=True))
           PY
+      - name: Verify authenticated Bridge Guardian route without writing to R2
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false }}
+        env:
+          BRIDGE_URL: ${{ vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytiswis.workers.dev' }}
+          DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}
+          ARCHIVE_CI_TOKEN: ${{ secrets.ARCHIVE_CI_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+          bridge=os.environ.get('BRIDGE_URL','').rstrip('/')
+          dashboard_key=os.environ.get('DASHBOARD_API_KEY','').strip()
+          archive_token=os.environ.get('ARCHIVE_CI_TOKEN','').strip()
+          if not bridge.startswith('https://') or not dashboard_key or not archive_token:
+              raise SystemExit('Authenticated Bridge canary is missing HTTPS URL or required secret bindings.')
+          request=urllib.request.Request(
+              bridge+'/archives/guardian',
+              data=b'{}',
+              headers={'X-Dashboard-Key':dashboard_key,
+                       'X-Archive-CI-Token':archive_token,
+                       'Content-Type':'application/json',
+                       'Accept':'application/json',
+                       'User-Agent':'CareerRadar-R2-Guardian/1.0'},
+              method='POST')
+          try:
+              with urllib.request.urlopen(request,timeout=20) as response:
+                  status=response.status
+                  payload=json.loads(response.read().decode('utf-8'))
+          except urllib.error.HTTPError as error:
+              status=error.code
+              try: payload=json.loads(error.read().decode('utf-8'))
+              except Exception: payload={}
+          except urllib.error.URLError as error:
+              raise SystemExit('Authenticated Bridge canary transport failed: '+type(error.reason).__name__)
+          expected='Guardian report schema or account identity is invalid'
+          if status!=400 or payload.get('error')!=expected:
+              detail=str(payload.get('error') or 'non-JSON/edge response')[:120]
+              raise SystemExit('Authenticated Bridge canary failed: HTTP '+str(status)+'; response='+detail)
+          host=urllib.parse.urlsplit(bridge).hostname
+          print(json.dumps({'status':'PASS','bridge_host':host,
+                            'http_status':status,'dashboard_auth':'accepted',
+                            'archive_auth':'accepted','r2_write':'none'},sort_keys=True))
+          PY
       - name: Test privacy-safe retrieval intelligence
         run: |
           python -m unittest discover -s tests -v

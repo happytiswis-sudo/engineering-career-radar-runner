@@ -1,3 +1,162 @@
+## Final exact-head CI confirmation — 2026-12-07
+
+- Latest scanner branch head checked by the paired runner regression: `a8102475725cf46a56e188b97f9f6274cf51c76a`.
+- Exact private candidate ref assertion passed; merge base was `97975c10d93ca3283cbd2794ee36729bc7273ac5`; the current private base was merged into the candidate only in the ephemeral CI workspace.
+- Full private suite: 775 tests, 0 errors, 0 failures, 0 skipped. Frontend syntax/contracts, public role-catalogue assets, extension checks, Arbeitsagentur API tests, Chromium dashboard boot/interaction, public retrieval-engine tests and package artifact all passed.
+- Runner-smoke: 126 tests passed, including authenticated Bridge canary HTTP 400 schema rejection with both auth headers accepted and no R2 write.
+- Cloro credential check, Cloro private regression, full private-main suite, runner workflow validation and runner smoke all passed. Production deploy steps were skipped.
+- Both PRs have no unresolved review threads and are mergeable; branches remain 0 commits behind main. No production deployment or production scan.
+
+---
+
+## Production-deployment separation check — 2026-12-07
+
+- Inspected the Cloudflare Workers Builds configuration for `career-radar-dashboard` (script tag `d1f1933042a44bbdaf618f48ca5f1d80`). Production auto-build is enabled, but its production `path_includes` is restricted to `__PR207_RELEASE_HOLD__/**`; the PR's changed paths do not match. Preview builds use `npx wrangler preview`.
+- Latest runner PR validation run shows the authenticated Bridge canary and runner-smoke pass; exact scanner candidate `d5096ecacd3703cccd0dee25256dac06008f7273` full private suite passed (775 tests, 0 errors/failures/skips), with frontend, Chromium, public retrieval and extension checks successful.
+- Runner production deploy job's Guardian gate, dashboard deploy, Bridge deploy and post-deploy checks were all skipped. No production deployment occurred.
+- Before merge, wait for the remaining current-main baseline regression to finish, re-read both PR heads/checks, then merge via expected-head SHA. Production deployment remains a separate release action.
+
+---
+
+## Final regression milestone — 2026-12-07
+
+- Exact paired private scanner candidate verified by CI: `fix/workday-query-resilience-and-shortlist-funnel` at `0c92432173a802abe03e483b14d183d922932024`, based on private main `97975c10d93ca3283cbd2794ee36729bc7273ac5`.
+- Candidate merge-base reconciliation in the ephemeral workspace passed. Full private Python suite: 775 tests, 0 errors, 0 failures, 0 skipped. Frontend contracts, dashboard asset regression, extension contracts, Arbeitsagentur tests, Chromium dashboard boot/interaction, and public retrieval-engine regression all passed. Tested extension artifact packaged/uploaded as a CI artifact only.
+- Runner-smoke passed 126 tests and the authenticated Bridge canary: canonical host, HTTP 400 expected schema rejection, dashboard auth accepted, archive auth accepted, no R2 write.
+- Full private main regression and Cloro private regression also passed. Workflow validation and credential-presence checks passed.
+- Production dashboard and Bridge deployment steps were skipped; no production scan or archive write was run. The only Bridge request was the non-writing invalid-envelope canary.
+- PR #316 and paired PR #370 are reviewed internally; no unresolved GitHub review threads. Both feature branches are 0 commits behind their respective main branches at this checkpoint.
+- Next action: verify exact PR heads/checks once more, then merge scanner PR #370 and runner PR #316 using expected-head SHA. Keep production deployment separate; do not deploy or start a production scan without the separate release gate.
+
+---
+
+## Authenticated Bridge canary PASS — 2026-12-07 13:02 UTC
+
+- The runner-smoke canary now passes against the actual configured Bridge URL after using the production Guardian User-Agent.
+- Exact result: HTTP 400 with the expected Guardian schema-validation rejection; `dashboard_auth=accepted`, `archive_auth=accepted`, `bridge_host=career-radar-bridge.happytiswis.workers.dev`, `r2_write=none`.
+- This verifies HTTPS reachability, canonical hostname, both GitHub secret values against the deployed Worker, route dispatch, and R2 binding availability without storing or replacing any Guardian report.
+- The canary's first 403 was eliminated by sending the production Guardian User-Agent, consistent with the existing workers.dev Browser Integrity Check mitigation in the archive publisher.
+- Latest scanner candidate branch head at this checkpoint: `a35ed2244377a34e9d84993291c833832925d52b`. The exact private full regression remains in progress; wait for it to complete before merging.
+
+---
+
+## Authenticated canary first attempt — 2026-12-07
+
+- The first read-safe Bridge canary reached the canonical host but received HTTP 403. The probe initially used Python's default User-Agent, unlike the production Guardian publisher.
+- The Bridge archive publisher already uses `CareerRadar-R2-Guardian/1.0`; the archive migration code also documents workers.dev Browser Integrity Check (error 1010) as a reason to use a named application User-Agent.
+- Updated the canary to send the same Guardian User-Agent plus `Accept: application/json`, and to report a bounded response error (never response headers or credentials) on failure. A fresh CI run must confirm whether this resolves the 403.
+- The failed canary sent an invalid `{}` envelope, which is rejected before any R2 put; no R2 object or recovery snapshot was modified.
+
+---
+
+## Authenticated Bridge canary added — 2026-12-07
+
+- Added a non-writing authenticated canary to `.github/workflows/runner-smoke.yml`. It POSTs an intentionally invalid empty Guardian envelope to `/archives/guardian` with the existing `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` secrets.
+- The expected result is HTTP 400 with the Worker schema-validation message. The route checks dashboard auth, archive CI auth, and R2 binding before rejecting the malformed report; schema rejection occurs before any R2 `put`. The test asserts `r2_write=none`.
+- This is a real HTTPS request against the same configured Bridge URL used by Guardian, and validates DNS/TLS/route/auth without replacing the current Guardian report or touching archive objects.
+- Added a runner workflow-contract test for the canary. The new runner PR head must pass runner-smoke and the exact scanner full private regression before merge.
+
+---
+
+## Root-cause confirmation from production run #46 logs — 2026-12-07
+
+- Inspected the actual Actions job logs for run `47785069191`, job `146513150933`.
+- The first Guardian check (before ATS cooldown-state restore) received the incorrect URL `https://career-radar-bridge.happytis.workers.dev` and failed with `Could not publish the signed R2 guardian report: URLError` (step exit 1). This confirms the misspelled fallback hostname as the direct cause of that failure.
+- Later in the same scan, the second Guardian check (before archive upload) used `https://career-radar-bridge.happytiswis.workers.dev`, completed with `admitted: true`, `guardian_error: null`, and zero unknown operations. The subsequent R2 archive `history/run-47785069191.json` was stored and verified (492,480 bytes).
+- Therefore run #46's first state-restore Guardian publication failed, but the later Guardian refresh and R2 archive publication succeeded. Do not describe the entire run as lacking a Guardian report or R2 archive.
+- Current patch corrects both fallback references, emits sanitized actionable network diagnostics, and degrades unexpected Guardian publication failures to an explicit warning while keeping R2 access fail-closed and Supabase results available.
+- External unauthenticated `/health` probe returned 401, expected because Bridge auth is enforced before route dispatch. Cloudflare Worker secret bindings `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` are present by name; secret values were not accessed.
+- Latest runner PR branch is being validated against the latest scanner candidate; no production deployment or scan was run.
+
+---
+
+## Scanner candidate advanced — 2026-12-07
+
+- The scanner branch has one final governor correction: the shared `request_json` retry loop now calls the Workday pacing callback before every HTTP attempt, including retries. The lock is released before network I/O.
+- Latest scanner candidate SHA: `3beddac21470558cdba1b472a8b950a079f7570f`.
+- The prior exact-candidate regression had completed candidate checkout, merge-base integration and Python tests, but Chromium interaction checks were still running when the scanner branch advanced. That result does not validate this latest SHA.
+- The next paired run must confirm exact scanner SHA `3beddac21470558cdba1b472a8b950a079f7570f` and complete all private regression stages. No production deployment or scan.
+
+---
+
+## Scanner candidate revision for paired regression — 2026-12-07
+
+- Scanner branch includes a telemetry mapping correction so `query_error_category` from Workday board outcomes is consumed by provider-track aggregation, plus a matching test. Latest known scanner SHA: `82913c6f960a95a6bdd8bbb56ec8a2d52363c990`.
+- The runner PR caller passes the exact private branch name; the reusable workflow must honor that explicit `PRIVATE_REF` and validate the exact current scanner SHA at run time.
+- Runner PR head must be checked after this handover commit. Do not merge until its latest full private regression shows exact scanner candidate SHA, the private suite passes, and runner-smoke passes.
+
+---
+
+## Paired scanner candidate refreshed — 2026-12-07
+
+- The scanner feature branch has advanced with a Workday governor concurrency correction and its regression test. Current scanner candidate must be read from `fix/workday-query-resilience-and-shortlist-funnel` at CI runtime; the latest known SHA is `c28ef18a47090539e3da7ada322d67d7c4027658`.
+- The reusable `full-private-regression` caller passes the branch name explicitly. The called workflow initializes `candidate` from `PRIVATE_REF`; the PR-title fallback is now guarded by `-z "${PRIVATE_REF:-}"`, so explicit candidate inputs are preserved.
+- The latest runner PR head has runner-smoke, validate and paired private suite pending. Runner-smoke previously passed after correcting the assertion path. Confirm the dedicated job log shows the exact scanner SHA before treating it as candidate-validated.
+- No production scan, production deployment, private data write, R2 mutation or recovery snapshot modification.
+
+---
+
+## Bridge network probe and diagnostic refinement — 2026-12-07
+
+- Deployed Bridge Worker script `career-radar-bridge` uses canonical host `career-radar-bridge.happytiswis.workers.dev`.
+- Unauthenticated external GET `/health` returned HTTP 401. This is expected: the Worker applies `X-Dashboard-Key` authentication before routing health and archive APIs. It proves the hostname/Worker is reachable at HTTP level, not that authenticated Guardian publication succeeds.
+- Cloudflare Worker settings confirm the required secret bindings exist by name and type: `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` (secret values were not read). The publisher sends both headers. Archive route also enforces the archive CI token.
+- Guardian error diagnostics now preserve sanitized DNS/TLS/timeout reason and hostname while excluding request headers, tokens, URLs and response bodies. Added a unit test for DNS failure reporting.
+- Runner smoke test passed on the previous CI head; current exact head `99e0191f3507d7d4a6be29f3171c101406427047` has runner-smoke and validate passing. Full private regression remains in progress; wait for exact candidate verification and full suite.
+- No production deployment or production scan. Existing R2 objects and verified recovery snapshots untouched.
+
+---
+
+## CI correction — 2026-12-07
+
+- Runner PR #316 latest branch head before this note: `c634d1a634cbe9b9f3eb5a0bd05ad3f474adfc8d`.
+- The first PR validation exposed a stale unit-test assertion: it searched for the `PRIVATE_REF` override in `r2-guardian-private-regression.yml`, although the override belongs in the called `private-scanner-regression.yml`. Corrected the assertion to read the actual workflow file.
+- The prior run also showed the separate Cloro regression still intentionally targets private `main`; it is not the paired candidate check. The dedicated `full-private-regression` reusable workflow receives the exact scanner feature branch from the R2 Guardian caller. Await its logs and confirm `Private candidate ref verified: fix/workday-query-resilience-and-shortlist-funnel <exact SHA>` before declaring scanner candidate regression passed.
+- Runner smoke failure was isolated to the incorrect test assertion; no production operation ran. The next PR push must rerun runner-smoke and full private regression.
+- No main changes, production deploy, scan, R2 mutation, Supabase mutation or recovery snapshot changes.
+
+---
+
+## Guardian remediation — validation routing correction (2026-12-07)
+
+- Current runner branch: `fix/r2-guardian-url-and-safe-degradation`; PR #316. Current private scanner candidate branch: `fix/workday-query-resilience-and-shortlist-funnel`, latest observed head `98b852cc53e2a4e2310b5baa82e5fcef143f952b`.
+- Guardian code, workflow and regression changes are on this feature branch only. All bridge fallbacks now use `career-radar-bridge.happytiswis.workers.dev`; Guardian report publication failure explicitly denies R2 admission, emits a warning, records `r2_guardian_status=publication_failed`, and returns success so Supabase-backed scan results are not misreported as failed. Every archive/restore step remains gated on explicit `r2_write_admitted == true`.
+- Added explicit warning steps for unexpected failures at the state-restore, archive-admission and post-reconciliation Guardian stages. The archive-upload step itself remains fail-closed.
+- Earlier runner regression initially exposed a legacy test asserting the old `return 0 if admitted else 1` behavior. The test contract was updated for the new warning-safe behavior. Runner smoke passed in run #47823577587; workflow validation passed in run #47823577636.
+- The standalone private-source PR trigger was incorrectly overriding the paired reusable workflow's explicit private candidate ref. The candidate-selection branch now applies only when `PRIVATE_REF` is empty; explicit caller-supplied private branch refs are honored. Regression assertion added.
+- Previous private-source regression run #47823577533 resolved private `main`, not the feature branch; it is not evidence for the candidate. New paired validation after the routing fix must show the exact scanner feature branch/ref and run all private tests.
+- Dashboard deployment preflight run #47823577684 completed with deployment, Bridge upload and post-deploy checks skipped. No production deployment occurred.
+- Production scan #46 and its R2 archive remain unchanged. No production scan, Supabase mutation, R2 object write, Hugging Face publication, secret change or recovery-snapshot modification has occurred in this work.
+- Next: confirm PR #316's latest exact-head runner tests and paired private regression against scanner branch `fix/workday-query-resilience-and-shortlist-funnel`; then review/merge PR #370 and PR #316 only after both exact-head checks pass. Production scan is a separate approval gate.
+
+---
+
+## Active work handover — R2 Guardian URL and non-fatal degradation (2026-12-07)
+
+### Baseline captured before implementation
+- Runner `main` baseline: `b83c2c4e5400e1d5a225af5320dcec809695b19b`.
+- Production scan #46 / run `47785069191` is immutable evidence. It completed retrieval and persisted seven shortlisted jobs to Supabase; its R2 scan archive passed SHA-256 read-back. The Guardian report step failed with `URLError`.
+- Cloudflare account Workers subdomain was verified as `happytiswis`; deployed Bridge Worker script is `career-radar-bridge`. Canonical workers.dev host: `https://career-radar-bridge.happytiswis.workers.dev`.
+- The production workflow had two fallback references missing `wis`; later archive refresh references were already correct.
+- Guardian route is `POST /archives/guardian`. It validates the signed report and fail-closes R2 archive access when the report is absent, stale, invalid or denied.
+- No pre-existing `AI_HANDOFF.md` changes were made on main. This update is confined to the working branch.
+
+### Implementation on working branch
+- Branch: `fix/r2-guardian-url-and-safe-degradation`.
+- Corrected both incorrect bridge hostname fallbacks in `.github/workflows/production-scan.yml`.
+- `scripts/r2_free_tier_guard.py` now writes explicit `r2_write_admitted=false` and `r2_guardian_status=publication_failed|denied` outputs when Guardian publication fails or admission is denied. It emits a GitHub warning and exits successfully so a persisted Supabase scan is not misreported as a scanner failure. R2 access remains fail-closed.
+- Added `continue-on-error: true` to the later Guardian refresh step; subsequent R2 refresh remains gated on explicit `r2_write_admitted == true`.
+- Added regression tests for Guardian network publication failure and denied admission.
+- Initial commits: script `a40ab4d`, tests `e60298a`, workflow `55a6fb7`.
+
+### Validation / release status
+- Regression tests and PR checks are pending. Do not call this production-verified until the runner PR's full private suite and runner workflow checks pass.
+- No deployment, production scan, R2 object write, Supabase mutation, Hugging Face publication, secret change or recovery-snapshot mutation has been performed by this implementation.
+- Keep changes on the feature branch. Merge only after exact-head checks pass. Production deployment remains a separate explicit release step.
+- Never overwrite or delete verified recovery snapshots.
+
+---
+
 # LATEST STATUS — Guardian refreshed; deployment retrigger still pending (2026-12-05)
 
 - User authorized Guardian refresh and deployment retry. Guardian refresh PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; signed R2 report was independently read back at `2026-12-05T22:37:10Z` with admitted=true, metrics_complete=true, zero unknown operations and no guardian error.
