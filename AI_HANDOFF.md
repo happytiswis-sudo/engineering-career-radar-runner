@@ -4700,3 +4700,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - New paired runner PR uses the same alias name and marker `[validate-private-branch]` so the workflow checks out the exact latest source branch.
 - The latest refinement selects one latest verified status per application and hashes application IDs before calibration, preventing lifecycle events from inflating sample counts.
 - Do not merge until the fresh exact-head validation completes. Production scan/deployment, model publication, database migration application and recovery-snapshot changes remain prohibited in this validation.
+
+## 2026-12-07 — Phase 2 outcome deduplication test fixture correction
+
+- Fresh run #837 / `47940595156` passed source checkout/ref reconciliation, then found one failure in the new privacy-adapter test.
+- Sanitized diagnosis: the synthetic row omitted its application ID while asserting the generated pseudonymous application hash. Corrected the fixture; no production records were accessed.
+- Exact private validation alias now contains test fix commit `668b34cdf8d6ffd5428143cef2028ec7bee9123f` (source code test fix `0b13ac98932c3ed6e3de7e48776e123668522987`).
+- Re-run the complete private suite on the latest alias before any merge. Deployment and production actions remain separate.
