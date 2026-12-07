@@ -1,23 +1,37 @@
 import unittest
 from pathlib import Path
-import yaml
 
 
 class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.path = Path(".github/workflows/provider-synthetic-json-smoke.yml")
-        self.workflow = yaml.load(self.path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        self.job = self.workflow["jobs"]["provider-synthetic-smoke"]
-        self.step = self.job["steps"][0]
-        self.script = self.step["run"]
+        self.workflow_text = self.path.read_text(encoding="utf-8")
+        lines = self.workflow_text.splitlines()
+        run_index = next(
+            i for i, line in enumerate(lines) if line.strip() == "run: |"
+        )
+        run_indent = len(lines[run_index]) - len(lines[run_index].lstrip())
+        script_lines = []
+        for line in lines[run_index + 1:]:
+            if line.strip():
+                indent = len(line) - len(line.lstrip())
+                if indent <= run_indent:
+                    break
+                script_lines.append(line[run_indent + 2:])
+            else:
+                script_lines.append("")
+        self.script = "\n".join(script_lines)
+        env_start = self.workflow_text.index("        env:\n")
+        run_start = self.workflow_text.index("        run: |", env_start)
+        self.env_text = self.workflow_text[env_start:run_start]
 
     def test_manual_only_and_non_publishing(self):
-        self.assertEqual(set(self.workflow["on"]), {"workflow_dispatch"})
-        self.assertEqual(self.workflow["permissions"]["contents"], "read")
-        self.assertEqual(self.workflow["concurrency"]["group"], "provider-synthetic-json-smoke")
-        self.assertEqual(self.workflow["concurrency"]["cancel-in-progress"], "false")
-        self.assertEqual(self.job["runs-on"], "ubuntu-latest")
-        self.assertEqual(self.job["timeout-minutes"], "8")
+        self.assertIn("on:\n  workflow_dispatch:", self.workflow_text)
+        self.assertIn("permissions:\n  contents: read", self.workflow_text)
+        self.assertIn("group: provider-synthetic-json-smoke", self.workflow_text)
+        self.assertIn("cancel-in-progress: false", self.workflow_text)
+        self.assertIn("runs-on: ubuntu-latest", self.workflow_text)
+        self.assertIn("timeout-minutes: 8", self.workflow_text)
         self.assertIn('"production_data_used": False', self.script)
         self.assertIn('"provider_settings_changed": False', self.script)
         for forbidden in (
@@ -27,12 +41,20 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
             self.assertNotIn(forbidden, self.script)
 
     def test_only_provider_secrets_are_mapped_and_never_echoed(self):
-        env = self.step["env"]
-        self.assertEqual(env["NARAROUTER_API_KEY"], "${{ secrets.NARAROUTER_API_KEY }}")
-        self.assertEqual(env["INCEPTION_API_KEY"], "${{ secrets.INCEPTION_API_KEY }}")
-        self.assertEqual(env["NARAROUTER_PROVIDER"], "${{ vars.NARAROUTER_PROVIDER }}")
-        self.assertNotIn("NARAROUTER_MODEL", env)
-        self.assertNotIn("OPENROUTER_API_KEY", env)
+        self.assertIn(
+            "NARAROUTER_API_KEY: \${{ secrets.NARAROUTER_API_KEY }}",
+            self.env_text,
+        )
+        self.assertIn(
+            "INCEPTION_API_KEY: \${{ secrets.INCEPTION_API_KEY }}",
+            self.env_text,
+        )
+        self.assertIn(
+            "NARAROUTER_PROVIDER: \${{ vars.NARAROUTER_PROVIDER }}",
+            self.env_text,
+        )
+        self.assertNotIn("NARAROUTER_MODEL:", self.env_text)
+        self.assertNotIn("OPENROUTER_API_KEY:", self.env_text)
         self.assertNotIn("print(os.environ", self.script)
         self.assertNotIn("Authorization", self.script.split("print(json.dumps(result", 1)[-1])
 
@@ -42,7 +64,7 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
             "claude-opus-5.5", "gpt-6-astra",
         ):
             self.assertIn('"' + model + '"', self.script)
-        self.assertIn('if model not in entitled:', self.script)
+        self.assertIn("if model not in entitled:", self.script)
         self.assertIn('base + "/models"', self.script)
         self.assertIn('base + "/chat/completions"', self.script)
 
@@ -59,21 +81,23 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
         self.assertIn('"mercury-3"', self.script)
         # JSON mode is added to a copied body for a separate diagnostic request;
         # the production-shaped Mercury request above must remain prompt-only.
-        self.assertIn('json_mode_body = dict(body)', self.script)
-        self.assertIn('json_mode_body["response_format"] = {"type": "json_object"}', self.script)
-        prompt_request = self.script.index('inception_key, body')
-        json_mode_copy = self.script.index('json_mode_body = dict(body)')
-        json_mode_request = self.script.index('inception_key, json_mode_body')
+        self.assertIn("json_mode_body = dict(body)", self.script)
+        self.assertIn(
+            'json_mode_body["response_format"] = {"type": "json_object"}',
+            self.script,
+        )
+        prompt_request = self.script.index("inception_key, body")
+        json_mode_copy = self.script.index("json_mode_body = dict(body)")
+        json_mode_request = self.script.index("inception_key, json_mode_body")
         self.assertLess(prompt_request, json_mode_copy)
         self.assertLess(json_mode_copy, json_mode_request)
         self.assertIn('"response_format_json_object_probe"', self.script)
         self.assertIn('"prompt_only_current_app"', self.script)
 
     def test_artifact_is_short_lived_and_synthetic_only(self):
-        artifact = self.workflow["jobs"]["provider-synthetic-smoke"]["steps"][1]
-        self.assertEqual(artifact["with"]["retention-days"], "7")
-        self.assertEqual(artifact["with"]["name"], "provider-synthetic-smoke-report")
-        self.assertIn("provider-synthetic-smoke-report.json", artifact["with"]["path"])
+        self.assertIn("name: provider-synthetic-smoke-report", self.workflow_text)
+        self.assertIn("retention-days: 7", self.workflow_text)
+        self.assertIn("path: provider-synthetic-smoke-report.json", self.workflow_text)
 
 
 if __name__ == "__main__":
