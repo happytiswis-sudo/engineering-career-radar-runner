@@ -1,3 +1,14 @@
+## 2026-12-07 — Provider configuration reassessment after Mercury JSON-mode validation
+
+- Current private `settings.json` priority remains OpenRouter → Inception Mercury → NaraRouter; quality mode remains `strict_json_validated`. OpenRouter's existing JSON mode is unchanged.
+- Current scanner default for Inception is `mercury-3` when `INCEPTION_MODEL` is unset. The new constrained JSON option is limited to that exact model and official Inception Labs chat-completions endpoint.
+- NaraRouter provider selection is inferred from the configured key prefix unless `NARAROUTER_PROVIDER` explicitly selects a documented provider. For byNara, the current fallback model is `laguna-s-2.1`; repository variable `NARAROUTER_MODEL` overrides it.
+- Synthetic run #4790814788 discovered 47 model IDs, but all five NaraRouter completion probes were rejected for insufficient credits (one HTTP 402 and four HTTP 429). Therefore there is no valid comparative quality/latency/pricing evidence to justify changing `NARAROUTER_MODEL`. Leave the variable and API key unchanged until provider-owner credit/account remediation permits successful tests.
+- No provider configuration, repository variable, secret, or account was modified. Do not infer entitlement from the model catalogue alone. After account remediation, rerun the synthetic-only evaluation and compare only successful, strictly schema-valid responses before selecting a Nara model.
+- No production scan/deployment, Supabase/R2 write, Hugging Face publication or recovery-snapshot mutation.
+
+---
+
 ## 2026-12-07 — Mercury 3 JSON-mode exact-head regression PASS
 
 - Exact private candidate ref verified by runner workflow run `47909840526` (Runner workflow validation #927): `fix/mercury-3-json-mode-compat-20261207` at `7d36e721db0607c2d1b5cc61f680cec87dc5d6c1`; private `main` base `b68891da94a13eed17b65936026a1227f3232bf2`; merge base exactly equals current main. Candidate integration was performed only in the ephemeral runner workspace.
