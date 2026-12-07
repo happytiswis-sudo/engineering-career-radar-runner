@@ -4364,3 +4364,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production deployment is controlled by runner workflow `.github/workflows/deploy-cloudflare-dashboard.yml`, not the retired private workflow. The runner workflow is manual/marker-triggered and requires fresh signed R2 Guardian/backup-health readiness before either Worker upload. Do not deploy directly through Cloudflare API or bypass the workflow gate.
 - This session did not deploy. The connected GitHub integration has no workflow_dispatch operation. Keep deployment separate from scanner/provider validation; require an independently reviewed deployment-trigger PR or owner dispatch, then verify both new Worker versions and post-deployment health/CORS checks.
 - No production traffic, data, backup objects, secrets or recovery snapshots were changed by the read-only deployment inspection. Preserve all verified recovery snapshots.
+
+
+## 2026-12-07 — Separate dashboard deployment trigger prepared
+
+- Prepared runner PR #334 with title marker `[dashboard-deploy]` so its merge, after independent review, will trigger the existing dedicated deployment workflow. It contains only append-only handover documentation; no production deployment is triggered by the PR validation itself.
+- Requested independent review from `Sidkd007`. Do not self-approve or merge. On merge, the runner workflow must perform its fresh signed Guardian/backup-health gate and post-deployment health/CORS checks. If the gate fails, leave production unchanged.
+- PR #383 is the paired private append-only handover update and also has independent review requested from `Sidkd007`. Neither handover PR is merged at this checkpoint.
