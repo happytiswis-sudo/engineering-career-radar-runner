@@ -4360,3 +4360,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - PR #337 first regression attempt #787 failed before test execution because the generic PR-title routing treated the public runner head SHA as a private scanner commit. The private repo correctly does not contain that unrelated SHA; this was a workflow-routing failure, not a source test failure.
 - PR title now carries the existing `[validate-private-branch]` routing marker so the runner selects the same-named private candidate branch, independently of the public runner SHA. The private candidate branch is `fix/narouter-model-entitlement-diagnostics-20261207`; its base is private `main`. The isolated workflow must verify exact private branch checkout and merge current private base in its temporary workspace only.
 - Do not merge PR #337 until a fresh exact-ref full-private-suite run passes and review is completed. Do not use the earlier baseline-main regression as evidence for this candidate.
+
+
+## 2026-12-07 — Provider preflight execution trigger
+
+- The read-only provider preflight workflow now retains manual `workflow_dispatch` and also runs on a push to public runner `main` only when `.github/workflows/provider-account-preflight.yml` changes. This ensures the enhanced entitled-model catalog is captured automatically immediately after the reviewed PR merges, without requiring UI dispatch.
+- The job still performs only OpenRouter account metadata and NaraRouter model-catalog GET requests; it sends no completion prompts, changes no provider settings/secrets, and writes no application data. Output includes provider-published model IDs/names/context lengths only.
+- The PR candidate changed after the first exact-ref suite started; require the latest head SHA to complete a fresh full-private-suite and runner validation before merge. The earlier candidate run is useful evidence but does not validate the latest SHA.
+- Production scan remains held until an entitled model is selected and controlled structured-output tests pass. No production deployment, scan, Supabase/R2 write, HF publication, secret access/change, or recovery-snapshot mutation. Preserve all verified recovery snapshots and historical run baselines.
