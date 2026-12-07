@@ -1,3 +1,14 @@
+## 2026-12-07 — Mercury 3 JSON-mode compatibility candidate (in progress)
+
+- Dedicated private candidate branch: `fix/mercury-3-json-mode-compat-20261207`, created from current private `main` (base `b68891da94a13eed17b65936026a1227f3232bf2`).
+- Evidence: synthetic provider workflow run `4790814788` returned a successful HTTP 200 Mercury 3 JSON-mode diagnostic (`finish_reason=stop`, strict JSON and assessment schema validation passed), while the prompt-only request was truncated (`finish_reason=length`). This is one bounded synthetic observation, not proof of production reliability.
+- Candidate scope: enable `response_format: {type: json_object}` only for the exact Inception Labs `mercury-3` chat-completions endpoint/model; leave Mercury 2.5, NaraRouter and other gateways unchanged. Preserve strict parsing, complete assessment schema validation, seniority/education gates, and fail-closed handling of malformed/truncated content.
+- Add request-shape tests for Mercury 3 positive and non-target provider/model negative cases, plus malformed/truncated JSON rejection with privacy-safe diagnostics. The prior test asserting Mercury 3 must omit JSON mode will be replaced by the new evidence-backed compatibility contract.
+- Paired runner branch uses the same name and will carry only AI_HANDOFF updates; its `[validate-private-branch]` PR will trigger exact-ref full private regression on this candidate.
+- No live provider request, production scan, provider settings/secret change, Supabase/R2 write, Hugging Face publication, Cloudflare deployment, or recovery-snapshot mutation. Keep production release gate HOLD until exact-head regression and independent review pass.
+
+---
+
 ## 2026-12-07 — Paired private ref for read-only provider preflight PR
 
 - Runner PR #326 adds only a manual, read-only provider account preflight workflow. To satisfy the existing paired-branch regression contract, a same-named private scanner ref was created at current private `main` SHA `e609fcdb444196dafc8625c7881684e933159b24`; no scanner source was changed.
