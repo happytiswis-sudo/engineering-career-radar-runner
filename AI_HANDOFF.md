@@ -4318,3 +4318,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Run #46 remains immutable. Workday: 210 planned/attempted track queries, 18 successful, 192 failed, 98 returned vacancies; score threshold 70; 240/247 candidates first-blocked by score, seven survived. New score-band diagnostics need fresh empirical results; these fields did not exist in run #46.
 - OpenRouter quota and byNara/NaraRouter 403/1010 remain account-side gates. After the owner manually runs provider preflight and the authorized provider accounts are corrected, run a separately authorized production verification scan with publishing disabled. Mercury response-shape diagnostics are metadata-only; do not attempt to reconstruct unpersisted raw responses from run #46.
 - No production scan/deployment, completion request, Supabase/R2 write, Hugging Face publication, secret read/change or recovery-snapshot mutation. Preserve every verified recovery snapshot and immutable run #46.
+
+
+## 2026-12-07 — Post-merge exact-main validation target: provider HTTP diagnostics
+
+- Private scanner main after provider HTTP diagnostics PR #377 and append-only handover closeout PR #378 is pinned at `5b768efd226a9bef7036f7da109a5c4b6eb042da`.
+- This paired runner PR must check out the same-named private scanner ref and verify that exact SHA, then run the complete private Python suite, frontend syntax/contracts, extension checks, genuine Chromium dashboard interaction, public retrieval suite, runner validation/smoke and cleanup.
+- Pre-merge exact executable candidate `3871d9288d68a9a6890d1412923724a465c93602` already passed 781 tests with zero failures/errors/skips; this run validates the actual merged main state.
+- No provider requests, production scan/deployment, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation. Preserve run #46 and all verified recovery snapshots.
