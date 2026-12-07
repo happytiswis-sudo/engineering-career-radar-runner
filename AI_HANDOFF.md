@@ -1,3 +1,12 @@
+## 2026-12-07 — Latest private candidate for paired regression
+
+- Latest private scanner candidate branch: `fix/workday-429-circuit-ai-diagnostics-20261207`.
+- Exact private head to validate: `e96761dbbadac10e815402188e9ecdeff82fc80a` (includes Workday listing and detail endpoint circuit protection, query/board telemetry separation, Mercury request-format telemetry and safe response diagnostic classification, plus regression tests).
+- The prior run triggered by the initial candidate SHA is not sufficient for this updated head. The paired private full-suite regression must check out and assert the exact SHA above.
+- Validation only. Do not trigger a production scan, publish vacancies, deploy Cloudflare Workers, or upload Hugging Face mirrors.
+
+---
+
 ## 2026-12-07 — Workday 429 circuit + Mercury diagnostics implementation staged
 
 - Implemented on isolated branch `fix/workday-429-circuit-ai-diagnostics-20261207` (not production main):
