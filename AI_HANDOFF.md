@@ -1,3 +1,11 @@
+## Scanner candidate revision for paired regression — 2026-12-07
+
+- Scanner branch includes a telemetry mapping correction so `query_error_category` from Workday board outcomes is consumed by provider-track aggregation, plus a matching test. Latest known scanner SHA: `82913c6f960a95a6bdd8bbb56ec8a2d52363c990`.
+- The runner PR caller passes the exact private branch name; the reusable workflow must honor that explicit `PRIVATE_REF` and validate the exact current scanner SHA at run time.
+- Runner PR head must be checked after this handover commit. Do not merge until its latest full private regression shows exact scanner candidate SHA, the private suite passes, and runner-smoke passes.
+
+---
+
 ## Paired scanner candidate refreshed — 2026-12-07
 
 - The scanner feature branch has advanced with a Workday governor concurrency correction and its regression test. Current scanner candidate must be read from `fix/workday-query-resilience-and-shortlist-funnel` at CI runtime; the latest known SHA is `c28ef18a47090539e3da7ada322d67d7c4027658`.
