@@ -1,3 +1,11 @@
+## 2026-12-07 — Exact-head regression trigger refresh
+
+- Runner PR #344 was opened with the paired private candidate branch. This documentation-only commit refreshes the pull_request synchronize event so the configured `[validate-private-branch]` workflow path filter executes.
+- The runner must validate private branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` against current private main. Do not use the earlier separate PR #391 or #384 regression runs as a substitute for the integrated exact-head suite.
+- No production deployment or scan.
+
+---
+
 ## 2026-12-07 — Integrated Mercury 3 JSON mode + provider diagnostics candidate
 
 - New private candidate branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` is based on current private `main` `b68891da94a13eed17b65936026a1227f3232bf2`.
