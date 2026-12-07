@@ -4342,3 +4342,38 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Integrates SmartRecruiters, Workday, Jobicy, Remotive, Himalayas, Workable, Nomado24, Pinpoint, SerpApi Google Jobs and The Muse. It does not scrape around access denial or persist raw/unrecognized provider payloads.
 - Fixtures cover nested Workday/SmartRecruiters fields and SerpApi highlights; unknown/private fields must not be copied. Validate exact private ref, full Python suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
 - No production scan/deployment, provider account request, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation.
+
+
+## 2026-12-07 — NaraRouter consent cleared; configured model is not entitled
+
+- Owner supplied read-only provider preflight run #2. OpenRouter returned HTTP 200; free-model daily allowance 50 with 47 remaining and usage 0 at check time.
+- NaraRouter/byNara returned HTTP 200 from its model catalog endpoint after the owner reported accepting the updated account policies. This confirms the prior legal-consent HTTP 403 gate is cleared.
+- The same response reports configured model `laguna-s-2.1`, `configured_model_entitled=false`, and 47 models in the account catalog. This is a model-entitlement/configuration mismatch, not quota exhaustion, legal consent, or Cloudflare Error 1010. Do not claim the NaraRouter completion API works until model entitlement and a separately authorized controlled test establish it.
+- Candidate branch `fix/narouter-model-entitlement-diagnostics-20261207` adds provider-published model IDs, names and context lengths to the existing read-only preflight output. It still sends no chat/completion prompts, does not mutate provider settings, does not read/change secrets, and does not silently select or change a model. The catalog is needed to identify a valid account-entitled model before changing the configured model.
+- After this PR passes runner validation and the paired private full suite, owner should manually dispatch the enhanced preflight once to collect the exact entitled catalog. Then review a model appropriate for structured vacancy/CV assessment and set `NARAROUTER_MODEL` only through an explicitly authorized account/repository variable change. Never infer a model ID from the model count or invent an entitlement.
+- OpenRouter has a positive daily allowance but this metadata-only check does not prove completion reliability. Preserve strict JSON validation and Mercury 3 fail-closed behavior.
+- Do not launch the separately authorized production verification scan until the configured model is entitled and a controlled provider test demonstrates valid assessment output. Production scan must remain non-publishing; no Hugging Face publication. Preserve all verified recovery snapshots and historical run baselines.
+
+
+## 2026-12-07 — Provider preflight PR paired-private regression routing correction
+
+- PR #337 first regression attempt #787 failed before test execution because the generic PR-title routing treated the public runner head SHA as a private scanner commit. The private repo correctly does not contain that unrelated SHA; this was a workflow-routing failure, not a source test failure.
+- PR title now carries the existing `[validate-private-branch]` routing marker so the runner selects the same-named private candidate branch, independently of the public runner SHA. The private candidate branch is `fix/narouter-model-entitlement-diagnostics-20261207`; its base is private `main`. The isolated workflow must verify exact private branch checkout and merge current private base in its temporary workspace only.
+- Do not merge PR #337 until a fresh exact-ref full-private-suite run passes and review is completed. Do not use the earlier baseline-main regression as evidence for this candidate.
+
+
+## 2026-12-07 — Provider preflight execution trigger
+
+- The read-only provider preflight workflow now retains manual `workflow_dispatch` and also runs on a push to public runner `main` only when `.github/workflows/provider-account-preflight.yml` changes. This ensures the enhanced entitled-model catalog is captured automatically immediately after the reviewed PR merges, without requiring UI dispatch.
+- The job still performs only OpenRouter account metadata and NaraRouter model-catalog GET requests; it sends no completion prompts, changes no provider settings/secrets, and writes no application data. Output includes provider-published model IDs/names/context lengths only.
+- The PR candidate changed after the first exact-ref suite started; require the latest head SHA to complete a fresh full-private-suite and runner validation before merge. The earlier candidate run is useful evidence but does not validate the latest SHA.
+- Production scan remains held until an entitled model is selected and controlled structured-output tests pass. No production deployment, scan, Supabase/R2 write, HF publication, secret access/change, or recovery-snapshot mutation. Preserve all verified recovery snapshots and historical run baselines.
+
+
+## 2026-12-07 — Entitled model catalog enriched for structured-output selection
+
+- Enhanced read-only NaraRouter model catalog output now includes optional provider-returned `reasoning`, `supported_parameters`, and prompt/completion pricing metadata in addition to model IDs, names and context lengths. Values are type-checked, list lengths are bounded, and only provider-published model metadata is emitted.
+- This is necessary to evaluate structured JSON capability and cost without guessing based on model names. A model will not be labeled JSON-capable unless the provider catalog or an actual controlled API response supports that conclusion.
+- NaraRouter public developer docs describe an OpenAI-compatible `/v1/chat/completions` endpoint and state that authenticated `/v1/models` returns aliases entitled to the key. The docs reviewed do not themselves establish per-model JSON-mode support; verify it using catalog metadata where present and a controlled synthetic response-format request before changing the model variable.
+- The preflight also triggers on merge push to main when its workflow file changes, remaining read-only and prompt-free. Require the latest runner head and paired private candidate SHA to pass all tests before merge.
+- No provider settings/secrets, production data, production scan/deployment, Supabase/R2, HF publication, or recovery snapshots have been changed. Preserve all verified snapshots and historical run baselines.
