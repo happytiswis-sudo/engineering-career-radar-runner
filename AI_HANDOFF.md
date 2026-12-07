@@ -1,3 +1,31 @@
+# POST-MERGE HANDOVER — R2 Guardian and paired scanner changes (2026-12-07)
+
+## Merged changes
+- Runner PR #316 merged to `main`: `c035b23f852aedccf328250e1a3bb6322a62e437`.
+- Scanner PR #370 merged to its `main`: `9307a061557859ed12e85d597725077ac751d570`.
+- The runner patch corrects the misspelled Bridge fallback hostname, makes Guardian publication failures non-fatal warnings while preserving fail-closed R2 admission, emits sanitized network diagnostics, and adds a read-safe authenticated Bridge canary.
+- The scanner patch adds Workday request pacing/retry handling, per-track failure categories, and score-band diagnostics without changing shortlist thresholds or user filters.
+
+## Production Guardian verification
+- After runner merge, the existing `R2 free-tier guardian` workflow ran automatically as run `47827875075`.
+- Actual Bridge URL: `https://career-radar-bridge.happytiswis.workers.dev`.
+- Actual signed Guardian report refresh succeeded: `admitted=true`, `guardian_error=null`, `metrics_complete=true`, `unknown_operation_count=0`, `storage_peak_gb_upper_bound=0.154432` GB.
+- Month-to-date operations at refresh: Class A 61, Class B 176.
+- This was a Guardian report publication only. No scan, job-provider calls, archive upload, history mutation, or recovery-snapshot write occurred.
+- The authenticated Bridge canary also passed: HTTP 400 expected schema rejection, both auth headers accepted, `r2_write=none`.
+
+## Deployment separation
+- Runner PR production deploy gate, dashboard deploy, Bridge deploy and post-deploy checks were skipped.
+- Cloudflare Workers Builds production path include remains `__PR207_RELEASE_HOLD__/**`; these PR paths did not match. Dashboard Worker `modified_on` remains `2026-12-06T14:31:20Z`; Bridge Worker remains `2026-12-06T14:31:25Z`. No production Worker deployment occurred.
+- Do not start a production scan or deploy without a separate release authorization.
+
+## Post-merge validation
+- The exact paired scanner candidate was verified before merge at `a8102475725cf46a56e188b97f9f6274cf51c76a`; 775 private Python tests passed with 0 errors, failures or skips, plus frontend, Chromium, public retrieval and extension checks.
+- Post-merge private regression run `47827875387` is completing against current private main; Python and frontend stages passed, Chromium/browser and remaining stages were still running at this handover checkpoint.
+- Existing run #46 and verified recovery snapshots remain immutable.
+
+---
+
 ## Final exact-head CI confirmation — 2026-12-07
 
 - Latest scanner branch head checked by the paired runner regression: `a8102475725cf46a56e188b97f9f6274cf51c76a`.
