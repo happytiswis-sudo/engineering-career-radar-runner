@@ -356,6 +356,7 @@ class PrivateRegressionWorkflowContractTests(unittest.TestCase):
         self.assertIn("data=b'{}'", RUNNER_SMOKE_WORKFLOW)
         self.assertIn("'X-Dashboard-Key':dashboard_key", RUNNER_SMOKE_WORKFLOW)
         self.assertIn("'X-Archive-CI-Token':archive_token", RUNNER_SMOKE_WORKFLOW)
+        self.assertIn("'User-Agent':'CareerRadar-R2-Guardian/1.0'", RUNNER_SMOKE_WORKFLOW)
         self.assertIn("Guardian report schema or account identity is invalid", RUNNER_SMOKE_WORKFLOW)
         self.assertIn("'r2_write':'none'", RUNNER_SMOKE_WORKFLOW)
 
