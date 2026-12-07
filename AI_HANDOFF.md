@@ -1,3 +1,13 @@
+## 2026-12-07 — Validate privacy-safe Mercury response diagnostics
+
+- Exact private scanner candidate branch: `fix/mercury-response-shape-diagnostics-20261207`.
+- Exact private scanner SHA: `b72c101a4ea3b85410a9f2e062ab51503f2c575b`.
+- This candidate adds response-shape-only diagnostics for Inception Mercury 3 invalid JSON and a regression proving no completion text/prompt/CV/vacancy content is logged. It does not change strict parsing or schema validation.
+- Run exact-ref checkout, current-main isolated integration, complete private Python suite, frontend/extension/Chromium/public retrieval stages, and cleanup. No live provider calls are part of CI.
+- No production scan/deployment, Supabase/R2 writes, HF publication, secret access/change, or recovery-snapshot mutation. Preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
