@@ -1,3 +1,11 @@
+## 2026-12-07 — Paired provider diagnostics candidate
+
+- Scanner branch `fix/ai-provider-response-diagnostics-20261207` adds privacy-safe provider response diagnostics. Exact parser/request implementation commit: `dc43fa1e4325e975abc3d23a2117c429ed2a9716`.
+- It records only provider/model, HTTP status/MIME, request ID, finish reason, byte/character counts, JSON error position and stage. It never stores raw response content, prompts, CV/vacancy text, or credentials. Strict validation stays fail-closed; Mercury does not receive unsupported `response_format`.
+- Scanner tests added for invalid assistant JSON, truncation and malformed response envelope. Paired PR must check out same-named scanner branch and pass full private suite, frontend syntax/contracts, Chromium and public retrieval regression.
+- OpenRouter quota exhaustion and NaraRouter/byNara HTTP 403/error 1010 remain account-owner remediation. No provider credentials can be read/changed from this workflow. Do not start production verification until provider owner confirms restored quota and authorized byNara account access.
+- Mercury provider response IDs/headers are newly captured only for future attempts; historical response bodies from Run #46 were not persisted and are unrecoverable. No production scan/deploy, provider call, Supabase/R2 write or recovery-snapshot change has been performed.
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
