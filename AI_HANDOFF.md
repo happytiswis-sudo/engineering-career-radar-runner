@@ -4657,3 +4657,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Public runner smoke #1668 / run `47936711719` passed.
 - The subsequent private and public AI handover updates are documentation-only; no runtime code changed after the passing source validation.
 - PR #355 is the paired public-safe handover and validation record. Do not deploy production or start scans as part of this merge.
+
+## 2026-12-07 — Advanced intelligence kernel merged
+
+- Paired private source implementation PR #402 merged to private `main` as `8c82a58558884b89107c8858493ee944998f1bef`.
+- Public runner handover PR #355 merged to runner `main` as `61b91512b2ad080f0439876899e8f5dd9959dd64`.
+- Exact private source code head `4527c0d7ae6810efc42971d1e692c72d4da1d415` passed full private regression #959 / run `47936711835`; public runner smoke #1668 / run `47936711719` passed.
+- No production scan, Cloudflare deployment, public publication, provider request/payment, database write or recovery-snapshot mutation was performed.
+- Future private source changes must keep the paired exact-head regression. Public runner artifacts and logs must never contain CVs, private vacancy payloads, credentials or raw scan history.
