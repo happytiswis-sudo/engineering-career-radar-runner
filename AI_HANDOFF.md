@@ -4536,3 +4536,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Candidate refinement before merge: circuit-held boards with zero successful query starts now carry `workday_board_status=skipped`; scanner board-level source outcomes and counters also record them as skipped rather than falsely succeeded. Boards that obtained any successful query remain successful partial boards, and the board that receives the actual HTTP 429 remains a failure. Regression coverage asserts both the adapter marker and board-level status reconciliation.
+
+
+- Validation correction: the first exact-head run after the telemetry refinement exposed a syntax error in the newly added test's multi-context-manager continuation (the scanner implementation was not reached; `test_public_source_adapters` failed to import). Replaced it with nested context managers. The candidate must pass a fresh exact-head full regression; the earlier run is not a valid pass.
