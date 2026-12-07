@@ -4665,3 +4665,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private source code head `4527c0d7ae6810efc42971d1e692c72d4da1d415` passed full private regression #959 / run `47936711835`; public runner smoke #1668 / run `47936711719` passed.
 - No production scan, Cloudflare deployment, public publication, provider request/payment, database write or recovery-snapshot mutation was performed.
 - Future private source changes must keep the paired exact-head regression. Public runner artifacts and logs must never contain CVs, private vacancy payloads, credentials or raw scan history.
+
+## 2026-12-07 — Phase 2 Deep Reasoning and Learning (paired validation in progress)
+
+- Isolated paired branch: `feat/advanced-intelligence-phase2-20261207`; public runner main base `8bb76b604ca3a6474e53d404889cc8aec5c52227`.
+- Private source candidate branch has the same name. PR title marker `[validate-private-branch]` routes the full read-only private regression to that exact branch.
+- Phase 2 will add optional local E5 embeddings, expanded engineering concept graph, atomic constraints, explicitly verified-outcome learning, career-path scenario simulation, independent adversarial challenge/retry and benchmark metrics.
+- Local embedding model is not deployed or downloaded by CI; no paid or hosted inference is allowed in the baseline.
+- Historical feedback table currently contains zero rows; application tracker aggregate shows only one applied and one offer record. These are not sufficient to claim a learned outcome model. Training must use explicit verified outcome labels and enforce minimum sample counts.
+- Public runner must never receive CVs, private application records, raw vacancy text/URLs, credentials or scan history.
+- No production scan, deployment, publication, Supabase/R2 write or recovery snapshot mutation.
