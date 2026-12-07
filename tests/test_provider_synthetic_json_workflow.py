@@ -57,7 +57,15 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
     def test_mercury_has_separate_json_mode_diagnostic_probe(self):
         self.assertIn('"Inception Mercury 3"', self.script)
         self.assertIn('"mercury-3"', self.script)
-        self.assertIn('"response_format": {"type": "json_object"}', self.script)
+        # JSON mode is added to a copied body for a separate diagnostic request;
+        # the production-shaped Mercury request above must remain prompt-only.
+        self.assertIn('json_mode_body = dict(body)', self.script)
+        self.assertIn('json_mode_body["response_format"] = {"type": "json_object"}', self.script)
+        prompt_request = self.script.index('inception_key, body')
+        json_mode_copy = self.script.index('json_mode_body = dict(body)')
+        json_mode_request = self.script.index('inception_key, json_mode_body')
+        self.assertLess(prompt_request, json_mode_copy)
+        self.assertLess(json_mode_copy, json_mode_request)
         self.assertIn('"response_format_json_object_probe"', self.script)
         self.assertIn('"prompt_only_current_app"', self.script)
 
