@@ -1,3 +1,8 @@
+## 2026-12-07 — Provider diagnostics MIME metadata correction
+
+- Run #756 found that the parser call site overwrote the HTTP MIME type with the assistant content's Python type. The fix preserves `content_type=application/json` and records the latter separately as `assistant_content_type`, plus provider/model identity.
+- Scanner fix commit: `c535e66d0cc73f6a7cb0c3a7fda54d20f4ca7ba1`. Trigger and pass the full exact-branch suite plus Chromium before merge.
+
 ## 2026-12-07 — Provider diagnostics regression compatibility fixes
 
 - Paired run #755 identified two compatibility expectations for the old parser error phrase and a malformed test fixture that was valid JSON but schema-incomplete.
