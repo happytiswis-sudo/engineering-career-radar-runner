@@ -1,3 +1,13 @@
+## 2026-12-07 — Validate provider HTTP diagnostics and explicit client identity
+
+- Exact private scanner candidate branch: `fix/provider-http-error-diagnostics-20261207`.
+- Exact private scanner SHA: `d5e8a21dbcf70d00ea7272e84c36b6a0fb4a924d`.
+- Candidate uses an explicit product User-Agent, captures bounded OpenRouter rate-limit metadata/request IDs, and records only safe NaraRouter Cloudflare response headers/ray ID for Error 1010. It does not impersonate a browser, bypass provider access, or persist HTML challenge bodies or secrets.
+- Validate exact private SHA, current-main isolated integration, full private Python suite including OpenRouter/NaraRouter error tests, frontend/extension/Chromium/public retrieval stages, and cleanup. No live provider calls in CI.
+- No production scan/deployment, Supabase/R2 write, HF publication, secret access/change, or recovery-snapshot mutation. Preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
