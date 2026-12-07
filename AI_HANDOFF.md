@@ -1,3 +1,14 @@
+## Final exact-head CI confirmation — 2026-12-07
+
+- Latest scanner branch head checked by the paired runner regression: `a8102475725cf46a56e188b97f9f6274cf51c76a`.
+- Exact private candidate ref assertion passed; merge base was `97975c10d93ca3283cbd2794ee36729bc7273ac5`; the current private base was merged into the candidate only in the ephemeral CI workspace.
+- Full private suite: 775 tests, 0 errors, 0 failures, 0 skipped. Frontend syntax/contracts, public role-catalogue assets, extension checks, Arbeitsagentur API tests, Chromium dashboard boot/interaction, public retrieval-engine tests and package artifact all passed.
+- Runner-smoke: 126 tests passed, including authenticated Bridge canary HTTP 400 schema rejection with both auth headers accepted and no R2 write.
+- Cloro credential check, Cloro private regression, full private-main suite, runner workflow validation and runner smoke all passed. Production deploy steps were skipped.
+- Both PRs have no unresolved review threads and are mergeable; branches remain 0 commits behind main. No production deployment or production scan.
+
+---
+
 ## Production-deployment separation check — 2026-12-07
 
 - Inspected the Cloudflare Workers Builds configuration for `career-radar-dashboard` (script tag `d1f1933042a44bbdaf618f48ca5f1d80`). Production auto-build is enabled, but its production `path_includes` is restricted to `__PR207_RELEASE_HOLD__/**`; the PR's changed paths do not match. Preview builds use `npx wrangler preview`.
