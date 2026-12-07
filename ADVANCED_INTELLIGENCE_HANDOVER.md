@@ -23,3 +23,6 @@
 - Previous exact candidate `549ba892d60357d852a0da29d10f6a4bc590a881` passed full private regression run #956: 817 Python tests, frontend contracts, role catalogue, extension API/discovery/Arbeitsagentur/schema tests, genuine Chromium dashboard interaction, public retrieval regression and extension package validation/upload all passed.
 - Follow-up refinement now under validation: multilingual ontology concept extraction feeds BM25/RRF hybrid retrieval; Pareto ranking keeps unknown objectives unknown rather than assigning a default score.
 - New exact private source head requiring paired full regression: `7537dc04431755abaff42bbdef51749c6c6af602`.
+
+- Latest candidate `3caff840d9ae5bd69e474351f68f335a257e09ed` includes the latest safeguards: explicit "not required" modality, zero-score BM25 documents excluded from retrieval rankings, and conservative Pareto dominance requiring complete objective vectors.
+- Run #957 validates the prior candidate; this exact new source head must pass a fresh paired full regression before merge.
