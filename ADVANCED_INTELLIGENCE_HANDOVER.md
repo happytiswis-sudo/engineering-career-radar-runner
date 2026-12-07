@@ -12,3 +12,7 @@
 - New kernel module: `intelligence_kernel.py`; shared graph, typed provenance, contradiction ledger, requirement ensemble, BM25/RRF hybrid retrieval, transfer graph, three-valued constraint engine, Pareto ranking, adversarial verifier and orchestrator.
 - The free deterministic assessment now includes additive `advanced_intelligence` output. Legacy scoring and hard eligibility gates remain unchanged.
 - Added focused kernel unit tests and a deterministic-assessment integration test. The runner PR title routes the reusable private regression to the exact same-named private branch; synchronize this runner branch to trigger it.
+
+- Final candidate integration now includes `advanced_intelligence` in the provider-free assessment result; legacy score and hard eligibility gates remain unchanged.
+- Additional engines added: risk/cost-weighted Dijkstra career transition planning with explicit prerequisites; Beta-posterior source reliability; vacancy duplicate-candidate and monthly cohort analytics; deterministic UCB1 search allocation.
+- Latest private source branch head for paired regression: `3006ec686bc54e92c20180d9c83573bb6cf1ecf9`.
