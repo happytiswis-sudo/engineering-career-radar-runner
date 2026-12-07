@@ -4418,3 +4418,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - PR #340 remains open pending final paired review/merge. Manual synthetic provider workflow has NOT yet been run; no chat/completion tests have been sent, no candidate model has been selected, and `NARAROUTER_MODEL` remains unchanged.
 - PR-triggered Cloudflare deploy workflow job completed its validation path, but its fresh signed R2 Guardian gate and both deployment steps were skipped; no production Worker, asset bundle, or Bridge Worker deployment occurred. No production scan or publication occurred.
 - No API key/secret changes, Supabase/R2 writes, Hugging Face publication, production scan/deployment, or recovery snapshot changes. Preserve run #6 and all verified snapshots.
+
+
+## 2026-12-07 — Provider diagnostics PRs merged; synthetic test dispatch is next
+
+- Runner PR #340 merged to `main` as `8f1d7757f80b6a45704cef31fa97c4beb9b98b96`. It adds the manual-only workflow `.github/workflows/provider-synthetic-json-smoke.yml` and its standard-library-only regression tests.
+- Paired private handover PR #388 merged to `main` as `65566f7fdac84e92c9448068af8e72a33a5fec6d`.
+- Exact runner PR head `582fe46e6ddf67c50f40e4f99e1c90186fa2da00` passed runner validation `47906276926`, separate private full regression `47906276934`, and public runner smoke `47906276957`. The test failure from earlier runs was resolved: brittle Mercury source-string assertion corrected; PyYAML dependency removed; secret mapping checks corrected.
+- Post-merge main smoke `47906736830` passed. Post-merge Cloudflare deployment workflow `47906736808` was skipped (job conclusion `skipped`); no production Worker/asset/Bridge deployment occurred. Post-merge private regression `47906736702` is running; at handover update time no failed step was reported.
+- Synthetic provider workflow is active on main and manual-only (`workflow_dispatch`). It has NOT yet been dispatched. No model completion prompts have been sent by this workflow; no model selected; `NARAROUTER_MODEL` unchanged; provider API key unchanged. A maintainer must open the workflow in GitHub Actions and click Run workflow on `main`; the connected GitHub tools available in this session expose workflow/run reads and reruns but no workflow-dispatch action.
+- After the manual smoke finishes, compare only catalog-entitled candidates using strict JSON/schema validity, semantic correctness, latency, and actual provider pricing. Diagnose Mercury 3 prompt-only vs isolated JSON-mode response. Change only `NARAROUTER_MODEL` after a verified winner; never rotate or rewrite `NARAROUTER_API_KEY`.
+- Production scan remains held until model selection and Mercury diagnostics pass. Then run the separately authorized non-publishing production verification scan and inspect actual Workday and score-band diagnostics. Do not deploy/publish as part of this verification.
+- No secrets, provider settings, Supabase/R2 application data, Hugging Face publication, or verified recovery snapshots changed. Preserve run #6 and historical baselines.
