@@ -4298,3 +4298,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Public runner smoke #47661282756 passed. Existing encrypted Bridge secrets were preserved.
 - No production scan/provider call, Supabase mutation, R2 backup/archive/snapshot mutation, Hugging Face publication, secret change or recovery-snapshot modification occurred. Preserve every verified recovery snapshot.
 - Release is complete. Empty role/city/track filters mean all within the selected region; empty provider/opportunity-type selections mean all supported choices; omitted legacy fields preserve previous defaults. The BA adapter uses regional search centres only because its API requires a `wo` parameter; those seeds are not post-retrieval city filters.
+
+
+## 2026-12-07 — Continuation preflight: provider diagnostics and live acceptance gates
+
+- Read both canonical AI handovers before continuing. Work remains isolated to the paired candidate branch `fix/provider-http-error-diagnostics-20261207-v2`; no experiment is being made directly on `main`.
+- Confirmed merged dashboard job-details fix PR #374 (private merge SHA `7ed3a8dff9022d311d0e83ec3c21edd104296fbb`). It normalizes validated nested `ai_assessment`, deterministic `score_components`, legacy fields and source completeness without fabricating absent vacancy facts.
+- Confirmed Workday reliability / score-band diagnostics PR #370 merged (private merge SHA `9307a061557859ed12e85d597725077ac751d570`). Run #46 baseline remains immutable: 210 Workday track queries, 18 successful, 192 failed; 98 Workday vacancies returned; board-level 429s were Airbus and Dedalus. Score threshold remains 70.
+- Mercury response-shape diagnostics exact-head validation passed 779 tests (runner #760). The separate HTTP diagnostics paired run #766 failed two compatibility assertions in 781 tests: legacy HTTP 400 detail text and OpenRouter 429 metadata/header retention. Fix these before merge; never weaken privacy or strict assessment validation.
+- Provider account actions remain blocked on unavailable authorized OpenRouter/byNara/Inception account access. No secret reads/rotation, entitlement bypass, browser-signature bypass, or provider credentials in code. Do not launch the requested non-publishing production verification scan until authorized account remediation is confirmed; the scan must be separately dispatched and `published=false`.
+- Workday/score-band behavior can be inspected against immutable run #46 only as historical evidence; fresh empirical validation requires the separately authorized scan after provider remediation. Preserve run #46, all verified recovery snapshots and archive objects. No production deployment or data mutation in this preflight.
