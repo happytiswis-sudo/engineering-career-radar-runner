@@ -1,3 +1,12 @@
+## 2026-12-07 — Merge-order dependency review
+
+- Existing private PR #384 (`feat: reconcile provider response and HTTP diagnostics`) remains open and also changes `radar.py` plus `tests/test_ai_review_reliability.py`. Its current candidate retains the older Mercury prompt-only `response_format` assertion.
+- Mercury JSON-mode PR #391 was created from private `main` `b68891da94a13eed17b65936026a1227f3232bf2`, not from PR #384. Its exact-head CI validates its own current-main candidate; it does not include PR #384's unmerged diagnostics.
+- Before merging both PRs, reconcile PR #384 first or explicitly rebase/merge its approved changes into the Mercury candidate, resolve any shared-file overlap, update the old Mercury assertion to the narrowly scoped Mercury 3 endpoint contract, and rerun the full paired suite on the resulting exact head. Never merge a stale head or weaken strict validation.
+- PR #391 and runner PR #343 remain open pending independent review. No self-approval. No production actions.
+
+---
+
 ## 2026-12-07 — Provider configuration reassessment after Mercury JSON-mode validation
 
 - Current private `settings.json` priority remains OpenRouter → Inception Mercury → NaraRouter; quality mode remains `strict_json_validated`. OpenRouter's existing JSON mode is unchanged.
