@@ -1,3 +1,17 @@
+## 2026-12-07 — Integrated Mercury 3 JSON mode + provider diagnostics candidate
+
+- New private candidate branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` is based on current private `main` `b68891da94a13eed17b65936026a1227f3232bf2`.
+- PR #384 could not merge directly: GitHub rejected it with HTTP 405 due to merge conflicts after main advanced. Its diagnostics changes have been ported with a three-way line merge from common base `5a9f23e89a962e1a2c3027fc3f4b2309c93a2c60`; the merge detected no overlapping edits in `radar.py`.
+- Integrated runtime retains metadata-only diagnostics for malformed provider envelopes, assistant JSON, refusal/empty output, truncation, OpenRouter quota-source attribution and byNara Error 1010 classification. No raw provider bodies or CV/job content are logged.
+- JSON mode now applies only to exact Inception Mercury 3 provider name/model/official HTTPS host/path. OpenRouter's existing JSON mode remains. Mercury 2.5, NaraRouter and other gateways remain prompt-only.
+- Integrated tests include the full provider diagnostics suite (11 tests) and Mercury 3 request-shape/fail-closed suite. Full exact-head paired regression has not yet run on this integrated branch.
+- Strict JSON/schema validation, seniority/education gates and fail-closed assessment acceptance remain unchanged.
+- User explicitly authorized merge/deploy without waiting for independent PR review. Keep production isolated until exact-head integrated regression passes.
+- Paired runner branch `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` is created from current runner main and will validate this exact private candidate.
+- No production scan/deployment, live provider requests, secrets/settings changes, Supabase/R2 writes, Hugging Face publication or recovery-snapshot mutation.
+
+---
+
 ## 2026-12-07 — Authorized integration to merge and deploy Mercury JSON mode
 
 - User explicitly authorized proceeding without waiting for independent PR review. This supersedes the earlier pending-review hold for this release.
