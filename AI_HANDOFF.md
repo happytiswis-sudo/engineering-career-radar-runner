@@ -1,3 +1,12 @@
+## Authenticated Bridge canary added — 2026-12-07
+
+- Added a non-writing authenticated canary to `.github/workflows/runner-smoke.yml`. It POSTs an intentionally invalid empty Guardian envelope to `/archives/guardian` with the existing `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` secrets.
+- The expected result is HTTP 400 with the Worker schema-validation message. The route checks dashboard auth, archive CI auth, and R2 binding before rejecting the malformed report; schema rejection occurs before any R2 `put`. The test asserts `r2_write=none`.
+- This is a real HTTPS request against the same configured Bridge URL used by Guardian, and validates DNS/TLS/route/auth without replacing the current Guardian report or touching archive objects.
+- Added a runner workflow-contract test for the canary. The new runner PR head must pass runner-smoke and the exact scanner full private regression before merge.
+
+---
+
 ## Root-cause confirmation from production run #46 logs — 2026-12-07
 
 - Inspected the actual Actions job logs for run `47785069191`, job `146513150933`.
