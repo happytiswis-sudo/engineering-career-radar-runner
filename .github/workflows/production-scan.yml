@@ -242,6 +242,10 @@ jobs:
         # existing fallback state and never bypass archive access controls.
         continue-on-error: true
         run: python ../scripts/r2_free_tier_guard.py
+      - name: Warn when the R2 Guardian state-restore check cannot run
+        if: ${{ always() && steps.r2-guardian-before-state-restore.outcome == 'failure' }}
+        shell: bash
+        run: echo "::warning::R2 Guardian execution failed before admission could be verified. Private R2 restore is skipped; the scan continues and Supabase remains authoritative."
       - name: Restore private ATS cooldown state from the latest R2 scan archive
         if: ${{ steps.r2-guardian-before-state-restore.outputs.r2_write_admitted == 'true' && (inputs.enable_private_archive == true || (vars.CAREER_RADAR_ENABLE_PRODUCTION_PUBLISH == 'true' && inputs.enable_production_publish == true)) }}
         env:
@@ -681,6 +685,10 @@ jobs:
           DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}
           BRIDGE_URL: ${{ vars.CARE_RADAR_BRIDGE_URL || 'https://career-radar-bridge.happytiswis.workers.dev' }}
         run: python ../scripts/r2_free_tier_guard.py
+      - name: Warn when the R2 Guardian refresh cannot be verified
+        if: ${{ always() && steps.r2-guardian-before-refresh.outcome == 'failure' }}
+        shell: bash
+        run: echo "::warning::R2 Guardian refresh failed. The reconciled R2 archive refresh is skipped; the completed Supabase scan remains available."
       - name: Refresh R2 archive after retrieval novelty reconciliation
         if: ${{ steps.r2-guardian-before-refresh.outputs.r2_write_admitted == 'true' && vars.CAREER_RADAR_ENABLE_PRODUCTION_PUBLISH == 'true' && inputs.enable_production_publish == true && steps.upload-r2-archive.outcome == 'success' && hashFiles(format('private-source/public/history/run-{0}.json', github.run_id)) != '' }}
         env:
