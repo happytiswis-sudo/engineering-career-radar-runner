@@ -163,6 +163,10 @@ jobs:
             # Documentation/handover PR SHAs belong to this public runner repo, not the private scanner repo.
             # Validate the current private main baseline instead of checking out an unrelated SHA.
             candidate="main"
+          elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == test:* ]]; then
+            # Runner-side workflow/test changes have no matching private scanner commit SHA.
+            # Validate private main rather than attempting to check out a public runner SHA.
+            candidate="main"
           elif [[ "$EVENT_NAME" == "pull_request" && -z "${PRIVATE_REF:-}" ]]; then
             candidate="$PR_HEAD_SHA"
           elif [[ "$EVENT_NAME" == "push" && -z "${PRIVATE_REF:-}" ]]; then
