@@ -14,6 +14,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -356,7 +357,13 @@ def main() -> int:
         if isinstance(exc, urllib.error.HTTPError):
             publication_error = "HTTP " + str(exc.code)
         elif isinstance(exc, urllib.error.URLError):
-            publication_error = "network " + type(exc.reason).__name__
+            # Preserve actionable DNS/TLS/timeout diagnostics without logging
+            # request URLs, headers, tokens or response bodies.
+            reason = re.sub(r"[^A-Za-z0-9 ._:/()-]", " ", str(exc.reason))[:120].strip()
+            host = urllib.parse.urlsplit(bridge).hostname or "invalid-host"
+            publication_error = "network " + type(exc.reason).__name__ + " host=" + host
+            if reason:
+                publication_error += " reason=" + reason
         else:
             publication_error = type(exc).__name__
         admitted = False
