@@ -154,7 +154,7 @@ jobs:
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[dashboard-deploy]"* ]]; then
             # A public-runner release PR is not a private scanner branch; validate current private main.
             candidate="main"
-          elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == *"[workday-query-resilience]"* ]]; then
+          elif [[ "$EVENT_NAME" == "pull_request" && -z "${PRIVATE_REF:-}" && "$PR_TITLE" == *"[workday-query-resilience]"* ]]; then
             # The paired Guardian PR validates the private scanner candidate through
             # r2-guardian-private-regression.yml; this standalone runner handover
             # trigger validates current private main, never the public runner SHA.
