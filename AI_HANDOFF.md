@@ -1,3 +1,16 @@
+## 2026-12-07 — Synthetic provider smoke result #1 (read-only)
+
+- Public runner workflow: `Provider synthetic JSON and Mercury 3 diagnostics (non-production)`, manually dispatched on `main`; run ID `4790814788`, commit shown by GitHub as `50f6c89`. Job `provider-synthetic-smoke` succeeded; total duration 18 seconds.
+- Sanitized artifact: `provider-synthetic-smoke-report`, artifact ID `16099192512`. Report confirms `mode=synthetic_only`, `production_data_used=false`, `provider_settings_changed=false`, and `secret_values_logged=false`.
+- NaraRouter/byNara model catalogue GET succeeded (HTTP 200; 47 model IDs). All five tested completion attempts were rejected for insufficient credits (one HTTP 402 and four HTTP 429); this run cannot compare model quality or establish usable completion entitlement. Do not change `NARAROUTER_MODEL` or its API key based on these failures. Provider-owner credit/account remediation is required before a valid model comparison.
+- Inception Mercury 3 prompt-only probe returned HTTP 200 but `finish_reason=length`, 876 reasoning tokens, zero content characters and no parsed assessment. This is a truncated completion, not a malformed JSON sample.
+- Separate synthetic `response_format: {type: json_object}` probe returned HTTP 200, `finish_reason=stop`, strict JSON and schema validation PASS. Assessment: fit score 90, recommendation Apply, confidence high. This is evidence that the endpoint accepted JSON mode in this run; it conflicts with the older production regression note that Mercury JSON mode was unsupported. Do not silently alter production behavior: resolve the discrepancy with a dedicated code/test PR that updates the old compatibility guard and preserves fail-closed schema validation.
+- No production scan, Workday retrieval, score-band diagnostics, production data access, settings/secret changes, Supabase/R2 writes, Hugging Face publication, Cloudflare deployment or recovery-snapshot mutation occurred. This synthetic artifact cannot establish production retrieval or assessment coverage.
+- Next gate: provider owner resolves NaraRouter credit/entitlement; separately review a Mercury JSON-mode implementation candidate against current private `main` and full paired regression. Only after provider remediation and explicit release authorization may a non-publishing production scan be dispatched. Keep publication disabled and preserve every verified recovery snapshot.
+- Screenshot evidence was supplied by the project owner on 2026-12-07; artifact was downloaded and inspected directly from GitHub Actions.
+
+---
+
 ## 2026-12-07 — Paired private ref for read-only provider preflight PR
 
 - Runner PR #326 adds only a manual, read-only provider account preflight workflow. To satisfy the existing paired-branch regression contract, a same-named private scanner ref was created at current private `main` SHA `e609fcdb444196dafc8625c7881684e933159b24`; no scanner source was changed.
