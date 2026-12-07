@@ -1,3 +1,37 @@
+## 2026-12-07 — Latest private candidate for paired regression
+
+- Latest private scanner candidate branch: `fix/workday-429-circuit-ai-diagnostics-20261207`.
+- Exact private head to validate: `e96761dbbadac10e815402188e9ecdeff82fc80a` (includes Workday listing and detail endpoint circuit protection, query/board telemetry separation, Mercury request-format telemetry and safe response diagnostic classification, plus regression tests).
+- The prior run triggered by the initial candidate SHA is not sufficient for this updated head. The paired private full-suite regression must check out and assert the exact SHA above.
+- Validation only. Do not trigger a production scan, publish vacancies, deploy Cloudflare Workers, or upload Hugging Face mirrors.
+
+---
+
+## 2026-12-07 — Workday 429 circuit + Mercury diagnostics implementation staged
+
+- Implemented on isolated branch `fix/workday-429-circuit-ai-diagnostics-20261207` (not production main):
+  - Workday keeps its existing single bounded Retry-After-aware retry. After a confirmed HTTP 429, a process-wide circuit stops further Workday network requests for that scan. Remaining not-sent per-track queries are recorded as `skipped` with `rate_limit_circuit_open`, while the actual 429 remains a failure. Earlier successful Workday results are retained. This respects provider throttling; no bypass or increased request rate.
+  - Query-granular Workday, Nomado24 and JobSpy outcomes are explicitly tagged. `build_source_status_report` excludes those rows from board counts, while track coverage still consumes them. This fixes the misleading Workday `failed_boards=166` / `success_boards=50` values that were actually query outcomes.
+  - Fixed `describe_provider_failure`: `ProviderResponseDiagnosticError.code` is a string, not an HTTP status. It was previously routed through the HTTPError branch, discarding finish reason and safe response metadata. It now serializes the safe metadata-only diagnostic first; numeric HTTP status classification remains unchanged.
+  - Added `request_format_mode` to safe provider response diagnostics and AI provider-health telemetry. Mercury 3's exact verified endpoint/model and OpenRouter report `json_object`; Mercury 2.5, NaraRouter and other endpoints report `prompt_only`. JSON-mode support does not weaken or replace strict assessment-schema validation.
+- Added regression tests for the Workday run-wide 429 circuit and skipped-query accounting, board-vs-query source status counts, exact provider request-format selection, and response diagnostic classification/metadata.
+- Exact private branch head after code/test commits: `8cecc888d3a440c070347764b25e68b1787384a4`. Full paired regression is pending; do not merge until exact-head validation passes.
+- No production scan, live provider call, publication, Worker deploy, HF upload, Supabase/R2 write, credentials/settings mutation or recovery-snapshot mutation occurred. Keep production publication disabled and preserve verified recovery snapshots.
+
+---
+
+## 2026-12-07 — Production scan #47913944517 diagnostics and next hardening branch
+
+- Read-only private Supabase inspection of production run `47913944517` confirms retrieval query accounting: **245 planned / 245 attempted / 79 successful / 166 failed**. Provider × track reconciliation attributes all 166 failures to Workday HTTP 429: Workday 210 planned/attempted, 44 successful, 166 failed; Nomado24 35/35 successful. These are real Workday rate-limit failures, not a general retrieval outage.
+- Workday adapter currently serializes request starts at 0.75 s, retries a 429 once while honoring bounded Retry-After, then continues with later terms and other concurrently fetched employer boards. Repeated queries therefore continue after the provider has throttled the run. Planned fix: a run-wide Workday rate-limit circuit after a confirmed 429 (preserve the existing Retry-After-aware retry), classify remaining not-sent query allocations as skipped rather than failed, and test that no further Workday requests are issued once the circuit opens. Do not bypass provider limits or increase request volume.
+- Source status report currently treats query-level Workday/Nomado24 outcomes as board outcomes, producing misleading fields such as Workday failed_boards=166 and success_boards=50 despite only six Workday boards planned. Add explicit outcome granularity and exclude query-granular rows from board-level status totals; preserve track-query reconciliation.
+- AI ledger: 20 queued, 4 assessed, 16 non-assessed; 29 provider attempts, 4 valid responses, 25 failed attempts; no deadline skip, timeout, token-budget exhaustion or cost-budget exhaustion. OpenRouter: 6 attempts, 2 valid, 4 failed (3 provider failures, 1 rate limit). Inception Mercury 3: 22 attempts, 2 valid, 20 failed (10 invalid-response, 10 provider-failure). NaraRouter (bynara): 1 attempt, 0 valid, HTTP 400 model unavailable. Mercury failure detail categories: 8 empty assistant contents, 4 invalid assessment shapes, 2 truncated assessment JSON, 6 invalid assessment validation failures. Strict assessment schema validation must remain fail-closed.
+- Actual Mercury usage is confirmed by private provider diagnostics: provider/model `Inception Mercury 3 / mercury-3`, 22 attempts, 2 valid. The deployed `radar.py` exact provider/model/HTTPS host/path condition adds `response_format={"type":"json_object"}` for those requests; OpenRouter keeps its existing JSON mode; Mercury 2.5 and NaraRouter remain prompt-only. JSON mode guarantees neither schema adherence nor semantic validity. Current persisted telemetry does not explicitly store request-format mode and only stores HTTP-level error details; add a safe `request_format_mode` marker to provider health and persist bounded `ProviderResponseDiagnosticError.safe_summary()` metadata (finish reason, content length/type, refusal/tool-call flags, usage, response identity; never response content, CV or vacancy text).
+- Current branch `fix/workday-429-circuit-ai-diagnostics-20261207` is isolated from production main in both repositories. Planned scope: Workday run-wide 429 circuit and skipped-query accounting; correct board-vs-query status aggregation; safe Mercury request-mode and response-shape telemetry. Keep assessment validation, provider priority, provider credentials, cost limits and publication gates unchanged.
+- This is a code-validation task only. No new production scan, live provider call, publication, Cloudflare Worker deployment, Hugging Face upload, Supabase/R2 write, secret/settings change, or recovery snapshot mutation has been performed. Preserve all verified recovery snapshots. Validate exact private branch through the paired runner full regression before any merge. Production scan remains manual-only and publication remains disabled unless separately authorized.
+
+---
+
 ## 2026-12-07 — Post-merge Mercury integration status
 
 - Paired runner PR #344 merged to runner main at `a75cc6a9e92e635bb394037502d159e348eec341`.
