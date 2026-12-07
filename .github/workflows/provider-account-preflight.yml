@@ -108,11 +108,26 @@ jobs:
               status, headers, payload = result
               rows = payload.get("data", []) if isinstance(payload, dict) else []
               ids = [row.get("id") for row in rows if isinstance(row, dict) and isinstance(row.get("id"), str)]
+              # Model IDs/names are provider-published catalog metadata, not secrets.
+              # Emit the catalog so the owner can select an actually entitled model;
+              # never send a completion prompt or silently change the configured model.
+              catalog = []
+              for row in rows:
+                  if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+                      continue
+                  item = {"id": row["id"]}
+                  if isinstance(row.get("name"), str):
+                      item["name"] = row["name"][:120]
+                  if isinstance(row.get("context_length"), (int, float)):
+                      item["context_length"] = row["context_length"]
+                  catalog.append(item)
+              catalog.sort(key=lambda item: item["id"].casefold())
               print(json.dumps({
                   "provider": "NaraRouter (" + choice + ")",
                   "configured": True, "http_status": status,
                   "model_count": len(ids), "configured_model": model,
                   "configured_model_entitled": model in ids,
+                  "available_models": catalog,
                   "cf_ray": headers.get("cf-ray", ""),
               }, sort_keys=True))
           print("Read-only preflight complete: no chat/completion prompts sent; no provider settings, secrets, or application data changed.")
