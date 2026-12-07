@@ -19,3 +19,7 @@
 
 - Regression correction: Pareto fixture now correctly expects candidate C to dominate A; candidate B remains dominated. Prior run #954 exposed this test-fixture expectation error (private suite 816/817 passed; one test assertion failed).
 - Current exact private candidate to validate after correction: `549ba892d60357d852a0da29d10f6a4bc590a881`.
+
+- Previous exact candidate `549ba892d60357d852a0da29d10f6a4bc590a881` passed full private regression run #956: 817 Python tests, frontend contracts, role catalogue, extension API/discovery/Arbeitsagentur/schema tests, genuine Chromium dashboard interaction, public retrieval regression and extension package validation/upload all passed.
+- Follow-up refinement now under validation: multilingual ontology concept extraction feeds BM25/RRF hybrid retrieval; Pareto ranking keeps unknown objectives unknown rather than assigning a default score.
+- New exact private source head requiring paired full regression: `7537dc04431755abaff42bbdef51749c6c6af602`.
