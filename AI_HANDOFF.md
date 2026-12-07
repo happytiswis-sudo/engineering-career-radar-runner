@@ -4675,3 +4675,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Historical feedback table currently contains zero rows; application tracker aggregate shows only one applied and one offer record. These are not sufficient to claim a learned outcome model. Training must use explicit verified outcome labels and enforce minimum sample counts.
 - Public runner must never receive CVs, private application records, raw vacancy text/URLs, credentials or scan history.
 - No production scan, deployment, publication, Supabase/R2 write or recovery snapshot mutation.
+
+## 2026-12-07 — Phase 2 exact private candidate validation request
+
+- Paired private feature branch: `feat/advanced-intelligence-phase2-20261207`; source candidate head at PR opening: `bb54f844d6be817a4a7e4858c8221140dd783e76`.
+- Runner PR title uses `[validate-private-branch]` so the existing read-only regression checks out that exact private branch, not a public runner SHA.
+- Candidate contains optional local-only multilingual E5 embeddings, a 58-concept multilingual engineering graph, atomic constraints, privacy-minimised verified-outcome learning, scenario-based career path comparisons, independent adversarial challenge/retry and synthetic benchmark metrics.
+- Candidate adds source-only migration `20261207235900_verified_application_outcome_learning.sql`; do NOT apply it in this validation. Current feedback table has zero rows and only two application status records; neither is adequate verified training data.
+- Run full private Python suite, public retrieval suite, frontend/extension contracts and genuine Chromium dashboard regression. Public runner artifacts/logs must contain no private CV/application/vacancy data.
+- Do not deploy production, start a scan, upload a model, apply the migration, write Supabase/R2 data or modify verified recovery snapshots.
