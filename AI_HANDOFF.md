@@ -1,3 +1,13 @@
+## 2026-12-07 — Mercury JSON-mode regression correction
+
+- First paired full-suite attempt #805 / #926 ran 786 tests and found one test error in `test_mercury_3_request_uses_verified_json_mode_and_validates_assessment`: the test's global assessment cache could return a prior assessment before the mocked HTTP request, leaving no captured request body. The sanitized diagnostic identified the test and line; no application runtime failure was established by that attempt.
+- Corrected the request-shape tests to isolate `_AI_ASSESSMENT_CACHE`, ensuring the mocked transport is actually invoked and the request body is inspected. This is test determinism only; production cache behavior is unchanged.
+- Latest test-file commit: `23885eb3929c82c048495f47c26f1efbce8c998d`. Re-trigger exact-head paired regression after updating the paired runner handover.
+- Prior attempt is a FAIL and must not be reported as a pass. Do not merge until a fresh exact-head full suite and downstream gates pass.
+- No production scan/deployment, provider request, settings/secret change, Supabase/R2 write, HF publication or recovery-snapshot mutation.
+
+---
+
 ## 2026-12-07 — Mercury 3 JSON-mode implementation candidate
 
 - Private candidate branch: `fix/mercury-3-json-mode-compat-20261207`; latest test commit `e55546c41b33dc7359790a883675df271e166192`.
