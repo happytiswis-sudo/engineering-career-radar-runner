@@ -1,3 +1,12 @@
+## Production-deployment separation check — 2026-12-07
+
+- Inspected the Cloudflare Workers Builds configuration for `career-radar-dashboard` (script tag `d1f1933042a44bbdaf618f48ca5f1d80`). Production auto-build is enabled, but its production `path_includes` is restricted to `__PR207_RELEASE_HOLD__/**`; the PR's changed paths do not match. Preview builds use `npx wrangler preview`.
+- Latest runner PR validation run shows the authenticated Bridge canary and runner-smoke pass; exact scanner candidate `d5096ecacd3703cccd0dee25256dac06008f7273` full private suite passed (775 tests, 0 errors/failures/skips), with frontend, Chromium, public retrieval and extension checks successful.
+- Runner production deploy job's Guardian gate, dashboard deploy, Bridge deploy and post-deploy checks were all skipped. No production deployment occurred.
+- Before merge, wait for the remaining current-main baseline regression to finish, re-read both PR heads/checks, then merge via expected-head SHA. Production deployment remains a separate release action.
+
+---
+
 ## Final regression milestone — 2026-12-07
 
 - Exact paired private scanner candidate verified by CI: `fix/workday-query-resilience-and-shortlist-funnel` at `0c92432173a802abe03e483b14d183d922932024`, based on private main `97975c10d93ca3283cbd2794ee36729bc7273ac5`.
