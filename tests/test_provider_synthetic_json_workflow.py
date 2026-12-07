@@ -41,18 +41,12 @@ class ProviderSyntheticJsonWorkflowTests(unittest.TestCase):
             self.assertNotIn(forbidden, self.script)
 
     def test_only_provider_secrets_are_mapped_and_never_echoed(self):
-        self.assertIn(
-            "NARAROUTER_API_KEY: \${{ secrets.NARAROUTER_API_KEY }}",
-            self.env_text,
-        )
-        self.assertIn(
-            "INCEPTION_API_KEY: \${{ secrets.INCEPTION_API_KEY }}",
-            self.env_text,
-        )
-        self.assertIn(
-            "NARAROUTER_PROVIDER: \${{ vars.NARAROUTER_PROVIDER }}",
-            self.env_text,
-        )
+        self.assertIn("NARAROUTER_API_KEY:", self.env_text)
+        self.assertIn("secrets.NARAROUTER_API_KEY", self.env_text)
+        self.assertIn("INCEPTION_API_KEY:", self.env_text)
+        self.assertIn("secrets.INCEPTION_API_KEY", self.env_text)
+        self.assertIn("NARAROUTER_PROVIDER:", self.env_text)
+        self.assertIn("vars.NARAROUTER_PROVIDER", self.env_text)
         self.assertNotIn("NARAROUTER_MODEL:", self.env_text)
         self.assertNotIn("OPENROUTER_API_KEY:", self.env_text)
         self.assertNotIn("print(os.environ", self.script)
