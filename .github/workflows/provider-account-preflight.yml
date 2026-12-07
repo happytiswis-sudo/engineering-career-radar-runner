@@ -3,6 +3,13 @@ run-name: Provider account preflight — read-only
 
 on:
   workflow_dispatch:
+  # Run once after merge so the owner receives the current read-only provider
+  # catalog without needing a separate UI dispatch.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/provider-account-preflight.yml
 
 permissions:
   contents: read
