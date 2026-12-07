@@ -67,6 +67,7 @@ class ProductionPublishGateTests(unittest.TestCase):
         self.assertIn("private_ref: ${{ contains(github.event.pull_request.title, '[workday-query-resilience]')", private_workflow)
         self.assertIn("private_base_ref: ${{ contains(github.event.pull_request.title, '[workday-query-resilience]')", private_workflow)
         self.assertIn("fix/workday-query-resilience-and-shortlist-funnel", private_workflow)
+        self.assertIn('-z "${PRIVATE_REF:-}"', private_workflow)
 
 if __name__=='__main__':
     unittest.main()
