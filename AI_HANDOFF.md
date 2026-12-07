@@ -1,3 +1,12 @@
+## Authenticated canary first attempt — 2026-12-07
+
+- The first read-safe Bridge canary reached the canonical host but received HTTP 403. The probe initially used Python's default User-Agent, unlike the production Guardian publisher.
+- The Bridge archive publisher already uses `CareerRadar-R2-Guardian/1.0`; the archive migration code also documents workers.dev Browser Integrity Check (error 1010) as a reason to use a named application User-Agent.
+- Updated the canary to send the same Guardian User-Agent plus `Accept: application/json`, and to report a bounded response error (never response headers or credentials) on failure. A fresh CI run must confirm whether this resolves the 403.
+- The failed canary sent an invalid `{}` envelope, which is rejected before any R2 put; no R2 object or recovery snapshot was modified.
+
+---
+
 ## Authenticated Bridge canary added — 2026-12-07
 
 - Added a non-writing authenticated canary to `.github/workflows/runner-smoke.yml`. It POSTs an intentionally invalid empty Guardian envelope to `/archives/guardian` with the existing `DASHBOARD_API_KEY` and `ARCHIVE_CI_TOKEN` secrets.
