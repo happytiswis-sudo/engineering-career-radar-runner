@@ -4533,3 +4533,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact-head paired private regression and runner validation are required before merge. No production scan, provider call, deployment, Supabase/R2 write, Hugging Face publication, secret/settings change or recovery-snapshot mutation is authorized by this code candidate. Preserve all verified recovery snapshots.
 
 ---
+
+
+- Candidate refinement before merge: circuit-held boards with zero successful query starts now carry `workday_board_status=skipped`; scanner board-level source outcomes and counters also record them as skipped rather than falsely succeeded. Boards that obtained any successful query remain successful partial boards, and the board that receives the actual HTTP 429 remains a failure. Regression coverage asserts both the adapter marker and board-level status reconciliation.
