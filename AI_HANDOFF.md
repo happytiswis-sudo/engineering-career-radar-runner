@@ -4387,3 +4387,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Follow-up PR #338 uses the existing paired-private-branch validation marker. Re-run the paired private full suite against the same-named private documentation branch and runner workflow validation before merging this trigger-only follow-up.
+
+
+## 2026-12-07 — GitHub Actions provider-preflight startup incident
+
+- Owner manually dispatched enhanced read-only provider preflight run #4 on main commit `20c646b85e36dea6a1858fa0fa251042706127b2` (run ID `47900007586`). Latest direct Actions API check: status `queued`, no jobs assigned, no logs, last updated at creation. The owner screenshot also showed Queued.
+- The same commit's push-triggered provider preflight run #5 (run ID `47900107589`) completed with conclusion `startup_failure`; the same commit's public runner smoke test #1609 (`47900107544`) and Cloudflare deploy workflow #344 (`47900110301`) also ended `startup_failure`. Each returned zero jobs, so failure occurred before any workflow step. No evidence indicates a YAML/script error or provider API response.
+- GitHub official status page presently reports All Systems Operational and no incident on Dec 7. This is a repo/run-specific Actions scheduling/hosted-runner startup symptom; do not assert a confirmed platform-wide outage. The workflow uses `ubuntu-latest`, a five-minute timeout, and a workflow concurrency group `ai-provider-account-preflight` with `cancel-in-progress: false`. Do not change concurrency or workflow logic without evidence; a second run with the same commit also failed before jobs existed.
+- Leave owner-started run #4 queued while monitoring; avoid repeatedly dispatching duplicate preflights. No provider GET executed, so model catalogue, entitlement, JSON support, and quota remain unverified. Do not change `NARAROUTER_MODEL` or API keys and do not launch production scan.
+- No production deploy, Supabase/R2 write, HF publication, scan, secret change, or recovery-snapshot mutation. Preserve verified snapshots and successful historical scan baselines.
