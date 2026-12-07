@@ -1,3 +1,15 @@
+## 2026-12-07 — Post-merge Mercury integration status
+
+- Paired runner PR #344 merged to runner main at `a75cc6a9e92e635bb394037502d159e348eec341`.
+- Its Runner workflow validation #933 / run #47911490012 passed. Exact private candidate ref `fix/mercury-provider-diagnostics-jsonmode-integration-20261207` at `2b455c2ccec9e8e5a3065e9d779b15b5d9851115`, private base/merge-base `b68891da94a13eed17b65936026a1227f3232bf2`; private suite **792 tests, 0 failures, 0 errors, 0 skipped**.
+- Independent full private regression #812 / run #47911490362 also passed. Public runner smoke #1630 passed.
+- Deploy workflow #365 was PR-only validation: Guardian, Worker deploy, Bridge deploy and post-deploy verification were skipped. This scanner-only change does not modify Cloudflare Worker source.
+- Private scanner PR #392 is merged. Obsolete runner PR #343 and private PRs #384/#391 are closed. No independent review was awaited, per explicit user authorization.
+- Production scan workflow is manual-only through dashboard Search jobs / Cloudflare Bridge; the available GitHub connector has no workflow-dispatch action. No production scan/provider request or publication was started. No Supabase/R2 writes, HF upload, secrets/settings change or recovery-snapshot mutation occurred.
+- Next production scan, if separately authorized, will run merged Mercury 3 JSON-mode code. Keep publishing dual-gated and preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Exact-head regression trigger refresh
 
 - Runner PR #344 was opened with the paired private candidate branch. This documentation-only commit refreshes the pull_request synchronize event so the configured `[validate-private-branch]` workflow path filter executes.
