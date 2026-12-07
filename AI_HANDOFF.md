@@ -1,3 +1,17 @@
+## Guardian remediation — validation routing correction (2026-12-07)
+
+- Current runner branch: `fix/r2-guardian-url-and-safe-degradation`; PR #316. Current private scanner candidate branch: `fix/workday-query-resilience-and-shortlist-funnel`, latest observed head `98b852cc53e2a4e2310b5baa82e5fcef143f952b`.
+- Guardian code, workflow and regression changes are on this feature branch only. All bridge fallbacks now use `career-radar-bridge.happytiswis.workers.dev`; Guardian report publication failure explicitly denies R2 admission, emits a warning, records `r2_guardian_status=publication_failed`, and returns success so Supabase-backed scan results are not misreported as failed. Every archive/restore step remains gated on explicit `r2_write_admitted == true`.
+- Added explicit warning steps for unexpected failures at the state-restore, archive-admission and post-reconciliation Guardian stages. The archive-upload step itself remains fail-closed.
+- Earlier runner regression initially exposed a legacy test asserting the old `return 0 if admitted else 1` behavior. The test contract was updated for the new warning-safe behavior. Runner smoke passed in run #47823577587; workflow validation passed in run #47823577636.
+- The standalone private-source PR trigger was incorrectly overriding the paired reusable workflow's explicit private candidate ref. The candidate-selection branch now applies only when `PRIVATE_REF` is empty; explicit caller-supplied private branch refs are honored. Regression assertion added.
+- Previous private-source regression run #47823577533 resolved private `main`, not the feature branch; it is not evidence for the candidate. New paired validation after the routing fix must show the exact scanner feature branch/ref and run all private tests.
+- Dashboard deployment preflight run #47823577684 completed with deployment, Bridge upload and post-deploy checks skipped. No production deployment occurred.
+- Production scan #46 and its R2 archive remain unchanged. No production scan, Supabase mutation, R2 object write, Hugging Face publication, secret change or recovery-snapshot modification has occurred in this work.
+- Next: confirm PR #316's latest exact-head runner tests and paired private regression against scanner branch `fix/workday-query-resilience-and-shortlist-funnel`; then review/merge PR #370 and PR #316 only after both exact-head checks pass. Production scan is a separate approval gate.
+
+---
+
 ## Active work handover — R2 Guardian URL and non-fatal degradation (2026-12-07)
 
 ### Baseline captured before implementation
