@@ -1,3 +1,14 @@
+## 2026-12-07 — Mercury 3 JSON-mode implementation candidate
+
+- Private candidate branch: `fix/mercury-3-json-mode-compat-20261207`; latest test commit `e55546c41b33dc7359790a883675df271e166192`.
+- Runtime change: `radar.py` adds `response_format: {type: json_object}` only when provider name is exactly `Inception Mercury 3`, model exactly `mercury-3`, and HTTPS host/path exactly `api.inceptionlabs.ai/v1/chat/completions`. OpenRouter's existing JSON-mode behavior is unchanged. Mercury 2.5, NaraRouter and all other endpoints remain prompt-only.
+- Tests: `tests/test_ai_review_reliability.py` now asserts Mercury 3 JSON mode is sent and valid assessments still pass schema validation; Mercury 2.5 and a non-Inception gateway do not receive the option; malformed/truncated Mercury JSON still raises `ProviderResponseDiagnosticError` with bounded metadata and no response text.
+- Executable file commit: `a7d4f972172c97eff03ebcccc882fbb66a7ad020`; final test file commit: `e55546c41b33dc7359790a883675df271e166192`. No local runtime test has been executed through GitHub's hosted runner yet; paired full regression is the next gate.
+- Paired runner branch uses this same branch name. Its PR title will include `[validate-private-branch]` to trigger exact-ref full private regression against current private `main`.
+- No live provider requests, provider settings/secret changes, production scan/deployment, Supabase/R2 writes, Hugging Face publication, or recovery-snapshot mutation. Strict parsing, full schema validation and fail-closed assessment acceptance remain unchanged.
+
+---
+
 ## 2026-12-07 — Mercury 3 JSON-mode compatibility candidate (in progress)
 
 - Dedicated private candidate branch: `fix/mercury-3-json-mode-compat-20261207`, created from current private `main` (base `b68891da94a13eed17b65936026a1227f3232bf2`).
