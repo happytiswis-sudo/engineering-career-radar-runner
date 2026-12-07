@@ -1,3 +1,13 @@
+## Authenticated Bridge canary PASS — 2026-12-07 13:02 UTC
+
+- The runner-smoke canary now passes against the actual configured Bridge URL after using the production Guardian User-Agent.
+- Exact result: HTTP 400 with the expected Guardian schema-validation rejection; `dashboard_auth=accepted`, `archive_auth=accepted`, `bridge_host=career-radar-bridge.happytiswis.workers.dev`, `r2_write=none`.
+- This verifies HTTPS reachability, canonical hostname, both GitHub secret values against the deployed Worker, route dispatch, and R2 binding availability without storing or replacing any Guardian report.
+- The canary's first 403 was eliminated by sending the production Guardian User-Agent, consistent with the existing workers.dev Browser Integrity Check mitigation in the archive publisher.
+- Latest scanner candidate branch head at this checkpoint: `a35ed2244377a34e9d84993291c833832925d52b`. The exact private full regression remains in progress; wait for it to complete before merging.
+
+---
+
 ## Authenticated canary first attempt — 2026-12-07
 
 - The first read-safe Bridge canary reached the canonical host but received HTTP 403. The probe initially used Python's default User-Agent, unlike the production Guardian publisher.
