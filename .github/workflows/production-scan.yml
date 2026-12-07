@@ -565,6 +565,10 @@ jobs:
         # the completed scan and private Supabase results from being retained.
         continue-on-error: true
         run: python ../scripts/r2_free_tier_guard.py
+      - name: Warn when the R2 Guardian archive admission check cannot run
+        if: ${{ always() && steps.r2-guardian-before-archive.outcome == 'failure' }}
+        shell: bash
+        run: echo "::warning::R2 Guardian archive admission could not be verified. The R2 archive upload is skipped; the completed Supabase scan remains available."
       - name: Store and verify current archive in private R2
         id: upload-r2-archive
         if: ${{ steps.r2-guardian-before-archive.outputs.r2_write_admitted == 'true' && (inputs.enable_private_archive == true || (vars.CAREER_RADAR_ENABLE_PRODUCTION_PUBLISH == 'true' && inputs.enable_production_publish == true)) && hashFiles(format('private-source/public/history/run-{0}.json', github.run_id)) != '' }}
