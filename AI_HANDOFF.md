@@ -4578,3 +4578,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production scan, live production vacancy retrieval, Supabase application write, R2 archive/snapshot mutation, Hugging Face upload, Cloudflare deployment, provider credential/settings change, or verified recovery-snapshot mutation occurred. Preserve all verified recovery snapshots and immutable historical baselines.
 
 ---
+
+
+## 2026-12-07 — Mercury 3 JSON-mode diagnostic budget correction (work in progress)
+
+- User requested resolution of the NaraRouter insufficient-credit blocker and the Mercury 3 JSON-mode diagnostic truncation.
+- NaraRouter run #2 confirmed catalogue access (47 models) but insufficient account credits: first candidate HTTP 402 payment_required; subsequent candidates HTTP 429 with insufficient-credit message. No billing/payment connector or account-level credit adjustment capability is available in this workspace. Do not attempt payment, change API keys, or alter provider settings. Owner must top up NaraRouter account; after confirmation, rerun synthetic-only checks and inspect results.
+- Mercury 3 run #2 JSON-mode probe used legacy `max_tokens=900`; report showed `finish_reason=length`, 880 reasoning tokens, and no complete schema-valid assessment. This is a completion-budget truncation, not evidence JSON mode is unsupported.
+- Planned code-only change on a dedicated branch: leave prompt-only baseline and production configuration unchanged; give only the JSON-mode synthetic probe a larger explicit `max_completion_tokens=8192` budget (the provider API schema documents this field as the successor to `max_tokens`, and reasoning tokens count toward the total). Record the exact probe budget in the sanitized artifact. Keep the test synthetic-only and do not dispatch provider calls until code is merged and the owner authorizes/starts the new workflow.
+- Run YAML/syntax/static checks, review PR diff, and inspect exact-head Actions validation before merge. After merge, update both private scanner and runner AI handovers with final evidence. No production scan, provider payment, settings/secret change, deployment, production data write, or recovery snapshot mutation is authorized by this work.
+
+---
