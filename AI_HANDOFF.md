@@ -4318,3 +4318,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Run #46 remains immutable. Workday: 210 planned/attempted track queries, 18 successful, 192 failed, 98 returned vacancies; score threshold 70; 240/247 candidates first-blocked by score, seven survived. New score-band diagnostics need fresh empirical results; these fields did not exist in run #46.
 - OpenRouter quota and byNara/NaraRouter 403/1010 remain account-side gates. After the owner manually runs provider preflight and the authorized provider accounts are corrected, run a separately authorized production verification scan with publishing disabled. Mercury response-shape diagnostics are metadata-only; do not attempt to reconstruct unpersisted raw responses from run #46.
 - No production scan/deployment, completion request, Supabase/R2 write, Hugging Face publication, secret read/change or recovery-snapshot mutation. Preserve every verified recovery snapshot and immutable run #46.
+
+
+## 2026-12-07 — Paired validation target: complete vacancy detail facts
+
+- Exact private scanner branch: `fix/job-details-complete-role-facts-20261207`. It extends merged PR #374's nested assessment/score normalization to map real flat/nested source aliases for deadline, applicants, salary, recruiter, languages, remote/work permit, benefits and interview process; empty sections remain visible with honest source-missing labels.
+- A read-only audit across 9,713 stored job records found no salary, applicant-count, recruiter/contact, benefits or hiring-process fields in the current persisted schema. The candidate must not invent values; missing facts are explicitly labeled.
+- The embedded HTML frontend and standalone JS must remain byte-identical. New contract tests cover aliases, complete sections and no-fabrication behavior.
+- Require exact private branch checkout, full Python suite, frontend syntax/contracts, extension checks, genuine Chromium dashboard interaction, public retrieval suite, runner validation/smoke and cleanup before merge. No production scan/deployment, Supabase/R2 writes, HF publication, secrets, or recovery-snapshot changes.
