@@ -1,3 +1,15 @@
+## 2026-12-07 — Workday rate-limit and Mercury diagnostics fixes merged
+
+- Private scanner PR #393 merged to `main` at `ad44927cbfd36c3f1da1405802624addd37fef22`.
+- Paired runner handover/validation PR #345 merged to runner `main` at `1217c0c0ba527dfeb8c85fae8cf83af8662e51eb`.
+- Exact private candidate `e96761dbbadac10e815402188e9ecdeff82fc80a` passed the paired full regression: runner validation #935 / run `47920679091` and independent private regression #814 / run `47920678839`. Full private Python suite, frontend contracts, role catalogue, extension checks, Arbeitsagentur, genuine Chromium dashboard interaction, public retrieval tests, and extension packaging/upload all succeeded. Public runner smoke #1634 / run `47920678877` passed.
+- Cloudflare deploy workflow #369 / run `47920679613` completed in PR-validation mode; Guardian, dashboard Worker deploy, Bridge deploy and post-deploy verification were skipped. No Cloudflare Worker was deployed because the change is scanner Python logic, not Worker source.
+- Workday: existing bounded Retry-After-aware retry retained; a confirmed HTTP 429 opens a process-wide circuit covering both search/listing and detail requests. Earlier retrieved postings remain; not-sent query units are reported as skipped. Query-level Workday/Nomado24/JobSpy outcomes no longer inflate board-level source-health counts; track coverage still consumes the query outcomes.
+- AI: provider response diagnostics now distinguish `ProviderResponseDiagnosticError` string codes from numeric HTTP statuses. Safe response metadata and `request_format_mode` are persisted in provider diagnostics/health. Mercury 3 exact endpoint/model and OpenRouter report `json_object`; Mercury 2.5, NaraRouter and other endpoints remain `prompt_only`. Strict assessment validation, provider order, keys, model configuration and budget limits were not weakened or changed.
+- No follow-up production scan or live provider request was started after run `47913944517`; no production vacancy publication, Cloudflare Worker deployment, Hugging Face upload, secrets/settings change, new Supabase/R2 write, or recovery-snapshot mutation occurred. Preserve all verified recovery snapshots. The next manually initiated production scan will use the merged code; keep the public publication gate disabled unless separately authorized.
+
+---
+
 ## 2026-12-07 — Latest private candidate for paired regression
 
 - Latest private scanner candidate branch: `fix/workday-429-circuit-ai-diagnostics-20261207`.
