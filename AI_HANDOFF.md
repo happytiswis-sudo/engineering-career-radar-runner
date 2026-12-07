@@ -1,3 +1,29 @@
+## Active work handover — R2 Guardian URL and non-fatal degradation (2026-12-07)
+
+### Baseline captured before implementation
+- Runner `main` baseline: `b83c2c4e5400e1d5a225af5320dcec809695b19b`.
+- Production scan #46 / run `47785069191` is immutable evidence. It completed retrieval and persisted seven shortlisted jobs to Supabase; its R2 scan archive passed SHA-256 read-back. The Guardian report step failed with `URLError`.
+- Cloudflare account Workers subdomain was verified as `happytiswis`; deployed Bridge Worker script is `career-radar-bridge`. Canonical workers.dev host: `https://career-radar-bridge.happytiswis.workers.dev`.
+- The production workflow had two fallback references missing `wis`; later archive refresh references were already correct.
+- Guardian route is `POST /archives/guardian`. It validates the signed report and fail-closes R2 archive access when the report is absent, stale, invalid or denied.
+- No pre-existing `AI_HANDOFF.md` changes were made on main. This update is confined to the working branch.
+
+### Implementation on working branch
+- Branch: `fix/r2-guardian-url-and-safe-degradation`.
+- Corrected both incorrect bridge hostname fallbacks in `.github/workflows/production-scan.yml`.
+- `scripts/r2_free_tier_guard.py` now writes explicit `r2_write_admitted=false` and `r2_guardian_status=publication_failed|denied` outputs when Guardian publication fails or admission is denied. It emits a GitHub warning and exits successfully so a persisted Supabase scan is not misreported as a scanner failure. R2 access remains fail-closed.
+- Added `continue-on-error: true` to the later Guardian refresh step; subsequent R2 refresh remains gated on explicit `r2_write_admitted == true`.
+- Added regression tests for Guardian network publication failure and denied admission.
+- Initial commits: script `a40ab4d`, tests `e60298a`, workflow `55a6fb7`.
+
+### Validation / release status
+- Regression tests and PR checks are pending. Do not call this production-verified until the runner PR's full private suite and runner workflow checks pass.
+- No deployment, production scan, R2 object write, Supabase mutation, Hugging Face publication, secret change or recovery-snapshot mutation has been performed by this implementation.
+- Keep changes on the feature branch. Merge only after exact-head checks pass. Production deployment remains a separate explicit release step.
+- Never overwrite or delete verified recovery snapshots.
+
+---
+
 # LATEST STATUS — Guardian refreshed; deployment retrigger still pending (2026-12-05)
 
 - User authorized Guardian refresh and deployment retry. Guardian refresh PR #283 merged as `f0d96d711ae35ac2eeb7bb60dda460c7581f0aa0`; signed R2 report was independently read back at `2026-12-05T22:37:10Z` with admitted=true, metrics_complete=true, zero unknown operations and no guardian error.
