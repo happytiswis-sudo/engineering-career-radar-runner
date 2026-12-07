@@ -1,3 +1,13 @@
+## 2026-12-07 — Exact-head revalidation trigger correction
+
+- Private scanner candidate is `fix/job-details-evidence-rendering-20261207`, exact SHA `07e595e14b5ebc686430894e237a8e3359e6307f`.
+- The previous runner PR #320 validated earlier SHA `2b7acd6c0fe30806b8c77ca851b6ba352ae00ad4` (778 Python tests and frontend/extension/Chromium/public retrieval stages passed), not the final 07e595e commit.
+- A first follow-up PR used a differently named runner branch; its workflow correctly failed closed because the same-named private branch could not be found. No test suite ran and no production actions occurred. That trigger PR was closed.
+- This paired runner branch intentionally matches the private scanner branch name. A new PR titled `[validate-private-branch]` must now validate the exact 07e595e SHA against current private main. Require exact-ref assertion and all full Python, frontend, extension, Chromium, public retrieval and cleanup stages to pass.
+- No production scan/provider request/deployment, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot modification. Preserve all verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Job-details evidence rendering candidate
 
 - Scanner UI candidate branch: `fix/job-details-evidence-rendering-20261207`, current exact head `07e595e14b5ebc686430894e237a8e3359e6307f`.
