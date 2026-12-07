@@ -1,3 +1,15 @@
+## Final regression milestone — 2026-12-07
+
+- Exact paired private scanner candidate verified by CI: `fix/workday-query-resilience-and-shortlist-funnel` at `0c92432173a802abe03e483b14d183d922932024`, based on private main `97975c10d93ca3283cbd2794ee36729bc7273ac5`.
+- Candidate merge-base reconciliation in the ephemeral workspace passed. Full private Python suite: 775 tests, 0 errors, 0 failures, 0 skipped. Frontend contracts, dashboard asset regression, extension contracts, Arbeitsagentur tests, Chromium dashboard boot/interaction, and public retrieval-engine regression all passed. Tested extension artifact packaged/uploaded as a CI artifact only.
+- Runner-smoke passed 126 tests and the authenticated Bridge canary: canonical host, HTTP 400 expected schema rejection, dashboard auth accepted, archive auth accepted, no R2 write.
+- Full private main regression and Cloro private regression also passed. Workflow validation and credential-presence checks passed.
+- Production dashboard and Bridge deployment steps were skipped; no production scan or archive write was run. The only Bridge request was the non-writing invalid-envelope canary.
+- PR #316 and paired PR #370 are reviewed internally; no unresolved GitHub review threads. Both feature branches are 0 commits behind their respective main branches at this checkpoint.
+- Next action: verify exact PR heads/checks once more, then merge scanner PR #370 and runner PR #316 using expected-head SHA. Keep production deployment separate; do not deploy or start a production scan without the separate release gate.
+
+---
+
 ## Authenticated Bridge canary PASS — 2026-12-07 13:02 UTC
 
 - The runner-smoke canary now passes against the actual configured Bridge URL after using the production Guardian User-Agent.
