@@ -26,3 +26,5 @@
 
 - Latest candidate `3caff840d9ae5bd69e474351f68f335a257e09ed` includes the latest safeguards: explicit "not required" modality, zero-score BM25 documents excluded from retrieval rankings, and conservative Pareto dominance requiring complete objective vectors.
 - Run #957 validates the prior candidate; this exact new source head must pass a fresh paired full regression before merge.
+
+- Latest source head `4527c0d7ae6810efc42971d1e692c72d4da1d415` corrects the word-boundary escaping in the multilingual "not required" detector. Run #958 was launched against the preceding candidate; validate this exact head before merging.
