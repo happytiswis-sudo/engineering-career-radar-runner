@@ -1,3 +1,13 @@
+## CI correction — 2026-12-07
+
+- Runner PR #316 latest branch head before this note: `c634d1a634cbe9b9f3eb5a0bd05ad3f474adfc8d`.
+- The first PR validation exposed a stale unit-test assertion: it searched for the `PRIVATE_REF` override in `r2-guardian-private-regression.yml`, although the override belongs in the called `private-scanner-regression.yml`. Corrected the assertion to read the actual workflow file.
+- The prior run also showed the separate Cloro regression still intentionally targets private `main`; it is not the paired candidate check. The dedicated `full-private-regression` reusable workflow receives the exact scanner feature branch from the R2 Guardian caller. Await its logs and confirm `Private candidate ref verified: fix/workday-query-resilience-and-shortlist-funnel <exact SHA>` before declaring scanner candidate regression passed.
+- Runner smoke failure was isolated to the incorrect test assertion; no production operation ran. The next PR push must rerun runner-smoke and full private regression.
+- No main changes, production deploy, scan, R2 mutation, Supabase mutation or recovery snapshot changes.
+
+---
+
 ## Guardian remediation — validation routing correction (2026-12-07)
 
 - Current runner branch: `fix/r2-guardian-url-and-safe-degradation`; PR #316. Current private scanner candidate branch: `fix/workday-query-resilience-and-shortlist-funnel`, latest observed head `98b852cc53e2a4e2310b5baa82e5fcef143f952b`.
