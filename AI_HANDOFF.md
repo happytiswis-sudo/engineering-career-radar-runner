@@ -4326,3 +4326,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - A read-only audit across 9,713 stored job records found no salary, applicant-count, recruiter/contact, benefits or hiring-process fields in the current persisted schema. The candidate must not invent values; missing facts are explicitly labeled.
 - The embedded HTML frontend and standalone JS must remain byte-identical. New contract tests cover aliases, complete sections and no-fabrication behavior.
 - Require exact private branch checkout, full Python suite, frontend syntax/contracts, extension checks, genuine Chromium dashboard interaction, public retrieval suite, runner validation/smoke and cleanup before merge. No production scan/deployment, Supabase/R2 writes, HF publication, secrets, or recovery-snapshot changes.
+
+
+- Scanner candidate received a final normalizer hardening for structured vacancy objects (`title`, `description`, `step`); exact private branch head is now `caaf9b3c7943ebe8a56c23043136118d35b2fb0f`. The prior run is superseded. Re-run the full exact-head regression against the latest private ref before merge.
