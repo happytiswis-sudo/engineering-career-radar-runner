@@ -4721,3 +4721,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The five hard cases assert BM25 MRR 0 and ontology-hybrid MRR 1; this must be confirmed by the new exact-head CI run before any uplift claim.
 - Exact source code head: `a2e5249002871471b3cd11f3e8817e8f971d7284`; validation alias: `5a314bab22f0bac38c4116bfb2318117ff201798`.
 - Keep all production and migration actions separate.
+
+## 2026-12-07 — Migration-test syntax correction and Arabic alias unit tests
+
+- Run #840 failed during Python test discovery due to malformed inserted test syntax; the migration itself was not applied or executed.
+- Replaced the migration static test with a clean block and added explicit Arabic alias unit coverage.
+- Latest private source feature test head: `97fbea454411a7d129a6a7a1cd6640b337e28882`; validation alias: `c9683ffb4de5e016a691f6a49bd6ca8ff2d75c4c`.
+- Run the full suite and synthetic benchmark against the updated alias before merge.
