@@ -4735,3 +4735,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow now runs `py_compile` on every new Phase 2 module and test file before the private suite, making syntax failures actionable.
 - Benchmark assertions cover 13 synthetic cases and five cross-language retrieval challenges. The exact-head run must confirm BM25 MRR 0 and ontology-hybrid MRR 1 on those five cases before any improvement claim.
 - Keep production scan/deployment, migration application, model publication and recovery snapshots separate.
+
+## 2026-12-07 — Final exact-PR-head validation
+
+- Prior paired run #843 passed on the equivalent validation alias: 843 Python tests, zero failures/errors/skips; Python compile, synthetic benchmark, frontend/extension contracts, Chromium dashboard interaction, public retrieval and packaging all passed.
+- Synthetic 13-case benchmark results are recorded in the private source AI handover and architecture document. It demonstrates a narrow cross-language ontology retrieval gain on five synthetic cases, not broad real-world or general-AI superiority.
+- Final exact private PR head: `eef0c2f95b3a93b82a74f507b3e9088e8850355d`.
+- This runner branch name exactly matches a private source branch `feat/phase2-exact-head-20261207` created at that exact commit, so the existing `[validate-private-branch]` workflow can assert the PR #404 candidate SHA rather than validating an equivalent branch.
+- Full exact-head regression required before merge. Production deployment, production scan, migration application, model publication/download, Supabase/R2 writes and recovery-snapshot changes remain separate and prohibited.
