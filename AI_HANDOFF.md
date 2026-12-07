@@ -4377,3 +4377,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - NaraRouter public developer docs describe an OpenAI-compatible `/v1/chat/completions` endpoint and state that authenticated `/v1/models` returns aliases entitled to the key. The docs reviewed do not themselves establish per-model JSON-mode support; verify it using catalog metadata where present and a controlled synthetic response-format request before changing the model variable.
 - The preflight also triggers on merge push to main when its workflow file changes, remaining read-only and prompt-free. Require the latest runner head and paired private candidate SHA to pass all tests before merge.
 - No provider settings/secrets, production data, production scan/deployment, Supabase/R2, HF publication, or recovery snapshots have been changed. Preserve all verified snapshots and historical run baselines.
+
+
+## 2026-12-07 — Post-merge provider preflight trigger follow-up
+
+- PR #337 merged successfully at runner main commit `b5404104cce638972b13077e1872e9b9fffdbf97`. The merge added the workflow's main-push trigger, but GitHub did not create a new run for the initial addition of this workflow file. Existing preflight runs #1 and #2 predate the enhanced model-catalog output and are not substitutes.
+- Follow-up branch `ops/retrigger-provider-account-preflight-20261207` changes only the workflow run-name metadata to create a subsequent update to the now-existing workflow. On merge, the existing push-to-main/path trigger should execute the enhanced GET-only preflight and expose the entitled model catalog. No prompt is sent.
+- Do not merge the follow-up until runner workflow validation/smoke pass. This does not change provider settings/secrets or production application data. Preserve verified recovery snapshots; no production scan/deployment or HF publication is authorized by this metadata preflight.
