@@ -4649,3 +4649,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No paid LLM, hosted inference, external network dependency or new runtime package is required.
 - Runner validation #959 is validating the exact private candidate read-only. No production scan, deployment, publication, live provider request, Supabase/R2 write, Hugging Face upload, credential mutation or recovery-snapshot modification.
 - Preserve every verified recovery snapshot; production rollout requires separate authorization after full regression and PR review.
+
+## 2026-12-07 — Advanced intelligence exact-head regression passed
+
+- Private source PR #402 validated exact source code head `4527c0d7ae6810efc42971d1e692c72d4da1d415`.
+- Runner workflow validation #959 / run `47936711835` passed: private Python suite, frontend syntax/contracts, role catalogue, extension API/discovery/Arbeitsagentur/schema, genuine Chromium dashboard boot/interaction, public retrieval regression and extension packaging/upload.
+- Public runner smoke #1668 / run `47936711719` passed.
+- The subsequent private and public AI handover updates are documentation-only; no runtime code changed after the passing source validation.
+- PR #355 is the paired public-safe handover and validation record. Do not deploy production or start scans as part of this merge.
