@@ -4387,3 +4387,40 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Follow-up PR #338 uses the existing paired-private-branch validation marker. Re-run the paired private full suite against the same-named private documentation branch and runner workflow validation before merging this trigger-only follow-up.
+
+
+## 2026-12-07 — GitHub Actions provider-preflight startup incident
+
+- Owner manually dispatched enhanced read-only provider preflight run #4 on main commit `20c646b85e36dea6a1858fa0fa251042706127b2` (run ID `47900007586`). Latest direct Actions API check: status `queued`, no jobs assigned, no logs, last updated at creation. The owner screenshot also showed Queued.
+- The same commit's push-triggered provider preflight run #5 (run ID `47900107589`) completed with conclusion `startup_failure`; the same commit's public runner smoke test #1609 (`47900107544`) and Cloudflare deploy workflow #344 (`47900110301`) also ended `startup_failure`. Each returned zero jobs, so failure occurred before any workflow step. No evidence indicates a YAML/script error or provider API response.
+- GitHub official status page presently reports All Systems Operational and no incident on Dec 7. This is a repo/run-specific Actions scheduling/hosted-runner startup symptom; do not assert a confirmed platform-wide outage. The workflow uses `ubuntu-latest`, a five-minute timeout, and a workflow concurrency group `ai-provider-account-preflight` with `cancel-in-progress: false`. Do not change concurrency or workflow logic without evidence; a second run with the same commit also failed before jobs existed.
+- Leave owner-started run #4 queued while monitoring; avoid repeatedly dispatching duplicate preflights. No provider GET executed, so model catalogue, entitlement, JSON support, and quota remain unverified. Do not change `NARAROUTER_MODEL` or API keys and do not launch production scan.
+- No production deploy, Supabase/R2 write, HF publication, scan, secret change, or recovery-snapshot mutation. Preserve verified snapshots and successful historical scan baselines.
+
+
+- Follow-up observation at 2026-12-07 19:23 UTC: owner screenshot shows manual provider preflight run #6 queued. Direct Actions API confirms run ID `47900336802`, commit `20c646b85e36dea6a1858fa0fa251042706127b2`, status `queued`, no jobs assigned, last updated at creation. Run #4 (`47900007586`) remains queued with no jobs; run #5 (`47900107589`) is `startup_failure` with no jobs. The extra manual dispatch did not restore runner assignment. Do not dispatch further duplicates; monitor #6 and preserve the exact provider preflight gate. Provider APIs still have not been queried by the enhanced workflow.
+
+
+- 2026-12-07 follow-up: inspected the screenshot and live run API. Dragging the `provider-preflight` node in the GitHub Actions graph is only a visual layout interaction; it does not dispatch/start the job or assign a runner. Run #6 remains queued with zero jobs; run #4 also remains queued with zero jobs.
+- Confirmed workflow-level concurrency in `.github/workflows/provider-account-preflight.yml`: `group: ai-provider-account-preflight`, `cancel-in-progress: false`. This serializes preflight runs in the same concurrency group and may contribute to #6 waiting behind #4. Do not cancel #4 or alter the group until the owner explicitly approves; #6 remains the designated primary attempt. Separately, other unrelated workflows on the same repository also show queued jobs or `startup_failure`, so concurrency alone cannot explain the repository-wide runner startup symptoms. No job logs exist for #6, and provider API testing has not started.
+
+
+## 2026-12-07 — Concurrency hypothesis checked against GitHub semantics
+
+- Re-polled exact provider runs: #4 (`47900007586`) and #6 (`47900336802`) are both still `queued`, both on main SHA `20c646b85e36dea6a1858fa0fa251042706127b2`, both `workflow_dispatch`, both with zero jobs and no updated_at change since creation. Run #5 (`47900107589`) is `startup_failure` with zero jobs. #6 remains the primary attempt; neither #4 nor #6 was cancelled and no duplicate dispatch was created.
+- Confirmed workflow-level concurrency is `group: ai-provider-account-preflight`, `cancel-in-progress: false`. However, GitHub's current documentation says the default group allows one running and one pending run; a new pending run replaces/cancels the previous pending run unless `queue: max` is configured. Since #4 still exists as queued after the newer #6 was dispatched, the available public run/job data does **not** prove #4 is holding the concurrency slot. The REST run/job view exposes neither the internal concurrency-group queue owner nor a runner assignment reason. Do not state #4 is blocking #6 as fact.
+- Evidence instead points to a broader Actions execution issue in this repository: unrelated workflow runs on the same repo/branch family also show `startup_failure` or `queued` with zero jobs. Official GitHub Status currently says Actions operational and reports no incident on Dec 7, so this is not a confirmed platform-wide incident. Per-repository/hosted-runner orchestration or a stuck run remains plausible but unconfirmed.
+- No code/config change is justified yet: changing concurrency to bypass #4 could allow duplicate preflights and would not fix the independent startup failures. Preserve #6 and #4, do not dispatch further attempts, and request GitHub Support investigation if the runs remain queued beyond the hosted-runner queue expiry window or if no internal queue diagnostics are exposed. Continue monitoring the existing #6 only. No provider requests have been sent by these queued runs; do not change `NARAROUTER_MODEL`, API keys, production data or recovery snapshots.
+
+
+## 2026-12-07 — GitHub Support escalation package prepared
+
+- Refreshed GitHub Actions API evidence for runner repository `happytiswis-sudo/engineering-career-radar-runner`:
+  - Run #4: `https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/47900007586`; event `workflow_dispatch`; status `queued`; updated `2026-12-07T19:18:58Z`; jobs endpoint returns 0.
+  - Run #6 (preserve as primary; do not cancel): `https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/47900336802`; event `workflow_dispatch`; status `queued`; updated `2026-12-07T19:23:36Z`; jobs endpoint returns 0.
+  - Run #5: `https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/47900107589`; event `push`; conclusion `startup_failure`; updated `2026-12-07T19:20:37Z`; jobs endpoint returns 0.
+  - All three use commit `20c646b85e36dea6a1858fa0fa251042706127b2`.
+- Workflow inspected at `.github/workflows/provider-account-preflight.yml`: `runs-on: ubuntu-latest`; concurrency group `ai-provider-account-preflight`; `cancel-in-progress: false`; timeout 5 minutes. No self-hosted runner is configured in this workflow.
+- Support escalation is prepared but has NOT been submitted: the available GitHub connector is limited to repository/Actions API and cannot create a GitHub Support ticket. Owner must submit through `https://support.github.com/contact` while signed into the affected GitHub account. Include exact run URLs, IDs, UTC timestamps, commit, workflow file, and explain there are no job logs because no jobs were created. Request Support inspect backend run-registration/concurrency queue state, why #4/#6 remain queued, and why #5 failed before job creation; ask them to preserve #6 and avoid cancelling it while investigating.
+- GitHub official Actions support docs say to provide run URLs, workflow YAML as a .txt attachment, and available logs; redact secrets. No job logs are available for these three runs. Attach the workflow YAML exported as `.txt`; do not include any API keys, secrets, provider responses, or secret values.
+- No support ticket number exists yet. No workflow was cancelled, no new dispatch created, no concurrency setting changed, no provider call sent, and no model/secret/production data/recovery snapshot modified.
