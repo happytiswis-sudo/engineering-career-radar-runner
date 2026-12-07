@@ -4334,3 +4334,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact final private v2 branch: `fix/job-details-complete-role-facts-20261207-v2`. Require fresh exact-ref checkout, full private suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
 - Final frontend asset commit before this handover append: `8113ea6aaee3f47db856aa71a8defc53431fe9b6`. Embedded HTML JS and standalone JS must remain byte-identical.
 - No production scan/deployment, provider requests, Supabase/R2 writes, HF publication, secret access/change or recovery-snapshot mutation.
+
+
+## 2026-12-07 — Paired regression target: provider-native vacancy detail capture
+
+- Private scanner candidate branch: `feat/capture-provider-vacancy-detail-fields-20261207`. It adds a bounded allowlist normalizer for provider-native salary, deadline, applicants, benefits, hiring process, recruiter, languages, department, seniority, remote/work authorization, employment type, requirements and application URL fields.
+- Integrates SmartRecruiters, Workday, Jobicy, Remotive, Himalayas, Workable, Nomado24, Pinpoint, SerpApi Google Jobs and The Muse. It does not scrape around access denial or persist raw/unrecognized provider payloads.
+- Fixtures cover nested Workday/SmartRecruiters fields and SerpApi highlights; unknown/private fields must not be copied. Validate exact private ref, full Python suite, frontend/extension/Chromium/public retrieval, runner validation/smoke and cleanup.
+- No production scan/deployment, provider account request, Supabase/R2 write, HF publication, secret access/change or recovery-snapshot mutation.
