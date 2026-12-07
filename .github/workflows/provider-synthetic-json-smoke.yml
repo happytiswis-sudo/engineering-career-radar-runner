@@ -154,8 +154,8 @@ jobs:
                       "type": type(exc).__name__, "message": str(exc)[:160]
                   }
 
-          def assess_result(provider, model, status, payload, elapsed, error):
-              result = {"provider": provider, "requested_model": model,
+          def assess_result(provider, model, mode, status, payload, elapsed, error):
+              result = {"provider": provider, "requested_model": model, "request_mode": mode,
                         "http_status": status, "latency_seconds": elapsed}
               if error:
                   result["error"] = error
@@ -228,7 +228,7 @@ jobs:
                       base + "/chat/completions", nara_key, body
                   )
                   REPORT["results"].append(assess_result(
-                      "NaraRouter (" + provider + ")", model,
+                      "NaraRouter (" + provider + ")", model, "prompt_only_current_app",
                       status, payload, elapsed, error
                   ))
           else:
@@ -248,7 +248,20 @@ jobs:
                   inception_key, body
               )
               REPORT["results"].append(assess_result(
-                  "Inception Mercury 3", "mercury-3",
+                  "Inception Mercury 3", "mercury-3", "prompt_only_current_app",
+                  status, payload, elapsed, error
+              ))
+              # Separate synthetic probe: test whether the current Mercury 3 endpoint
+              # accepts OpenAI JSON mode. Production code remains unchanged unless
+              # this exact provider-side probe succeeds and passes the same schema.
+              json_mode_body = dict(body)
+              json_mode_body["response_format"] = {"type": "json_object"}
+              status, payload, elapsed, error = request_json(
+                  "https://api.inceptionlabs.ai/v1/chat/completions",
+                  inception_key, json_mode_body
+              )
+              REPORT["results"].append(assess_result(
+                  "Inception Mercury 3", "mercury-3", "response_format_json_object_probe",
                   status, payload, elapsed, error
               ))
           else:
