@@ -1,3 +1,16 @@
+## 2026-12-07 — Workday 429 circuit + Mercury diagnostics implementation staged
+
+- Implemented on isolated branch `fix/workday-429-circuit-ai-diagnostics-20261207` (not production main):
+  - Workday keeps its existing single bounded Retry-After-aware retry. After a confirmed HTTP 429, a process-wide circuit stops further Workday network requests for that scan. Remaining not-sent per-track queries are recorded as `skipped` with `rate_limit_circuit_open`, while the actual 429 remains a failure. Earlier successful Workday results are retained. This respects provider throttling; no bypass or increased request rate.
+  - Query-granular Workday, Nomado24 and JobSpy outcomes are explicitly tagged. `build_source_status_report` excludes those rows from board counts, while track coverage still consumes them. This fixes the misleading Workday `failed_boards=166` / `success_boards=50` values that were actually query outcomes.
+  - Fixed `describe_provider_failure`: `ProviderResponseDiagnosticError.code` is a string, not an HTTP status. It was previously routed through the HTTPError branch, discarding finish reason and safe response metadata. It now serializes the safe metadata-only diagnostic first; numeric HTTP status classification remains unchanged.
+  - Added `request_format_mode` to safe provider response diagnostics and AI provider-health telemetry. Mercury 3's exact verified endpoint/model and OpenRouter report `json_object`; Mercury 2.5, NaraRouter and other endpoints report `prompt_only`. JSON-mode support does not weaken or replace strict assessment-schema validation.
+- Added regression tests for the Workday run-wide 429 circuit and skipped-query accounting, board-vs-query source status counts, exact provider request-format selection, and response diagnostic classification/metadata.
+- Exact private branch head after code/test commits: `8cecc888d3a440c070347764b25e68b1787384a4`. Full paired regression is pending; do not merge until exact-head validation passes.
+- No production scan, live provider call, publication, Worker deploy, HF upload, Supabase/R2 write, credentials/settings mutation or recovery-snapshot mutation occurred. Keep production publication disabled and preserve verified recovery snapshots.
+
+---
+
 ## 2026-12-07 — Production scan #47913944517 diagnostics and next hardening branch
 
 - Read-only private Supabase inspection of production run `47913944517` confirms retrieval query accounting: **245 planned / 245 attempted / 79 successful / 166 failed**. Provider × track reconciliation attributes all 166 failures to Workday HTTP 429: Workday 210 planned/attempted, 44 successful, 166 failed; Nomado24 35/35 successful. These are real Workday rate-limit failures, not a general retrieval outage.
