@@ -4859,3 +4859,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `0a98c9e6fe473655c27fb8308d041911bdee392a`. #857 remains a failure and must not be represented as PASS.
 - Keep private PR #407 and runner PR #363 unmerged until the new exact-head run passes.
 - No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head rerun after HTML test correction
+
+- Regression #858 validated private SHA `0a98c9e6fe473655c27fb8308d041911bdee392a`, passed Python and synthetic benchmark stages, then failed because the HTML inline-script extraction regex in the new test was incorrectly escaped.
+- The private test now uses delimiter-based extraction and a single `vm.Script` syntax check. It was re-read after the fix.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `37544f92ec1db82ebf2da4f5d0ca4aedbdec8dab`. #858 remains a failure, not a PASS.
+- Keep PR #407 and #363 unmerged until this exact-head run succeeds.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
