@@ -5146,3 +5146,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full regression must validate the exact private candidate SHA, then runner workflow must validate the same SHA. A successful old run or a different commit is not sufficient.
 - Keep production publication disabled during controlled scan; no production scan until explicit separate go-ahead after merge/deployment. No Cloudflare deploy during code validation. Production deployment must separately re-check current signed R2 Guardian and credentials immediately before upload.
 - Preserve all verified recovery snapshots, manifests, archives and encrypted backups. Never overwrite/delete them. Update both handovers at each significant milestone.
+
+
+## 2026-12-08 — Phase 4 final exhaustive orchestration staged for exact-head regression
+
+- Private implementation branch `feat/phase-4-final-801-role-coverage-20261208` currently points to exact candidate `f340a432dd848d12bfc4aad518d511c37e8ee996`.
+- The private scanner now schedules all 801 configured titles on every scan regardless of display track filters or prior scan rotation. Every title has a stable ID and a distinct exact-title query.
+- Exact-title searches are round-robin distributed across selected Nomado24 and authorized JobSpy Indeed providers. Nomado24 now uses conservative one-second pacing, opens a scan-wide circuit on 429/auth/404 and after repeated transient failures, and retries only a bounded 35 failed/circuit-skipped tasks through Indeed when Indeed is selected and authorized. JobSpy records every not-sent role as skipped after a 403/429 block.
+- The reconciliation report separates successful, successful-empty, failed, skipped, unconfigured and unobserved roles. `accounting_complete` is not the same as successful coverage; a rate-limited scan cannot show all-success completion.
+- Added regressions for all 801 roles on every scan, track-filter independence, 801 terminal outcome reconciliation, missing-outcome gate failure, Nomado24 429 circuit behavior, JobSpy 429 skipped accounting, and Career-Change assessment independent of a 42/70 Direct Match score.
+- Runner PR title marker `[phase4-final]` now resolves to the exact private candidate branch for paired full-suite validation. The runner PR will not deploy Cloudflare; Guardian/deployment jobs remain separate.
+- No production scan, publication, Cloudflare deployment, Supabase/R2 write, credential change, or recovery snapshot mutation has occurred. Preserve all verified recovery snapshots.
