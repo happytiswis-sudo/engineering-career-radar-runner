@@ -5095,3 +5095,21 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Separate dashboard release PR will validate current private `main` on pull_request (no deployment), then merge with a `[dashboard-deploy]` commit title to trigger the push deployment workflow.
 - Production deployment must re-check Cloudflare credentials and live signed R2 Guardian. If the Guardian gate fails, stop without deploying. Do not bypass or deploy directly via API.
 - No production scan, provider completion request, public vacancy publication, Supabase/R2 data mutation, or recovery snapshot mutation is included in this release.
+
+
+## 2026-12-08 — Guardian-gated production deployment and safe refresh
+
+- Phase 4.1 private PR #417 and runner validation PR #373 are merged. Exact private candidate passed 862 tests with zero errors/failures/skips.
+- Separate dashboard deploy PR #374 merged with marker commit `3436345cfcdd92fac26eefc6bac2590909f49404`. Dashboard source/embedded parity and Cloudflare credential checks passed.
+- Production workflow #48075540440 failed closed at the live Guardian gate: backup-health HTTP 503, `configured=true`, `guardian_fresh=false`, `ready=false`; no deployment or post-deployment health steps ran.
+- The Guardian workflow has explicit prior user authorization for one additional signed metrics refresh. Its script queries account-wide R2 analytics and publishes a signed report through `POST /archives/guardian`; the Bridge handler writes only `career-radar/_guard/latest.json` and verifies read-after-write. It does not alter recovery snapshots, manifests, archives or encrypted database backups.
+- A dedicated PR will change only a workflow comment to trigger the authorized refresh on merge. If metrics remain incomplete, unknown, over-threshold or secrets are unavailable, the report remains denied and deployment must stay blocked. Do not bypass Guardian.
+
+
+## 2026-12-08 — Guardian PR regression trigger correction
+
+- The first PR regression attempt could not check out the private source because the generic private-ref resolver interpreted the runner PR head SHA as a private commit for the `[r2-guardian]` title. The checkout failed before the private test suite ran; this was a runner ref-selection issue, not a private code test failure.
+- Retitle the refresh PR with the `docs:` prefix so the existing safe resolver selects private `main`, then synchronize the branch to rerun. Guardian workflow behavior and refresh scope remain unchanged: only the signed `career-radar/_guard/latest.json` admission object is refreshed.
+
+
+- PR title now uses the `docs:` prefix required by the current private-ref resolver. This follow-up handover commit is intentionally after the title update so the next PR synchronization validates private `main`, not the public runner SHA.
