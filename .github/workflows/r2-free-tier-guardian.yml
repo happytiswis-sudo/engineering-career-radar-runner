@@ -1,4 +1,5 @@
 # [authorized-guardian-refresh-2026-12-08] User explicitly approved one additional signed metrics refresh; only career-radar/_guard/latest.json may be refreshed. Do not modify, delete, or overwrite recovery snapshots, manifests, archives, or encrypted backups.
+# [r2-guardian] Trigger the authorized one-time account-metrics refresh after the Phase 4.1 release gate; report publication is limited to career-radar/_guard/latest.json.
 # [authorized-guardian-refresh-2026-12-06] User-approved one-time signed metrics refresh; no recovery snapshot or archive object mutation.
 # Refresh the signed R2 admission report after the native Opportunities dashboard backup-status integration (2026-12-05).
 name: R2 free-tier guardian
