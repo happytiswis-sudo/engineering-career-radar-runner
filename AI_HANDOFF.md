@@ -4883,3 +4883,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private AI handover now records #861; its new documentation-only commit is `0e96ac29ac7edba6a336a848260af4ed9ef20715`. Validate this latest private branch head exactly before merging PR #407.
 - Keep PR #407 and #363 unmerged until the final paired run and runner workflow validation finish successfully.
 - No production deployment, migration application, scan, provider request, production write, credentials/settings change, model publication/download, or recovery snapshot mutation.
+
+
+## 2026-12-08 — Verified-outcome migration FK audit (pre-work)
+
+- Phase 3 implementation PR #407 and paired runner validation PR #363 are merged. Exact candidate `0e96ac29ac7edba6a336a848260af4ed9ef20715` passed private regression #862; runner workflow validation #989, public runner smoke #1703 and deploy-workflow validation #430 also passed. Production deployment and database migrations were skipped.
+- Read-only Supabase inspection of project `plzjmyytuumxckbrrzlp` confirms the Phase 3 outcome table and both RPCs are absent; the migration history has not applied either Phase 3 migration.
+- Found a release-blocking migration defect: `20261207235900_verified_application_outcome_learning.sql` creates a composite FK to `public.career_radar_applications(id,user_id)`, but the live base table has only `PRIMARY KEY(id)` and `UNIQUE(user_id,job_url)`. It lacks a unique key on `(id,user_id)`, so PostgreSQL cannot create the composite FK as written.
+- This isolated fix adds the missing unique key before creating the private outcome table and strengthens the SQL contract test to prevent recurrence. No data model or runtime API change is intended.
+- Safety: no production SQL write, migration application, deployment, scan, provider call, credential/settings change, publication, R2 write, or recovery-snapshot mutation. Never overwrite/delete verified recovery snapshots.
+- Validate the exact private candidate through the paired public runner workflow, review and merge through PRs. Keep migration application and production deployment as separate release steps.
