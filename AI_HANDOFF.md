@@ -4932,3 +4932,26 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Both Phase 3 Supabase migrations remain applied and verified (versions `20261208092155` and `20261208092205`). The private outcomes table remains empty; no application rows changed.
 - The existing `.github/workflows/r2-free-tier-guardian.yml` is scheduled hourly at minute 17 UTC. The earlier explicit authorization for one additional manual signed Guardian refresh was a one-time authorization consumed on 2026-12-06. Do not manually dispatch or otherwise trigger another refresh without new explicit authorization. Wait for the scheduled workflow to publish a fresh admitted report, then require `/api/bridge/backup-health` HTTP 200 with `ready=true` and `guardian_fresh=true` before retrying deployment.
 - Never bypass the Guardian gate or mutate/delete/overwrite any verified recovery snapshot, backup, manifest or archive object. No production scan/provider call, new outcome write, Hugging Face publication or R2 mutation occurred.
+
+
+## 2026-12-08 — User-authorized one-time R2 Guardian refresh (pre-work)
+
+- User explicitly authorized one additional signed R2 Guardian metrics refresh, with the strict condition that no recovery snapshot, backup, manifest, or archive object may be modified, deleted, or overwritten.
+- Guardian implementation was inspected before triggering. `scripts/r2_free_tier_guard.py` performs read-only Cloudflare account analytics/metrics requests, computes the admission report, signs it with HMAC, and POSTs it to the private Bridge `/archives/guardian` route.
+- The Bridge route writes only the dedicated Guardian status object `career-radar/_guard/latest.json` and verifies that report with a read-after-write check. It does not write to `backups/`, history, snapshot keys, manifests, or encrypted backup objects. This dedicated Guardian report refresh is the only authorized R2 write.
+- The Guardian workflow is configured for an hourly schedule at minute 17 UTC and also supports workflow_dispatch. The connected GitHub action surface does not expose workflow_dispatch, so this reviewed operational PR changes only a workflow comment; merging it to `main` triggers the workflow's existing push/path rule. No runtime script or admission thresholds are changed.
+- Deployment workflow is separate. The Guardian-trigger commit does not contain `[dashboard-deploy]`; its push gate must therefore skip all Worker deployments. Do not merge or create a deployment marker as part of this refresh.
+- Stop if code or logs indicate any write outside `career-radar/_guard/latest.json`, or any attempt to mutate/delete/overwrite a recovery snapshot, manifest, archive, or encrypted backup. After completion, verify the signed report and production backup-health response before considering the separate deployment retry.
+
+
+## 2026-12-08 — Guardian regression harness pin corrected before refresh
+
+- The first PR validation attempt exposed stale test-harness configuration: `.github/workflows/r2-guardian-private-regression.yml` pinned the private checkout to `f4d73f01...`, a source revision predating the current Phase 2 intelligence modules. The regression then failed its compile step because `local_embedding_engine.py` was absent at that old SHA; this was a harness checkout mismatch, not a Guardian runtime failure.
+- Updated the default paired regression checkout to private `main` (while preserving the dedicated Workday branch override). This ensures Guardian changes are checked against current production source and its current Python test layout.
+- The one-time Guardian refresh remains untriggered. Continue to require the fresh validation run, then merge the operational PR only after relevant validation passes. The only permitted R2 write remains `career-radar/_guard/latest.json`.
+
+
+## 2026-12-08 — Operational PR routing correction
+
+- The generic reusable private scanner regression selects a private-source ref from the runner PR title. The initial `ops:` title fell through to the public runner PR SHA, causing a checkout of a non-existent private commit. Renamed the PR with the `test:` prefix so the existing workflow routes it to private `main`.
+- The R2-specific regression's stale SHA pin and its corresponding contract assertion were corrected together. Exact PR checks are running again; do not merge until the relevant full-suite and Guardian contract checks pass.
