@@ -5121,3 +5121,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The Guardian report publisher writes only `career-radar/_guard/latest.json`; recovery snapshots, manifests, archives and encrypted database backups remain unchanged.
 - The failed deployment attempt #48075540440 stopped before uploads because the previous signed report was stale. It is not being rerun by bypass; a new reviewed `[dashboard-deploy]` PR will validate private main on pull_request, then the push deployment will re-check Guardian freshness and backup readiness before upload.
 - The release remains dashboard/Bridge only. No production scan, provider completion request, vacancy publication, or Supabase/R2 business-data mutation is included.
+
+
+## 2026-12-08 — Phase 4.1 production deployment verified
+
+- Private Phase 4.1 PR #417 and runner validation PR #373 are merged. Exact candidate `96a0e5807e4a570a18192da3d26ce6a9b8835fd7` passed 862 Python tests with 0 errors/failures/skips; current private main and Guardian-source regression runs #48077201698 and #48077201764 also passed.
+- Signed R2 Guardian refresh #48077749299 succeeded with admitted=true, metrics_complete=true, one bucket, 0.163824 GB storage peak upper bound, 85 Class A, 238 Class B, 0 unknown operations.
+- Deployment PR #376 merged as `59a399af219ff3d84d9e5efe32a9dbe5b3a1fc84`; production deployment run #48080697326 completed successfully.
+- Dashboard Worker version `a6198cd1-682d-4937-9f05-4c72cd4be7ee` and Search Bridge version `25bf97c3-6151-47f0-a0b2-9316a3436a68` are live.
+- Guardian gate, Cloudflare credential check, source validation, post-deploy Bridge health, backup readiness/Guardian freshness and Hugging Face CORS preflight all passed. Encrypted Bridge secrets were preserved by the configured deployment step.
+- No production scan, provider completion request, vacancy publication, Supabase/R2 business-data mutation or verified recovery snapshot mutation was performed.
+- Keep production scanning as a separate explicit operational action. Preserve every verified recovery snapshot.
