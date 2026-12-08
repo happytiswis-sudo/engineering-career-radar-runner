@@ -4835,3 +4835,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Follow-up: append this PASS record to both AI handovers, then run one final exact-head validation against the updated private handover SHA before merging PR #407 and paired runner PR #363.
 
 - Handover snapshot at this update: private branch head `4fe77a5d5189b1bb5c48741f8fa7a611afada532`; runner branch head `686d7f3f55c43ae3953540e74bfbaec122588aeb`.
+
+## 2026-12-08 — Phase 3 paired validation #856; rerun exact latest head
+
+- Runner private regression #856 (workflow `48022282914`, job `147326085040`) passed the Phase 3 API contract, frontend/extension checks, genuine Chromium dashboard regression, and the new Career Intelligence Lab browser test. Browser output confirms route simulation and password-protected verified-outcome capture.
+- The exact private checkout in #856 was `ffeda1c06cee20a7c5a9c5b5372d2768433d2167`; it predates the current private PR #407 head.
+- Current private candidate must be re-read from `happytiswis-sudo/engineering-career-radar` branch `feat/phase3-dashboard-learning-20261208`. The private handover commit just recorded this distinction: `f138b8e8367920cdd5df9dd779db5c4dfc265470`. Validate that exact branch head in the next run; never infer a pass from #856 for later commits.
+- Keep private PR #407 and runner PR #363 unmerged until the fresh exact-head run succeeds and both handovers are updated.
+- No production deploy, scan, provider request, production data write, migration application, credential/settings change, model publication/download, or recovery snapshot mutation.
