@@ -4851,3 +4851,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The previous #856 run and the #857 run started before this correction; neither validates the rebuilt SQL migration or the new assertions.
 - Validate private branch `feat/phase3-dashboard-learning-20261208` at exact SHA `444bf92aeff09203872a00139015c884595f6368`. Keep PRs #407 and #363 unmerged until this exact-head run passes.
 - Do not deploy production, apply migrations, run production scans, call live providers, write production data, change credentials/settings, publish/download models, or modify verified recovery snapshots.
+
+## 2026-12-08 — Phase 3 exact-head rerun after contract syntax fix
+
+- Regression #857 checked out private SHA `444bf92aeff09203872a00139015c884595f6368`, passed Python and synthetic benchmark stages, then failed because the new contract test contained a malformed quote/newline in its digest assertion.
+- The private contract test has been rebuilt cleanly and re-read from GitHub; it now contains the expected complete digest check and SQL security/ownership assertions without malformed lines.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `0a98c9e6fe473655c27fb8308d041911bdee392a`. #857 remains a failure and must not be represented as PASS.
+- Keep private PR #407 and runner PR #363 unmerged until the new exact-head run passes.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
