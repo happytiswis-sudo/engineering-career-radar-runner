@@ -1,3 +1,10 @@
+## 2026-12-08 — Phase 4 baseline inspection (pre-work)
+
+- Paired runner handover for Phase 4 baseline work. The user's two defining acceptance criteria are exhaustive per-role scan coverage and a separate evidence-backed Career-Change Intelligence assessment on every scan.
+- Required safeguards: dedicated branches only; synchronize both AI handovers at milestones; regression-test complete role coverage under provider failures and rate limits; benchmark multilingual E5 against the existing retrieval baseline with real production measurements; validate exact private candidate SHA through the full non-publishing suite; keep production deployment separate; preserve every verified recovery snapshot and backup; do not publish experimental models or alter production retrieval settings before gates pass.
+- Baseline discovery only: inspect runner orchestration, role/query allocation and telemetry, failure/429 behavior, paired private checkout contracts and regression workflows. No production scan, live provider request, publication, Supabase/R2 write, Cloudflare deploy, credential/settings change, model publication/download, or recovery-snapshot mutation.
+- Paired implementation branch: `phase4-baseline-role-coverage-career-change-20261208`. Keep runner `main` unchanged.
+
 ## 2026-12-07 — Workday rate-limit and Mercury diagnostics fixes merged
 
 - Private scanner PR #393 merged to `main` at `ad44927cbfd36c3f1da1405802624addd37fef22`.
