@@ -4843,3 +4843,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current private candidate must be re-read from `happytiswis-sudo/engineering-career-radar` branch `feat/phase3-dashboard-learning-20261208`. The private handover commit just recorded this distinction: `f138b8e8367920cdd5df9dd779db5c4dfc265470`. Validate that exact branch head in the next run; never infer a pass from #856 for later commits.
 - Keep private PR #407 and runner PR #363 unmerged until the fresh exact-head run succeeds and both handovers are updated.
 - No production deploy, scan, provider request, production data write, migration application, credential/settings change, model publication/download, or recovery snapshot mutation.
+
+## 2026-12-08 — Phase 3 SQL audit and new exact-head regression gate
+
+- Private Phase 3 RPC migration was rebuilt after review found a duplicated trailing SQL fragment. The corrected migration now defines exactly two SECURITY DEFINER RPCs with pg_catalog-only search_path, full SHA-256 validation, owner checks, and service-role-only execution.
+- The private contract test now checks the migration's function count, complete digest predicate, search_path, composite application-owner foreign key, and idempotency constraint.
+- The previous #856 run and the #857 run started before this correction; neither validates the rebuilt SQL migration or the new assertions.
+- Validate private branch `feat/phase3-dashboard-learning-20261208` at exact SHA `444bf92aeff09203872a00139015c884595f6368`. Keep PRs #407 and #363 unmerged until this exact-head run passes.
+- Do not deploy production, apply migrations, run production scans, call live providers, write production data, change credentials/settings, publish/download models, or modify verified recovery snapshots.
