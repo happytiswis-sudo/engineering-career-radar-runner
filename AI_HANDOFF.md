@@ -5070,3 +5070,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The run was non-publishing. Cloudflare Guardian/deploy/health steps were skipped; no production scan or deployment occurred.
 - Candidate contains role ledger and bounded 35-title rotation, permission-gated Indeed fallback with provider-separated metrics, independent Career-Change Agent 55, and conservative CV-domain evidence extraction. Raw CV text is not attached to vacancy records.
 - Verify exact private head again if private branch changes. Preserve all verified recovery snapshots.
+
+
+## 2026-12-08 — Career-Change dashboard integration and final regression gate
+
+- Private candidate added persistence of Agent 55's `career_change` result on each vacancy and a separate dashboard opportunity-drawer panel. Dynamic fields are HTML-escaped; the panel shows evidence/unknowns and no hiring probability.
+- Added a frontend contract assertion. The prior exact-head run passed 861 tests before this UI integration; rerun exact current private branch before merge.
+- Latest private candidate head expected to advance after paired handover update. No deployment or production scan requested; deployment guard remains separate.
