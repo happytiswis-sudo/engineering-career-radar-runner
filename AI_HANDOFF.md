@@ -4812,3 +4812,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current private candidate SHA: `214d8287b60235b0703a5cfd6a03721d600d3a15`. Trigger another exact-head regression via the paired runner PR; do not merge based on prior failed runs.
 - The dedicated Playwright Intelligence Lab test is now wired after Chromium installation and has not yet been reached by a fully passing frontend contract run.
 - No production deployment, migration application, production scan/write, provider call, publication, credential change or recovery snapshot mutation.
+
+
+## 2026-12-08 — Phase 3 browser fixture correction
+
+- Review of the new Playwright test found that its mock application ID was a short placeholder, while the real Worker deliberately accepts UUID application IDs only. Updated the browser fixture and its API assertions to use a valid UUID. Production route validation remains strict; no relaxation was made.
+- Current private candidate SHA: `0b669bc47d8ba5df304eaa73200eaf06c67163fb`. The current paired regression may have started against the previous head; run a fresh exact-head validation after this handover commit.
+- No production data, database schema, provider configuration, deployments, scans or recovery snapshots were changed.
