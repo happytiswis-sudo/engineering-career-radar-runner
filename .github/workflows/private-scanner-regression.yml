@@ -494,6 +494,7 @@ jobs:
           node tests/application_auth_browser.test.js
           node tests/applications_kanban_contract.test.js
           node tests/applications_supabase_worker.test.js
+          node tests/verified_outcome_api_contract.test.js
           node tests/application_workflow_features.test.js
           for test_file in tests/application_prompts_v3.test.js tests/extension_discovery_filters.test.js tests/scan_history_quality_contract.test.js; do
             if [[ -f "$test_file" ]]; then
