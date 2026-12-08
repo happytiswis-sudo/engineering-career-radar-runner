@@ -21,6 +21,6 @@ jobs:
       # This paired runner PR validates the exact private scanner candidate in
       # the same non-publishing full suite, merged with current private main
       # only in the ephemeral CI workspace.
-      private_ref: ${{ contains(github.event.pull_request.title, '[workday-query-resilience]') && 'fix/workday-query-resilience-and-shortlist-funnel' || 'f4d73f01ae986f5c3d317caa613fd8befc9fb2c3' }}
-      private_base_ref: ${{ contains(github.event.pull_request.title, '[workday-query-resilience]') && 'main' || 'f4d73f01ae986f5c3d317caa613fd8befc9fb2c3' }}
+      private_ref: ${{ contains(github.event.pull_request.title, '[workday-query-resilience]') && 'fix/workday-query-resilience-and-shortlist-funnel' || 'main' }}
+      private_base_ref: main
     secrets: inherit
