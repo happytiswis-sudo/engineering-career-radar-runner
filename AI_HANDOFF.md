@@ -5165,3 +5165,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR title includes `[phase4-final]`; the updated private candidate resolver checks out this exact feature branch and runs the complete non-publishing private regression against it.
 - Runner branch is based on runner main `5f4f625da12c90d137682b0d9298ccc54c9de5e8`. The runner PR changes only the exact-candidate validation resolver and this handover.
 - No production scan, publication, deployment, Supabase/R2 write or recovery-snapshot mutation is authorized by these validation PRs.
+
+
+## 2026-12-08 — Phase 4 final regression rerun required
+
+- The first paired full-suite run (#48085954371) validated exact private candidate `fed0f3c7dac27d664b19eb6824bd2b9f13f1ffb8` and found one test error (864 tests total): an existing Nomado24 regression still expected query continuation after HTTP 429. This is obsolete behavior and conflicts with the new scan-wide circuit requirement.
+- Private branch was corrected to assert that the 429 request is the only attempted request and every not-sent role receives an explicit skipped outcome. Consecutive transient failure counters now reset after a successful provider response.
+- Exact private candidate now: `fa876b227869503fadcccad4522de63950c473de`. Updating this paired runner handover will synchronize PR #378 and trigger a fresh exact-branch full regression.
+- The previous run is a FAIL, not a pass. Do not merge or deploy until the new exact-head full suite and all runner validation jobs pass.
