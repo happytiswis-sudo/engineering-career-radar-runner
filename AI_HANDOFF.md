@@ -5220,3 +5220,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current private main HEAD is `dfeba3157b096e1f4636fcf74d14733ea1bc64eb`. Final runtime source tree remains identical to exact candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
 - Exact candidate passed run #48088981080: **865 Python tests, 0 errors, 0 failures, 0 skipped**, plus genuine Chromium, frontend, extension, provider, Arbeitsagentur and public retrieval checks.
 - Runner PR #378 is now revalidated against current private main `dfeba3157b096e1f4636fcf74d14733ea1bc64eb` before merge. Deployment remains a separate PR/merge with the live signed R2 Guardian checked immediately before upload.
+
+
+## 2026-12-08 — Final Phase 4 scanner and runner merged; production deployment PR
+
+- Private final Phase 4 scanner code merged to private main. Final runtime tree is the exact validated candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
+- Paired runner validation PR #378 merged to runner main as `940f3ba44c4e52be88c162ec7b44959c7a1c3d81`.
+- Exact private candidate passed paired full regression run #48089538233: **865 Python tests, 0 errors, 0 failures, 0 skipped**; genuine Chromium dashboard interaction, frontend, extension, provider, Arbeitsagentur and public retrieval checks passed. Runner workflow validation #48089538255 passed, including exact private candidate resolution against current private main.
+- Deployment is now a separate release action. The deployment PR must validate source/assets and credentials; after merge, the production workflow must independently require a fresh signed R2 Guardian immediately before upload. If Guardian is stale or denied, deployment stops.
+- No production scan or public publication has been run yet. After deployment, the controlled scan must use `enable_production_publish=false`, with private archive/telemetry/results only, then verify 801 individual role outcomes and Career-Change classifications.
+- Preserve all verified recovery snapshots, manifests, archives and encrypted backups. Do not modify existing snapshots.
+- Product/release name remains **Phase 4 — Final**; no Phase 4.x follow-on.
