@@ -5049,3 +5049,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact candidate suite #881 ran 857 Python tests and reported 0 errors / 3 failures. Each failure was a legacy assertion expecting 18 extended checks, now 19: broader career intelligence, extended career intelligence and mandatory qualification regression.
 - Private branch updated all three assertions, including preserving the agent-54 legacy status assertion and checking the new agent-55 result.
 - Trigger another exact-head private-scanner regression via this runner PR. The second attempt is not a PASS; merge remains blocked pending a clean full-suite result.
+
+
+## 2026-12-08 — Third Phase 4.1 regression finding
+
+- Third exact-head regression #882 reached the full suite but failed discovery: one new agent-55 assertion in `test_mandatory_capability_scan_regression.py` had an extra indentation space. Corrected in private commit `108103c4f37f83471000eeb08bdab2c72c8bd1c5`.
+- This was a test-file syntax/indentation issue, not a runtime regression. Trigger a fresh full-suite run; do not merge until clean.
