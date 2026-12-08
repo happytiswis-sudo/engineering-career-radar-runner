@@ -5197,3 +5197,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current private main HEAD is `18d48158b9595082d0da69aeecc5173ccbec7fbc`. The exact validated code candidate `0fa5a681d12c7e8537f81111ba4a2212e1b13936` has identical runtime source tree to merge commit e77b42; the later private-main change is only the documented handover record.
 - Full regression and runner validation passed for exact candidate 0fa5a681 in run #48087238772 (864 Python tests, 0 errors/failures/skips; Chromium and all downstream contracts passed).
 - Runner PR #378 must now be revalidated against the current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc` before it is merged.
+
+
+## 2026-12-08 — Exact-title provider pacing hardening requires final rerun
+
+- Private candidate added one-second pacing for exact-title JobSpy role queries, matching Nomado24 pacing, plus a dedicated pacing regression. A stale bounded-batch comment was corrected.
+- Exact new private candidate: `c0b2f79a2b767c157ce23407b536c8d8aa332559`. This is a runtime code change after the prior 864-test PASS; rerun the complete paired regression against this exact head before merge/deployment.
+- Private main currently contains Phase 4 implementation PR #422 and documentation PR #423; the current main base is `18d48158b9595082d0da69aeecc5173ccbec7fbc`.
