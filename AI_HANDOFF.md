@@ -5173,3 +5173,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private branch was corrected to assert that the 429 request is the only attempted request and every not-sent role receives an explicit skipped outcome. Consecutive transient failure counters now reset after a successful provider response.
 - Exact private candidate now: `fa876b227869503fadcccad4522de63950c473de`. Updating this paired runner handover will synchronize PR #378 and trigger a fresh exact-branch full regression.
 - The previous run is a FAIL, not a pass. Do not merge or deploy until the new exact-head full suite and all runner validation jobs pass.
+
+
+## 2026-12-08 — Exact candidate SHA correction
+
+- The private handover correction itself created a new commit after the adapter/test fix. The actual current private branch HEAD is `035a1c719cf256ac58955f5bce22dfce426514e6` (not the preceding code-only commit `fa876b227869503fadcccad4522de63950c473de`).
+- This exact HEAD is the intended target for the current paired validation. Do not treat the earlier failed run or any earlier candidate SHA as validation of this commit.
