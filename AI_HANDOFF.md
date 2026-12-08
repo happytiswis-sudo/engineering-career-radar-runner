@@ -5231,3 +5231,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production scan or public publication has been run yet. After deployment, the controlled scan must use `enable_production_publish=false`, with private archive/telemetry/results only, then verify 801 individual role outcomes and Career-Change classifications.
 - Preserve all verified recovery snapshots, manifests, archives and encrypted backups. Do not modify existing snapshots.
 - Product/release name remains **Phase 4 — Final**; no Phase 4.x follow-on.
+
+
+## 2026-12-08 — Phase 4 final Cloudflare deployment PASS
+
+- Final paired runner validation PR #378 merged as `940f3ba44c4e52be88c162ec7b44959c7a1c3d81`.
+- Separate deployment PR #379 merged with marker `[dashboard-deploy]` as `0a533ef68b8e73272f98637f4d19ee99f671a5c4`.
+- Deployment workflow run #48090458725 completed successfully. Live signed R2 Guardian was fresh/admitted/complete before upload.
+- Dashboard Worker `career-radar-dashboard`: version `784744b2-a07e-4329-ae73-399724a3412d`.
+- Search Bridge Worker `career-radar-bridge`: version `e1f4da22-88c6-43ca-a01f-47c19823ff16`.
+- Post-deployment health/configuration, backup readiness/Guardian freshness and Hugging Face CORS preflight passed. Existing encrypted Bridge secrets preserved. No recovery snapshots or backup objects modified.
+- No production scan or public vacancy publication has yet been launched. Controlled scan requires blank `search_request`, `enable_production_publish=false`, `enable_private_archive=true`, `enable_private_telemetry=true`, `enable_private_results=true`.
+- Product/release name is **Phase 4 — Final**, with no 4.x follow-on.
