@@ -4793,3 +4793,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added `tests/verified_outcome_api_contract.test.js` and wired it into the paired private regression workflow. It checks API/migration ownership and privilege boundaries, evidence minimization, UI presence and browser-script syntax.
 - No production deployment, migration application, production scan, live provider request, production data write, Hugging Face publication, model download, credentials/settings change, or recovery-snapshot mutation. Preserve every verified recovery snapshot.
 - Current state: implementation staged on isolated paired branches; exact-head private regression and browser validation are pending. Keep deployment separate from validation.
+
+
+## 2026-12-08 — Phase 3 regression correction
+
+- First exact-head regression completed the 844-test private Python suite and Phase 2 synthetic benchmark, then failed the legacy frontend contract because the new intelligence link was initially counted as a fifth `data-section` tab.
+- Corrected the link to a separate `nav-intelligence-link` anchor without `data-section` or the `.nav-item` class. Existing four-section navigation and browser selectors remain unchanged.
+- Added a dedicated Playwright regression for the Intelligence Lab: seeded route simulation, RF prerequisite handling, protected outcome POST, password header, and read-after-write UI confirmation. The runner regression workflow now invokes it after Chromium installation.
+- Current private candidate branch head at this handover update: `783b9d602b24641ebc8ee902fcd43bac3a3630e7`. Previous failing runner runs: #850, #851 and #852; failure cause above is corrected in the current private branch.
+- Next gate: trigger a fresh paired regression against the current private branch head; require all existing Python/frontend/extension/Chromium checks plus the new Intelligence Lab browser test to pass. No merge or production activation before PASS.
+- No migration has been applied, no production deployment/scan/provider call/write occurred, and no recovery snapshot was modified.
