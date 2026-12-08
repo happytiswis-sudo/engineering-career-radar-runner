@@ -5024,3 +5024,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The existing career capability score and `career_expansion.non_design_transferable` boolean are not a dedicated Career-Change Agent. The private implementation must add separate transferability, technical-distance and hiring-feasibility evidence, with explicit unknowns and no invented hiring probabilities.
 - Exact private branch validation uses `.github/workflows/private-scanner-regression.yml`. A runner PR title containing `[validate-private-branch]` selects the PR head ref as the private candidate. Runner PRs must modify `AI_HANDOFF.md` to match the workflow's PR path filter. The validation workflow is non-publishing; production deployment remains separate.
 - No production scan/provider request, publication, database/R2 write, Cloudflare deployment, credential/settings change, model download/publication or recovery-snapshot mutation occurred. Preserve all verified recovery snapshots and backups.
+
+
+## 2026-12-08 — Phase 4.1 implementation milestone (awaiting regression)
+
+- Paired private scanner branch: `feat/phase4-role-coverage-career-change-20261208`.
+- Private implementation now includes a full 801-role identity ledger on every scan. Exact-title provider execution is capped at 35 tasks per scan by default (hard cap 100) and rotates through all 801 roles over 23 consecutive scans without overlap. Queued and unobserved roles are explicitly not counted as searched or successful.
+- Nomado24 is the primary exact-title provider. Failed exact-title tasks fall back to JobSpy Indeed only when the site's existing explicit authorization gate allows it. Successful-empty is terminal; no source restrictions are bypassed.
+- A separate Career-Change assessment (agent 55) reports transferability, technical distance, hiring feasibility and evidence limitations, independently of the existing capability score. It does not manufacture hiring probabilities.
+- New regression tests cover stable role IDs, 801-role rotation, status reconciliation, successful-empty semantics, and Career-Change classification.
+- Validation must use this exact private branch through `.github/workflows/private-scanner-regression.yml`; PR title marker `[validate-private-branch]` selects the runner PR head ref. AI handover changes satisfy the runner workflow's pull-request path filter.
+- No production scan, production deployment, Cloudflare mutation, model download/publication, database/R2 write, or recovery-snapshot mutation occurred. Do not merge or deploy until the full private suite passes.
