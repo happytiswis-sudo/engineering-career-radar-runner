@@ -5212,3 +5212,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This branch is based directly on current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc`; it adds only JobSpy exact-title pacing, the radar pacing setting/comment correction, a pacing test and handover.
 - Updated the runner `[phase4-final]` resolver to check out this branch for exact-candidate regression. Runner PR #378 will now validate PR #424's candidate against current private main.
 - Do not merge/deploy until the fresh exact-head full regression, Chromium and runner validation all pass.
+
+
+## 2026-12-08 — Final Phase 4 code and handover merged; runner revalidation
+
+- Final provider pacing PR #424 merged as `41961a5e1accfce3c0f53d41b52c48b75fba24dc`; documentation handover PR #425 merged as `dfeba3157b096e1f4636fcf74d14733ea1bc64eb`.
+- Current private main HEAD is `dfeba3157b096e1f4636fcf74d14733ea1bc64eb`. Final runtime source tree remains identical to exact candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
+- Exact candidate passed run #48088981080: **865 Python tests, 0 errors, 0 failures, 0 skipped**, plus genuine Chromium, frontend, extension, provider, Arbeitsagentur and public retrieval checks.
+- Runner PR #378 is now revalidated against current private main `dfeba3157b096e1f4636fcf74d14733ea1bc64eb` before merge. Deployment remains a separate PR/merge with the live signed R2 Guardian checked immediately before upload.
