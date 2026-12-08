@@ -4942,3 +4942,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The Guardian workflow is configured for an hourly schedule at minute 17 UTC and also supports workflow_dispatch. The connected GitHub action surface does not expose workflow_dispatch, so this reviewed operational PR changes only a workflow comment; merging it to `main` triggers the workflow's existing push/path rule. No runtime script or admission thresholds are changed.
 - Deployment workflow is separate. The Guardian-trigger commit does not contain `[dashboard-deploy]`; its push gate must therefore skip all Worker deployments. Do not merge or create a deployment marker as part of this refresh.
 - Stop if code or logs indicate any write outside `career-radar/_guard/latest.json`, or any attempt to mutate/delete/overwrite a recovery snapshot, manifest, archive, or encrypted backup. After completion, verify the signed report and production backup-health response before considering the separate deployment retry.
+
+
+## 2026-12-08 — Guardian regression harness pin corrected before refresh
+
+- The first PR validation attempt exposed stale test-harness configuration: `.github/workflows/r2-guardian-private-regression.yml` pinned the private checkout to `f4d73f01...`, a source revision predating the current Phase 2 intelligence modules. The regression then failed its compile step because `local_embedding_engine.py` was absent at that old SHA; this was a harness checkout mismatch, not a Guardian runtime failure.
+- Updated the default paired regression checkout to private `main` (while preserving the dedicated Workday branch override). This ensures Guardian changes are checked against current production source and its current Python test layout.
+- The one-time Guardian refresh remains untriggered. Continue to require the fresh validation run, then merge the operational PR only after relevant validation passes. The only permitted R2 write remains `career-radar/_guard/latest.json`.
