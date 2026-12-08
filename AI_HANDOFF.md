@@ -4875,3 +4875,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `389e8f9d4c65cb4871bf2d6e085f841c4f27a27e`. #859 remains a failure, not a PASS.
 - Keep PR #407 and #363 unmerged until this exact-head run succeeds.
 - No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head regression #861 PASS; final handover gate
+
+- Private candidate `389e8f9d4c65cb4871bf2d6e085f841c4f27a27e` passed runner regression #861: Python suite, 13-case synthetic benchmark, frontend/API contracts, strengthened SQL contract, extension tests, genuine Chromium dashboard regression, and the Career Intelligence Lab browser test.
+- Browser output confirms the bounded career path simulation and protected verified-outcome capture. Public runner smoke #1702 passed. Deploy validation #429 succeeded with production Guardian/deployment/health steps skipped.
+- The private AI handover now records #861; its new documentation-only commit is `0e96ac29ac7edba6a336a848260af4ed9ef20715`. Validate this latest private branch head exactly before merging PR #407.
+- Keep PR #407 and #363 unmerged until the final paired run and runner workflow validation finish successfully.
+- No production deployment, migration application, scan, provider request, production write, credentials/settings change, model publication/download, or recovery snapshot mutation.
