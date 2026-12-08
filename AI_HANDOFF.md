@@ -4949,3 +4949,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The first PR validation attempt exposed stale test-harness configuration: `.github/workflows/r2-guardian-private-regression.yml` pinned the private checkout to `f4d73f01...`, a source revision predating the current Phase 2 intelligence modules. The regression then failed its compile step because `local_embedding_engine.py` was absent at that old SHA; this was a harness checkout mismatch, not a Guardian runtime failure.
 - Updated the default paired regression checkout to private `main` (while preserving the dedicated Workday branch override). This ensures Guardian changes are checked against current production source and its current Python test layout.
 - The one-time Guardian refresh remains untriggered. Continue to require the fresh validation run, then merge the operational PR only after relevant validation passes. The only permitted R2 write remains `career-radar/_guard/latest.json`.
+
+
+## 2026-12-08 — Operational PR routing correction
+
+- The generic reusable private scanner regression selects a private-source ref from the runner PR title. The initial `ops:` title fell through to the public runner PR SHA, causing a checkout of a non-existent private commit. Renamed the PR with the `test:` prefix so the existing workflow routes it to private `main`.
+- The R2-specific regression's stale SHA pin and its corresponding contract assertion were corrected together. Exact PR checks are running again; do not merge until the relevant full-suite and Guardian contract checks pass.
