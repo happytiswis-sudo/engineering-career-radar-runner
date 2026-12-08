@@ -5110,3 +5110,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - The first PR regression attempt could not check out the private source because the generic private-ref resolver interpreted the runner PR head SHA as a private commit for the `[r2-guardian]` title. The checkout failed before the private test suite ran; this was a runner ref-selection issue, not a private code test failure.
 - Retitle the refresh PR with the `docs:` prefix so the existing safe resolver selects private `main`, then synchronize the branch to rerun. Guardian workflow behavior and refresh scope remain unchanged: only the signed `career-radar/_guard/latest.json` admission object is refreshed.
+
+
+- PR title now uses the `docs:` prefix required by the current private-ref resolver. This follow-up handover commit is intentionally after the title update so the next PR synchronization validates private `main`, not the public runner SHA.
