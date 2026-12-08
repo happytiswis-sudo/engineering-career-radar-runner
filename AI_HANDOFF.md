@@ -4955,3 +4955,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - The generic reusable private scanner regression selects a private-source ref from the runner PR title. The initial `ops:` title fell through to the public runner PR SHA, causing a checkout of a non-existent private commit. Renamed the PR with the `test:` prefix so the existing workflow routes it to private `main`.
 - The R2-specific regression's stale SHA pin and its corresponding contract assertion were corrected together. Exact PR checks are running again; do not merge until the relevant full-suite and Guardian contract checks pass.
+
+
+## 2026-12-08 — Authorized Guardian refresh PASS; Phase 3 production deployment PASS
+
+- User authorized one additional signed R2 Guardian metrics refresh with strict no-mutation protection for recovery snapshots and backups.
+- Operational runner PR #368 merged to runner `main` as `fdafe04f25c46b2639f07a57a38754f6b73ce27b`. The PR changed only an authorization comment, the paired regression checkout pin/contract to current private `main`, and handover/test documentation; Guardian runtime logic and thresholds were not changed.
+- Exact R2 Guardian workflow run #67 (`48032276013`) succeeded. Signed report observed at `2026-12-08T09:43:19Z`: `admitted=true`, `metrics_complete=true`, 1 account bucket, storage peak upper bound 163,823,983 bytes (0.163824 GB), Class A 78, Class B 216, unknown operations 0, no guardian error.
+- Read-only production backup-health endpoint verified `configured=true`, `guardian_fresh=true`, `ready=true`, Guardian admitted/metrics complete/fresh. Existing encrypted backup date `20261120` and manifest metadata matched; database and manifest objects were present.
+- Guardian writer was reviewed: its sole R2 write target is `career-radar/_guard/latest.json`. No recovery snapshot, backup, manifest, history archive, or encrypted database backup was modified, deleted, or overwritten. The one dedicated Guardian status object was refreshed as explicitly authorized.
+- The previous deployment run #437 (`48029163328`) was rerun after fresh Guardian admission. All steps passed: Dashboard Worker deployed, Bridge Worker deployed while preserving encrypted secrets, then Dashboard/Bridge health, backup readiness and Hugging Face CORS preflight passed.
+- Production Worker versions: Dashboard `b8afc2ae-790e-48d3-96c4-c3b571638180` at `https://career-radar-dashboard.happytiswis.workers.dev`; Bridge `bb4eb2ce-5360-45d2-86c9-9f5c1e05ca86` at `https://career-radar-bridge.happytiswis.workers.dev`.
+- Deployment run #437 final conclusion: SUCCESS. No production scan, provider search, application outcome write, public Hugging Face publication, or recovery-snapshot mutation was performed.
+- Paired R2 private-source regression #149, runner workflow validation #998 and public runner smoke #1717 passed before merging the operational PR. The earlier stale harness pin was corrected to current private `main`; the first failed run is retained as a historical harness failure and is not counted as a pass.
