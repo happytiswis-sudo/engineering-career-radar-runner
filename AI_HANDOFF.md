@@ -5077,3 +5077,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate added persistence of Agent 55's `career_change` result on each vacancy and a separate dashboard opportunity-drawer panel. Dynamic fields are HTML-escaped; the panel shows evidence/unknowns and no hiring probability.
 - Added a frontend contract assertion. The prior exact-head run passed 861 tests before this UI integration; rerun exact current private branch before merge.
 - Latest private candidate head expected to advance after paired handover update. No deployment or production scan requested; deployment guard remains separate.
+
+
+## 2026-12-08 — Embedded frontend parity guard correction and final rerun
+
+- Dashboard pre-deploy validation correctly rejected a mismatch between `public/index.html`'s embedded frontend-v3 script and the separately tested `public/frontend-v3.js`. The Career-Change UI had initially been changed only in the embedded copy.
+- Private candidate now synchronizes both copies byte-for-byte and tests this parity. Refetched equality verified at 143,926 characters.
+- The deploy job failed at source-parity validation before credentials/Guardian/deploy; all production deployment and health steps were skipped. No production changes occurred.
+- Trigger a fresh exact-private-head full regression; merge remains blocked until it passes and PR mergeability is reconciled.
