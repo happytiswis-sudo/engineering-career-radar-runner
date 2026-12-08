@@ -5132,3 +5132,17 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Guardian gate, Cloudflare credential check, source validation, post-deploy Bridge health, backup readiness/Guardian freshness and Hugging Face CORS preflight all passed. Encrypted Bridge secrets were preserved by the configured deployment step.
 - No production scan, provider completion request, vacancy publication, Supabase/R2 business-data mutation or verified recovery snapshot mutation was performed.
 - Keep production scanning as a separate explicit operational action. Preserve every verified recovery snapshot.
+
+
+## 2026-12-08 — Phase 4 final release mandate (paired runner)
+
+- User has explicitly declared Phase 4 the final phase. Do not create or present Phase 4.1, 4.2, 4.x, or follow-on numbered subphases as product/release names. Historical Phase 4.1 records remain immutable historical evidence; the final product/release name is **Phase 4 — Final**.
+- Starting runner baseline: main commit `5f4f625da12c90d137682b0d9298ccc54c9de5e8`. Paired private scanner baseline: `9f15ed16a001a17adae57e3e7f6968e8a4660fef`.
+- Dedicated paired implementation branch: `feat/phase-4-final-801-role-coverage-20261208` (created from exact runner main; main unchanged).
+- Runner scope: exact-commit paired private full regression, test 801-role per-scan orchestration and every provider failure/circuit state, dashboard/source parity and scan reporting, preserve no-publication behavior for the controlled scan, and keep Cloudflare deployment as a separate Guardian-protected workflow.
+- Current private code's 35-role/23-run rotation does not satisfy the user's mandatory 801 individual searches per scan. Do not accept a catalogue ledger alone as proof of execution. Tests must assert 801 distinct exact-title tasks, 801 terminal outcomes (including explicit failed/skipped/unconfigured outcomes), and truthful success/completion semantics.
+- Career-Change Agent 55 remains an independent classification. Test that it executes for every assessed vacancy independent of Direct Match threshold, and that it does not influence or weaken that threshold.
+- Preserve Workday's existing scan-wide HTTP 429 circuit and all source authorization/rate limits. Do not increase provider throughput beyond documented/configured quotas. Fail closed when a provider circuit prevents completion; record skipped roles and keep the 801 coverage gate red.
+- Full regression must validate the exact private candidate SHA, then runner workflow must validate the same SHA. A successful old run or a different commit is not sufficient.
+- Keep production publication disabled during controlled scan; no production scan until explicit separate go-ahead after merge/deployment. No Cloudflare deploy during code validation. Production deployment must separately re-check current signed R2 Guardian and credentials immediately before upload.
+- Preserve all verified recovery snapshots, manifests, archives and encrypted backups. Never overwrite/delete them. Update both handovers at each significant milestone.
