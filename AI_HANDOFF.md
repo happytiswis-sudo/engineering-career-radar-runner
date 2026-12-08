@@ -4922,3 +4922,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No outcome rows or existing application rows were written/changed. No Cloudflare deployment has occurred yet.
 - Preparing a separate `[dashboard-deploy]` release PR from private `main` at the merged Phase 3 source. The main-push workflow must run the fresh signed R2 Guardian gate before deploying Dashboard and Bridge, then verify health/backup readiness/CORS. If the Guardian gate fails, deployment must stop; never bypass it or modify verified recovery snapshots.
 - No production scan or provider request is part of this release.
+
+
+## 2026-12-08 — Phase 3 deployment held by stale R2 Guardian
+
+- Deployment release PR #366 merged to runner `main` as `df8c7b8186a184b0d2fbaa94062cee48366ee58d` with the required `[dashboard-deploy]` marker.
+- Deployment workflow #437 / run `48029163328` failed closed at the mandatory pre-deployment Guardian step. Production `/api/bridge/backup-health` returned HTTP 503 with `configured=true`, `guardian_fresh=false`, `ready=false`; response states the signed Guardian report is stale, incomplete or not admitted.
+- Dashboard Worker upload, Bridge Worker upload and all post-deployment health/backup/CORS checks were skipped. No production deployment occurred. Public runner smoke #1710 passed.
+- Both Phase 3 Supabase migrations remain applied and verified (versions `20261208092155` and `20261208092205`). The private outcomes table remains empty; no application rows changed.
+- The existing `.github/workflows/r2-free-tier-guardian.yml` is scheduled hourly at minute 17 UTC. The earlier explicit authorization for one additional manual signed Guardian refresh was a one-time authorization consumed on 2026-12-06. Do not manually dispatch or otherwise trigger another refresh without new explicit authorization. Wait for the scheduled workflow to publish a fresh admitted report, then require `/api/bridge/backup-health` HTTP 200 with `ready=true` and `guardian_fresh=true` before retrying deployment.
+- Never bypass the Guardian gate or mutate/delete/overwrite any verified recovery snapshot, backup, manifest or archive object. No production scan/provider call, new outcome write, Hugging Face publication or R2 mutation occurred.
