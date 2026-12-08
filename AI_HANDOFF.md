@@ -5157,3 +5157,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added regressions for all 801 roles on every scan, track-filter independence, 801 terminal outcome reconciliation, missing-outcome gate failure, Nomado24 429 circuit behavior, JobSpy 429 skipped accounting, and Career-Change assessment independent of a 42/70 Direct Match score.
 - Runner PR title marker `[phase4-final]` now resolves to the exact private candidate branch for paired full-suite validation. The runner PR will not deploy Cloudflare; Guardian/deployment jobs remain separate.
 - No production scan, publication, Cloudflare deployment, Supabase/R2 write, credential change, or recovery snapshot mutation has occurred. Preserve all verified recovery snapshots.
+
+
+## 2026-12-08 — Paired Phase 4 final regression PR opened
+
+- Private PR #422 is open. Exact private candidate head after the final handover commit: `fed0f3c7dac27d664b19eb6824bd2b9f13f1ffb8`.
+- Runner PR title includes `[phase4-final]`; the updated private candidate resolver checks out this exact feature branch and runs the complete non-publishing private regression against it.
+- Runner branch is based on runner main `5f4f625da12c90d137682b0d9298ccc54c9de5e8`. The runner PR changes only the exact-candidate validation resolver and this handover.
+- No production scan, publication, deployment, Supabase/R2 write or recovery-snapshot mutation is authorized by these validation PRs.
