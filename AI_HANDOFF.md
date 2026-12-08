@@ -4803,3 +4803,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current private candidate branch head at this handover update: `783b9d602b24641ebc8ee902fcd43bac3a3630e7`. Previous failing runner runs: #850, #851 and #852; failure cause above is corrected in the current private branch.
 - Next gate: trigger a fresh paired regression against the current private branch head; require all existing Python/frontend/extension/Chromium checks plus the new Intelligence Lab browser test to pass. No merge or production activation before PASS.
 - No migration has been applied, no production deployment/scan/provider call/write occurred, and no recovery snapshot was modified.
+
+
+## 2026-12-08 — Phase 3 contract correction 2
+
+- Regression #853 passed the full private Python suite (844/844), Phase 2 synthetic benchmark, and the existing frontend/navigation/application contracts. The focused new contract test then failed only because its case-sensitive copy assertion expected an uppercase initial letter while the UI correctly uses lowercase after a semicolon.
+- Corrected the contract assertion to compare case-insensitively. No product behavior or data model changed.
+- Current private candidate SHA: `214d8287b60235b0703a5cfd6a03721d600d3a15`. Trigger another exact-head regression via the paired runner PR; do not merge based on prior failed runs.
+- The dedicated Playwright Intelligence Lab test is now wired after Chromium installation and has not yet been reached by a fully passing frontend contract run.
+- No production deployment, migration application, production scan/write, provider call, publication, credential change or recovery snapshot mutation.
