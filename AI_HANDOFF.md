@@ -4893,3 +4893,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This isolated fix adds the missing unique key before creating the private outcome table and strengthens the SQL contract test to prevent recurrence. No data model or runtime API change is intended.
 - Safety: no production SQL write, migration application, deployment, scan, provider call, credential/settings change, publication, R2 write, or recovery-snapshot mutation. Never overwrite/delete verified recovery snapshots.
 - Validate the exact private candidate through the paired public runner workflow, review and merge through PRs. Keep migration application and production deployment as separate release steps.
+
+
+## 2026-12-08 — Paired regression for verified-outcome FK migration fix
+
+- Private implementation branch: `fix/verified-outcome-fk-20261208`.
+- Exact private candidate including the pre-regression handover update: `6a76101ee95581d52ba071b716775ebe5a0d1d4d`.
+- The candidate adds a unique index on `public.career_radar_applications(id,user_id)` before the verified-outcome table's composite owner FK, and strengthens the SQL contract test to enforce ordering and the exact target key.
+- The fix addresses a PostgreSQL migration blocker found during read-only production schema inspection. The Phase 3 outcome table and RPCs remain absent from live Supabase; neither migration is applied.
+- Trigger the complete non-publishing private regression against this exact branch head, including Python suite, synthetic benchmark, frontend/Worker/API/SQL contracts, extension tests, Chromium dashboard and Career Intelligence Lab browser regression, public retrieval tests, and runner smoke/validation.
+- Do not run production scans, call providers, apply migrations, deploy Workers, write production data, change credentials/settings, publish/download models, or modify verified recovery snapshots as part of validation.
