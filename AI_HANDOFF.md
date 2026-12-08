@@ -4771,3 +4771,115 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Deploy workflow #414 completed successfully as a workflow, but its R2 Guardian, Worker deploy, Bridge deploy and health verification steps were all skipped. No production deployment was made.
 - Phase 2 remains code-only in production: migration unapplied, embeddings disabled unless explicitly opted in, no model weights downloaded, no outcome training on unverified tracker states, no recovery snapshot changes.
 - Next product follow-up is dashboard UX integration for career-path simulation and verified-outcome workflows, then real adjudicated benchmark expansion.
+
+
+## 2026-12-08 — Phase 3 dashboard integration and verified learning (pre-work)
+
+- Work is on paired isolated branch `feat/phase3-dashboard-learning-20261208`; `main` is unchanged.
+- Starting point verified: private `main` `50b19a0f49878633523852bebe7c1f6b6f384c77`; runner `main` `3972dd69917ba0b849598af64fefad3c225514e7`.
+- Phase 2 kernel, simulation and outcome-learning primitives are merged. Remaining product work identified in the prior handover: dashboard presentation of career-path comparisons/scenarios and a user-facing verified-outcome workflow.
+- Existing private migration `supabase/migrations/20261207235900_verified_application_outcome_learning.sql` is committed but not applied; do not apply it during code validation. Preserve owner scoping, RLS and service-role-only access.
+- Scope: inspect current UI/API contracts, add dashboard integration and tests only where the current architecture supports safe additive changes, pair exact-head regression with the runner, and update both handovers after validation.
+- Safety: no production deployment, production scan, migration application, live provider call, production data write, model download/publication, credentials/settings change, or recovery-snapshot mutation. Never overwrite/delete verified recovery snapshots.
+- Validation must run against the exact private candidate SHA. Keep production deployment separate from code validation.
+
+## 2026-12-08 — Phase 3 implementation staged; exact-head validation pending
+
+- Paired implementation branch: `feat/phase3-dashboard-learning-20261208`; do not merge until exact private-head regression passes.
+- Added `public/intelligence.html` and linked it from the main dashboard. The Career Intelligence Lab provides a bounded, user-editable multi-path career simulator (max 5 paths, depth 6, expansion cap 2,000) with explicit time/cost/risk assumptions and three scenarios. Starter edge estimates are illustrative and must not be presented as measured labour-market facts or hiring probabilities.
+- Added a verified application outcome capture UI. The user must explicitly confirm a supported outcome and verification method. The evidence reference is sent to the authenticated Worker, hashed with owner/application context, and only the digest is stored. Raw documents, email bodies, CV content and evidence files are never uploaded or persisted.
+- Added protected `GET/POST /applications/{uuid}/outcomes` routes. They inherit the existing Master CV password guard and pinned workspace owner. The Worker validates outcomes, verification methods, timestamps and engineering concept IDs, then calls service-role-only RPC functions.
+- Added migration `20261208090000_verified_application_outcome_rpc.sql`. Its SECURITY DEFINER RPCs have a constrained search path, verify application ownership, write only to `career_radar_private.verified_application_outcomes`, and omit evidence digests from read responses. The original table migration and this RPC migration are source-only and NOT applied to Supabase.
+- Added `tests/verified_outcome_api_contract.test.js` and wired it into the paired private regression workflow. It checks API/migration ownership and privilege boundaries, evidence minimization, UI presence and browser-script syntax.
+- No production deployment, migration application, production scan, live provider request, production data write, Hugging Face publication, model download, credentials/settings change, or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+- Current state: implementation staged on isolated paired branches; exact-head private regression and browser validation are pending. Keep deployment separate from validation.
+
+
+## 2026-12-08 — Phase 3 regression correction
+
+- First exact-head regression completed the 844-test private Python suite and Phase 2 synthetic benchmark, then failed the legacy frontend contract because the new intelligence link was initially counted as a fifth `data-section` tab.
+- Corrected the link to a separate `nav-intelligence-link` anchor without `data-section` or the `.nav-item` class. Existing four-section navigation and browser selectors remain unchanged.
+- Added a dedicated Playwright regression for the Intelligence Lab: seeded route simulation, RF prerequisite handling, protected outcome POST, password header, and read-after-write UI confirmation. The runner regression workflow now invokes it after Chromium installation.
+- Current private candidate branch head at this handover update: `783b9d602b24641ebc8ee902fcd43bac3a3630e7`. Previous failing runner runs: #850, #851 and #852; failure cause above is corrected in the current private branch.
+- Next gate: trigger a fresh paired regression against the current private branch head; require all existing Python/frontend/extension/Chromium checks plus the new Intelligence Lab browser test to pass. No merge or production activation before PASS.
+- No migration has been applied, no production deployment/scan/provider call/write occurred, and no recovery snapshot was modified.
+
+
+## 2026-12-08 — Phase 3 contract correction 2
+
+- Regression #853 passed the full private Python suite (844/844), Phase 2 synthetic benchmark, and the existing frontend/navigation/application contracts. The focused new contract test then failed only because its case-sensitive copy assertion expected an uppercase initial letter while the UI correctly uses lowercase after a semicolon.
+- Corrected the contract assertion to compare case-insensitively. No product behavior or data model changed.
+- Current private candidate SHA: `214d8287b60235b0703a5cfd6a03721d600d3a15`. Trigger another exact-head regression via the paired runner PR; do not merge based on prior failed runs.
+- The dedicated Playwright Intelligence Lab test is now wired after Chromium installation and has not yet been reached by a fully passing frontend contract run.
+- No production deployment, migration application, production scan/write, provider call, publication, credential change or recovery snapshot mutation.
+
+
+## 2026-12-08 — Phase 3 browser fixture correction
+
+- Review of the new Playwright test found that its mock application ID was a short placeholder, while the real Worker deliberately accepts UUID application IDs only. Updated the browser fixture and its API assertions to use a valid UUID. Production route validation remains strict; no relaxation was made.
+- Current private candidate SHA: `0b669bc47d8ba5df304eaa73200eaf06c67163fb`. The current paired regression may have started against the previous head; run a fresh exact-head validation after this handover commit.
+- No production data, database schema, provider configuration, deployments, scans or recovery snapshots were changed.
+
+
+## 2026-12-08 — Phase 3 exact-head regression PASS
+
+- Exact private candidate SHA `4fe77a5d5189b1bb5c48741f8fa7a611afada532` was checked out and verified by runner regression #855; the private checkout was not a moving main reference.
+- Full private Python suite: 844 tests, 0 failures, 0 errors, 0 skipped.
+- Phase 2 synthetic multilingual retrieval benchmark: PASS (13 synthetic cases; no general-AI superiority claim).
+- Private frontend syntax and contract tests: PASS, including the new verified-outcome API contract and HTML inline-script syntax validation.
+- Dashboard role catalogue, extension scripts/manifest, extension API/discovery/Arbeitsagentur/schema contracts: PASS.
+- Genuine Chromium dashboard regression: PASS; new Career Intelligence Lab browser regression also PASS (bounded route simulation, prerequisite check, protected outcome write, password header, read-after-write confirmation, zero uncaught browser errors).
+- Public runner retrieval-engine tests: PASS; Chrome extension candidate artifact packaged/uploaded after the regression gates. Runner workflow validation #982: PASS; public runner smoke #1696: PASS.
+- The deploy-workflow validation #423 completed successfully, but its Cloudflare credential, R2 Guardian, Worker deployment and production health/deploy steps were skipped for this pull request. No production deployment occurred.
+- No Supabase migration was applied, no production scan/provider call/data write occurred, and no verified recovery snapshot was modified.
+- Follow-up: append this PASS record to both AI handovers, then run one final exact-head validation against the updated private handover SHA before merging PR #407 and paired runner PR #363.
+
+- Handover snapshot at this update: private branch head `4fe77a5d5189b1bb5c48741f8fa7a611afada532`; runner branch head `686d7f3f55c43ae3953540e74bfbaec122588aeb`.
+
+## 2026-12-08 — Phase 3 paired validation #856; rerun exact latest head
+
+- Runner private regression #856 (workflow `48022282914`, job `147326085040`) passed the Phase 3 API contract, frontend/extension checks, genuine Chromium dashboard regression, and the new Career Intelligence Lab browser test. Browser output confirms route simulation and password-protected verified-outcome capture.
+- The exact private checkout in #856 was `ffeda1c06cee20a7c5a9c5b5372d2768433d2167`; it predates the current private PR #407 head.
+- Current private candidate must be re-read from `happytiswis-sudo/engineering-career-radar` branch `feat/phase3-dashboard-learning-20261208`. The private handover commit just recorded this distinction: `f138b8e8367920cdd5df9dd779db5c4dfc265470`. Validate that exact branch head in the next run; never infer a pass from #856 for later commits.
+- Keep private PR #407 and runner PR #363 unmerged until the fresh exact-head run succeeds and both handovers are updated.
+- No production deploy, scan, provider request, production data write, migration application, credential/settings change, model publication/download, or recovery snapshot mutation.
+
+## 2026-12-08 — Phase 3 SQL audit and new exact-head regression gate
+
+- Private Phase 3 RPC migration was rebuilt after review found a duplicated trailing SQL fragment. The corrected migration now defines exactly two SECURITY DEFINER RPCs with pg_catalog-only search_path, full SHA-256 validation, owner checks, and service-role-only execution.
+- The private contract test now checks the migration's function count, complete digest predicate, search_path, composite application-owner foreign key, and idempotency constraint.
+- The previous #856 run and the #857 run started before this correction; neither validates the rebuilt SQL migration or the new assertions.
+- Validate private branch `feat/phase3-dashboard-learning-20261208` at exact SHA `444bf92aeff09203872a00139015c884595f6368`. Keep PRs #407 and #363 unmerged until this exact-head run passes.
+- Do not deploy production, apply migrations, run production scans, call live providers, write production data, change credentials/settings, publish/download models, or modify verified recovery snapshots.
+
+## 2026-12-08 — Phase 3 exact-head rerun after contract syntax fix
+
+- Regression #857 checked out private SHA `444bf92aeff09203872a00139015c884595f6368`, passed Python and synthetic benchmark stages, then failed because the new contract test contained a malformed quote/newline in its digest assertion.
+- The private contract test has been rebuilt cleanly and re-read from GitHub; it now contains the expected complete digest check and SQL security/ownership assertions without malformed lines.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `0a98c9e6fe473655c27fb8308d041911bdee392a`. #857 remains a failure and must not be represented as PASS.
+- Keep private PR #407 and runner PR #363 unmerged until the new exact-head run passes.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head rerun after HTML test correction
+
+- Regression #858 validated private SHA `0a98c9e6fe473655c27fb8308d041911bdee392a`, passed Python and synthetic benchmark stages, then failed because the HTML inline-script extraction regex in the new test was incorrectly escaped.
+- The private test now uses delimiter-based extraction and a single `vm.Script` syntax check. It was re-read after the fix.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `37544f92ec1db82ebf2da4f5d0ca4aedbdec8dab`. #858 remains a failure, not a PASS.
+- Keep PR #407 and #363 unmerged until this exact-head run succeeds.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head rerun after ownership assertion correction
+
+- Regression #859 validated private SHA `37544f92ec1db82ebf2da4f5d0ca4aedbdec8dab`, passed Python and synthetic benchmark stages plus earlier frontend contracts, then failed only because a SQL ownership assertion expected a one-line predicate.
+- The assertion now independently checks the application ID predicate and owner ID predicate, tolerating SQL formatting.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `389e8f9d4c65cb4871bf2d6e085f841c4f27a27e`. #859 remains a failure, not a PASS.
+- Keep PR #407 and #363 unmerged until this exact-head run succeeds.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head regression #861 PASS; final handover gate
+
+- Private candidate `389e8f9d4c65cb4871bf2d6e085f841c4f27a27e` passed runner regression #861: Python suite, 13-case synthetic benchmark, frontend/API contracts, strengthened SQL contract, extension tests, genuine Chromium dashboard regression, and the Career Intelligence Lab browser test.
+- Browser output confirms the bounded career path simulation and protected verified-outcome capture. Public runner smoke #1702 passed. Deploy validation #429 succeeded with production Guardian/deployment/health steps skipped.
+- The private AI handover now records #861; its new documentation-only commit is `0e96ac29ac7edba6a336a848260af4ed9ef20715`. Validate this latest private branch head exactly before merging PR #407.
+- Keep PR #407 and #363 unmerged until the final paired run and runner workflow validation finish successfully.
+- No production deployment, migration application, scan, provider request, production write, credentials/settings change, model publication/download, or recovery snapshot mutation.
