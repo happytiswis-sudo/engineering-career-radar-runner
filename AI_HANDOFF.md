@@ -5055,3 +5055,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Third exact-head regression #882 reached the full suite but failed discovery: one new agent-55 assertion in `test_mandatory_capability_scan_regression.py` had an extra indentation space. Corrected in private commit `108103c4f37f83471000eeb08bdab2c72c8bd1c5`.
 - This was a test-file syntax/indentation issue, not a runtime regression. Trigger a fresh full-suite run; do not merge until clean.
+
+
+## 2026-12-08 — Regression PASS and CV-domain refinement rerun
+
+- Candidate revision `e7f6c07c714f7e7279cf25242e342b11668d8ab0` passed the full exact-head private regression: 857 Python tests, zero errors/failures/skips; synthetic retrieval benchmark; frontend; extension; public retrieval; and genuine Chromium dashboard interaction checks.
+- Production deployment job's guarded deploy/health steps were skipped; no production deployment was executed.
+- Private candidate subsequently added conservative master-CV domain extraction for Career-Change. It requires two distinct explicit terms per domain and passes only coarse domain labels, never raw CV text, to the assessment. Because this changed the tested candidate, trigger a fresh exact-head regression before merge.
