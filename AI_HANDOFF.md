@@ -5204,3 +5204,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate added one-second pacing for exact-title JobSpy role queries, matching Nomado24 pacing, plus a dedicated pacing regression. A stale bounded-batch comment was corrected.
 - Exact new private candidate: `c0b2f79a2b767c157ce23407b536c8d8aa332559`. This is a runtime code change after the prior 864-test PASS; rerun the complete paired regression against this exact head before merge/deployment.
 - Private main currently contains Phase 4 implementation PR #422 and documentation PR #423; the current main base is `18d48158b9595082d0da69aeecc5173ccbec7fbc`.
+
+
+## 2026-12-08 — Final Phase 4 provider-pacing PR #424
+
+- The post-merge hardening is isolated in private PR #424, branch `feat/phase-4-final-provider-pacing-20261208`, exact candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
+- This branch is based directly on current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc`; it adds only JobSpy exact-title pacing, the radar pacing setting/comment correction, a pacing test and handover.
+- Updated the runner `[phase4-final]` resolver to check out this branch for exact-candidate regression. Runner PR #378 will now validate PR #424's candidate against current private main.
+- Do not merge/deploy until the fresh exact-head full regression, Chromium and runner validation all pass.
