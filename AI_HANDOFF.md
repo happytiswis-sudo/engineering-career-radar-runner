@@ -5085,3 +5085,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate now synchronizes both copies byte-for-byte and tests this parity. Refetched equality verified at 143,926 characters.
 - The deploy job failed at source-parity validation before credentials/Guardian/deploy; all production deployment and health steps were skipped. No production changes occurred.
 - Trigger a fresh exact-private-head full regression; merge remains blocked until it passes and PR mergeability is reconciled.
+
+
+## 2026-12-08 — Phase 4.1 merge and production deployment gate
+
+- Private PR #417 is merged to private `main` as `f2f44d95a621a9f3476ed06e45423de5a3628d01`.
+- Runner validation PR #373 is merged as `c6c9d916a5d11b3c0382c07a8b284c2e4e11327a`.
+- Exact private candidate `96a0e5807e4a570a18192da3d26ce6a9b8835fd7` passed run #48074047894: **862 Python tests, 0 errors, 0 failures, 0 skipped**, plus frontend parity, Chromium UI, extension, provider, synthetic retrieval and public retrieval checks.
+- Separate dashboard release PR will validate current private `main` on pull_request (no deployment), then merge with a `[dashboard-deploy]` commit title to trigger the push deployment workflow.
+- Production deployment must re-check Cloudflare credentials and live signed R2 Guardian. If the Guardian gate fails, stop without deploying. Do not bypass or deploy directly via API.
+- No production scan, provider completion request, public vacancy publication, Supabase/R2 data mutation, or recovery snapshot mutation is included in this release.
