@@ -5062,3 +5062,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate revision `e7f6c07c714f7e7279cf25242e342b11668d8ab0` passed the full exact-head private regression: 857 Python tests, zero errors/failures/skips; synthetic retrieval benchmark; frontend; extension; public retrieval; and genuine Chromium dashboard interaction checks.
 - Production deployment job's guarded deploy/health steps were skipped; no production deployment was executed.
 - Private candidate subsequently added conservative master-CV domain extraction for Career-Change. It requires two distinct explicit terms per domain and passes only coarse domain labels, never raw CV text, to the assessment. Because this changed the tested candidate, trigger a fresh exact-head regression before merge.
+
+
+## 2026-12-08 — Final Phase 4.1 regression PASS
+
+- Exact private candidate `b4d5c0d42d025fb3404cda965e5fc390c9491cbc` passed runner workflow **#48072118169**: **861 Python tests, 0 errors, 0 failures, 0 skipped**, plus synthetic retrieval, frontend, public role-catalogue assets, extension, Arbeitsagentur, Chromium dashboard interaction, and public retrieval regression stages.
+- The run was non-publishing. Cloudflare Guardian/deploy/health steps were skipped; no production scan or deployment occurred.
+- Candidate contains role ledger and bounded 35-title rotation, permission-gated Indeed fallback with provider-separated metrics, independent Career-Change Agent 55, and conservative CV-domain evidence extraction. Raw CV text is not attached to vacancy records.
+- Verify exact private head again if private branch changes. Preserve all verified recovery snapshots.
