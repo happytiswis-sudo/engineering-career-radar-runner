@@ -5042,3 +5042,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Initial exact candidate run #880 reached the private Python suite but failed: 31 errors traced to a malformed singleton tuple in the new `career_change_intelligence` team, plus one project-continuity count assertion.
 - The private candidate corrected the tuple and updated the canonical project specification, README and continuity test to the current 55 deterministic checks across 10 teams. Current role catalogue is 801/35.
 - A new runner handover commit will retrigger the exact private branch regression. The original failure remains a failure; only a fresh full-suite PASS can clear this gate.
+
+
+## 2026-12-08 — Second Phase 4.1 regression findings
+
+- Exact candidate suite #881 ran 857 Python tests and reported 0 errors / 3 failures. Each failure was a legacy assertion expecting 18 extended checks, now 19: broader career intelligence, extended career intelligence and mandatory qualification regression.
+- Private branch updated all three assertions, including preserving the agent-54 legacy status assertion and checking the new agent-55 result.
+- Trigger another exact-head private-scanner regression via this runner PR. The second attempt is not a PASS; merge remains blocked pending a clean full-suite result.
