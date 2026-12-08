@@ -5113,3 +5113,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - PR title now uses the `docs:` prefix required by the current private-ref resolver. This follow-up handover commit is intentionally after the title update so the next PR synchronization validates private `main`, not the public runner SHA.
+
+
+## 2026-12-08 — Guardian refreshed; separate dashboard deployment staged
+
+- Authorized R2 Guardian workflow #48077749299 succeeded at 2026-12-08T14:07:42Z: `admitted=true`, `metrics_complete=true`, one account bucket, storage peak upper bound 0.163824 GB, Class A 85, Class B 238, unknown operations 0, guardian_error null.
+- The Guardian report publisher writes only `career-radar/_guard/latest.json`; recovery snapshots, manifests, archives and encrypted database backups remain unchanged.
+- The failed deployment attempt #48075540440 stopped before uploads because the previous signed report was stale. It is not being rerun by bypass; a new reviewed `[dashboard-deploy]` PR will validate private main on pull_request, then the push deployment will re-check Guardian freshness and backup readiness before upload.
+- The release remains dashboard/Bridge only. No production scan, provider completion request, vacancy publication, or Supabase/R2 business-data mutation is included.
