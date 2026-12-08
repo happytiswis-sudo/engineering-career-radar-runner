@@ -5104,3 +5104,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production workflow #48075540440 failed closed at the live Guardian gate: backup-health HTTP 503, `configured=true`, `guardian_fresh=false`, `ready=false`; no deployment or post-deployment health steps ran.
 - The Guardian workflow has explicit prior user authorization for one additional signed metrics refresh. Its script queries account-wide R2 analytics and publishes a signed report through `POST /archives/guardian`; the Bridge handler writes only `career-radar/_guard/latest.json` and verifies read-after-write. It does not alter recovery snapshots, manifests, archives or encrypted database backups.
 - A dedicated PR will change only a workflow comment to trigger the authorized refresh on merge. If metrics remain incomplete, unknown, over-threshold or secrets are unavailable, the report remains denied and deployment must stay blocked. Do not bypass Guardian.
+
+
+## 2026-12-08 — Guardian PR regression trigger correction
+
+- The first PR regression attempt could not check out the private source because the generic private-ref resolver interpreted the runner PR head SHA as a private commit for the `[r2-guardian]` title. The checkout failed before the private test suite ran; this was a runner ref-selection issue, not a private code test failure.
+- Retitle the refresh PR with the `docs:` prefix so the existing safe resolver selects private `main`, then synchronize the branch to rerun. Guardian workflow behavior and refresh scope remain unchanged: only the signed `career-radar/_guard/latest.json` admission object is refreshed.
