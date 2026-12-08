@@ -5188,3 +5188,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private handover update has advanced the private branch to `0fa5a681d12c7e8537f81111ba4a2212e1b13936` without changing runtime code. This new exact SHA must be revalidated before merge; the previous 864-test PASS applies to `035a1c719cf256ac58955f5bce22dfce426514e6` only.
 - Do not merge or deploy until the fresh paired run validates `0fa5a681d12c7e8537f81111ba4a2212e1b13936`.
 - No production scan/publication/deployment or Supabase/R2 business-data or recovery-snapshot mutation has occurred.
+
+
+## 2026-12-08 — Private Phase 4 final implementation merged
+
+- Private implementation PR #422 merged as `e77b42bd6ef6e68c84797a43415c2cf362a9981b`.
+- Private documentation handover PR #423 merged as `18d48158b9595082d0da69aeecc5173ccbec7fbc`.
+- Current private main HEAD is `18d48158b9595082d0da69aeecc5173ccbec7fbc`. The exact validated code candidate `0fa5a681d12c7e8537f81111ba4a2212e1b13936` has identical runtime source tree to merge commit e77b42; the later private-main change is only the documented handover record.
+- Full regression and runner validation passed for exact candidate 0fa5a681 in run #48087238772 (864 Python tests, 0 errors/failures/skips; Chromium and all downstream contracts passed).
+- Runner PR #378 must now be revalidated against the current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc` before it is merged.
