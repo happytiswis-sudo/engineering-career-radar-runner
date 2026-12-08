@@ -5179,3 +5179,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - The private handover correction itself created a new commit after the adapter/test fix. The actual current private branch HEAD is `035a1c719cf256ac58955f5bce22dfce426514e6` (not the preceding code-only commit `fa876b227869503fadcccad4522de63950c473de`).
 - This exact HEAD is the intended target for the current paired validation. Do not treat the earlier failed run or any earlier candidate SHA as validation of this commit.
+
+
+## 2026-12-08 — Phase 4 final exact-head regression PASS; handovers synchronized
+
+- Private scanner handover now records full-suite PASS for candidate `035a1c719cf256ac58955f5bce22dfce426514e6`: runner run #48086577807, **864 tests, 0 errors, 0 failures, 0 skipped**.
+- Paired runner workflow validation #48086577734 passed; genuine Chromium dashboard interaction, frontend, extension, provider, Arbeitsagentur and public retrieval checks passed. Dashboard deployment PR-validation #48086577777 passed its source/credential checks while correctly skipping Guardian/deploy steps.
+- Private handover update has advanced the private branch to `0fa5a681d12c7e8537f81111ba4a2212e1b13936` without changing runtime code. This new exact SHA must be revalidated before merge; the previous 864-test PASS applies to `035a1c719cf256ac58955f5bce22dfce426514e6` only.
+- Do not merge or deploy until the fresh paired run validates `0fa5a681d12c7e8537f81111ba4a2212e1b13936`.
+- No production scan/publication/deployment or Supabase/R2 business-data or recovery-snapshot mutation has occurred.
