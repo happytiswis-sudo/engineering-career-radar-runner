@@ -4867,3 +4867,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `37544f92ec1db82ebf2da4f5d0ca4aedbdec8dab`. #858 remains a failure, not a PASS.
 - Keep PR #407 and #363 unmerged until this exact-head run succeeds.
 - No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
+
+## 2026-12-08 — Phase 3 exact-head rerun after ownership assertion correction
+
+- Regression #859 validated private SHA `37544f92ec1db82ebf2da4f5d0ca4aedbdec8dab`, passed Python and synthetic benchmark stages plus earlier frontend contracts, then failed only because a SQL ownership assertion expected a one-line predicate.
+- The assertion now independently checks the application ID predicate and owner ID predicate, tolerating SQL formatting.
+- Validate exact private branch `feat/phase3-dashboard-learning-20261208` at SHA `389e8f9d4c65cb4871bf2d6e085f841c4f27a27e`. #859 remains a failure, not a PASS.
+- Keep PR #407 and #363 unmerged until this exact-head run succeeds.
+- No production deploy, scan, provider call, data write, migration application, credential/settings change, model publication/download or recovery-snapshot mutation.
