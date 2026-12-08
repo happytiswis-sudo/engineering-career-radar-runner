@@ -4819,3 +4819,19 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Review of the new Playwright test found that its mock application ID was a short placeholder, while the real Worker deliberately accepts UUID application IDs only. Updated the browser fixture and its API assertions to use a valid UUID. Production route validation remains strict; no relaxation was made.
 - Current private candidate SHA: `0b669bc47d8ba5df304eaa73200eaf06c67163fb`. The current paired regression may have started against the previous head; run a fresh exact-head validation after this handover commit.
 - No production data, database schema, provider configuration, deployments, scans or recovery snapshots were changed.
+
+
+## 2026-12-08 — Phase 3 exact-head regression PASS
+
+- Exact private candidate SHA `4fe77a5d5189b1bb5c48741f8fa7a611afada532` was checked out and verified by runner regression #855; the private checkout was not a moving main reference.
+- Full private Python suite: 844 tests, 0 failures, 0 errors, 0 skipped.
+- Phase 2 synthetic multilingual retrieval benchmark: PASS (13 synthetic cases; no general-AI superiority claim).
+- Private frontend syntax and contract tests: PASS, including the new verified-outcome API contract and HTML inline-script syntax validation.
+- Dashboard role catalogue, extension scripts/manifest, extension API/discovery/Arbeitsagentur/schema contracts: PASS.
+- Genuine Chromium dashboard regression: PASS; new Career Intelligence Lab browser regression also PASS (bounded route simulation, prerequisite check, protected outcome write, password header, read-after-write confirmation, zero uncaught browser errors).
+- Public runner retrieval-engine tests: PASS; Chrome extension candidate artifact packaged/uploaded after the regression gates. Runner workflow validation #982: PASS; public runner smoke #1696: PASS.
+- The deploy-workflow validation #423 completed successfully, but its Cloudflare credential, R2 Guardian, Worker deployment and production health/deploy steps were skipped for this pull request. No production deployment occurred.
+- No Supabase migration was applied, no production scan/provider call/data write occurred, and no verified recovery snapshot was modified.
+- Follow-up: append this PASS record to both AI handovers, then run one final exact-head validation against the updated private handover SHA before merging PR #407 and paired runner PR #363.
+
+- Handover snapshot at this update: private branch head `4fe77a5d5189b1bb5c48741f8fa7a611afada532`; runner branch head `686d7f3f55c43ae3953540e74bfbaec122588aeb`.
