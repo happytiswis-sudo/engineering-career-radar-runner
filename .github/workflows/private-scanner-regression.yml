@@ -106,7 +106,9 @@ jobs:
         run: |
           set -euo pipefail
           candidate="${PRIVATE_REF:-${PRIVATE_FALLBACK_REF:-main}}"
-          if [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[opportunities-tabs-cors]"* ]]; then
+          if [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[phase4-final]"* ]]; then
+            candidate="feat/phase-4-final-provider-pacing-20261208"
+          elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[opportunities-tabs-cors]"* ]]; then
             candidate="feat/opportunities-workspace-tabs-cors-20261205"
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[native-opportunities-workspace]"* ]]; then
             candidate="feat/native-opportunities-frontend-wiring-20261205"

@@ -5132,3 +5132,91 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Guardian gate, Cloudflare credential check, source validation, post-deploy Bridge health, backup readiness/Guardian freshness and Hugging Face CORS preflight all passed. Encrypted Bridge secrets were preserved by the configured deployment step.
 - No production scan, provider completion request, vacancy publication, Supabase/R2 business-data mutation or verified recovery snapshot mutation was performed.
 - Keep production scanning as a separate explicit operational action. Preserve every verified recovery snapshot.
+
+
+## 2026-12-08 — Phase 4 final release mandate (paired runner)
+
+- User has explicitly declared Phase 4 the final phase. Do not create or present Phase 4.1, 4.2, 4.x, or follow-on numbered subphases as product/release names. Historical Phase 4.1 records remain immutable historical evidence; the final product/release name is **Phase 4 — Final**.
+- Starting runner baseline: main commit `5f4f625da12c90d137682b0d9298ccc54c9de5e8`. Paired private scanner baseline: `9f15ed16a001a17adae57e3e7f6968e8a4660fef`.
+- Dedicated paired implementation branch: `feat/phase-4-final-801-role-coverage-20261208` (created from exact runner main; main unchanged).
+- Runner scope: exact-commit paired private full regression, test 801-role per-scan orchestration and every provider failure/circuit state, dashboard/source parity and scan reporting, preserve no-publication behavior for the controlled scan, and keep Cloudflare deployment as a separate Guardian-protected workflow.
+- Current private code's 35-role/23-run rotation does not satisfy the user's mandatory 801 individual searches per scan. Do not accept a catalogue ledger alone as proof of execution. Tests must assert 801 distinct exact-title tasks, 801 terminal outcomes (including explicit failed/skipped/unconfigured outcomes), and truthful success/completion semantics.
+- Career-Change Agent 55 remains an independent classification. Test that it executes for every assessed vacancy independent of Direct Match threshold, and that it does not influence or weaken that threshold.
+- Preserve Workday's existing scan-wide HTTP 429 circuit and all source authorization/rate limits. Do not increase provider throughput beyond documented/configured quotas. Fail closed when a provider circuit prevents completion; record skipped roles and keep the 801 coverage gate red.
+- Full regression must validate the exact private candidate SHA, then runner workflow must validate the same SHA. A successful old run or a different commit is not sufficient.
+- Keep production publication disabled during controlled scan; no production scan until explicit separate go-ahead after merge/deployment. No Cloudflare deploy during code validation. Production deployment must separately re-check current signed R2 Guardian and credentials immediately before upload.
+- Preserve all verified recovery snapshots, manifests, archives and encrypted backups. Never overwrite/delete them. Update both handovers at each significant milestone.
+
+
+## 2026-12-08 — Phase 4 final exhaustive orchestration staged for exact-head regression
+
+- Private implementation branch `feat/phase-4-final-801-role-coverage-20261208` currently points to exact candidate `f340a432dd848d12bfc4aad518d511c37e8ee996`.
+- The private scanner now schedules all 801 configured titles on every scan regardless of display track filters or prior scan rotation. Every title has a stable ID and a distinct exact-title query.
+- Exact-title searches are round-robin distributed across selected Nomado24 and authorized JobSpy Indeed providers. Nomado24 now uses conservative one-second pacing, opens a scan-wide circuit on 429/auth/404 and after repeated transient failures, and retries only a bounded 35 failed/circuit-skipped tasks through Indeed when Indeed is selected and authorized. JobSpy records every not-sent role as skipped after a 403/429 block.
+- The reconciliation report separates successful, successful-empty, failed, skipped, unconfigured and unobserved roles. `accounting_complete` is not the same as successful coverage; a rate-limited scan cannot show all-success completion.
+- Added regressions for all 801 roles on every scan, track-filter independence, 801 terminal outcome reconciliation, missing-outcome gate failure, Nomado24 429 circuit behavior, JobSpy 429 skipped accounting, and Career-Change assessment independent of a 42/70 Direct Match score.
+- Runner PR title marker `[phase4-final]` now resolves to the exact private candidate branch for paired full-suite validation. The runner PR will not deploy Cloudflare; Guardian/deployment jobs remain separate.
+- No production scan, publication, Cloudflare deployment, Supabase/R2 write, credential change, or recovery snapshot mutation has occurred. Preserve all verified recovery snapshots.
+
+
+## 2026-12-08 — Paired Phase 4 final regression PR opened
+
+- Private PR #422 is open. Exact private candidate head after the final handover commit: `fed0f3c7dac27d664b19eb6824bd2b9f13f1ffb8`.
+- Runner PR title includes `[phase4-final]`; the updated private candidate resolver checks out this exact feature branch and runs the complete non-publishing private regression against it.
+- Runner branch is based on runner main `5f4f625da12c90d137682b0d9298ccc54c9de5e8`. The runner PR changes only the exact-candidate validation resolver and this handover.
+- No production scan, publication, deployment, Supabase/R2 write or recovery-snapshot mutation is authorized by these validation PRs.
+
+
+## 2026-12-08 — Phase 4 final regression rerun required
+
+- The first paired full-suite run (#48085954371) validated exact private candidate `fed0f3c7dac27d664b19eb6824bd2b9f13f1ffb8` and found one test error (864 tests total): an existing Nomado24 regression still expected query continuation after HTTP 429. This is obsolete behavior and conflicts with the new scan-wide circuit requirement.
+- Private branch was corrected to assert that the 429 request is the only attempted request and every not-sent role receives an explicit skipped outcome. Consecutive transient failure counters now reset after a successful provider response.
+- Exact private candidate now: `fa876b227869503fadcccad4522de63950c473de`. Updating this paired runner handover will synchronize PR #378 and trigger a fresh exact-branch full regression.
+- The previous run is a FAIL, not a pass. Do not merge or deploy until the new exact-head full suite and all runner validation jobs pass.
+
+
+## 2026-12-08 — Exact candidate SHA correction
+
+- The private handover correction itself created a new commit after the adapter/test fix. The actual current private branch HEAD is `035a1c719cf256ac58955f5bce22dfce426514e6` (not the preceding code-only commit `fa876b227869503fadcccad4522de63950c473de`).
+- This exact HEAD is the intended target for the current paired validation. Do not treat the earlier failed run or any earlier candidate SHA as validation of this commit.
+
+
+## 2026-12-08 — Phase 4 final exact-head regression PASS; handovers synchronized
+
+- Private scanner handover now records full-suite PASS for candidate `035a1c719cf256ac58955f5bce22dfce426514e6`: runner run #48086577807, **864 tests, 0 errors, 0 failures, 0 skipped**.
+- Paired runner workflow validation #48086577734 passed; genuine Chromium dashboard interaction, frontend, extension, provider, Arbeitsagentur and public retrieval checks passed. Dashboard deployment PR-validation #48086577777 passed its source/credential checks while correctly skipping Guardian/deploy steps.
+- Private handover update has advanced the private branch to `0fa5a681d12c7e8537f81111ba4a2212e1b13936` without changing runtime code. This new exact SHA must be revalidated before merge; the previous 864-test PASS applies to `035a1c719cf256ac58955f5bce22dfce426514e6` only.
+- Do not merge or deploy until the fresh paired run validates `0fa5a681d12c7e8537f81111ba4a2212e1b13936`.
+- No production scan/publication/deployment or Supabase/R2 business-data or recovery-snapshot mutation has occurred.
+
+
+## 2026-12-08 — Private Phase 4 final implementation merged
+
+- Private implementation PR #422 merged as `e77b42bd6ef6e68c84797a43415c2cf362a9981b`.
+- Private documentation handover PR #423 merged as `18d48158b9595082d0da69aeecc5173ccbec7fbc`.
+- Current private main HEAD is `18d48158b9595082d0da69aeecc5173ccbec7fbc`. The exact validated code candidate `0fa5a681d12c7e8537f81111ba4a2212e1b13936` has identical runtime source tree to merge commit e77b42; the later private-main change is only the documented handover record.
+- Full regression and runner validation passed for exact candidate 0fa5a681 in run #48087238772 (864 Python tests, 0 errors/failures/skips; Chromium and all downstream contracts passed).
+- Runner PR #378 must now be revalidated against the current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc` before it is merged.
+
+
+## 2026-12-08 — Exact-title provider pacing hardening requires final rerun
+
+- Private candidate added one-second pacing for exact-title JobSpy role queries, matching Nomado24 pacing, plus a dedicated pacing regression. A stale bounded-batch comment was corrected.
+- Exact new private candidate: `c0b2f79a2b767c157ce23407b536c8d8aa332559`. This is a runtime code change after the prior 864-test PASS; rerun the complete paired regression against this exact head before merge/deployment.
+- Private main currently contains Phase 4 implementation PR #422 and documentation PR #423; the current main base is `18d48158b9595082d0da69aeecc5173ccbec7fbc`.
+
+
+## 2026-12-08 — Final Phase 4 provider-pacing PR #424
+
+- The post-merge hardening is isolated in private PR #424, branch `feat/phase-4-final-provider-pacing-20261208`, exact candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
+- This branch is based directly on current private main `18d48158b9595082d0da69aeecc5173ccbec7fbc`; it adds only JobSpy exact-title pacing, the radar pacing setting/comment correction, a pacing test and handover.
+- Updated the runner `[phase4-final]` resolver to check out this branch for exact-candidate regression. Runner PR #378 will now validate PR #424's candidate against current private main.
+- Do not merge/deploy until the fresh exact-head full regression, Chromium and runner validation all pass.
+
+
+## 2026-12-08 — Final Phase 4 code and handover merged; runner revalidation
+
+- Final provider pacing PR #424 merged as `41961a5e1accfce3c0f53d41b52c48b75fba24dc`; documentation handover PR #425 merged as `dfeba3157b096e1f4636fcf74d14733ea1bc64eb`.
+- Current private main HEAD is `dfeba3157b096e1f4636fcf74d14733ea1bc64eb`. Final runtime source tree remains identical to exact candidate `0880ae9edbc1af0478fc489453c67b0875c8ef30`.
+- Exact candidate passed run #48088981080: **865 Python tests, 0 errors, 0 failures, 0 skipped**, plus genuine Chromium, frontend, extension, provider, Arbeitsagentur and public retrieval checks.
+- Runner PR #378 is now revalidated against current private main `dfeba3157b096e1f4636fcf74d14733ea1bc64eb` before merge. Deployment remains a separate PR/merge with the live signed R2 Guardian checked immediately before upload.
