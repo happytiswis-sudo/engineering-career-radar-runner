@@ -4771,3 +4771,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Deploy workflow #414 completed successfully as a workflow, but its R2 Guardian, Worker deploy, Bridge deploy and health verification steps were all skipped. No production deployment was made.
 - Phase 2 remains code-only in production: migration unapplied, embeddings disabled unless explicitly opted in, no model weights downloaded, no outcome training on unverified tracker states, no recovery snapshot changes.
 - Next product follow-up is dashboard UX integration for career-path simulation and verified-outcome workflows, then real adjudicated benchmark expansion.
+
+
+## 2026-12-08 — Phase 3 dashboard integration and verified learning (pre-work)
+
+- Work is on paired isolated branch `feat/phase3-dashboard-learning-20261208`; `main` is unchanged.
+- Starting point verified: private `main` `50b19a0f49878633523852bebe7c1f6b6f384c77`; runner `main` `3972dd69917ba0b849598af64fefad3c225514e7`.
+- Phase 2 kernel, simulation and outcome-learning primitives are merged. Remaining product work identified in the prior handover: dashboard presentation of career-path comparisons/scenarios and a user-facing verified-outcome workflow.
+- Existing private migration `supabase/migrations/20261207235900_verified_application_outcome_learning.sql` is committed but not applied; do not apply it during code validation. Preserve owner scoping, RLS and service-role-only access.
+- Scope: inspect current UI/API contracts, add dashboard integration and tests only where the current architecture supports safe additive changes, pair exact-head regression with the runner, and update both handovers after validation.
+- Safety: no production deployment, production scan, migration application, live provider call, production data write, model download/publication, credentials/settings change, or recovery-snapshot mutation. Never overwrite/delete verified recovery snapshots.
+- Validation must run against the exact private candidate SHA. Keep production deployment separate from code validation.
