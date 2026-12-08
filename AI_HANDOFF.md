@@ -4903,3 +4903,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The fix addresses a PostgreSQL migration blocker found during read-only production schema inspection. The Phase 3 outcome table and RPCs remain absent from live Supabase; neither migration is applied.
 - Trigger the complete non-publishing private regression against this exact branch head, including Python suite, synthetic benchmark, frontend/Worker/API/SQL contracts, extension tests, Chromium dashboard and Career Intelligence Lab browser regression, public retrieval tests, and runner smoke/validation.
 - Do not run production scans, call providers, apply migrations, deploy Workers, write production data, change credentials/settings, publish/download models, or modify verified recovery snapshots as part of validation.
+
+
+## 2026-12-08 — Phase 3 FK correction merged; production release remains separate
+
+- Paired runner validation PR #364 merged to runner `main` as `fe6df7d406e053b46870d6c0c8bebba02754aef3`.
+- Private implementation PR #408 merged to private `main` as `9f1b2dfc59dd40ce4366a99d2bb4eee652196dfc`; exact validated private source candidate `6a76101ee95581d52ba071b716775ebe5a0d1d4d`.
+- Regression #864 / workflow `48027650934`: PASS after exact private checkout assertion. Python, synthetic benchmark, frontend/API/SQL, dashboard catalogue, extension, genuine Chromium dashboard and Career Intelligence Lab browser tests, public retrieval regression and extension package upload all passed.
+- Runner workflow validation #990 / workflow `48027651418`: PASS. Public runner smoke #1705 / workflow `48027650878`: PASS. Deploy validation #432 / workflow `48027650887`: PASS as PR validation only; Guardian, both Worker uploads and post-deploy health checks were skipped.
+- The source-only table migration now creates the required unique `(id,user_id)` index before its composite owner FK. Both verified-outcome migrations remain unapplied in Supabase; read-only schema verification confirms no outcome table or RPC exists yet.
+- Next release sequence: apply `verified_application_outcome_learning` followed by `verified_application_outcome_rpc`; then create a separate `[dashboard-deploy]` PR and allow the main-push workflow to deploy only after the fresh signed R2 Guardian admits. Preserve all recovery snapshots. No production scan or provider call is part of this release.
