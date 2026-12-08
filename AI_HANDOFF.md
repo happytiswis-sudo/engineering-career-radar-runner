@@ -4913,3 +4913,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation #990 / workflow `48027651418`: PASS. Public runner smoke #1705 / workflow `48027650878`: PASS. Deploy validation #432 / workflow `48027650887`: PASS as PR validation only; Guardian, both Worker uploads and post-deploy health checks were skipped.
 - The source-only table migration now creates the required unique `(id,user_id)` index before its composite owner FK. Both verified-outcome migrations remain unapplied in Supabase; read-only schema verification confirms no outcome table or RPC exists yet.
 - Next release sequence: apply `verified_application_outcome_learning` followed by `verified_application_outcome_rpc`; then create a separate `[dashboard-deploy]` PR and allow the main-push workflow to deploy only after the fresh signed R2 Guardian admits. Preserve all recovery snapshots. No production scan or provider call is part of this release.
+
+
+## 2026-12-08 — Verified-outcome migrations applied; Phase 3 deployment prepared
+
+- Supabase project `plzjmyytuumxckbrrzlp` now has both Phase 3 migrations applied in order: `career_radar_verified_application_outcome_learning` version `20261208092155`, then `career_radar_verified_application_outcome_rpc` version `20261208092205`.
+- Read-after-apply verification confirms the private outcome table and owner unique index exist, RLS is enabled, and the table is empty. Both RPCs are SECURITY DEFINER with `search_path=pg_catalog`; EXECUTE is granted to `service_role` only, not `anon` or `authenticated`. The private table has no anon/authenticated SELECT grant.
+- No outcome rows or existing application rows were written/changed. No Cloudflare deployment has occurred yet.
+- Preparing a separate `[dashboard-deploy]` release PR from private `main` at the merged Phase 3 source. The main-push workflow must run the fresh signed R2 Guardian gate before deploying Dashboard and Bridge, then verify health/backup readiness/CORS. If the Guardian gate fails, deployment must stop; never bypass it or modify verified recovery snapshots.
+- No production scan or provider request is part of this release.
