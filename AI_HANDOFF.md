@@ -5035,3 +5035,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - New regression tests cover stable role IDs, 801-role rotation, status reconciliation, successful-empty semantics, and Career-Change classification.
 - Validation must use this exact private branch through `.github/workflows/private-scanner-regression.yml`; PR title marker `[validate-private-branch]` selects the runner PR head ref. AI handover changes satisfy the runner workflow's pull-request path filter.
 - No production scan, production deployment, Cloudflare mutation, model download/publication, database/R2 write, or recovery-snapshot mutation occurred. Do not merge or deploy until the full private suite passes.
+
+
+## 2026-12-08 — First Phase 4.1 regression failure and correction
+
+- Initial exact candidate run #880 reached the private Python suite but failed: 31 errors traced to a malformed singleton tuple in the new `career_change_intelligence` team, plus one project-continuity count assertion.
+- The private candidate corrected the tuple and updated the canonical project specification, README and continuity test to the current 55 deterministic checks across 10 teams. Current role catalogue is 801/35.
+- A new runner handover commit will retrigger the exact private branch regression. The original failure remains a failure; only a fresh full-suite PASS can clear this gate.
