@@ -577,7 +577,7 @@ jobs:
           cd private-source
           PLAYWRIGHT_MODULE_PATH="$RUNNER_TEMP/career-radar-playwright/node_modules/playwright" \
             timeout --signal=TERM --kill-after=10s 240s node tests/frontend_boot.browser.test.js
-          PLAYWRIGHT_MODULE_PATH="$RUNNER_TEMP/career-radar-playwright/node_modules/playwright" \\
+          PLAYWRIGHT_MODULE_PATH="$RUNNER_TEMP/career-radar-playwright/node_modules/playwright" \
             timeout --signal=TERM --kill-after=10s 180s node tests/intelligence_lab.browser.test.js
 
       - name: Run public retrieval-engine regression tests
