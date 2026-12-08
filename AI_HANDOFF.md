@@ -5014,3 +5014,74 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Follow-up read-only privilege inspection refined the earlier Supabase advisory: 167 `public` tables have RLS disabled, but none of those tables has a table grant to `anon`; the 7 `public` tables granted to `authenticated` are the Career Radar application tables and all 7 have RLS enabled. Representative n8n internal tables (`credentials_entity`, `execution_data`, `execution_entity`, `user_api_keys`, `workflow_entity`) have no direct `anon` or `authenticated` SELECT/INSERT grants.
 - This is not evidence of public anon access through current table grants. Retain as a service-role/owner-access hardening review, not a confirmed public data exposure. Do not blanket-enable RLS on n8n internals; first map service policies and application dependencies. No schema changes made.
 - SQL pattern for a specifically reviewed table, only after its policies and service access are designed: `ALTER TABLE public.<table_name> ENABLE ROW LEVEL SECURITY;`. Do not run this generically across the 167 tables.
+
+
+## 2026-12-08 — Phase 4.1 paired validation discovery (pre-code)
+
+- Dedicated paired implementation branch: `feat/phase4-role-coverage-career-change-20261208`, created from runner `main`; matching private scanner branch exists with the same name.
+- The private baseline confirms 801 individual role records across 35 tracks. Current scanner coverage is track/query-oriented; catalogue-role counters remain hard-coded to zero. The implementation must introduce stable per-role IDs, exact-title query planning and a reconciled role-level outcome ledger.
+- Current measured provider capacity baseline: 245 logical query units (210 Workday + 35 Nomado24), including 166 Workday HTTP 429 failures. Do not multiply 801 titles across every Workday board or bypass provider limits. Unattempted/capacity-constrained roles must remain unresolved; role coverage is not PASS unless every active role has at least one successful eligible-source outcome.
+- The existing career capability score and `career_expansion.non_design_transferable` boolean are not a dedicated Career-Change Agent. The private implementation must add separate transferability, technical-distance and hiring-feasibility evidence, with explicit unknowns and no invented hiring probabilities.
+- Exact private branch validation uses `.github/workflows/private-scanner-regression.yml`. A runner PR title containing `[validate-private-branch]` selects the PR head ref as the private candidate. Runner PRs must modify `AI_HANDOFF.md` to match the workflow's PR path filter. The validation workflow is non-publishing; production deployment remains separate.
+- No production scan/provider request, publication, database/R2 write, Cloudflare deployment, credential/settings change, model download/publication or recovery-snapshot mutation occurred. Preserve all verified recovery snapshots and backups.
+
+
+## 2026-12-08 — Phase 4.1 implementation milestone (awaiting regression)
+
+- Paired private scanner branch: `feat/phase4-role-coverage-career-change-20261208`.
+- Private implementation now includes a full 801-role identity ledger on every scan. Exact-title provider execution is capped at 35 tasks per scan by default (hard cap 100) and rotates through all 801 roles over 23 consecutive scans without overlap. Queued and unobserved roles are explicitly not counted as searched or successful.
+- Nomado24 is the primary exact-title provider. Failed exact-title tasks fall back to JobSpy Indeed only when the site's existing explicit authorization gate allows it. Successful-empty is terminal; no source restrictions are bypassed.
+- A separate Career-Change assessment (agent 55) reports transferability, technical distance, hiring feasibility and evidence limitations, independently of the existing capability score. It does not manufacture hiring probabilities.
+- New regression tests cover stable role IDs, 801-role rotation, status reconciliation, successful-empty semantics, and Career-Change classification.
+- Validation must use this exact private branch through `.github/workflows/private-scanner-regression.yml`; PR title marker `[validate-private-branch]` selects the runner PR head ref. AI handover changes satisfy the runner workflow's pull-request path filter.
+- No production scan, production deployment, Cloudflare mutation, model download/publication, database/R2 write, or recovery-snapshot mutation occurred. Do not merge or deploy until the full private suite passes.
+
+
+## 2026-12-08 — First Phase 4.1 regression failure and correction
+
+- Initial exact candidate run #880 reached the private Python suite but failed: 31 errors traced to a malformed singleton tuple in the new `career_change_intelligence` team, plus one project-continuity count assertion.
+- The private candidate corrected the tuple and updated the canonical project specification, README and continuity test to the current 55 deterministic checks across 10 teams. Current role catalogue is 801/35.
+- A new runner handover commit will retrigger the exact private branch regression. The original failure remains a failure; only a fresh full-suite PASS can clear this gate.
+
+
+## 2026-12-08 — Second Phase 4.1 regression findings
+
+- Exact candidate suite #881 ran 857 Python tests and reported 0 errors / 3 failures. Each failure was a legacy assertion expecting 18 extended checks, now 19: broader career intelligence, extended career intelligence and mandatory qualification regression.
+- Private branch updated all three assertions, including preserving the agent-54 legacy status assertion and checking the new agent-55 result.
+- Trigger another exact-head private-scanner regression via this runner PR. The second attempt is not a PASS; merge remains blocked pending a clean full-suite result.
+
+
+## 2026-12-08 — Third Phase 4.1 regression finding
+
+- Third exact-head regression #882 reached the full suite but failed discovery: one new agent-55 assertion in `test_mandatory_capability_scan_regression.py` had an extra indentation space. Corrected in private commit `108103c4f37f83471000eeb08bdab2c72c8bd1c5`.
+- This was a test-file syntax/indentation issue, not a runtime regression. Trigger a fresh full-suite run; do not merge until clean.
+
+
+## 2026-12-08 — Regression PASS and CV-domain refinement rerun
+
+- Candidate revision `e7f6c07c714f7e7279cf25242e342b11668d8ab0` passed the full exact-head private regression: 857 Python tests, zero errors/failures/skips; synthetic retrieval benchmark; frontend; extension; public retrieval; and genuine Chromium dashboard interaction checks.
+- Production deployment job's guarded deploy/health steps were skipped; no production deployment was executed.
+- Private candidate subsequently added conservative master-CV domain extraction for Career-Change. It requires two distinct explicit terms per domain and passes only coarse domain labels, never raw CV text, to the assessment. Because this changed the tested candidate, trigger a fresh exact-head regression before merge.
+
+
+## 2026-12-08 — Final Phase 4.1 regression PASS
+
+- Exact private candidate `b4d5c0d42d025fb3404cda965e5fc390c9491cbc` passed runner workflow **#48072118169**: **861 Python tests, 0 errors, 0 failures, 0 skipped**, plus synthetic retrieval, frontend, public role-catalogue assets, extension, Arbeitsagentur, Chromium dashboard interaction, and public retrieval regression stages.
+- The run was non-publishing. Cloudflare Guardian/deploy/health steps were skipped; no production scan or deployment occurred.
+- Candidate contains role ledger and bounded 35-title rotation, permission-gated Indeed fallback with provider-separated metrics, independent Career-Change Agent 55, and conservative CV-domain evidence extraction. Raw CV text is not attached to vacancy records.
+- Verify exact private head again if private branch changes. Preserve all verified recovery snapshots.
+
+
+## 2026-12-08 — Career-Change dashboard integration and final regression gate
+
+- Private candidate added persistence of Agent 55's `career_change` result on each vacancy and a separate dashboard opportunity-drawer panel. Dynamic fields are HTML-escaped; the panel shows evidence/unknowns and no hiring probability.
+- Added a frontend contract assertion. The prior exact-head run passed 861 tests before this UI integration; rerun exact current private branch before merge.
+- Latest private candidate head expected to advance after paired handover update. No deployment or production scan requested; deployment guard remains separate.
+
+
+## 2026-12-08 — Embedded frontend parity guard correction and final rerun
+
+- Dashboard pre-deploy validation correctly rejected a mismatch between `public/index.html`'s embedded frontend-v3 script and the separately tested `public/frontend-v3.js`. The Career-Change UI had initially been changed only in the embedded copy.
+- Private candidate now synchronizes both copies byte-for-byte and tests this parity. Refetched equality verified at 143,926 characters.
+- The deploy job failed at source-parity validation before credentials/Guardian/deploy; all production deployment and health steps were skipped. No production changes occurred.
+- Trigger a fresh exact-private-head full regression; merge remains blocked until it passes and PR mergeability is reconciled.
