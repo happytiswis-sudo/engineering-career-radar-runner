@@ -5005,4 +5005,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner validation workflow run `48038214972` passed, including its private candidate regression job. Independent private scanner regression run `48038214649` passed against exact private `main` candidate `aa348d63a01950a7a3d5c021b6e307728fec5c95`; the workflow explicitly verified that SHA and the base/merge-base. The runner workflow's public runner smoke run `48038214618` passed.
 - Dashboard deployment workflow run `48038214614` passed in PR-validation mode: source validation and credential-presence checks passed; Guardian, Dashboard Worker deploy, Bridge deploy and production post-deploy checks were skipped. No production deployment occurred.
 - The private full-suite job passed; genuine Chromium Career Intelligence Lab browser interaction passed, including bounded path simulation and password-protected verified-outcome capture. No production scan, provider request, publication, Supabase/R2 write, model download/publication, or recovery-snapshot mutation occurred.
-- PRs are documentation-only. Review their diffs, then merge to persist both AI handovers. Keep Phase 4 implementation on a separate future branch and do not deploy until the new exhaustive role-coverage and Career-Change acceptance gates pass.
+- Both documentation-only PRs were reviewed and merged: private scanner PR #414 at `6fe0f3646117b9bad5f876d37f8b358478174c60`; paired runner PR #370 at `b38b4e05201b6712e74c72f91fa6c34596480008`. Keep Phase 4 implementation on a separate future branch and do not deploy until the new exhaustive role-coverage and Career-Change acceptance gates pass.
+
+
+
+## 2026-12-08 — Supabase RLS advisory grant verification
+
+- Follow-up read-only privilege inspection refined the earlier Supabase advisory: 167 `public` tables have RLS disabled, but none of those tables has a table grant to `anon`; the 7 `public` tables granted to `authenticated` are the Career Radar application tables and all 7 have RLS enabled. Representative n8n internal tables (`credentials_entity`, `execution_data`, `execution_entity`, `user_api_keys`, `workflow_entity`) have no direct `anon` or `authenticated` SELECT/INSERT grants.
+- This is not evidence of public anon access through current table grants. Retain as a service-role/owner-access hardening review, not a confirmed public data exposure. Do not blanket-enable RLS on n8n internals; first map service policies and application dependencies. No schema changes made.
+- SQL pattern for a specifically reviewed table, only after its policies and service access are designed: `ALTER TABLE public.<table_name> ENABLE ROW LEVEL SECURITY;`. Do not run this generically across the 167 tables.
