@@ -1,3 +1,14 @@
+# GITHUB VALIDATION UPDATE — DEPLOYMENT SAFELY SKIPPED — 2026-12-09
+
+- Runner workflow validation run `48425508639`: credential-presence and safeguard-validation jobs passed; full private regression is still running.
+- Runner full private regression run `48425508768`: still running at the last observation.
+- Existing dashboard deployment workflow run `48425508616` completed successfully on the PR event. Its dashboard/Bridge deployment steps, Guardian production gate, and post-deployment steps were all explicitly skipped because the event was `pull_request`. **No Cloudflare production deployment occurred.**
+- The PR's changed-file comparison remains limited to the new watchdog workflow and runner `AI_HANDOFF.md`; private PR #433 changes only private `AI_HANDOFF.md`.
+- The 65-minute dispatch threshold and 25-minute active-run grace are unchanged. Existing hourly Guardian workflow and 90-minute Bridge gate remain unchanged.
+- Await final regression workflow results before declaring CI green. No merge or production deployment has been performed.
+
+---
+
 # GUARDIAN WATCHDOG THRESHOLD REFINEMENT — 2026-12-09
 
 - Refined the dispatch threshold from 35 to **65 minutes** to align with the existing hourly Guardian schedule and avoid an unnecessary second R2 report during normal operation. The watchdog checks every 10 minutes; if the hourly Guardian schedule is missed, it requests a refresh with approximately 25 minutes remaining before Bridge's hard 90-minute freshness limit.
