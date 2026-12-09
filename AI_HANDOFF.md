@@ -5529,3 +5529,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate code/test head: `c33790a7aaf723ad718cdc84bf11a05c16371148`. Focused/full paired regression is pending; do not call Milestone 3 accepted until exact-head validation completes.
 - Frontend freeze, Direct Match score/70% threshold, production isolation, no database/provider/scan/publication/deployment changes, and verified recovery-snapshot preservation remain mandatory.
 - Changed-file allowlist intended: `AI_HANDOFF.md`, architecture docs, new backend module and new Python test only. Verify the actual PR diff before acceptance.
+
+
+## 2026-12-09 — Milestone 3 transfer adjudication correction (revalidation required)
+
+- First paired exact-candidate run #48318132400 checked out private candidate `8b747a6b745c70d8c16f9e853129b27652416904`, compiled the new modules, then failed the full Python suite: **925 tests, 1 failure, 0 errors**. The sole failure was the new explicit transferable-evidence test; all earlier tests completed.
+- Root cause: the retriever did not guarantee a ranked discovery row for every adjacent skill, so a manually supported transfer could be lost before the adjudicator evaluated its rationale. Corrected transfer validation to require (a) an explicit transfer rationale, (b) unnegated source concept IDs actually extracted from the cited evidence, and (c) explicit target concept IDs intersecting the vacancy requirement concepts. This avoids treating arbitrary semantic similarity or an unrelated skill as transferable.
+- Tightened verified-outcome handling: an evidence item labelled `verified_outcome` is not accepted as such unless `verification_status=verified`. Mixed positive/negative mentions remain partial and require human clarification.
+- Added test fixture metadata for the explicit SOLIDWORKS-to-CATIA transfer route. Latest candidate after correction: `e14f5e28bc286bd159ee373ff74a94eb3ede7bc6`. A fresh exact-candidate paired full regression is mandatory; prior failure must not be represented as a pass.
+- No production integration, scanner/Direct Match changes, UI changes, database/provider/scan/publication/deployment operations or recovery snapshot mutations.
