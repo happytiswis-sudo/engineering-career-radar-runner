@@ -1,3 +1,13 @@
+# FINAL M5 EXACT-HEAD REVALIDATION — 2026-12-09
+
+- Private PR #431 head to validate: `6861b6f0269233b2885baff17ff83a87a7afb4a3` on `feat/hr-readiness-agent-integration-20261209`.
+- Previous code candidate `e141e76b92f53235d9a5b9524185c080f63793d7` passed 975/975 tests with no failures/errors/skips and all downstream regression stages, including genuine Chromium dashboard interaction, public retrieval, and extension package upload.
+- Runner validation run `48408988167` completed successfully; public runner smoke `48408988219` passed. Cloudflare workflow `48408988229` was validation-only: Guardian admission, Worker deployment and post-deploy verification were skipped; no production deployment.
+- The private handover was updated after those results, producing this new documentation-only SHA. Prior results do not validate this exact head. Run the full private candidate suite and all downstream stages against `6861b6f0269233b2885baff17ff83a87a7afb4a3`.
+- Keep PR #390 draft/open/unmerged; do not merge or deploy. Frontend and Direct Match remain frozen. Preserve all verified recovery snapshots.
+
+---
+
 # M5 EXACT CANDIDATE PIN — 2026-12-09
 
 - Paired validation must check out private repository `happytiswis-sudo/engineering-career-radar`, branch `feat/hr-readiness-agent-integration-20261209`, exact SHA `e141e76b92f53235d9a5b9524185c080f63793d7`.
