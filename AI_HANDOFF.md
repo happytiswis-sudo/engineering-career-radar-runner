@@ -5463,3 +5463,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Private branch now includes test-only correction commit 60b180866dec1e5eb2c3bc73bdc16882692bd433. The first exact-candidate full suite ran 897 tests with one failure in the new bounded-excerpt test; the assertion was corrected because evidence snippets are intentionally returned (bounded) to the caller. Runtime behavior was unchanged.
 - Re-run the private regression and paired checks against the latest private branch SHA. Keep deployment, Guardian admission, production Workers, scans and data publication disabled/skipped.
+## Milestone 2 — revalidation required after retrieval hardening
+
+- Previous exact private candidate d16291f59297df8e77e977caf4666b392e9009a0 passed 897/897 Python tests, 13 synthetic retrieval benchmark cases, frontend contracts, Chromium dashboard regression (0 uncaught errors), public retrieval and extension checks. Runner validation passed. Deployment job's Guardian and deployment/verification steps were skipped.
+- Private branch then received sentence-level negation scope, contrastive conjunction handling, separate positive/negated mentions, mixed-polarity diagnostics, and fail-closed optional ranker/ambiguity fixes with new tests. Re-run full private regression on the latest private branch SHA before acceptance.
+- No frontend, database, production configuration, deployment, scan, provider or recovery snapshot changes are permitted.
