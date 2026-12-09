@@ -1,3 +1,12 @@
+# M5 FINAL EXACT-HEAD REVALIDATION PIN — 2026-12-09
+
+- Previous exact private candidate `252e0686dec34a68da71dd0a17563391a5ba2a9e` passed both full paired runs `48411857886` and `48411858226`: **977 tests, 0 failures, 0 errors, 0 skipped**, plus frontend contracts/assets, extension/API/discovery/schema, Arbeitsagentur, Chromium dashboard interaction, public retrieval and package upload.
+- Runner validation succeeded; public smoke `48411858039` passed. Cloudflare workflow `48411858084` skipped Guardian admission, Worker/Bridge deployment and post-deploy verification; no production deployment.
+- Architecture note update commit `7da27acdd10306e17bcd6ecf664727bbeb9ff002`; private AI handover update created new exact private head `ea1104d1f14c736f41bfae527ce33add43be64a0`. This is documentation-only after the tested code. Runner must assert and validate this exact SHA before merge; earlier candidate results do not validate the new head.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep both PRs open/draft/unmerged; preserve verified snapshots.
+
+---
+
 # M5 FINAL REVIEW TEST-CORRECTION PIN — 2026-12-09
 
 - Final review hardening code commit `ef7cb3d5385d0629921f65aaf30052fa6c23fe97`; test correction commit `f10b8feff60b984e8b1de6fd357b4ba66a826709`.
