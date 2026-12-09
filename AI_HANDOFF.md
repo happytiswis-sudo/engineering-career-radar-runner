@@ -5458,3 +5458,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Frontend freeze remains absolute. Current feature-branch tree contains no changed frontend paths; do not modify UI assets.
 - No production deployment, live scan, provider/network call, model download, DB write/migration, public vacancy publishing, secret/config mutation or R2 operation. All verified recovery snapshots remain untouched.
 - Exact-candidate paired full regression is now required. Do not mark Milestone 2 accepted until tests pass against the latest private branch SHA and changed-file allowlist is rechecked.
+
+## Milestone 2 regression correction — exact candidate update
+
+- Private branch now includes test-only correction commit 60b180866dec1e5eb2c3bc73bdc16882692bd433. The first exact-candidate full suite ran 897 tests with one failure in the new bounded-excerpt test; the assertion was corrected because evidence snippets are intentionally returned (bounded) to the caller. Runtime behavior was unchanged.
+- Re-run the private regression and paired checks against the latest private branch SHA. Keep deployment, Guardian admission, production Workers, scans and data publication disabled/skipped.
