@@ -1,3 +1,12 @@
+# FINAL CLOUDFLARE VERSION CORRECTION — 2026-12-09
+
+- The initial dashboard deployment `4bb813c7-b22d-4e9d-b53c-ec0e2a296363` at 22:24:51Z was superseded by the automatic documentation-only redeploy after private handover synchronization.
+- **Latest active dashboard version:** `2c83d0fa-97f4-4ae7-8ead-36234c8582e1`, deployment `a1c3e37e-215a-41ae-9005-ed5b8045cfb3`, created `2026-12-09T22:26:58.844165Z`, 100% traffic.
+- The source change causing this redeploy was only `AI_HANDOFF.md`; no frontend/runtime code changed. Read-only browser smoke after the prior deployment passed, and the latest version serves the dashboard root without fetch errors. The app reports 514 opportunities in the live browser smoke and `Connected · partial data`.
+- Bridge remains unchanged at version `44edd06f-923b-421f-ab34-6cffaba9a71f`. Signed R2 Guardian remains stale (`observed_at=2026-12-09T14:58:31Z`; strict 90-minute freshness), so backup readiness cannot be certified and Bridge/archive deployment or backup reads must remain paused until a fresh signed report is generated and verified.
+
+---
+
 # M2–M5 COMPLETE MERGE SEQUENCE — DASHBOARD DEPLOYED — GUARDIAN GATE BLOCKS BRIDGE/ARCHIVE — 2026-12-09
 
 - User explicitly waived independent maintainer reviews and authorized merge/deploy. All stacked private HR Readiness PRs are merged to private `main`: PR #429 (M2–M3) merge `2d9cba575a3863eafa31424710467ce510d42f72`; PR #430 (M4 with M5 included) merge `8c24913a8b3d46f2b98ec412be079e606dbc7b23`. PR #431 (M5) was merged first into the M4 branch at `763ca7dafe7f101ed4e9b16d80425744effc531f`, then included by PR #430.
