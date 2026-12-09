@@ -1,3 +1,15 @@
+# M5 FINAL READY-FOR-REVIEW CANDIDATE — EXACT VALIDATION PASSED — 2026-12-09
+
+- Exact private PR #431 head `59cb9af96745f3411a2897436554b85e57f573b5` was asserted by paired private regression `48413251330` and runner validation `48413250989`.
+- Both full private suites passed: **977 tests, 0 failures, 0 errors, 0 skipped**.
+- Both passed synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction (0 uncaught page errors), public retrieval regression and Chrome extension package creation/upload.
+- Runner validation `48413250989` passed. Public runner smoke `48413250694` passed.
+- Cloudflare workflow `48413251123` completed validation only; Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification were skipped. No production deployment occurred.
+- This runner-only handover update records the final ready-for-review candidate and does not change private PR #431 SHA. Both PRs are ready for review, open and unmerged; independent maintainer approval remains outstanding.
+- Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
 # M5 READY-FOR-REVIEW AND FINAL SHA PIN — 2026-12-09
 
 - Exact private candidate `ea1104d1f14c736f41bfae527ce33add43be64a0` passed 977/977 tests and all downstream paired checks. Cloudflare production steps were skipped; an automatic PR preview was created for an earlier docs commit only.
