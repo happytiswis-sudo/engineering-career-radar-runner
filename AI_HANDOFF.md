@@ -1,3 +1,12 @@
+# GUARDIAN WATCHDOG THRESHOLD REFINEMENT — 2026-12-09
+
+- Refined the dispatch threshold from 35 to **65 minutes** to align with the existing hourly Guardian schedule and avoid an unnecessary second R2 report during normal operation. The watchdog checks every 10 minutes; if the hourly Guardian schedule is missed, it requests a refresh with approximately 25 minutes remaining before Bridge's hard 90-minute freshness limit.
+- Recent active Guardian runs retain a 25-minute grace period to avoid duplicate dispatches. The existing Guardian workflow's own concurrency group remains authoritative.
+- Runner implementation follow-up commit: `df1c1072f32a3de8e9ef6de0fb0378c5bfe70ab9`. The implementation PR remains #393; current handover branch is synchronized separately.
+- Existing Guardian Python logic, R2 object policy, HMAC, Bridge gate, and production deployment state are unchanged.
+
+---
+
 # GUARDIAN WATCHDOG — PRS OPEN — STATIC AND LOGIC VALIDATION PASSED — 2026-12-09
 
 - Runner implementation PR #393: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/393
@@ -17,7 +26,7 @@
 - User explicitly authorized full implementation authority and confirmed production must remain untouched until separate release authorization.
 - Dedicated runner branch: `feat/guardian-freshness-watchdog-20261209`; base: runner `main`. New workflow: `.github/workflows/r2-guardian-freshness-watchdog.yml`.
 - Design: scheduled every 10 minutes; uses the repository-scoped GitHub Actions token with only `actions:write` and `contents:read`; checks the latest Guardian workflow run and dispatches the existing `r2-free-tier-guardian.yml` only when no recent/active run protects freshness. The watchdog does not read/write R2, access secrets, alter Guardian logic, or change the Bridge 90-minute freshness policy.
-- Existing Guardian workflow and `scripts/r2_free_tier_guard.py` remain unchanged. The existing signed HMAC publication path and Bridge admission checks remain authoritative. Guardian report freshness is targeted with a 35-minute dispatch threshold; recent active runs receive a 25-minute grace period.
+- Existing Guardian workflow and `scripts/r2_free_tier_guard.py` remain unchanged. The existing signed HMAC publication path and Bridge admission checks remain authoritative. Guardian report freshness is targeted with a 65-minute dispatch threshold; recent active runs receive a 25-minute grace period.
 - Initial implementation commit: `d3300346912601d386208fc00d9b85da3b4f5963`. Static review and workflow validation are pending; do not claim tests passed until CI evidence exists.
 - Separate private-repository documentation branch: `docs/guardian-watchdog-handover-20261209`. Keep private and runner PRs separate.
 - Production boundary: no Cloudflare Worker deployment, Bridge deployment, production scan, Supabase mutation, or backup/snapshot operation is authorized by this implementation task. No recovery snapshot may be modified or deleted. Frontend remains frozen; Direct Match/70% unchanged.
