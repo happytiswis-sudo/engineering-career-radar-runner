@@ -5253,3 +5253,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Keep deployment separate; do not deploy until the exact commit passes the full regression gate.
 - After merge and separate Guardian-gated deployment, manually run the production scan with public publication disabled, private archive/telemetry/results enabled. Verify all 801 terminal outcomes and independent Career-Change Agent 55 evidence/classifications.
 - Preserve verified recovery snapshots and existing production archives. Product/release name remains **Phase 4 — Final**, with no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final NameError correction merged and exact regression PASS
+
+- Private scanner PR #427 merged to private `main` as `63793300e439e8707ad66c98bc0f33eb5db08415` after exact candidate regression.
+- Exact private candidate `ad864fce8820a8ed6bb71dc6aa7876467529123b` was revision-asserted by paired runner private regression run #48257034940 (run #907); branch `fix/phase-4-final-production-nameerror-20261209`. Full-private-suite job concluded success.
+- Passed regression stages: private Python suite, synthetic retrieval benchmark, frontend syntax/contracts, dashboard role-catalogue, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard interaction, and public retrieval-engine tests. Runner workflow validation run #48257035051 passed; its workflow gate reports 134 tests. Private suite output is intentionally suppressed, so no private test count is claimed.
+- Cloudflare PR build was a preview only. No production Worker deployment or production vacancy publication was initiated by this correction.
+- Remaining acceptance is the manual production scan on runner `main` with blank `search_request`, publication false, and private archive/telemetry/results true; verify all 801 distinct role outcomes plus independent Career-Change Agent 55 evidence/classifications. Scan #50 is not valid coverage evidence.
+- Preserve all verified recovery snapshots and production archives. Release name remains **Phase 4 — Final**; no 4.x follow-on.
