@@ -5709,3 +5709,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact root cause and correction are recorded in the paired private AI_HANDOFF. A second regression explicitly protects preferred requirements from becoming hard gates.
 - Do not accept prior partial green steps as Milestone 5 validation. Await a new runner workflow testing the new exact private candidate SHA.
 - No production deployment or scan is authorized by this validation. Keep merge/deployment/publication and all recovery snapshots protected.
+
+
+## 2026-12-09 — Corrected Milestone 5 candidate pinned for paired validation
+
+- Updated private source PR #431 now points to candidate `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81`; this supersedes the earlier `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`.
+- Candidate fix restores caller-supplied structured category and modality before deriving hard-gate state, preserving only an explicit `hard_gate is True` with modality `mandatory`. A new preferred-requirement regression protects against promotion to a hard gate.
+- The prior runner full-suite failure (974 tests, one failing test) remains the latest executed test result. A new exact-SHA run for `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` has not yet appeared; no acceptance claim is permitted until it passes.
+- Keep both PRs open/draft. Do not merge, deploy, scan production, publish vacancies, mutate Supabase/R2, or alter protected recovery snapshots. Frontend and Direct Match remain frozen.
