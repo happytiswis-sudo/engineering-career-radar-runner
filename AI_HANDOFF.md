@@ -1,3 +1,12 @@
+# M5 READY-FOR-REVIEW AND FINAL SHA PIN — 2026-12-09
+
+- Exact private candidate `ea1104d1f14c736f41bfae527ce33add43be64a0` passed 977/977 tests and all downstream paired checks. Cloudflare production steps were skipped; an automatic PR preview was created for an earlier docs commit only.
+- Code review comments were recorded on private PR #431 (ID `6269855026`) and runner PR #390 (ID `6269855561`). Both PRs are now ready for review, open and unmerged. No independent maintainer approval is recorded.
+- Private handover was updated with the review state, creating exact new private head `59cb9af96745f3411a2897436554b85e57f573b5`. Runner MUST assert and validate this exact SHA before merge; earlier SHA results do not validate this new head.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, production deployment, publishing, merge or recovery-snapshot mutation. Preserve all verified snapshots.
+
+---
+
 # MILESTONE 5 FINAL EXACT-CANDIDATE VALIDATION — 2026-12-09
 
 - Exact private PR #431 head `ea1104d1f14c736f41bfae527ce33add43be64a0` was asserted by the paired regression and runner validation workflows `48412524501` and `48412524397`.
