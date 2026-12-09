@@ -1,3 +1,15 @@
+# M5 FINAL HANDOVER PIN — EXACT PRIVATE HEAD AFTER VALIDATION RESULT SYNC — 2026-12-09
+
+- The immediately preceding exact private candidate `e3980b2246b0af79b9f909c638b19d6b0c58cabf` passed paired runs `48414305324` and `48414305360`: **977 tests, 0 failures, 0 errors, 0 skipped**, plus all downstream retrieval/frontend-contract/asset/extension/API/schema/Arbeitsagentur/Chromium/public retrieval/package checks. Chromium reported `uncaughtPageErrors=0`.
+- Private PR #431 then received a documentation-only handover result commit. Current exact private PR head to validate: `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` on `feat/hr-readiness-agent-integration-20261209`.
+- The preceding results validate `e3980b...`, **not** this new handover-only head. Required next gate: assert exact private SHA `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` in both paired full regression and runner validation logs; require all downstream gates and public smoke to pass again.
+- Exact private base remains `2521e3ed9be2e5500a987872dc96302b05b72d1d`. No application/runtime or frontend source change is part of this handover-only update.
+- Cloudflare validation run `48414305322` skipped Guardian admission, Worker/Bridge production deployment and post-deployment verification. Cloudflare Git integration automatically created a PR preview for the PR branch; it is not production.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Existing review comments are by the repository owner; independent maintainer approval remains outstanding. Do not merge without it.
+- Frontend remains frozen; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+
+---
+
 # M5 HANDOVER RECONCILIATION — NEW EXACT PRIVATE HEAD PIN — 2026-12-09
 
 - Private PR #431 received a documentation-only AI handover reconciliation commit. The new exact private branch head is `e3980b2246b0af79b9f909c638b19d6b0c58cabf` on `feat/hr-readiness-agent-integration-20261209`.
