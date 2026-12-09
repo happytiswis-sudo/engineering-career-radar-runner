@@ -5273,3 +5273,35 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner main push deployment workflow #48257844182 was skipped; no Cloudflare production upload occurred. Runner smoke #48257844235 passed.
 - Outstanding: manual production-scan workflow dispatch. The available GitHub connector exposes run inspection/rerun but not workflow_dispatch creation. Operator must launch from runner Actions `production-scan.yml` on `main`, with blank search request, publication false, and private archive/telemetry/results true. Then inspect the resulting artifact/telemetry for 801 unique role outcomes and Career-Change Agent 55 evidence. Do not certify Phase 4 production acceptance before this scan.
 - No verified recovery snapshots or production archives were changed. Release label remains **Phase 4 — Final** only.
+
+
+## 2026-12-09 — Exact candidate regression routing for inline career-change filter
+
+- Paired runner candidate branch `feat/results-inline-career-change-filter-20261209` exists solely to route the private scanner regression workflow to the exact same-named private dashboard candidate branch.
+- Private scanner candidate: `happytiswis-sudo/engineering-career-radar:feat/results-inline-career-change-filter-20261209`; UI PR #428. It removes the separate Career Intelligence Lab sidebar destination and adds the Agent 55 evidence-backed checkbox inside Discover → Results → Filters.
+- Runner PR #383 is a docs-only baseline validation and does not test the private candidate. The paired PR titled with `[validate-private-branch]` must be used as exact-candidate evidence.
+- No public runner runtime/workflow or production deployment change is intended. Production deployment remains separate and must not be inferred from a PR preview.
+- Preserve Phase 4 — Final release naming and all verified recovery snapshots.
+
+
+## 2026-12-09 — UI regression correction: synchronized career-change tag CSS
+
+- First exact-candidate regression run #48260631684 selected the intended private branch and reported 1 failure / 0 errors / 865 tests. The sole failure was `test_embedded_assets_match_the_tested_assets`: the new career-change tag style had been added to the embedded `index.html` CSS but not the separately tested `frontend-v3.css` asset.
+- Corrected by adding the identical `.tag-career-change` rule to `public/frontend-v3.css`. The embedded JS remains byte-identical to `public/frontend-v3.js`; embedded CSS must now be byte-identical to `public/frontend-v3.css`.
+- Exact-candidate regression must rerun after this latest branch commit. Do not treat the failed first run as a PASS or merge before the rerun succeeds.
+- PR #428 remains open; PR #384 is the paired runner branch trigger. The earlier runner docs PR #383 was not exact-candidate evidence.
+
+
+## 2026-12-09 — Updated legacy standalone-lab test contract
+
+- Exact candidate run #48260983701 (run #911) validated private branch SHA `42a093c22ec07c0d8b50deaf51d04a2459c3e1d3`. Private Python suite passed **865/865, 0 failures, 0 errors, 0 skipped**.
+- Runner's frontend contract stage then failed because `tests/verified_outcome_api_contract.test.js` still asserted that `public/index.html` must link to `intelligence.html`. This expectation directly contradicted the new user requirement.
+- Updated the contract: assert the dashboard no longer links to the standalone intelligence page and that the Results `fCareerChange` checkbox is present. The standalone page itself and its verified-outcome workflow remain intact; only the dashboard navigation destination is removed.
+- New private candidate head includes this test correction; rerun exact full suite and runner workflow validation. No merge/deployment until both pass.
+
+
+## 2026-12-09 — Final source review correction before merge
+
+- Manual PR diff review caught a temporary edit-marker string `remove standalone nav link` accidentally inserted before the Profile navigation button while removing the old Career Intelligence Lab anchor. It was removed from `public/index.html` on the candidate branch before merge.
+- Added an explicit dashboard navigation contract assertion that this edit marker must never appear. Exact-candidate regression must rerun against the newest branch head; previous 865-test PASS predates this final correction and is not sufficient for merge.
+- Recheck the final diff around the sidebar: Discover, Scans, Applications, Profile remain; no standalone Career Intelligence link and no stray text. Production deployment remains separate.
