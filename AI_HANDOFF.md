@@ -5653,3 +5653,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Latest private source candidate before this note: `7f93620990635da3b40eb139b5c538797336c882` on `feat/hr-readiness-agent-integration-20261209`.
 - Prior exact candidate `ba06efda2633f47f2515f2bd09537704459f92f2` passed exact-ref and compile checks but failed 8 of 977 tests (0 errors). The latest source now corrects the independent evidence test shape and adds bounded per-agent error messages to identify remaining failures safely.
 - Trigger a new paired run, assert the exact private SHA above, then run the full Python suite and downstream benchmark/frontend/Chromium/extension/API/schema/public retrieval validation. Keep deployment, scan and publish actions separate and skipped; no R2/snapshot mutation or Supabase change.
+
+
+## 2026-12-09 — Milestone 5 next paired validation trigger
+
+- Latest private source head before this runner note: `d8afee457356fd556068cd96b043644c3e08ca58`.
+- Previous exact private candidate `7f93620990635da3b40eb139b5c538797336c882` failed 8/977 tests. One remaining failure was the independent-stage fixture omitting evidence source/section provenance; private candidate `d8afee457356fd556068cd96b043644c3e08ca58` now supplies those fields. The seven pipeline cases remain under investigation with bounded agent diagnostics.
+- This PR update re-triggers the private exact-candidate regression. Runner must assert SHA `d8afee457356fd556068cd96b043644c3e08ca58` before proceeding. Keep downstream validation gated on the full Python suite.
+- Do not merge or deploy. No production scan, vacancy publishing, Supabase/R2 write, Worker/Space change, or recovery snapshot operation.
