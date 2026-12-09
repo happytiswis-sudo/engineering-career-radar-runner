@@ -5485,3 +5485,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Frontend syntax/contracts, Chromium dashboard interaction (0 uncaught page errors), extension/API/discovery/schema/Arbeitsagentur/public retrieval checks and extension artifact creation/upload passed.
 - Runner workflow validation #48283908372 and public runner smoke #48283909583 passed. Cloudflare deployment workflow #48283909548 skipped Guardian admission, Dashboard Worker deploy, Bridge deploy and post-deploy verification.
 - PR diff contains only AI_HANDOFF.md, architecture docs, backend Python files and Python tests/fixture; no frontend paths. No scanner integration, DB mutation, live scan, public publishing, secrets/config changes or R2 operations.
+
+## Milestone 2 exact paired validation — final confirmation (2026-12-09)
+
+- Final private feature-branch head validated by the paired runner: `3e2fae0984444f7224f07a76bc7aa0c9bfc67ae5`. The runner checked out this exact private branch SHA, asserted the revision, reconciled current private main in its isolated workspace, and completed the full private Python suite with **0 failures and 0 errors**. The synthetic 13-case Phase 2 retrieval benchmark completed successfully with the recorded language metrics above.
+- Latest paired runner PR commit: `ff59306dc46d523ce9959316b59fd438891498fc`. Runner validation #48284576047, private candidate regression #48284576021, and public runner smoke #48284576205 all completed successfully.
+- Cloudflare workflow #48284576032 completed with Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification all **skipped**. This is validation only; no production deployment occurred.
+- Final PR changed-file allowlist checked: private PR #429 contains only `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules and Python tests/fixture; runner PR #388 contains only `AI_HANDOFF.md`. **No frontend paths changed.**
+- Milestone 2 is complete as an isolated backend ontology/retrieval capability. It is not integrated into the live scanner, current Direct Match/CV-fit score, production providers, Supabase or frontend. Existing Direct Match semantics and 70% threshold remain unchanged.
+- No production scan, provider call, database write/migration, public vacancy publishing, secret/config change, Cloudflare/Hugging Face deployment or R2 operation occurred. Verified recovery snapshots remain untouched.
+- Keep both PRs open as drafts pending human review/merge. Do not merge or deploy automatically. Next milestone is Milestone 3: evidence adjudication and requirement-to-CV evidence matching, still backend-only unless the user separately authorizes frontend changes.
