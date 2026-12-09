@@ -5638,3 +5638,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Validation must assert the exact private source SHA above, then run focused and full private Python suites, retrieval benchmark, frontend frozen-contract/syntax and Chromium regression, extension/API/schema/public retrieval regression, runner workflow validation and public smoke.
 - Keep all workflow/deploy separation strict. No Cloudflare Worker deploy, Hugging Face sync, production scan, public vacancy publication, Supabase/R2 mutation or recovery-snapshot operation. No merge. Frontend is frozen and Direct Match/70% behavior remains unchanged.
 - Candidate regression is pending. Do not report Milestone 5 as complete until exact-candidate logs confirm success and both handovers carry that result.
+
+
+## 2026-12-09 — Milestone 5 regression correction candidate
+
+- First exact-candidate regression #947 validated private source commit `634412616d33e0ac0a39a5ba044e07b6b773d782` and exposed 977 tests with 9 failures and 2 errors. The failure diagnostic identified retry state leaking after a successful retry, a pair of fault-injection tests relying on a fixture scoped to another test class, and an adapter mismatch in the structured output from the Milestone 3 CV evidence extractor.
+- Corrected private candidate now at `ba06efda2633f47f2515f2bd09537704459f92f2`. Changes: clear the transient exception state after retry success; instantiate retrieval engine within each failure test; pass `extract_candidate_evidence(...)["evidence"]` as the shared evidence list while retaining extractor diagnostics.
+- Rerun must assert this exact private SHA before tests. Run full private suite, benchmark, frontend-frozen checks, Chromium, extension/API/schema/public retrieval tests and runner workflow validation/smoke.
+- First attempt did not merge/deploy; downstream tests were skipped after the regression gate failed. Keep validation separate from deployment. Do not initiate production scan, publication, database/R2 operation, Worker/Space deployment, or snapshot mutation. Frontend and Direct Match remain frozen.
