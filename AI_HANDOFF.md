@@ -5414,3 +5414,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Validation routing for runner PR #388: title carries `[validate-private-branch]`; the paired workflow must check out and test private repo branch `feat/hr-satisfaction-agent-layers-20261209`, not runner PR SHA. This is non-publishing CI only.
+
+
+## 2026-12-09 — Milestone 1 regression correction
+
+- First exact-branch regression checked out the intended private feature branch and compiled the new contract successfully. Full Python suite ran 882 tests with 1 failure, 0 errors: only the new test expected the earlier error wording `proven requirement has no evidence`, while the stricter implementation correctly reports `supported requirement has no evidence` for both proven and transferable states.
+- Corrected the test assertion only; no runtime behavior was weakened. New private candidate commit: `699b9eb2e97defd1102a605861340276a77f777f`.
+- Re-run the complete paired regression against the latest exact private branch before accepting Milestone 1. No frontend files are in the private PR diff.
