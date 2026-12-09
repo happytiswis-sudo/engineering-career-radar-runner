@@ -5468,3 +5468,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous exact private candidate d16291f59297df8e77e977caf4666b392e9009a0 passed 897/897 Python tests, 13 synthetic retrieval benchmark cases, frontend contracts, Chromium dashboard regression (0 uncaught errors), public retrieval and extension checks. Runner validation passed. Deployment job's Guardian and deployment/verification steps were skipped.
 - Private branch then received sentence-level negation scope, contrastive conjunction handling, separate positive/negated mentions, mixed-polarity diagnostics, and fail-closed optional ranker/ambiguity fixes with new tests. Re-run full private regression on the latest private branch SHA before acceptance.
 - No frontend, database, production configuration, deployment, scan, provider or recovery snapshot changes are permitted.
+## Milestone 2 final retrieval diagnostics refinement — revalidation
+
+- Previous exact private candidate 32477752faaf433f9911e1e651945b870268ec49 passed 900/900 Python tests, 13 synthetic multilingual Phase 2 benchmark cases, frontend syntax/contracts, Chromium interaction (0 uncaught page errors), extension/public retrieval checks and runner validation.
+- New final refinements add mixed-polarity/negated/unnegated diagnostics and strengthen the adjacent CAD false-positive test so a shared-vocabulary BM25 result must explicitly remain discovery-only. Re-run exact-candidate regression before acceptance.
+- No frontend edits, scanner integration, score changes, database writes, deployment, live scan or recovery-snapshot changes.
