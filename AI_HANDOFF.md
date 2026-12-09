@@ -5421,3 +5421,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - First exact-branch regression checked out the intended private feature branch and compiled the new contract successfully. Full Python suite ran 882 tests with 1 failure, 0 errors: only the new test expected the earlier error wording `proven requirement has no evidence`, while the stricter implementation correctly reports `supported requirement has no evidence` for both proven and transferable states.
 - Corrected the test assertion only; no runtime behavior was weakened. New private candidate commit: `699b9eb2e97defd1102a605861340276a77f777f`.
 - Re-run the complete paired regression against the latest exact private branch before accepting Milestone 1. No frontend files are in the private PR diff.
+
+
+## Milestone 1 validation result — PASS
+
+- Exact private feature branch candidate validated: `dedf74992a31f38404e562a31ecdaa63274e98ba`.
+- Paired private regression workflow #48273647028 completed successfully: **882 tests, 0 failures, 0 errors, 0 skipped**. The initial run's sole failure was a stale assertion message; the assertion was corrected without weakening the contract, then the exact candidate passed.
+- Synthetic retrieval benchmark passed (13 synthetic cases across Arabic, German, English and French); this is supporting baseline evidence, not a claim that all future HR retrieval cases are solved.
+- Frontend syntax/contracts, role-catalogue asset check, extension validation/API/discovery/schema checks, Arbeitsagentur API tests, genuine Chromium dashboard boot/interaction (0 uncaught page errors), public retrieval tests, extension packaging and artifact upload all passed.
+- Runner workflow validation #48273647060 passed; public runner smoke #48273647068 passed.
+- Cloudflare PR validation #48273647037 passed with Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification all **skipped**. No production deployment occurred.
+- Reviewed PR file lists: private PR changes only `AI_HANDOFF.md`, the HR architecture document, `hr_readiness_contract.py`, and its Python test; runner PR changes only `AI_HANDOFF.md`. No frontend file changed.
+- Milestone 1 is accepted as **foundations and contract safety only**. No runtime HR score calculation or scanner integration is claimed. Existing Direct Match score and 70% threshold remain unchanged. Frontend freeze remains absolute.
+- No production scan/provider call, public vacancy publication, database write/migration, secrets/config change, Cloudflare/Hugging Face deployment, or R2 operation occurred. Verified recovery snapshots remain untouched.
