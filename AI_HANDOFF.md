@@ -5290,3 +5290,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Corrected by adding the identical `.tag-career-change` rule to `public/frontend-v3.css`. The embedded JS remains byte-identical to `public/frontend-v3.js`; embedded CSS must now be byte-identical to `public/frontend-v3.css`.
 - Exact-candidate regression must rerun after this latest branch commit. Do not treat the failed first run as a PASS or merge before the rerun succeeds.
 - PR #428 remains open; PR #384 is the paired runner branch trigger. The earlier runner docs PR #383 was not exact-candidate evidence.
+
+
+## 2026-12-09 — Updated legacy standalone-lab test contract
+
+- Exact candidate run #48260983701 (run #911) validated private branch SHA `42a093c22ec07c0d8b50deaf51d04a2459c3e1d3`. Private Python suite passed **865/865, 0 failures, 0 errors, 0 skipped**.
+- Runner's frontend contract stage then failed because `tests/verified_outcome_api_contract.test.js` still asserted that `public/index.html` must link to `intelligence.html`. This expectation directly contradicted the new user requirement.
+- Updated the contract: assert the dashboard no longer links to the standalone intelligence page and that the Results `fCareerChange` checkbox is present. The standalone page itself and its verified-outcome workflow remain intact; only the dashboard navigation destination is removed.
+- New private candidate head includes this test correction; rerun exact full suite and runner workflow validation. No merge/deployment until both pass.
