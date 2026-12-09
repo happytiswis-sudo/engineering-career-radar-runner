@@ -5685,3 +5685,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate `172defbbaa55897254d60c9c24f7712b7c8b1b42` includes targeted fixes: structured requirements restore caller-supplied hard_gate/category/modality after requirement decomposition; ontology-invalid reports now raise within the specialist stage so failure isolation skips dependants and final result abstains without score.
 - New runner handover commit will trigger exact SHA regression. Require full private suite and then all downstream retrieval/frontend syntax/Chromium/extension/API/schema/public retrieval and runner validation checks before considering the milestone ready.
 - Cloudflare deployment, Hugging Face sync, production scan, vacancy publishing, Supabase/R2 mutation, recovery snapshot mutation and merge remain prohibited for this milestone. Frontend/Direct Match/threshold protected.
+
+
+## 2026-12-09 — Milestone 5 exact candidate update
+
+- Latest private source candidate to validate: `fd4027c4e451573448fc5740d6803b4bd70a9abc`.
+- Prior exact run on `172defbbaa55897254d60c9c24f7712b7c8b1b42`: 974 tests, one failure, zero errors. Only failed case: structured requirements must preserve explicit hard-gate metadata. The ontology-invalid abstention test passed.
+- Candidate `fd4027c4e451573448fc5740d6803b4bd70a9abc` fixes decomposer-normalized structured requirement lookup with an unambiguous bounded fallback and ensures a hard gate is preserved only if its modality is mandatory.
+- Re-trigger exact-SHA private regression and full downstream validation. Keep production deploy steps skipped and no production scan, publish, database/R2 change, recovery snapshot mutation or merge.
