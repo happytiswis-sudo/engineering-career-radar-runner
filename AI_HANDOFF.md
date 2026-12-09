@@ -5571,3 +5571,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare validation workflow #530 / run `48320539132` skipped R2 Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification. No production deployment occurred.
 - Final PR changed-file allowlist: `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules, and Python tests/fixtures only. No frontend files changed.
 - The only changes after the tested runtime candidate were documentation/handover updates; no runtime code changed after the 930-test pass. Both PRs remain draft/open for paired human review. No merge, production scan, provider call, database mutation, public publication, deployment, or recovery-snapshot operation occurred.
+
+
+## 2026-12-09 — Milestone 4 implementation start
+
+- User authorized Milestone 4: deterministic HR Readiness scoring, confidence/completeness, explicit coverage adjustment, mandatory gate adjudication, score bands/recommendations and diagnostics.
+- Continue only on `feat/hr-readiness-scoring-20261209`, based on the unmerged Milestone 3 branch. Keep `main` unchanged and preserve Milestone 3 PR #429 and paired runner PR #388 as open/draft.
+- Preserve the nine contract dimensions and weights exactly: required_skills 25, relevant_experience 15, achievements 15, seniority_alignment 10, education_credentials 10, industry_domain 8, language_communication 7, ats_clarity 5, completeness_consistency 5 (total 100).
+- Scoring must be evidence-linked, deterministic and versioned. Semantic/BM25 discovery is not proof; unverified outcome/credential labels are capped; transferable and partial evidence are capped below direct proof. Unresolvable evidence cannot clear a mandatory gate.
+- Unknown/not-applicable dimensions are not silently scored zero. Renormalize only assessed dimensions and expose applicable weight, missing dimensions and normalization factor. Keep score, confidence, input completeness and evidence coverage distinct.
+- Mandatory hard gates are non-compensatory: explicit contradictory evidence fails the gate; missing/ambiguous evidence requires human review, not an automatic claim of candidate incapacity. Preferred requirements are never hard gates.
+- This remains backend-only. Do not integrate into production scanner, Direct Match, provider calls, Supabase, public vacancy publishing, dashboard/UI or browser extension. Frontend freeze remains absolute; existing Direct Match score and 70% threshold are unchanged.
+- No production scan, database mutation/migration, provider/model call, secret/config change, deployment, R2 operation or recovery-snapshot mutation. Keep production deployment separate from code validation.
+- Initial implementation candidate adds `hr_readiness_scoring.py` and `tests/test_hr_readiness_scoring.py`; focused and exact-candidate paired regression are pending. Update both AI handovers again after significant milestones and before final acceptance.
