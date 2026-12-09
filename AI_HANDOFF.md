@@ -1,3 +1,17 @@
+# GUARDIAN WATCHDOG — PRS OPEN — STATIC AND LOGIC VALIDATION PASSED — 2026-12-09
+
+- Runner implementation PR #393: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/393
+- Private handover PR #433: https://github.com/happytiswis-sudo/engineering-career-radar/pull/433
+- Runner implementation commit: `d3300346912601d386208fc00d9b85da3b4f5963`; current runner branch head after handover synchronization: `bd387f50f079893f2138d21cc91f42b5b9fe5902`.
+- Private handover branch head: `5a7ef8efe05c8ecc3ab2abecada572e41f46a27e`.
+- Validation completed locally: PyYAML parse and assertions for schedule/manual trigger/permissions passed; Node syntax check passed with the GitHub Script async wrapper; four mocked decision-path tests passed (recent completed run does not dispatch, stale completed run dispatches, recent active run suppresses duplicate, no history dispatches).
+- GitHub workflow-run lookup for the implementation head returned no PR-triggered workflow runs. Therefore there is no GitHub Actions CI result yet; local static and mocked logic checks are not a substitute for execution on GitHub Actions. PRs remain open and unmerged.
+- Safety unchanged: only the new runner workflow and handover documentation are changed. Existing Guardian workflow and Python guard script are unchanged. No Cloudflare Worker/Bridge deployment, production scan, Supabase mutation, R2 object mutation, or recovery-snapshot operation. Strict Bridge 90-minute admission gate is unchanged; frontend and Direct Match/70% remain protected.
+- Next validation after merge is a controlled watchdog workflow_dispatch (or scheduled run) in runner Actions, confirming it correctly observes the last Guardian run and does not dispatch unnecessarily. A stale-run scenario can be exercised with a controlled test fixture or isolated test branch; do not stale or overwrite the production Guardian object to test it.
+- Do not claim watchdog is active until PR #393 is merged and the first GitHub Actions execution is verified. Production deployment remains separate and is not authorized by this change.
+
+---
+
 # GUARDIAN FRESHNESS WATCHDOG — IMPLEMENTATION IN REVIEW — 2026-12-09
 
 - User explicitly authorized full implementation authority and confirmed production must remain untouched until separate release authorization.
