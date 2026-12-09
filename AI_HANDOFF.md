@@ -5608,3 +5608,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - A fresh exact-candidate paired full regression is mandatory. Do not count run #944 as passing. Require the next run log to print candidate SHA `8c6985501487d0fcb36e90f3254a91ae0788995d` and report all tests passing before acceptance.
 - The separate runner job labelled `Deploy Career Radar dashboard to Cloudflare (public runner)` completed its dashboard checks and confirmed credentials, but its job log contains no Wrangler deploy/publish command or Cloudflare deployment action execution. No deployment was performed in this run; nevertheless keep production deployment separate and do not trigger deploy workflows for validation again.
 - No frontend, Direct Match, Supabase, live scan, publication, recovery snapshot or production runtime changes.
+
+
+## 2026-12-09 — Milestone 4 corrected-candidate regression passed
+
+- Corrected private candidate tested: `2c9d3dbf762b98e165c449dd0a0f9deb271555fb`; private base: `2521e3ed9be2e5500a987872dc96302b05b72d1d`. Exact-candidate paired runner workflow #945 / run ID `48325480548` completed successfully.
+- Private full Python suite: **962 tests, 0 failures, 0 errors, 0 skipped**. The earlier missing `diagnostics.low_coverage_decision_guard` field is now present and its guard is exercised by the suite.
+- Synthetic multilingual Phase 2 benchmark: 13 cases (Arabic 2, German 5, English 3, French 3); hybrid nDCG@10: Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. Treat strictly as a small synthetic retrieval comparison, not a production or general model superiority claim.
+- Public retrieval regression: **135 tests passed**. Frontend syntax/contracts, extension scripts/manifest/API/discovery/schema, Arbeitsagentur tests, genuine Chromium dashboard boot/interactions and packaging all passed; Chromium reported `uncaughtPageErrors=0`. Extension artifact was uploaded as a non-publishing CI artifact (artifact ID `16295397613`, 29,379 bytes).
+- Workflow candidate SHA was logged as `2c9d3dbf762b98e165c449dd0a0f9deb271555fb`; this is the private branch head containing the scoring diagnostics fix and updated handover. No frontend files changed in the private PR.
+- A separate workflow labelled “Deploy Career Radar dashboard to Cloudflare (public runner)” ran due to the runner PR event. Its job only checked dashboard contracts and the presence of Cloudflare credentials; log inspection found no Wrangler deploy/publish command and no Cloudflare deployment action execution. It did **not** deploy. Keep all future code validation separate from production deployment.
+- Milestone 4 is regression-green but still requires human review. Both PRs remain draft/open and unmerged, stacked on Milestone 3. No production scan, Direct Match change, Supabase mutation, live provider call, vacancy publication, production deployment, or recovery-snapshot operation.
