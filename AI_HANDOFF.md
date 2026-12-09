@@ -5298,3 +5298,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner's frontend contract stage then failed because `tests/verified_outcome_api_contract.test.js` still asserted that `public/index.html` must link to `intelligence.html`. This expectation directly contradicted the new user requirement.
 - Updated the contract: assert the dashboard no longer links to the standalone intelligence page and that the Results `fCareerChange` checkbox is present. The standalone page itself and its verified-outcome workflow remain intact; only the dashboard navigation destination is removed.
 - New private candidate head includes this test correction; rerun exact full suite and runner workflow validation. No merge/deployment until both pass.
+
+
+## 2026-12-09 — Final source review correction before merge
+
+- Manual PR diff review caught a temporary edit-marker string `remove standalone nav link` accidentally inserted before the Profile navigation button while removing the old Career Intelligence Lab anchor. It was removed from `public/index.html` on the candidate branch before merge.
+- Added an explicit dashboard navigation contract assertion that this edit marker must never appear. Exact-candidate regression must rerun against the newest branch head; previous 865-test PASS predates this final correction and is not sufficient for merge.
+- Recheck the final diff around the sidebar: Discover, Scans, Applications, Profile remain; no standalone Career Intelligence link and no stray text. Production deployment remains separate.
