@@ -5693,3 +5693,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Prior exact run on `172defbbaa55897254d60c9c24f7712b7c8b1b42`: 974 tests, one failure, zero errors. Only failed case: structured requirements must preserve explicit hard-gate metadata. The ontology-invalid abstention test passed.
 - Candidate `fd4027c4e451573448fc5740d6803b4bd70a9abc` fixes decomposer-normalized structured requirement lookup with an unambiguous bounded fallback and ensures a hard gate is preserved only if its modality is mandatory.
 - Re-trigger exact-SHA private regression and full downstream validation. Keep production deploy steps skipped and no production scan, publish, database/R2 change, recovery snapshot mutation or merge.
+
+
+## 2026-12-09 — Exact candidate: structured requirement source-of-truth fix
+
+- Private source candidate to validate: `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`.
+- The previous exact run on `fd4027c4e451573448fc5740d6803b4bd70a9abc` passed 973/974 tests, with one remaining failure in structured hard-gate metadata. Root cause: both vacancy free text and structured rows were passed to the decomposer, causing it to use free-text parsing.
+- Candidate `abc80ef0741dc9dd48b3be5a9fde7143a234abe4` now gives structured rows precedence as the sole authoritative decomposer input when present; free-text parsing is used only when no structured rows are supplied.
+- Runner must assert exact private SHA and run the entire full regression + downstream gates. All production scan/deployment/publishing/database/recovery operations remain out of scope.
