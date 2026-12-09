@@ -2,7 +2,8 @@ name: R2 Guardian freshness watchdog
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Avoid the busiest top-of-hour scheduling window on GitHub Actions.
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,8 @@ jobs:
             const now = Date.now();
             const thresholdMinutes = 65;
             const activeGraceMinutes = 25;
+
+            core.info(`Watchdog event=${context.eventName}; observed_at=${new Date(now).toISOString()}; stale_threshold_minutes=${thresholdMinutes}; active_grace_minutes=${activeGraceMinutes}`);
 
             const response = await github.rest.actions.listWorkflowRuns({
               owner,
@@ -55,6 +58,8 @@ jobs:
               ? (latest.run_started_at || latest.created_at)
               : (latest.updated_at || latest.created_at);
             const ageMinutes = (now - Date.parse(referenceTime)) / 60000;
+
+            core.info(`Latest Guardian run #${latest.run_number}: status=${latest.status}; conclusion=${latest.conclusion ?? "pending"}; reference_time=${referenceTime}; age_minutes=${ageMinutes.toFixed(1)}`);
 
             if (active && ageMinutes < activeGraceMinutes) {
               core.notice(`Guardian run #${latest.run_number} is ${latest.status} (${ageMinutes.toFixed(1)}m old); no duplicate dispatch.`);
