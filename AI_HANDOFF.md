@@ -1,3 +1,188 @@
+# M5 PRIVATE IMPLEMENTATION MERGED — RUNNER PR READY TO MERGE — 2026-12-09
+
+- User explicitly waived independent maintainer reviews and authorized merge/deploy. Private PR #431 is merged into `feat/hr-readiness-scoring-20261209`.
+- Private merge commit: `763ca7dafe7f101ed4e9b16d80425744effc531f`; merged source head: `83930f3aa86a65f2840d8dd752ff036d3de52df4`.
+- The tested application-code parent `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: 977 tests, 0 failures/errors/skips; multilingual 13-case retrieval, frontend syntax/contracts/assets, extension/API/schema, Arbeitsagentur, Chromium (`uncaughtPageErrors=0`), public retrieval, extension packaging/upload and runner smoke `48415368381` passed.
+- The merged final private head `83930f3...` differs from tested `67e0936...` only in `AI_HANDOFF.md`; no application/runtime/test/frontend source changed.
+- This runner PR #390 contains only `AI_HANDOFF.md` (validation handover documentation). It is based on runner `main`; no production or runtime deployment behavior is included. User authorized merge without independent maintainer reviews.
+- After merging PR #390, update the runner default-branch handover with its merge SHA and production status. Production deployment is separate: require fresh signed R2 Guardian admission and production readiness; stop before deployment if absent. No production deployment has occurred; Cloudflare validation `48415368731` skipped Guardian admission, Worker/Bridge deployment and post-deployment checks.
+- Preserve every verified recovery snapshot. Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing or unrelated runtime changes.
+
+---
+
+# M5 USER-AUTHORIZED RELEASE SEQUENCE — EXACT PRIVATE HANDOVER HEAD PINNED — 2026-12-09
+
+- User explicitly waived the independent maintainer review gate and authorized merge of private PR #431, then paired runner PR #390, followed by separate production deployment assessment/execution. Do not block on independent review approval.
+- Private PR #431 received a documentation-only pre-merge authorization handover commit `83930f3aa86a65f2840d8dd752ff036d3de52df4`. This is the current exact private candidate to validate; it supersedes `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1`.
+- The immediately preceding candidate `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: **977 tests, 0 failures, 0 errors, 0 skipped**, all retrieval/frontend/extension/API/schema/Arbeitsagentur/Chromium/public retrieval/package gates green; Chromium `uncaughtPageErrors=0`; public runner smoke `48415368381` passed.
+- Cloudflare source/contract validation `48415368731` passed; Guardian admission, Worker deployment, Bridge deployment and post-deployment verification were skipped. No production deployment occurred.
+- REQUIRED BEFORE MERGE: paired full regression and runner validation must assert exact private candidate `83930f3aa86a65f2840d8dd752ff036d3de52df4` and pass all gates; public runner smoke must pass. The private commit is handover-only, but do not inherit the prior SHA's results as proof for the new head.
+- Then merge private PR #431 first using expected head SHA; merge runner PR #390 second only after confirming paired validation tracks the resulting private merge state or the exact approved implementation candidate. Use expected head SHA for runner merge too.
+- Production deployment is a separate stage after both merges. Require fresh signed R2 Guardian admission and production readiness; if absent, stop before deployment. After actual deployment, verify dashboard health, backup readiness and Hugging Face CORS.
+- Backend-only scope; frontend source unchanged and Direct Match/70% unchanged. Preserve every verified recovery snapshot. No production scan, Supabase/provider mutation, vacancy publishing or unrelated runtime change during merge.
+
+---
+
+# M5 LATEST EXACT-CANDIDATE VALIDATION PASSED — 2026-12-09
+
+- Current exact private PR #431 head `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` on `feat/hr-readiness-agent-integration-20261209` was asserted by both paired full regressions: run `48414898022` and runner validation run `48414897981`.
+- Both checked out the exact private SHA `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` against private base `2521e3ed9be2e5500a987872dc96302b05b72d1d`.
+- Both full private suites passed: **977 tests, 0 failures, 0 errors, 0 skipped**.
+- Both passed the 13-case synthetic multilingual retrieval benchmark, frontend syntax/contracts, dashboard asset regression, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction (`uncaughtPageErrors=0`), public retrieval regression and Chrome extension package creation/upload.
+- Runner validation `48414897981` passed credential-presence, exact-candidate regression and all workflow safeguard validation. Public runner smoke `48414898093` passed.
+- Cloudflare validation `48414898003` passed its source/contract checks; Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification were skipped. Cloudflare Git integration separately auto-created a PR preview for commit `67e0936`; this is not production.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Existing review submissions are COMMENTED by the repository owner; independent maintainer approval remains outstanding. Do not merge until that approval is recorded.
+- This runner handover update is documentation-only and does not change private PR #431 or its validated SHA. The private handover already records the preceding `e3980b...` validation and instructs this paired handover to pin the resulting exact head.
+- Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
+# M5 FINAL HANDOVER PIN — EXACT PRIVATE HEAD AFTER VALIDATION RESULT SYNC — 2026-12-09
+
+- The immediately preceding exact private candidate `e3980b2246b0af79b9f909c638b19d6b0c58cabf` passed paired runs `48414305324` and `48414305360`: **977 tests, 0 failures, 0 errors, 0 skipped**, plus all downstream retrieval/frontend-contract/asset/extension/API/schema/Arbeitsagentur/Chromium/public retrieval/package checks. Chromium reported `uncaughtPageErrors=0`.
+- Private PR #431 then received a documentation-only handover result commit. Current exact private PR head to validate: `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` on `feat/hr-readiness-agent-integration-20261209`.
+- The preceding results validate `e3980b...`, **not** this new handover-only head. Required next gate: assert exact private SHA `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` in both paired full regression and runner validation logs; require all downstream gates and public smoke to pass again.
+- Exact private base remains `2521e3ed9be2e5500a987872dc96302b05b72d1d`. No application/runtime or frontend source change is part of this handover-only update.
+- Cloudflare validation run `48414305322` skipped Guardian admission, Worker/Bridge production deployment and post-deployment verification. Cloudflare Git integration automatically created a PR preview for the PR branch; it is not production.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Existing review comments are by the repository owner; independent maintainer approval remains outstanding. Do not merge without it.
+- Frontend remains frozen; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+
+---
+
+# M5 HANDOVER RECONCILIATION — NEW EXACT PRIVATE HEAD PIN — 2026-12-09
+
+- Private PR #431 received a documentation-only AI handover reconciliation commit. The new exact private branch head is `e3980b2246b0af79b9f909c638b19d6b0c58cabf` on `feat/hr-readiness-agent-integration-20261209`.
+- This supersedes the previously validated private candidate `59cb9af96745f3411a2897436554b85e57f573b5` as the current PR head. The prior candidate passed both paired full suites (977 tests, 0 failures/errors/skips) and all downstream checks; **those results do not validate the new handover-only SHA**.
+- Required next gate: trigger/observe the paired runner workflow, assert exact private checkout SHA `e3980b2246b0af79b9f909c638b19d6b0c58cabf`, then require the full private suite, synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension/API/discovery/schema, Arbeitsagentur, Chromium interaction, public retrieval regression, extension packaging/upload, runner validation and public smoke to pass.
+- Preserve the exact private base `2521e3ed9be2e5500a987872dc96302b05b72d1d` and branch identity. No rebasing onto or direct write to `main`; no application/runtime source change is part of this handover reconciliation.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Reviews currently recorded are COMMENTED by the repository owner; independent maintainer approval is still outstanding. Do not merge without it.
+- Cloudflare validation run `48413251123` skipped Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification. Cloudflare Git integration separately created an automatic PR preview for the earlier `59cb9af` commit; it was not production. Keep all future production deployment steps separate and skipped during validation.
+- Frontend source remains frozen; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+
+---
+
+# M5 FINAL READY-FOR-REVIEW CANDIDATE — EXACT VALIDATION PASSED — 2026-12-09
+
+- Exact private PR #431 head `59cb9af96745f3411a2897436554b85e57f573b5` was asserted by paired private regression `48413251330` and runner validation `48413250989`.
+- Both full private suites passed: **977 tests, 0 failures, 0 errors, 0 skipped**.
+- Both passed synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction (0 uncaught page errors), public retrieval regression and Chrome extension package creation/upload.
+- Runner validation `48413250989` passed. Public runner smoke `48413250694` passed.
+- Cloudflare workflow `48413251123` completed validation only; Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification were skipped. No production deployment occurred.
+- This runner-only handover update records the final ready-for-review candidate and does not change private PR #431 SHA. Both PRs are ready for review, open and unmerged; independent maintainer approval remains outstanding.
+- Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
+# M5 READY-FOR-REVIEW AND FINAL SHA PIN — 2026-12-09
+
+- Exact private candidate `ea1104d1f14c736f41bfae527ce33add43be64a0` passed 977/977 tests and all downstream paired checks. Cloudflare production steps were skipped; an automatic PR preview was created for an earlier docs commit only.
+- Code review comments were recorded on private PR #431 (ID `6269855026`) and runner PR #390 (ID `6269855561`). Both PRs are now ready for review, open and unmerged. No independent maintainer approval is recorded.
+- Private handover was updated with the review state, creating exact new private head `59cb9af96745f3411a2897436554b85e57f573b5`. Runner MUST assert and validate this exact SHA before merge; earlier SHA results do not validate this new head.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, production deployment, publishing, merge or recovery-snapshot mutation. Preserve all verified snapshots.
+
+---
+
+# MILESTONE 5 FINAL EXACT-CANDIDATE VALIDATION — 2026-12-09
+
+- Exact private PR #431 head `ea1104d1f14c736f41bfae527ce33add43be64a0` was asserted by the paired regression and runner validation workflows `48412524501` and `48412524397`.
+- Both full private suites passed: **977 tests, 0 failures, 0 errors, 0 skipped**.
+- Both runs passed synthetic retrieval benchmark, frontend syntax/contracts, dashboard asset regression, extension scripts/manifest/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction (0 uncaught page errors), public retrieval regression, Chrome extension package creation and upload.
+- Runner validation `48412524397` completed successfully. Public runner smoke `48412524351` passed.
+- Cloudflare workflow `48412524650` completed validation only; R2 Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification were skipped. No production deployment occurred.
+- This runner-only handover update records the final exact private candidate result and does not change private PR #431 SHA. Any subsequent paired CI run should continue to assert the same exact private candidate.
+- Both PRs remain open/draft/unmerged; no human reviews have been submitted. Human review is required before merge.
+- Frontend source unchanged; Direct Match and 70% threshold unchanged. No production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
+# M5 FINAL EXACT-HEAD REVALIDATION PIN — 2026-12-09
+
+- Previous exact private candidate `252e0686dec34a68da71dd0a17563391a5ba2a9e` passed both full paired runs `48411857886` and `48411858226`: **977 tests, 0 failures, 0 errors, 0 skipped**, plus frontend contracts/assets, extension/API/discovery/schema, Arbeitsagentur, Chromium dashboard interaction, public retrieval and package upload.
+- Runner validation succeeded; public smoke `48411858039` passed. Cloudflare workflow `48411858084` skipped Guardian admission, Worker/Bridge deployment and post-deploy verification; no production deployment.
+- Architecture note update commit `7da27acdd10306e17bcd6ecf664727bbeb9ff002`; private AI handover update created new exact private head `ea1104d1f14c736f41bfae527ce33add43be64a0`. This is documentation-only after the tested code. Runner must assert and validate this exact SHA before merge; earlier candidate results do not validate the new head.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep both PRs open/draft/unmerged; preserve verified snapshots.
+
+---
+
+# M5 FINAL REVIEW TEST-CORRECTION PIN — 2026-12-09
+
+- Final review hardening code commit `ef7cb3d5385d0629921f65aaf30052fa6c23fe97`; test correction commit `f10b8feff60b984e8b1de6fd357b4ba66a826709`.
+- Previous exact candidate `555e811de6866f9e3033aafae674eda68738c972` passed exact checkout/compile but full suite produced 0 failures and 1 test error: new metadata-alignment test looked for source text in the adjudicated assessment, whose contract exposes IDs/modality/state/gate data instead. Test now asserts stable adjudicated row and gate identity directly.
+- Private handover sync produced final exact private head `252e0686dec34a68da71dd0a17563391a5ba2a9e`. Runner MUST assert and validate this exact SHA with full private suite and all downstream checks. Prior candidates do not validate it.
+- Preserve frontend freeze, Direct Match 70%, no production scan/deployment/provider/Supabase mutation, no merge and all verified recovery snapshots.
+
+---
+
+# M5 FINAL REVIEW-CORRECTION EXACT-HEAD PIN — 2026-12-09
+
+- Private branch `feat/hr-readiness-agent-integration-20261209`, PR #431. Prior implementation candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed 975/975 tests and all downstream paired checks.
+- Final code review corrections: context identity includes structured requirements and input quality; structured metadata aligns to original source rows after blank/duplicate rows are skipped; timeout overrides reject bool, non-numeric, non-finite and non-positive values. Focused tests added.
+- Private source/test commits: `ef7cb3d5385d0629921f65aaf30052fa6c23fe97`, `981c4e5bc7589d0b6afc6ecaf1580b6926f39406`; architecture update `c474ac268b0164766b364003881502068ebc6ebc`; private handover sync creates exact candidate `555e811de6866f9e3033aafae674eda68738c972`.
+- Runner MUST check out and assert private SHA `555e811de6866f9e3033aafae674eda68738c972` and run full private suite plus all downstream frontend-contract/asset, Chromium, extension/API/discovery/schema, Arbeitsagentur, public retrieval and packaging checks. Earlier SHA results do not validate this candidate.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep both PRs open/draft/unmerged and preserve all verified snapshots.
+
+---
+
+# M5 FINAL REVIEW-CORRECTION CANDIDATE PIN — 2026-12-09
+
+- Previous private candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed both paired full suites: 975 tests, 0 failures, 0 errors, 0 skipped; Chromium dashboard interaction, public retrieval and extension packaging/upload passed. Runner validation, public smoke passed; Cloudflare deployment steps were skipped.
+- Final PR review found three uncovered edge cases: context hash omitted structured requirements/input quality; structured metadata restoration could misalign after blank/deduplicated rows; timeout overrides accepted bool/NaN. Private backend-only corrections and tests are now committed.
+- Current private candidate before private handover update: `981c4e5bc7589d0b6afc6ecaf1580b6926f39406`; private handover update produced exact new private head `19ee58f0b984e0c502c0b6df087dcac16be49a71`. Runner MUST assert and validate this exact SHA with full private Python suite and all downstream browser/frontend-contract/extension/API/schema/public retrieval checks.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep PRs draft/open/unmerged; preserve all verified recovery snapshots.
+
+---
+
+# MILESTONE 5 FINAL EXACT-CANDIDATE RESULT — 2026-12-09
+
+- Final private PR #431 head `eec70ae2cc27defa30398beb68c0025ddd158999` was asserted exactly by paired regression runs `48410145080` and runner validation `48410145010`.
+- Both full private suites passed: **975 tests, 0 failures, 0 errors, 0 skipped**. The exact-candidate runs also passed synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension scripts/API/discovery/schema, Arbeitsagentur API, Chromium dashboard boot/interaction, public retrieval regression, and Chrome extension package creation/upload.
+- Runner validation `48410145010` completed successfully, including its private candidate regression and credential-presence/validation jobs. Public runner smoke `48410144988` passed.
+- Cloudflare workflow `48410145031` completed its validation path only. Guardian admission, dashboard Worker deployment, Bridge deployment and post-deploy verification were skipped. No production deployment occurred.
+- The runner handover is updated after the final exact-candidate result. This runner-only documentation commit does not change private PR #431 SHA; CI will reassert the same exact private SHA on the new runner head.
+- Both PRs remain draft/open/unmerged; no human reviews have been submitted. Human review is required before any merge.
+- Frontend source unchanged; Direct Match and its 70% threshold unchanged. No production scan, Supabase/provider mutation, publishing, production deployment, merge, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
+# M5 FINAL EXACT-HEAD PIN — 2026-12-09
+
+- Previous private implementation candidate `6861b6f0269233b2885baff17ff83a87a7afb4a3` passed paired full regression `48409490942`: 975 tests, 0 failures, 0 errors, 0 skipped, plus synthetic benchmark, frontend contracts/assets, extension/API/discovery/schema, Arbeitsagentur, genuine Chromium interaction, public retrieval and extension packaging/upload.
+- Runner validation `48409490921` passed all non-skipped jobs including its private-candidate regression. Public runner smoke `48409490914` passed.
+- Cloudflare validation `48409490943` performed no production deployment: Guardian admission, dashboard Worker deploy, Bridge deploy and post-deploy verification were skipped.
+- Private PR #431 handover was updated after those results, creating a documentation-only new private head: `eec70ae2cc27defa30398beb68c0025ddd158999`. Runner must check out this exact SHA, assert it, and complete the paired regression before merge. The prior SHA result does not validate this new head.
+- PR #390 remains draft/open/unmerged; human review required. No merge, production scan, Supabase/provider operation, publishing, deployment, or recovery-snapshot mutation. Frontend and Direct Match 70% remain frozen.
+
+---
+
+# FINAL M5 EXACT-HEAD REVALIDATION — 2026-12-09
+
+- Private PR #431 head to validate: `6861b6f0269233b2885baff17ff83a87a7afb4a3` on `feat/hr-readiness-agent-integration-20261209`.
+- Previous code candidate `e141e76b92f53235d9a5b9524185c080f63793d7` passed 975/975 tests with no failures/errors/skips and all downstream regression stages, including genuine Chromium dashboard interaction, public retrieval, and extension package upload.
+- Runner validation run `48408988167` completed successfully; public runner smoke `48408988219` passed. Cloudflare workflow `48408988229` was validation-only: Guardian admission, Worker deployment and post-deploy verification were skipped; no production deployment.
+- The private handover was updated after those results, producing this new documentation-only SHA. Prior results do not validate this exact head. Run the full private candidate suite and all downstream stages against `6861b6f0269233b2885baff17ff83a87a7afb4a3`.
+- Keep PR #390 draft/open/unmerged; do not merge or deploy. Frontend and Direct Match remain frozen. Preserve all verified recovery snapshots.
+
+---
+
+# M5 EXACT CANDIDATE PIN — 2026-12-09
+
+- Paired validation must check out private repository `happytiswis-sudo/engineering-career-radar`, branch `feat/hr-readiness-agent-integration-20261209`, exact SHA `e141e76b92f53235d9a5b9524185c080f63793d7`.
+- The prior exact SHA `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` ran 975 tests with one failed assertion. The failed test incorrectly expected a CV self-report of a degree to pass a mandatory “valid degree” gate. It now expects `review` while asserting the hard gate remains true.
+- No downstream frontend/browser/extension/public retrieval stages passed on the failed run; rerun them after the private suite passes. Do not merge or deploy.
+- Runner PR #390 remains draft and unmerged. Preserve frontend freeze, Direct Match threshold, production boundary and all verified recovery snapshots.
+
+---
+
+# LATEST STATUS — Milestone 5 paired validation correction (2026-12-09)
+
+- Paired private candidate branch: `feat/hr-readiness-agent-integration-20261209`; private PR #431. Runner PR #390 remains draft, open and unmerged.
+- Previous private candidate `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` was checked out exactly. Private full suite: 975 tests, 1 failure in the structured mandatory-degree hard-gate test. Runner control validation and Cloro credential-presence checks passed. Downstream frontend/browser/extension/public retrieval checks were skipped due to the failed dependency; they are not passes.
+- Failure diagnosis: the test incorrectly expected a self-reported CV degree to pass a mandatory “valid degree” gate, despite keyword-only, unverified evidence. Corrected expectation is a preserved hard gate with `review`, not pass. This keeps qualification verification fail-closed.
+- Private test correction commit: `a30d59277585ce388ffdb7b65a6913d829c391fb`. Private handover synchronization commit: `e141e76b92f53235d9a5b9524185c080f63793d7`. The runner must validate the exact final private PR #431 head after these updates; do not rely on the earlier SHA.
+- No frontend changes, Direct Match changes, production scan, Supabase/provider operation, production deployment, publication, or recovery-snapshot mutation. Keep both PRs unmerged until the full exact-candidate suite and all downstream checks pass. Preserve all verified recovery snapshots.
+
+---
+
 ## 2026-12-08 — Phase 4 baseline inspection (pre-work)
 
 - Paired runner handover for Phase 4 baseline work. The user's two defining acceptance criteria are exhaustive per-role scan coverage and a separate evidence-backed Career-Change Intelligence assessment on every scan.
@@ -5367,3 +5552,353 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Dashboard URL remains https://career-radar-dashboard.happytiswis.workers.dev . UX is now Discover → Results → Filters → `Show career-change opportunities`; it filters already-retrieved opportunities only, using independent Agent 55 assessment evidence. No separate Intelligence Lab navigation tab. Direct Match score and 70% threshold unchanged. Standalone intelligence page and verified outcomes workflow remain unlinked, not deleted.
 - This deployment did not dispatch a production scan or enable public vacancy publication. The exhaustive 801-role per-scan production acceptance and real Agent 55 production evidence remain a separate gate. Do not claim that gate is passed until the user starts a private scan and results are audited.
 - No verified recovery snapshots or backup objects were modified. Preserve encrypted Bridge secrets. Release name remains **Phase 4 — Final**; no 4.x follow-on.
+
+
+## 2026-12-09 — HR satisfaction intelligence and layered agent development (pre-work)
+
+- User requested a substantial development of the agent system, analytical layers and skills, with a score that answers how convincing/satisfactory the candidate CV is likely to be to an HR reviewer, plus complex diagnostics and stronger retrieval across cases.
+- New isolated implementation branch: `feat/hr-satisfaction-agent-layers-20261209`. Private source branch is based on private main `2521e3ed9be2e5500a987872dc96302b05b72d1d`; paired runner branch is based on runner main `5b9543c79cd7c2d7a9f752bddb6d2255ac53032a`. Do not modify main directly.
+- Baseline inspected: `agent_engine.py` defines 36 deterministic evidence specialists; `career_intelligence.py` adds 19 extended checks (the historical Agent 55 career-change assessment is separate); `intelligence_kernel.py` provides evidence graph, requirement decomposition, hybrid BM25/ontology/optional local embedding retrieval, constraint and transfer engines; `cv_evidence_profile.py` builds compact evidence-linked CV profiles; `deterministic_assessment.py` produces the current 0-100 CV-fit score; `career_mentor.py` aggregates scan diagnostics.
+- Key product requirement: introduce an HR-facing CV presentation/readiness assessment without relabelling the existing Direct Match/CV-fit score as hiring probability. The new assessment must separately explain recruiter first-screen fit, mandatory eligibility, evidence strength/recency, achievement proof, skill coverage, seniority, language, ATS terminology, clarity, risks and missing proof; every score must be explainable and traceable to vacancy/CV evidence. Unknown must remain unknown, not negative; mandatory disqualifiers cannot be compensated by a high score.
+- Retrieval requirement: strengthen job-description requirement extraction, multilingual skill/concept matching, CV evidence retrieval, provenance, contradiction handling, confidence/calibration and failure diagnostics. No invented credentials, skills, metrics, language levels, visa sponsorship or employer preferences. Distinguish explicitly stated, evidenced, inferred, missing and contradictory facts.
+- Plan first: create a versioned technical design/acceptance contract and tests before modifying production assessment contracts. Preserve backward compatibility and current score semantics. Add bounded deterministic fallback; optional LLMs must remain advisory and fail closed. Do not add paid provider calls or increase production retrieval volume without measured validation.
+- Safeguards: no production scan, publication, Supabase mutation/migration, Cloudflare/HF deployment, secret/config change, or R2 operation during this implementation milestone. Never overwrite/delete verified recovery snapshots. Exact-candidate regression on paired branches before merge; production deployment remains separate.
+- This is a pre-work handover update; implementation and verification status will be appended after the milestone.
+
+
+## 2026-12-09 — HR Readiness architecture contract created (design milestone)
+
+- Added `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md` on `feat/hr-satisfaction-agent-layers-20261209` (commit `570d4ce5d5d603691a2a132b6d80a2001ba17fd4`). This is a detailed design/acceptance contract, not yet a runtime implementation.
+- Defined 8 intelligence layers: provenance/input integrity; vacancy requirement understanding; candidate evidence intelligence; multilingual skill ontology + hybrid retrieval; requirement-to-evidence adjudication; HR Readiness scoring + adversarial challenge; decision/action planning; verified-outcome calibration.
+- Defined the proposed separate 0–100 HR Readiness score (nine weighted dimensions totaling 100), mandatory non-compensatory gates, separate confidence/input completeness/evidence coverage, and prohibition on presenting score as interview/hiring probability. Existing Direct Match score and 70% threshold remain unchanged.
+- Defined skill ontology families, multilingual aliases, retrieval stages, typed evidence states, specialist registry/DAG contracts, privacy-safe diagnostics, benchmark programme and acceptance gates.
+- Baseline architecture confirms 36 specialists in `agent_engine.py`, 19 extended checks in `career_intelligence.py`, Agent 55 career-change classification, and existing evidence/retrieval kernel. Work must deepen evidence adjudication and skill retrieval rather than inflate the agent count with duplicate keyword checkers.
+- No runtime Python/frontend/database changes in this milestone. No test suite was run because the change is documentation-only. No scan, provider call, production DB write/migration, public publication, Cloudflare/HF deployment, secret/config change or R2 operation occurred. All verified recovery snapshots remain untouched.
+- Next implementation milestone: freeze existing Direct Match fixtures; add a standalone versioned HR Readiness contract and evidence-strength primitives with unit tests; then implement requirement/evidence matching and skill ontology incrementally. Do not expose the proposed HR score in production UI until exact-candidate regression and benchmark gates pass.
+
+
+## 2026-12-09 — Frontend freeze requirement (scope amendment)
+
+- User explicitly requires preservation of the existing frontend: **no frontend changes** during HR Readiness / agent-layer development.
+- Treat these as frozen: `public/frontend-v3.js`, `public/index.html`, `public/frontend-v3.css`, embedded frontend assets, dashboard HTML/CSS/JS, navigation, screens, components, layouts, interactions, and all other user-facing frontend files.
+- Work is restricted to backend/runtime intelligence, agent orchestration, skill ontology, retrieval, evidence adjudication, HR Readiness scoring, diagnostics, backend tests, and technical documentation/handovers. Do not add the new HR score to the dashboard or alter any existing UI/score presentation.
+- Existing Direct Match score semantics and 70% threshold remain unchanged. New HR Readiness output must remain backend-only until separately authorized for frontend integration.
+- Add an explicit changed-file allowlist / frontend-diff rejection check to the implementation review. If a proposed change requires frontend edits, stop and report the dependency instead of changing the frontend.
+- No frontend files have been changed by this scope amendment. No production action, deployment, scan, database mutation, or recovery-snapshot operation is authorized.
+
+
+## 2026-12-09 — Milestone 1 implementation staged; exact validation pending
+
+- Implemented backend-only HR Readiness foundation on `feat/hr-satisfaction-agent-layers-20261209`: `hr_readiness_contract.py` and `tests/test_hr_readiness_contract.py`.
+- Contract includes schema/engine versions, nine score dimensions with fixed weights totaling 100, requirement modality/state enums, typed evidence references and requirement assessments, gate rules, evidence-strength classification, and strict payload validation.
+- Evidence taxonomy differentiates verified outcomes, professional/project delivery, contextual exposure, training-only, keyword-only, transferable inference, unsupported and contradicted evidence. Unknown labels fail closed; contradiction overrides a positive label; semantic similarity is not proof.
+- Proven/transferable findings require evidence references. Only mandatory requirements can be hard gates. Explicitly not-required requirements remain distinct. Confidence/completeness/coverage are separate from score.
+- Existing `deterministic_assessment.py`, Direct Match score semantics, 70% threshold, scanner runtime wiring and frontend are unchanged. Frontend freeze remains absolute: no `public/frontend-v3.js`, `public/index.html`, CSS, embedded UI assets or dashboard behavior changes.
+- Added focused contract tests; exact-candidate full private regression has not yet been confirmed. Do not merge or deploy until runner validation checks out the exact private feature branch SHA and passes.
+- No production scan, provider call, database mutation/migration, public publication, Cloudflare/HF deployment, secret/config change, or R2 operation occurred. Verified recovery snapshots remain untouched.
+
+
+- Validation routing for runner PR #388: title carries `[validate-private-branch]`; the paired workflow must check out and test private repo branch `feat/hr-satisfaction-agent-layers-20261209`, not runner PR SHA. This is non-publishing CI only.
+
+
+## 2026-12-09 — Milestone 1 regression correction
+
+- First exact-branch regression checked out the intended private feature branch and compiled the new contract successfully. Full Python suite ran 882 tests with 1 failure, 0 errors: only the new test expected the earlier error wording `proven requirement has no evidence`, while the stricter implementation correctly reports `supported requirement has no evidence` for both proven and transferable states.
+- Corrected the test assertion only; no runtime behavior was weakened. New private candidate commit: `699b9eb2e97defd1102a605861340276a77f777f`.
+- Re-run the complete paired regression against the latest exact private branch before accepting Milestone 1. No frontend files are in the private PR diff.
+
+
+## Milestone 1 validation result — PASS
+
+- Exact private feature branch candidate validated: `dedf74992a31f38404e562a31ecdaa63274e98ba`.
+- Paired private regression workflow #48273647028 completed successfully: **882 tests, 0 failures, 0 errors, 0 skipped**. The initial run's sole failure was a stale assertion message; the assertion was corrected without weakening the contract, then the exact candidate passed.
+- Synthetic retrieval benchmark passed (13 synthetic cases across Arabic, German, English and French); this is supporting baseline evidence, not a claim that all future HR retrieval cases are solved.
+- Frontend syntax/contracts, role-catalogue asset check, extension validation/API/discovery/schema checks, Arbeitsagentur API tests, genuine Chromium dashboard boot/interaction (0 uncaught page errors), public retrieval tests, extension packaging and artifact upload all passed.
+- Runner workflow validation #48273647060 passed; public runner smoke #48273647068 passed.
+- Cloudflare PR validation #48273647037 passed with Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification all **skipped**. No production deployment occurred.
+- Reviewed PR file lists: private PR changes only `AI_HANDOFF.md`, the HR architecture document, `hr_readiness_contract.py`, and its Python test; runner PR changes only `AI_HANDOFF.md`. No frontend file changed.
+- Milestone 1 is accepted as **foundations and contract safety only**. No runtime HR score calculation or scanner integration is claimed. Existing Direct Match score and 70% threshold remain unchanged. Frontend freeze remains absolute.
+- No production scan/provider call, public vacancy publication, database write/migration, secrets/config change, Cloudflare/Hugging Face deployment, or R2 operation occurred. Verified recovery snapshots remain untouched.
+
+
+## 2026-12-09 — Milestone 2 pre-work: skill ontology and retrieval
+
+- User authorized Milestone 2 only: deepen the engineering skill ontology and retrieval layer. Continue on dedicated branch `feat/hr-satisfaction-agent-layers-20261209` in both repos; never work directly on `main`.
+- Baseline review confirms an existing curated `engineering_knowledge_graph.py` with multilingual EN/DE/FR/NL and Arabic-script terms, typed parent/related/requires relations, plus a separate 14-family `multilingual_ontology.py` alias adapter and a BM25 + exact-concept + optional local multilingual E5 retriever in `intelligence_kernel.py`.
+- Identified integration gap: CV skill extraction / current configured-skill profile remains dependent on the legacy 14-family aliases, while the richer engineering graph is currently used mainly for requirement parsing and secondary concept retrieval. Avoid duplicating the graph or treating adjacency/embedding similarity as evidence.
+- Milestone 2 plan: extend the canonical graph with carefully curated engineering software/tool, methods, standards and credential concepts (with EN/DE/FR/NL/Arabic terms and typed concept kinds); add an isolated backend-only HR skill retrieval engine that uses exact concept identity across languages, BM25/optional E5 only for candidate discovery/ranking, ambiguity and negation diagnostics, and bounded source excerpts. Similar/related concepts must remain discovery-only; mention != competence or verified credential.
+- Keep `deterministic_assessment.py`, legacy CV profile semantics, current Direct Match outputs/70% threshold, scanner allocation, provider configuration, production retrieval settings, Supabase schema/data, and all frontend assets unchanged. New HR retrieval module is not wired into the live scanner or UI in this milestone.
+- Frontend freeze: do not edit `public/frontend-v3.js`, `public/index.html`, CSS, HTML/JS assets, dashboard behavior, or any user-facing files. Review changed-file lists and reject any frontend path.
+- Tests will cover cross-language exact identity, Arabic terminology, tools vs methods vs standards vs credentials, alias ambiguity, negation, false-positive boundaries, adjacent concepts, deterministic ranking, bounded evidence, empty inputs and optional embedding failure. Use synthetic-only fixtures; no candidate CV or live vacancy data.
+- No network/provider calls, model downloads, live scan, DB writes/migrations, production config changes, public publishing, Cloudflare/HF deployment, or R2 operations. Preserve all verified recovery snapshots.
+
+
+## 2026-12-09 — Milestone 2 implementation staged; regression pending
+
+- Extended the canonical `engineering_knowledge_graph.py` in place with 39 typed concepts covering engineering tools/software, methods, standards and credentials. Terms include EN/DE/FR/NL and Arabic where curated. Existing concept IDs and legacy matching behavior are retained; no external ESCO/O*NET equivalence is claimed.
+- Added isolated backend module `hr_skill_retrieval.py` (ontology v2.0.0; retrieval v1.0.0): deterministic exact cross-language concept identity, bounded query expansion, BM25 + existing optional local E5 candidate ranking, alias-collision diagnostics, multilingual negation states, bounded evidence excerpts, source/evidence IDs, and per-result retrieval traces.
+- Added synthetic-only fixture `tests/fixtures/hr_skill_retrieval_v2.json` and focused tests in `tests/test_hr_skill_retrieval.py`. Coverage includes cross-language EN/DE/FR/NL/Arabic, tools vs methods vs standards vs credentials, adjacent-tool false positives, ambiguous aliases, negation, discovery-only BM25, optional ranker failure, deterministic expansion, privacy bounds and empty inputs.
+- Safety contract: an exact textual mention is only an attributable mention, never competence proof; semantic/lexical ranking and graph adjacency remain discovery-only; a credential mention is never verified credential proof. No live CV/vacancy text is used.
+- The new HR retrieval module is intentionally not connected to the live scanner, Direct Match scorer, legacy CV extraction, production provider settings, Supabase or frontend. Existing Direct Match score and 70% threshold remain unchanged.
+- Frontend freeze remains absolute. Current feature-branch tree contains no changed frontend paths; do not modify UI assets.
+- No production deployment, live scan, provider/network call, model download, DB write/migration, public vacancy publishing, secret/config mutation or R2 operation. All verified recovery snapshots remain untouched.
+- Exact-candidate paired full regression is now required. Do not mark Milestone 2 accepted until tests pass against the latest private branch SHA and changed-file allowlist is rechecked.
+
+## Milestone 2 regression correction — exact candidate update
+
+- Private branch now includes test-only correction commit 60b180866dec1e5eb2c3bc73bdc16882692bd433. The first exact-candidate full suite ran 897 tests with one failure in the new bounded-excerpt test; the assertion was corrected because evidence snippets are intentionally returned (bounded) to the caller. Runtime behavior was unchanged.
+- Re-run the private regression and paired checks against the latest private branch SHA. Keep deployment, Guardian admission, production Workers, scans and data publication disabled/skipped.
+## Milestone 2 — revalidation required after retrieval hardening
+
+- Previous exact private candidate d16291f59297df8e77e977caf4666b392e9009a0 passed 897/897 Python tests, 13 synthetic retrieval benchmark cases, frontend contracts, Chromium dashboard regression (0 uncaught errors), public retrieval and extension checks. Runner validation passed. Deployment job's Guardian and deployment/verification steps were skipped.
+- Private branch then received sentence-level negation scope, contrastive conjunction handling, separate positive/negated mentions, mixed-polarity diagnostics, and fail-closed optional ranker/ambiguity fixes with new tests. Re-run full private regression on the latest private branch SHA before acceptance.
+- No frontend, database, production configuration, deployment, scan, provider or recovery snapshot changes are permitted.
+## Milestone 2 final retrieval diagnostics refinement — revalidation
+
+- Previous exact private candidate 32477752faaf433f9911e1e651945b870268ec49 passed 900/900 Python tests, 13 synthetic multilingual Phase 2 benchmark cases, frontend syntax/contracts, Chromium interaction (0 uncaught page errors), extension/public retrieval checks and runner validation.
+- New final refinements add mixed-polarity/negated/unnegated diagnostics and strengthen the adjacent CAD false-positive test so a shared-vocabulary BM25 result must explicitly remain discovery-only. Re-run exact-candidate regression before acceptance.
+- No frontend edits, scanner integration, score changes, database writes, deployment, live scan or recovery-snapshot changes.
+## Milestone 2 backward-compatibility review — revalidation
+
+- Previous exact private candidate passed 900/900 Python tests, 13 synthetic benchmark cases, frontend contracts, Chromium dashboard interaction (0 uncaught errors), extension/public retrieval checks and runner validation.
+- Final code review preserved legacy alias IDs for FMEA/FMECA, V&V, SysML, AMDEC and requirements traceability instead of silently remapping them to new typed concepts. Added compatibility coverage and updated synthetic FMEA evidence to use the full canonical phrase.
+- Re-run exact private regression on the latest branch head. Production deployment, scans, DB changes and all recovery snapshot operations remain prohibited.
+## Milestone 2 validation result — PASS (runtime candidate; final handover-only sync pending)
+
+- Runtime candidate `f87780d280b297637ac4fc998e962ace5a02a0a2` passed exact private regression workflow #48283908329: **901 tests, 0 failures, 0 errors, 0 skipped**.
+- Synthetic 13-case hybrid retrieval benchmark passed; hybrid nDCG@10 Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. Synthetic results do not establish all-case production coverage.
+- Frontend syntax/contracts, Chromium dashboard interaction (0 uncaught page errors), extension/API/discovery/schema/Arbeitsagentur/public retrieval checks and extension artifact creation/upload passed.
+- Runner workflow validation #48283908372 and public runner smoke #48283909583 passed. Cloudflare deployment workflow #48283909548 skipped Guardian admission, Dashboard Worker deploy, Bridge deploy and post-deploy verification.
+- PR diff contains only AI_HANDOFF.md, architecture docs, backend Python files and Python tests/fixture; no frontend paths. No scanner integration, DB mutation, live scan, public publishing, secrets/config changes or R2 operations.
+
+## Milestone 2 exact paired validation — final confirmation (2026-12-09)
+
+- Final private feature-branch head validated by the paired runner: `3e2fae0984444f7224f07a76bc7aa0c9bfc67ae5`. The runner checked out this exact private branch SHA, asserted the revision, reconciled current private main in its isolated workspace, and completed the full private Python suite with **0 failures and 0 errors**. The synthetic 13-case Phase 2 retrieval benchmark completed successfully with the recorded language metrics above.
+- Latest paired runner PR commit: `ff59306dc46d523ce9959316b59fd438891498fc`. Runner validation #48284576047, private candidate regression #48284576021, and public runner smoke #48284576205 all completed successfully.
+- Cloudflare workflow #48284576032 completed with Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification all **skipped**. This is validation only; no production deployment occurred.
+- Final PR changed-file allowlist checked: private PR #429 contains only `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules and Python tests/fixture; runner PR #388 contains only `AI_HANDOFF.md`. **No frontend paths changed.**
+- Milestone 2 is complete as an isolated backend ontology/retrieval capability. It is not integrated into the live scanner, current Direct Match/CV-fit score, production providers, Supabase or frontend. Existing Direct Match semantics and 70% threshold remain unchanged.
+- No production scan, provider call, database write/migration, public vacancy publishing, secret/config change, Cloudflare/Hugging Face deployment or R2 operation occurred. Verified recovery snapshots remain untouched.
+- Keep both PRs open as drafts pending human review/merge. Do not merge or deploy automatically. Next milestone is Milestone 3: evidence adjudication and requirement-to-CV evidence matching, still backend-only unless the user separately authorizes frontend changes.
+
+
+## 2026-12-09 — Milestone 2 paired validation confirmation
+
+- Runner PR #388 paired workflow #48284576021 checked out the exact private source candidate `3e2fae0984444f7224f07a76bc7aa0c9bfc67ae5` and verified its SHA; the private candidate merged cleanly with main in the runner's temporary validation workspace only.
+- Private full-suite job passed; 13-case synthetic Phase 2 retrieval benchmark passed (hybrid nDCG@10: Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449). Frontend contracts and Chromium interaction checks passed with 0 uncaught page errors.
+- Runner workflow validation #48284576047 and public runner smoke #48284576205 passed. Deployment workflow #48284576032 had Guardian admission, both Worker deployment steps and post-deploy verification skipped.
+- Private PR changed-file allowlist was checked: AI handover, architecture docs, backend Python and synthetic Python tests/fixture only. No frontend paths were changed.
+- No production deployment, scan, provider call, DB mutation, secret/config change, public publishing or R2 operation occurred. Keep PR #388 draft/open and paired with private PR #429; do not merge independently or deploy.
+
+
+## 2026-12-09 — Milestone 3 implementation plan (pre-work)
+
+- User authorized Milestone 3: requirement-to-evidence intelligence and agent orchestration. Continue only on `feat/hr-satisfaction-agent-layers-20261209`; keep production `main` unchanged.
+- Backend-only scope: vacancy requirement decomposition with source provenance; bounded CV evidence extraction and stable evidence IDs; requirement adjudication (`proven`, `supported_transferable`, `partial`, `not_demonstrated`, `contradicted`, `not_required`, `ambiguous`, `not_applicable`); contradiction/unsupported-claim checks; versioned specialist registry and dependency DAG with cycle/missing-dependency validation, bounded execution, deterministic ordering and isolated failure diagnostics.
+- Exact evidence traceability is mandatory. Keyword/semantic retrieval is discovery only; no unsupported competence, credential validity, years, metrics, language level or outcomes may be inferred. Transferability requires explicit rationale and cited evidence. Agent failure/skips must never be treated as negative candidate evidence.
+- Preserve the Milestone 1/2 contracts and ontology/retrieval compatibility. Do not connect the new engine to the production scanner, Direct Match score, provider calls, Supabase, or UI in this milestone.
+- Frontend freeze is absolute: no HTML, CSS, JavaScript, assets, UI components or dashboard interactions may change. Preserve Direct Match semantics and its 70% threshold.
+- Before acceptance, run focused new tests and the paired exact-candidate full regression/benchmark. Keep private PR #429 and runner PR #388 paired and draft; do not merge or deploy. No production scan, database mutation, provider call, publication, Cloudflare/Hugging Face deployment, secrets/config changes or R2 operations. Never modify/delete verified recovery snapshots.
+- This entry records scope before implementation; no runtime code or production state is changed by this handover update.
+
+
+## 2026-12-09 — Milestone 3 implementation candidate (validation pending)
+
+- Added isolated backend module `hr_evidence_intelligence.py` (version `hr-evidence-intelligence/1.0.0`) and focused tests `tests/test_hr_evidence_intelligence.py`.
+- Requirement decomposition accepts structured requirement records or bounded vacancy sentences; preserves mandatory/preferred/optional/not-required/responsibility modality, category, stable IDs, source excerpts, confidence and explicit hard-gate status. Heuristic parsing is marked provisional; only recognized explicit mandatory categories can become hard gates.
+- Candidate evidence extraction creates stable source/section-bound IDs and excerpts capped at 320 characters. Quantified claims are flagged for verification and never labelled verified outcomes by extraction. Keyword-only/contextual evidence is not automatically promoted to professional proof.
+- Requirement adjudication returns typed states, evidence IDs, confidence, explanation and missing proof. Exact multilingual concept evidence is retrieved through Milestone 2; BM25/semantic discovery remains non-proof. Positive evidence needs an explicit provenance strength; transfer needs an explicit rationale and cited evidence; negation and mixed polarity remain visible.
+- Added structured contradiction detection and adversarial review for unsupported positives, overstated proof, unresolved mandatory gates, unverified outcomes and unverified quantified claims.
+- Added versioned specialist registry/DAG with missing-dependency and cycle rejection, deterministic output ordering, bounded parallelism, per-agent timeout/failure states, and downstream skip propagation without suppressing independent specialists.
+- Reference core DAG contains requirement decomposition, CV evidence extraction, adjudication and adversarial review. This is backend-only scaffolding, not connected to the live scanner, Direct Match, Supabase, providers or UI.
+- Candidate code/test head: `c33790a7aaf723ad718cdc84bf11a05c16371148`. Focused/full paired regression is pending; do not call Milestone 3 accepted until exact-head validation completes.
+- Frontend freeze, Direct Match score/70% threshold, production isolation, no database/provider/scan/publication/deployment changes, and verified recovery-snapshot preservation remain mandatory.
+- Changed-file allowlist intended: `AI_HANDOFF.md`, architecture docs, new backend module and new Python test only. Verify the actual PR diff before acceptance.
+
+
+## 2026-12-09 — Milestone 3 transfer adjudication correction (revalidation required)
+
+- First paired exact-candidate run #48318132400 checked out private candidate `8b747a6b745c70d8c16f9e853129b27652416904`, compiled the new modules, then failed the full Python suite: **925 tests, 1 failure, 0 errors**. The sole failure was the new explicit transferable-evidence test; all earlier tests completed.
+- Root cause: the retriever did not guarantee a ranked discovery row for every adjacent skill, so a manually supported transfer could be lost before the adjudicator evaluated its rationale. Corrected transfer validation to require (a) an explicit transfer rationale, (b) unnegated source concept IDs actually extracted from the cited evidence, and (c) explicit target concept IDs intersecting the vacancy requirement concepts. This avoids treating arbitrary semantic similarity or an unrelated skill as transferable.
+- Tightened verified-outcome handling: an evidence item labelled `verified_outcome` is not accepted as such unless `verification_status=verified`. Mixed positive/negative mentions remain partial and require human clarification.
+- Added test fixture metadata for the explicit SOLIDWORKS-to-CATIA transfer route. Latest candidate after correction: `e14f5e28bc286bd159ee373ff74a94eb3ede7bc6`. A fresh exact-candidate paired full regression is mandatory; prior failure must not be represented as a pass.
+- No production integration, scanner/Direct Match changes, UI changes, database/provider/scan/publication/deployment operations or recovery snapshot mutations.
+
+
+## 2026-12-09 — Milestone 3 specialist coverage expansion (validation pending)
+
+- Expanded the reference specialist DAG from four to six nodes: vacancy requirement decomposition, candidate evidence extraction, evidence-quality audit, structured claim consistency, requirement adjudication and adversarial review. The challenge stage consumes both claim-conflict and evidence-quality outputs.
+- Added evidence-quality diagnostics for credential mentions requiring independent verification, quantified CV claims awaiting verification, keyword-only evidence, training-only evidence and contextual evidence. The audit does not verify credentials or metrics; it only flags what needs proof.
+- Added adversarial flags for structured claim contradictions and unverified credential validity. Added tests for credential audit, quantified-claim audit, unverified-outcome non-promotion, structured contradiction flags and specialist timeout behavior.
+- Latest runtime/test candidate before handover synchronization: `f8fb916a8f10b6c4caf64d01a97ef5483a690687`. The previous exact-candidate run passed 925/925 tests, but it predates this DAG expansion; a new full exact-candidate regression is required.
+- No live scanner integration, Direct Match change, UI modification, Supabase/provider/scan/publication/deployment operation or recovery-snapshot mutation.
+
+
+## 2026-12-09 — Milestone 3 validation result (runtime candidate PASS; handover sync pending)
+
+- Exact private feature-branch candidate `9104d4deff2bc7414b5f416747914ae5c04e6410` passed paired private regression run #939 / run ID `48319918105`: **930 tests, 0 failures, 0 errors, 0 skipped**.
+- The 13-case synthetic multilingual Phase 2 retrieval benchmark passed again: hybrid nDCG@10 Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. This is a small synthetic retrieval benchmark, not a universal accuracy claim.
+- Frontend syntax/contracts, dashboard public role-catalogue checks, extension manifest/API/discovery/schema, Arbeitsagentur, public retrieval and extension packaging/upload passed. Genuine Chromium dashboard boot/interaction regression passed with **0 uncaught page errors**.
+- Runner workflow validation #1062 / run `48319917949` passed; public runner smoke #1802 / run `48319917926` passed.
+- Cloudflare validation workflow #529 / run `48319917928` completed with R2 Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deployment verification all **skipped**. No production deployment occurred.
+- The private PR diff allowlist is expected to contain only `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules and Python tests/fixtures. Recheck after final handover sync. No frontend path is allowed.
+- Milestone 3 implementation: requirement decomposition; stable, bounded candidate evidence extraction; eight-state requirement adjudication; exact evidence citations; ontology-linked transfer with explicit rationale; mixed/negated evidence handling; structured contradiction detection; credential/achievement evidence-quality audits; adversarial review; and a six-node specialist DAG with cycle/missing-dependency checks, bounded execution, timeout/failure isolation and downstream skip semantics.
+- Existing Direct Match score and 70% threshold are unchanged. New HR evidence intelligence remains isolated from production scanner, provider calls, Supabase and UI. No live scan, database mutation, secret/config change, public vacancy publishing, Hugging Face deployment, R2 operation or recovery-snapshot mutation occurred.
+- Both PRs remain open/draft and paired for human review; no merge or production deployment is authorized by this milestone. This result validates the exact runtime candidate above; any subsequent handover-only commit requires a fresh exact-candidate confirmation.
+
+
+## 2026-12-09 — Milestone 3 final paired confirmation
+
+- The final handover-synchronized private candidate `122c36aabc956cf2d6f8aef94447f9b4081b2e23` passed paired private regression #940 / run `48320539110`: **930 tests, 0 failures, 0 errors, 0 skipped**.
+- Runner workflow validation #1063 / run `48320539109` and public runner smoke #1803 / run `48320539084` passed.
+- The 13-case synthetic Phase 2 benchmark passed again (hybrid nDCG@10: Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449). Synthetic-only; not a universal accuracy guarantee.
+- Frontend syntax/contracts, Chromium dashboard interaction (**0 uncaught page errors**), extension/API/discovery/schema/Arbeitsagentur/public retrieval and extension packaging/upload passed.
+- Cloudflare validation workflow #530 / run `48320539132` skipped R2 Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deploy verification. No production deployment occurred.
+- Final PR changed-file allowlist: `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules, and Python tests/fixtures only. No frontend files changed.
+- The only changes after the tested runtime candidate were documentation/handover updates; no runtime code changed after the 930-test pass. Both PRs remain draft/open for paired human review. No merge, production scan, provider call, database mutation, public publication, deployment, or recovery-snapshot operation occurred.
+
+
+## 2026-12-09 — Milestone 4 implementation start
+
+- User authorized Milestone 4: deterministic HR Readiness scoring, confidence/completeness, explicit coverage adjustment, mandatory gate adjudication, score bands/recommendations and diagnostics.
+- Continue only on `feat/hr-readiness-scoring-20261209`, based on the unmerged Milestone 3 branch. Keep `main` unchanged and preserve Milestone 3 PR #429 and paired runner PR #388 as open/draft.
+- Preserve the nine contract dimensions and weights exactly: required_skills 25, relevant_experience 15, achievements 15, seniority_alignment 10, education_credentials 10, industry_domain 8, language_communication 7, ats_clarity 5, completeness_consistency 5 (total 100).
+- Scoring must be evidence-linked, deterministic and versioned. Semantic/BM25 discovery is not proof; unverified outcome/credential labels are capped; transferable and partial evidence are capped below direct proof. Unresolvable evidence cannot clear a mandatory gate.
+- Unknown/not-applicable dimensions are not silently scored zero. Renormalize only assessed dimensions and expose applicable weight, missing dimensions and normalization factor. Keep score, confidence, input completeness and evidence coverage distinct.
+- Mandatory hard gates are non-compensatory: explicit contradictory evidence fails the gate; missing/ambiguous evidence requires human review, not an automatic claim of candidate incapacity. Preferred requirements are never hard gates.
+- This remains backend-only. Do not integrate into production scanner, Direct Match, provider calls, Supabase, public vacancy publishing, dashboard/UI or browser extension. Frontend freeze remains absolute; existing Direct Match score and 70% threshold are unchanged.
+- No production scan, database mutation/migration, provider/model call, secret/config change, deployment, R2 operation or recovery-snapshot mutation. Keep production deployment separate from code validation.
+- Initial implementation candidate adds `hr_readiness_scoring.py` and `tests/test_hr_readiness_scoring.py`; focused and exact-candidate paired regression are pending. Update both AI handovers again after significant milestones and before final acceptance.
+
+
+## 2026-12-09 — Milestone 4 first CI dispatch correction
+
+- Runner PR #389 initially triggered run #942 / `48323408804`, but inspection of the raw job log showed `CANDIDATE_REF=main` and candidate/base SHA `2521e3ed9be2e5500a987872dc96302b05b72d1d`. The workflow therefore tested the runner-selected main candidate, not the Milestone 4 private branch. Its 865-test pass and browser checks are **not** accepted as Milestone 4 validation.
+- Root cause: paired runner PR title lacked the required `[validate-private-branch]` marker. Corrected both paired PR titles and runner PR body to identify private PR #430. A new runner-branch handover commit will retrigger validation; inspect logs and require the exact private candidate SHA before accepting any result.
+- No runtime code changed as part of this dispatch correction. The Milestone 4 private source PR remains draft/open. No production activity occurred.
+
+
+## 2026-12-09 — Milestone 4 paired validation correction and hardening
+
+- Correctly configured paired runner PR #389 with `[validate-private-branch]`, base `main`, and explicit private PR #430 linkage. The first run #942 was not a source-candidate test because it resolved `CANDIDATE_REF=main`; do not count its 865-test pass as Milestone 4 evidence.
+- Correct exact-candidate run #943 / run ID `48324160178` checked out private candidate `027960709cb8e5b6ef997ae76873c000477229bc` (Milestone 4 branch), with private base `2521e3ed9be2e5500a987872dc96302b05b72d1d`; **959 tests passed, 0 failures, 0 errors, 0 skipped**. Synthetic 13-case multilingual retrieval benchmark, frontend syntax/contracts, Chromium dashboard interaction (0 uncaught errors), extension/API/schema/Arbeitsagentur/public retrieval and extension packaging/upload also passed.
+- After #943, further runtime hardening added retrieval-agreement, ambiguity and contradiction factors to confidence, and a decision guard that forces human review when assessed dimension weight is below 50 or confidence below 0.50. A not-applicable/not-required hard gate is now excluded rather than incorrectly held for review. Added focused tests. Therefore #943 validates the previous code candidate only; a fresh exact-candidate full paired regression is mandatory.
+- No production scanner integration, Direct Match change, frontend change, Supabase/provider operation, live scan, publication, deployment or recovery snapshot mutation.
+
+
+## 2026-12-09 — Milestone 4 exact-candidate regression finding and correction
+
+- Exact-candidate runner regression #944 / run ID `48324870799` checked out private candidate `f1a80d403e9c53a107e2dabb33ecabd3e6f73351` against private base `2521e3ed9be2e5500a987872dc96302b05b72d1d`; 962 tests ran, 0 assertion failures, 1 error. The sole error was `test_low_dimension_coverage_forces_human_review_not_apply`: production behavior correctly returned `human_review`, but diagnostics omitted the asserted `low_coverage_decision_guard` boolean (KeyError in test line 298).
+- Fixed the observability contract in `hr_readiness_scoring.py` by emitting `diagnostics.low_coverage_decision_guard`, true exactly when a non-failed gate has confidence <0.50 or applicable dimension weight <50. This is the only runtime change since failed candidate `f1a80d4...`; new private candidate commit is `8c6985501487d0fcb36e90f3254a91ae0788995d`.
+- A fresh exact-candidate paired full regression is mandatory. Do not count run #944 as passing. Require the next run log to print candidate SHA `8c6985501487d0fcb36e90f3254a91ae0788995d` and report all tests passing before acceptance.
+- The separate runner job labelled `Deploy Career Radar dashboard to Cloudflare (public runner)` completed its dashboard checks and confirmed credentials, but its job log contains no Wrangler deploy/publish command or Cloudflare deployment action execution. No deployment was performed in this run; nevertheless keep production deployment separate and do not trigger deploy workflows for validation again.
+- No frontend, Direct Match, Supabase, live scan, publication, recovery snapshot or production runtime changes.
+
+
+## 2026-12-09 — Milestone 4 corrected-candidate regression passed
+
+- Corrected private candidate tested: `2c9d3dbf762b98e165c449dd0a0f9deb271555fb`; private base: `2521e3ed9be2e5500a987872dc96302b05b72d1d`. Exact-candidate paired runner workflow #945 / run ID `48325480548` completed successfully.
+- Private full Python suite: **962 tests, 0 failures, 0 errors, 0 skipped**. The earlier missing `diagnostics.low_coverage_decision_guard` field is now present and its guard is exercised by the suite.
+- Synthetic multilingual Phase 2 benchmark: 13 cases (Arabic 2, German 5, English 3, French 3); hybrid nDCG@10: Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. Treat strictly as a small synthetic retrieval comparison, not a production or general model superiority claim.
+- Public retrieval regression: **135 tests passed**. Frontend syntax/contracts, extension scripts/manifest/API/discovery/schema, Arbeitsagentur tests, genuine Chromium dashboard boot/interactions and packaging all passed; Chromium reported `uncaughtPageErrors=0`. Extension artifact was uploaded as a non-publishing CI artifact (artifact ID `16295397613`, 29,379 bytes).
+- Workflow candidate SHA was logged as `2c9d3dbf762b98e165c449dd0a0f9deb271555fb`; this is the private branch head containing the scoring diagnostics fix and updated handover. No frontend files changed in the private PR.
+- A separate workflow labelled “Deploy Career Radar dashboard to Cloudflare (public runner)” ran due to the runner PR event. Its job only checked dashboard contracts and the presence of Cloudflare credentials; log inspection found no Wrangler deploy/publish command and no Cloudflare deployment action execution. It did **not** deploy. Keep all future code validation separate from production deployment.
+- Milestone 4 is regression-green but still requires human review. Both PRs remain draft/open and unmerged, stacked on Milestone 3. No production scan, Direct Match change, Supabase mutation, live provider call, vacancy publication, production deployment, or recovery-snapshot operation.
+
+
+## 2026-12-09 — Milestone 5 paired runner handover (pre-work)
+
+- Paired backend-only Milestone 5 validation branch: `feat/hr-readiness-agent-integration-20261209`, starting from runner Milestone 4 handover candidate `fcfb143fe8850e0eda8bb63232153006d97f811d`; it validates private source branch `feat/hr-readiness-agent-integration-20261209` stacked on private Milestone 4 candidate `ee4e83a26b599e2299dfafa0b4f33b4aa5a7a0a0`.
+- Milestone 5 will integrate the existing Milestone 3 evidence/retrieval/adjudication stages with the Milestone 4 scoring engine through a versioned typed orchestration contract, bounded deterministic DAG, shared evidence context, confidence-aware adversarial review and consolidated schema validation.
+- Failure/retry/timeout/schema errors must remain explicit agent execution states and must not be interpreted as missing candidate competence. Retry only explicitly transient exceptions, with a low fixed cap. The pipeline must abstain from a numeric assessment if required upstream stages fail.
+- Runner validation must check out and assert the exact private feature-branch SHA, run focused integration tests, the complete private Python regression, retrieval benchmarks, frontend frozen-contract/syntax and Chromium tests, extension/API/schema/public retrieval checks, plus runner smoke/validation.
+- This is validation-only. Do not merge PRs, deploy Cloudflare/Hugging Face, start a production scan, publish vacancies, mutate Supabase/R2, change secrets/configuration, or modify/delete verified recovery snapshots. Frontend is frozen and Direct Match/70% threshold remain unchanged.
+- Pre-work only; no workflow code or production state is changed.
+
+
+## 2026-12-09 — Milestone 5 integration validation candidate
+
+- Private source branch: `feat/hr-readiness-agent-integration-20261209`; current candidate: `634412616d33e0ac0a39a5ba044e07b6b773d782`, stacked on Milestone 4 candidate `ee4e83a26b599e2299dfafa0b4f33b4aa5a7a0a0`.
+- Added a nine-stage, typed backend-only HR orchestration pipeline joining Milestone 3 evidence/retrieval/adjudication to Milestone 4 scoring. Focused tests include shared retriever use, evidence provenance, mandatory-gate review/fail, bounded retry, failure isolation and no-score abstention.
+- Validation must assert the exact private source SHA above, then run focused and full private Python suites, retrieval benchmark, frontend frozen-contract/syntax and Chromium regression, extension/API/schema/public retrieval regression, runner workflow validation and public smoke.
+- Keep all workflow/deploy separation strict. No Cloudflare Worker deploy, Hugging Face sync, production scan, public vacancy publication, Supabase/R2 mutation or recovery-snapshot operation. No merge. Frontend is frozen and Direct Match/70% behavior remains unchanged.
+- Candidate regression is pending. Do not report Milestone 5 as complete until exact-candidate logs confirm success and both handovers carry that result.
+
+
+## 2026-12-09 — Milestone 5 regression correction candidate
+
+- First exact-candidate regression #947 validated private source commit `634412616d33e0ac0a39a5ba044e07b6b773d782` and exposed 977 tests with 9 failures and 2 errors. The failure diagnostic identified retry state leaking after a successful retry, a pair of fault-injection tests relying on a fixture scoped to another test class, and an adapter mismatch in the structured output from the Milestone 3 CV evidence extractor.
+- Corrected private candidate now at `ba06efda2633f47f2515f2bd09537704459f92f2`. Changes: clear the transient exception state after retry success; instantiate retrieval engine within each failure test; pass `extract_candidate_evidence(...)["evidence"]` as the shared evidence list while retaining extractor diagnostics.
+- Rerun must assert this exact private SHA before tests. Run full private suite, benchmark, frontend-frozen checks, Chromium, extension/API/schema/public retrieval tests and runner workflow validation/smoke.
+- First attempt did not merge/deploy; downstream tests were skipped after the regression gate failed. Keep validation separate from deployment. Do not initiate production scan, publication, database/R2 operation, Worker/Space deployment, or snapshot mutation. Frontend and Direct Match remain frozen.
+
+
+## 2026-12-09 — Milestone 5 latest regression candidate
+
+- Latest private source candidate before this note: `7f93620990635da3b40eb139b5c538797336c882` on `feat/hr-readiness-agent-integration-20261209`.
+- Prior exact candidate `ba06efda2633f47f2515f2bd09537704459f92f2` passed exact-ref and compile checks but failed 8 of 977 tests (0 errors). The latest source now corrects the independent evidence test shape and adds bounded per-agent error messages to identify remaining failures safely.
+- Trigger a new paired run, assert the exact private SHA above, then run the full Python suite and downstream benchmark/frontend/Chromium/extension/API/schema/public retrieval validation. Keep deployment, scan and publish actions separate and skipped; no R2/snapshot mutation or Supabase change.
+
+
+## 2026-12-09 — Milestone 5 next paired validation trigger
+
+- Latest private source head before this runner note: `d8afee457356fd556068cd96b043644c3e08ca58`.
+- Previous exact private candidate `7f93620990635da3b40eb139b5c538797336c882` failed 8/977 tests. One remaining failure was the independent-stage fixture omitting evidence source/section provenance; private candidate `d8afee457356fd556068cd96b043644c3e08ca58` now supplies those fields. The seven pipeline cases remain under investigation with bounded agent diagnostics.
+- This PR update re-triggers the private exact-candidate regression. Runner must assert SHA `d8afee457356fd556068cd96b043644c3e08ca58` before proceeding. Keep downstream validation gated on the full Python suite.
+- Do not merge or deploy. No production scan, vacancy publishing, Supabase/R2 write, Worker/Space change, or recovery snapshot operation.
+
+
+## 2026-12-09 — Milestone 5 next regression candidate
+
+- Private branch head before runner trigger: `b63201665f7029c14ae70132a24de34ea4c29496`.
+- Prior fourth run reported 977 tests / 8 failures / 0 errors. Sanitized follow-up diagnostic disagreed with its captured suite count, so no pass is inferred. The new candidate adds isolated tests for evidence-provenance rejection and independent-stage completion after a dependency failure.
+- Trigger exact private SHA assertion on the candidate above; full suite must pass before benchmark/frontend/browser/extension checks. No merge, production scan, deploy, publish, Supabase/R2 or recovery operation.
+
+
+## 2026-12-09 — Milestone 5 v2 DAG integration candidate
+
+- Private source branch now uses `hr-readiness-orchestrator/2.0.0` and delegates execution to the existing M3 `SpecialistDAG`/ `SpecialistSpec` implementation. This reuses its actual timeout isolation, dependency skipping, independent-stage continuation and privacy-safe exception handling instead of a parallel custom executor.
+- Nine versioned specialists integrate integrity, shared multilingual ontology, vacancy decomposition, CV evidence extraction, evidence-quality audit, contradictions, adjudication, adversarial review and final M4 score composition. The same HRSkillRetrievalEngine is shared by retrieval-dependent agents.
+- Focused tests now exercise the existing DAG contracts (failure isolation, dependent skip, independent work, timeout) and the end-to-end score/abstention behavior. The old private executor tests were removed.
+- Exact private candidate to validate: `97cd1146640c78559dd6b1dcf1e92fed34fcafaa`. Full regression and downstream benchmark/browser/API/extension gates are pending. No deployment, production scan, Supabase/R2 operation, recovery snapshot mutation, merge or frontend change.
+
+
+## 2026-12-09 — Paired validation for Milestone 5 targeted correction
+
+- Private source candidate to validate: `172defbbaa55897254d60c9c24f7712b7c8b1b42` on `feat/hr-readiness-agent-integration-20261209`.
+- Previous exact run on `97cd1146640c78559dd6b1dcf1e92fed34fcafaa`: 974 tests, 2 failures, 0 errors. Failed cases: structured hard-gate metadata preservation and ontology-invalid failure/abstention.
+- Candidate `172defbbaa55897254d60c9c24f7712b7c8b1b42` includes targeted fixes: structured requirements restore caller-supplied hard_gate/category/modality after requirement decomposition; ontology-invalid reports now raise within the specialist stage so failure isolation skips dependants and final result abstains without score.
+- New runner handover commit will trigger exact SHA regression. Require full private suite and then all downstream retrieval/frontend syntax/Chromium/extension/API/schema/public retrieval and runner validation checks before considering the milestone ready.
+- Cloudflare deployment, Hugging Face sync, production scan, vacancy publishing, Supabase/R2 mutation, recovery snapshot mutation and merge remain prohibited for this milestone. Frontend/Direct Match/threshold protected.
+
+
+## 2026-12-09 — Milestone 5 exact candidate update
+
+- Latest private source candidate to validate: `fd4027c4e451573448fc5740d6803b4bd70a9abc`.
+- Prior exact run on `172defbbaa55897254d60c9c24f7712b7c8b1b42`: 974 tests, one failure, zero errors. Only failed case: structured requirements must preserve explicit hard-gate metadata. The ontology-invalid abstention test passed.
+- Candidate `fd4027c4e451573448fc5740d6803b4bd70a9abc` fixes decomposer-normalized structured requirement lookup with an unambiguous bounded fallback and ensures a hard gate is preserved only if its modality is mandatory.
+- Re-trigger exact-SHA private regression and full downstream validation. Keep production deploy steps skipped and no production scan, publish, database/R2 change, recovery snapshot mutation or merge.
+
+
+## 2026-12-09 — Exact candidate: structured requirement source-of-truth fix
+
+- Private source candidate to validate: `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`.
+- The previous exact run on `fd4027c4e451573448fc5740d6803b4bd70a9abc` passed 973/974 tests, with one remaining failure in structured hard-gate metadata. Root cause: both vacancy free text and structured rows were passed to the decomposer, causing it to use free-text parsing.
+- Candidate `abc80ef0741dc9dd48b3be5a9fde7143a234abe4` now gives structured rows precedence as the sole authoritative decomposer input when present; free-text parsing is used only when no structured rows are supplied.
+- Runner must assert exact private SHA and run the entire full regression + downstream gates. All production scan/deployment/publishing/database/recovery operations remain out of scope.
+
+
+## 2026-12-09 — Milestone 5 validation failure and correction pending
+
+- Runner workflow run #955 / `48337928685` failed its private full suite on candidate `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`: 974 tests, one failing structured mandatory hard-gate metadata test. The paired runner workflow validation job itself passed; its candidate-regression job failed for the same private suite failure.
+- Exact root cause and correction are recorded in the paired private AI_HANDOFF. A second regression explicitly protects preferred requirements from becoming hard gates.
+- Do not accept prior partial green steps as Milestone 5 validation. Await a new runner workflow testing the new exact private candidate SHA.
+- No production deployment or scan is authorized by this validation. Keep merge/deployment/publication and all recovery snapshots protected.
+
+
+## 2026-12-09 — Corrected Milestone 5 candidate pinned for paired validation
+
+- Updated private source PR #431 now points to candidate `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81`; this supersedes the earlier `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`.
+- Candidate fix restores caller-supplied structured category and modality before deriving hard-gate state, preserving only an explicit `hard_gate is True` with modality `mandatory`. A new preferred-requirement regression protects against promotion to a hard gate.
+- The prior runner full-suite failure (974 tests, one failing test) remains the latest executed test result. A new exact-SHA run for `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` has not yet appeared; no acceptance claim is permitted until it passes.
+- Keep both PRs open/draft. Do not merge, deploy, scan production, publish vacancies, mutate Supabase/R2, or alter protected recovery snapshots. Frontend and Direct Match remain frozen.
