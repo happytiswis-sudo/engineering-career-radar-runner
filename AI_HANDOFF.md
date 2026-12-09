@@ -1,3 +1,15 @@
+# MILESTONE 5 FINAL EXACT-CANDIDATE RESULT — 2026-12-09
+
+- Final private PR #431 head `eec70ae2cc27defa30398beb68c0025ddd158999` was asserted exactly by paired regression runs `48410145080` and runner validation `48410145010`.
+- Both full private suites passed: **975 tests, 0 failures, 0 errors, 0 skipped**. The exact-candidate runs also passed synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension scripts/API/discovery/schema, Arbeitsagentur API, Chromium dashboard boot/interaction, public retrieval regression, and Chrome extension package creation/upload.
+- Runner validation `48410145010` completed successfully, including its private candidate regression and credential-presence/validation jobs. Public runner smoke `48410144988` passed.
+- Cloudflare workflow `48410145031` completed its validation path only. Guardian admission, dashboard Worker deployment, Bridge deployment and post-deploy verification were skipped. No production deployment occurred.
+- The runner handover is updated after the final exact-candidate result. This runner-only documentation commit does not change private PR #431 SHA; CI will reassert the same exact private SHA on the new runner head.
+- Both PRs remain draft/open/unmerged; no human reviews have been submitted. Human review is required before any merge.
+- Frontend source unchanged; Direct Match and its 70% threshold unchanged. No production scan, Supabase/provider mutation, publishing, production deployment, merge, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
 # M5 FINAL EXACT-HEAD PIN — 2026-12-09
 
 - Previous private implementation candidate `6861b6f0269233b2885baff17ff83a87a7afb4a3` passed paired full regression `48409490942`: 975 tests, 0 failures, 0 errors, 0 skipped, plus synthetic benchmark, frontend contracts/assets, extension/API/discovery/schema, Arbeitsagentur, genuine Chromium interaction, public retrieval and extension packaging/upload.
