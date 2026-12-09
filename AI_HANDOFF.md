@@ -1,3 +1,13 @@
+# M5 FINAL REVIEW-CORRECTION EXACT-HEAD PIN — 2026-12-09
+
+- Private branch `feat/hr-readiness-agent-integration-20261209`, PR #431. Prior implementation candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed 975/975 tests and all downstream paired checks.
+- Final code review corrections: context identity includes structured requirements and input quality; structured metadata aligns to original source rows after blank/duplicate rows are skipped; timeout overrides reject bool, non-numeric, non-finite and non-positive values. Focused tests added.
+- Private source/test commits: `ef7cb3d5385d0629921f65aaf30052fa6c23fe97`, `981c4e5bc7589d0b6afc6ecaf1580b6926f39406`; architecture update `c474ac268b0164766b364003881502068ebc6ebc`; private handover sync creates exact candidate `555e811de6866f9e3033aafae674eda68738c972`.
+- Runner MUST check out and assert private SHA `555e811de6866f9e3033aafae674eda68738c972` and run full private suite plus all downstream frontend-contract/asset, Chromium, extension/API/discovery/schema, Arbeitsagentur, public retrieval and packaging checks. Earlier SHA results do not validate this candidate.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep both PRs open/draft/unmerged and preserve all verified snapshots.
+
+---
+
 # M5 FINAL REVIEW-CORRECTION CANDIDATE PIN — 2026-12-09
 
 - Previous private candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed both paired full suites: 975 tests, 0 failures, 0 errors, 0 skipped; Chromium dashboard interaction, public retrieval and extension packaging/upload passed. Runner validation, public smoke passed; Cloudflare deployment steps were skipped.
