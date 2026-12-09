@@ -1,3 +1,17 @@
+# M5 LATEST EXACT-CANDIDATE VALIDATION PASSED — 2026-12-09
+
+- Current exact private PR #431 head `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` on `feat/hr-readiness-agent-integration-20261209` was asserted by both paired full regressions: run `48414898022` and runner validation run `48414897981`.
+- Both checked out the exact private SHA `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` against private base `2521e3ed9be2e5500a987872dc96302b05b72d1d`.
+- Both full private suites passed: **977 tests, 0 failures, 0 errors, 0 skipped**.
+- Both passed the 13-case synthetic multilingual retrieval benchmark, frontend syntax/contracts, dashboard asset regression, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard boot/interaction (`uncaughtPageErrors=0`), public retrieval regression and Chrome extension package creation/upload.
+- Runner validation `48414897981` passed credential-presence, exact-candidate regression and all workflow safeguard validation. Public runner smoke `48414898093` passed.
+- Cloudflare validation `48414898003` passed its source/contract checks; Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification were skipped. Cloudflare Git integration separately auto-created a PR preview for commit `67e0936`; this is not production.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Existing review submissions are COMMENTED by the repository owner; independent maintainer approval remains outstanding. Do not merge until that approval is recorded.
+- This runner handover update is documentation-only and does not change private PR #431 or its validated SHA. The private handover already records the preceding `e3980b...` validation and instructs this paired handover to pin the resulting exact head.
+- Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+
+---
+
 # M5 FINAL HANDOVER PIN — EXACT PRIVATE HEAD AFTER VALIDATION RESULT SYNC — 2026-12-09
 
 - The immediately preceding exact private candidate `e3980b2246b0af79b9f909c638b19d6b0c58cabf` passed paired runs `48414305324` and `48414305360`: **977 tests, 0 failures, 0 errors, 0 skipped**, plus all downstream retrieval/frontend-contract/asset/extension/API/schema/Arbeitsagentur/Chromium/public retrieval/package checks. Chromium reported `uncaughtPageErrors=0`.
