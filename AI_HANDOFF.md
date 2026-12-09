@@ -5619,3 +5619,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Workflow candidate SHA was logged as `2c9d3dbf762b98e165c449dd0a0f9deb271555fb`; this is the private branch head containing the scoring diagnostics fix and updated handover. No frontend files changed in the private PR.
 - A separate workflow labelled “Deploy Career Radar dashboard to Cloudflare (public runner)” ran due to the runner PR event. Its job only checked dashboard contracts and the presence of Cloudflare credentials; log inspection found no Wrangler deploy/publish command and no Cloudflare deployment action execution. It did **not** deploy. Keep all future code validation separate from production deployment.
 - Milestone 4 is regression-green but still requires human review. Both PRs remain draft/open and unmerged, stacked on Milestone 3. No production scan, Direct Match change, Supabase mutation, live provider call, vacancy publication, production deployment, or recovery-snapshot operation.
+
+
+## 2026-12-09 — Milestone 5 paired runner handover (pre-work)
+
+- Paired backend-only Milestone 5 validation branch: `feat/hr-readiness-agent-integration-20261209`, starting from runner Milestone 4 handover candidate `fcfb143fe8850e0eda8bb63232153006d97f811d`; it validates private source branch `feat/hr-readiness-agent-integration-20261209` stacked on private Milestone 4 candidate `ee4e83a26b599e2299dfafa0b4f33b4aa5a7a0a0`.
+- Milestone 5 will integrate the existing Milestone 3 evidence/retrieval/adjudication stages with the Milestone 4 scoring engine through a versioned typed orchestration contract, bounded deterministic DAG, shared evidence context, confidence-aware adversarial review and consolidated schema validation.
+- Failure/retry/timeout/schema errors must remain explicit agent execution states and must not be interpreted as missing candidate competence. Retry only explicitly transient exceptions, with a low fixed cap. The pipeline must abstain from a numeric assessment if required upstream stages fail.
+- Runner validation must check out and assert the exact private feature-branch SHA, run focused integration tests, the complete private Python regression, retrieval benchmarks, frontend frozen-contract/syntax and Chromium tests, extension/API/schema/public retrieval checks, plus runner smoke/validation.
+- This is validation-only. Do not merge PRs, deploy Cloudflare/Hugging Face, start a production scan, publish vacancies, mutate Supabase/R2, change secrets/configuration, or modify/delete verified recovery snapshots. Frontend is frozen and Direct Match/70% threshold remain unchanged.
+- Pre-work only; no workflow code or production state is changed.
