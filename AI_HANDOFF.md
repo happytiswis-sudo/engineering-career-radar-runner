@@ -5390,3 +5390,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Baseline architecture confirms 36 specialists in `agent_engine.py`, 19 extended checks in `career_intelligence.py`, Agent 55 career-change classification, and existing evidence/retrieval kernel. Work must deepen evidence adjudication and skill retrieval rather than inflate the agent count with duplicate keyword checkers.
 - No runtime Python/frontend/database changes in this milestone. No test suite was run because the change is documentation-only. No scan, provider call, production DB write/migration, public publication, Cloudflare/HF deployment, secret/config change or R2 operation occurred. All verified recovery snapshots remain untouched.
 - Next implementation milestone: freeze existing Direct Match fixtures; add a standalone versioned HR Readiness contract and evidence-strength primitives with unit tests; then implement requirement/evidence matching and skill ontology incrementally. Do not expose the proposed HR score in production UI until exact-candidate regression and benchmark gates pass.
+
+
+## 2026-12-09 — Frontend freeze requirement (scope amendment)
+
+- User explicitly requires preservation of the existing frontend: **no frontend changes** during HR Readiness / agent-layer development.
+- Treat these as frozen: `public/frontend-v3.js`, `public/index.html`, `public/frontend-v3.css`, embedded frontend assets, dashboard HTML/CSS/JS, navigation, screens, components, layouts, interactions, and all other user-facing frontend files.
+- Work is restricted to backend/runtime intelligence, agent orchestration, skill ontology, retrieval, evidence adjudication, HR Readiness scoring, diagnostics, backend tests, and technical documentation/handovers. Do not add the new HR score to the dashboard or alter any existing UI/score presentation.
+- Existing Direct Match score semantics and 70% threshold remain unchanged. New HR Readiness output must remain backend-only until separately authorized for frontend integration.
+- Add an explicit changed-file allowlist / frontend-diff rejection check to the implementation review. If a proposed change requires frontend edits, stop and report the dependency instead of changing the frontend.
+- No frontend files have been changed by this scope amendment. No production action, deployment, scan, database mutation, or recovery-snapshot operation is authorized.
