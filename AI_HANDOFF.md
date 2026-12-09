@@ -5701,3 +5701,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The previous exact run on `fd4027c4e451573448fc5740d6803b4bd70a9abc` passed 973/974 tests, with one remaining failure in structured hard-gate metadata. Root cause: both vacancy free text and structured rows were passed to the decomposer, causing it to use free-text parsing.
 - Candidate `abc80ef0741dc9dd48b3be5a9fde7143a234abe4` now gives structured rows precedence as the sole authoritative decomposer input when present; free-text parsing is used only when no structured rows are supplied.
 - Runner must assert exact private SHA and run the entire full regression + downstream gates. All production scan/deployment/publishing/database/recovery operations remain out of scope.
+
+
+## 2026-12-09 — Milestone 5 validation failure and correction pending
+
+- Runner workflow run #955 / `48337928685` failed its private full suite on candidate `abc80ef0741dc9dd48b3be5a9fde7143a234abe4`: 974 tests, one failing structured mandatory hard-gate metadata test. The paired runner workflow validation job itself passed; its candidate-regression job failed for the same private suite failure.
+- Exact root cause and correction are recorded in the paired private AI_HANDOFF. A second regression explicitly protects preferred requirements from becoming hard gates.
+- Do not accept prior partial green steps as Milestone 5 validation. Await a new runner workflow testing the new exact private candidate SHA.
+- No production deployment or scan is authorized by this validation. Keep merge/deployment/publication and all recovery snapshots protected.
