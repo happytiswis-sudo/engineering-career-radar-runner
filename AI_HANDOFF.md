@@ -5668,3 +5668,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private branch head before runner trigger: `b63201665f7029c14ae70132a24de34ea4c29496`.
 - Prior fourth run reported 977 tests / 8 failures / 0 errors. Sanitized follow-up diagnostic disagreed with its captured suite count, so no pass is inferred. The new candidate adds isolated tests for evidence-provenance rejection and independent-stage completion after a dependency failure.
 - Trigger exact private SHA assertion on the candidate above; full suite must pass before benchmark/frontend/browser/extension checks. No merge, production scan, deploy, publish, Supabase/R2 or recovery operation.
+
+
+## 2026-12-09 — Milestone 5 v2 DAG integration candidate
+
+- Private source branch now uses `hr-readiness-orchestrator/2.0.0` and delegates execution to the existing M3 `SpecialistDAG`/ `SpecialistSpec` implementation. This reuses its actual timeout isolation, dependency skipping, independent-stage continuation and privacy-safe exception handling instead of a parallel custom executor.
+- Nine versioned specialists integrate integrity, shared multilingual ontology, vacancy decomposition, CV evidence extraction, evidence-quality audit, contradictions, adjudication, adversarial review and final M4 score composition. The same HRSkillRetrievalEngine is shared by retrieval-dependent agents.
+- Focused tests now exercise the existing DAG contracts (failure isolation, dependent skip, independent work, timeout) and the end-to-end score/abstention behavior. The old private executor tests were removed.
+- Exact private candidate to validate: `97cd1146640c78559dd6b1dcf1e92fed34fcafaa`. Full regression and downstream benchmark/browser/API/extension gates are pending. No deployment, production scan, Supabase/R2 operation, recovery snapshot mutation, merge or frontend change.
