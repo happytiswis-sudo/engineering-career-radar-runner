@@ -229,7 +229,7 @@ class SpaceUiSyncWorkflowContractTests(unittest.TestCase):
     def test_space_ui_sync_is_manual_or_explicit_marker_gated_and_read_only_checkout(self):
         self.assertIn("workflow_dispatch:", SPACE_UI_WORKFLOW)
         self.assertIn("\n  push:", SPACE_UI_WORKFLOW)
-        self.assertIn("branches:\\n      - main", SPACE_UI_WORKFLOW)
+        self.assertIn("branches:\n      - main", SPACE_UI_WORKFLOW)
         self.assertNotIn("paths:", SPACE_UI_WORKFLOW)
         self.assertIn("if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[space-ui-sync]'))", SPACE_UI_WORKFLOW)
         self.assertIn("github.event_name == 'workflow_dispatch'", SPACE_UI_WORKFLOW)
