@@ -5282,3 +5282,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #383 is a docs-only baseline validation and does not test the private candidate. The paired PR titled with `[validate-private-branch]` must be used as exact-candidate evidence.
 - No public runner runtime/workflow or production deployment change is intended. Production deployment remains separate and must not be inferred from a PR preview.
 - Preserve Phase 4 — Final release naming and all verified recovery snapshots.
+
+
+## 2026-12-09 — UI regression correction: synchronized career-change tag CSS
+
+- First exact-candidate regression run #48260631684 selected the intended private branch and reported 1 failure / 0 errors / 865 tests. The sole failure was `test_embedded_assets_match_the_tested_assets`: the new career-change tag style had been added to the embedded `index.html` CSS but not the separately tested `frontend-v3.css` asset.
+- Corrected by adding the identical `.tag-career-change` rule to `public/frontend-v3.css`. The embedded JS remains byte-identical to `public/frontend-v3.js`; embedded CSS must now be byte-identical to `public/frontend-v3.css`.
+- Exact-candidate regression must rerun after this latest branch commit. Do not treat the failed first run as a PASS or merge before the rerun succeeds.
+- PR #428 remains open; PR #384 is the paired runner branch trigger. The earlier runner docs PR #383 was not exact-candidate evidence.
