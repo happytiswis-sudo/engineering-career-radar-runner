@@ -1,0 +1,73 @@
+name: R2 Guardian freshness watchdog
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: career-radar-r2-guardian-freshness-watchdog
+  cancel-in-progress: false
+
+jobs:
+  refresh-if-needed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch the existing Guardian only when its latest run is aging
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const workflow_id = "r2-free-tier-guardian.yml";
+            const now = Date.now();
+            const thresholdMinutes = 65;
+            const activeGraceMinutes = 25;
+
+            const response = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id,
+              branch: "main",
+              per_page: 20
+            });
+            const runs = response.data.workflow_runs
+              .filter(run => run.head_branch === "main")
+              .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+
+            const latest = runs[0];
+            if (!latest) {
+              core.warning("No Guardian run history found; dispatching the existing Guardian workflow.");
+              await github.rest.actions.createWorkflowDispatch({
+                owner, repo, workflow_id, ref: "main"
+              });
+              core.notice("Guardian refresh dispatched because no prior run exists.");
+              return;
+            }
+
+            const active = latest.status === "queued" || latest.status === "in_progress";
+            const referenceTime = active
+              ? (latest.run_started_at || latest.created_at)
+              : (latest.updated_at || latest.created_at);
+            const ageMinutes = (now - Date.parse(referenceTime)) / 60000;
+
+            if (active && ageMinutes < activeGraceMinutes) {
+              core.notice(`Guardian run #${latest.run_number} is ${latest.status} (${ageMinutes.toFixed(1)}m old); no duplicate dispatch.`);
+              return;
+            }
+
+            if (!active && ageMinutes < thresholdMinutes) {
+              core.notice(`Latest Guardian run #${latest.run_number} is ${latest.conclusion} and ${ageMinutes.toFixed(1)}m old; refresh not yet due.`);
+              return;
+            }
+
+            core.warning(`Guardian refresh is due: latest run #${latest.run_number}, status=${latest.status}, age=${ageMinutes.toFixed(1)}m.`);
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo, workflow_id, ref: "main"
+            });
+            core.notice("Dispatched the existing R2 Guardian workflow. Its signed-report validation and 90-minute Bridge gate remain unchanged.");
