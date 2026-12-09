@@ -1,3 +1,15 @@
+# M5 HANDOVER RECONCILIATION — NEW EXACT PRIVATE HEAD PIN — 2026-12-09
+
+- Private PR #431 received a documentation-only AI handover reconciliation commit. The new exact private branch head is `e3980b2246b0af79b9f909c638b19d6b0c58cabf` on `feat/hr-readiness-agent-integration-20261209`.
+- This supersedes the previously validated private candidate `59cb9af96745f3411a2897436554b85e57f573b5` as the current PR head. The prior candidate passed both paired full suites (977 tests, 0 failures/errors/skips) and all downstream checks; **those results do not validate the new handover-only SHA**.
+- Required next gate: trigger/observe the paired runner workflow, assert exact private checkout SHA `e3980b2246b0af79b9f909c638b19d6b0c58cabf`, then require the full private suite, synthetic retrieval benchmark, frontend syntax/contracts, dashboard assets, extension/API/discovery/schema, Arbeitsagentur, Chromium interaction, public retrieval regression, extension packaging/upload, runner validation and public smoke to pass.
+- Preserve the exact private base `2521e3ed9be2e5500a987872dc96302b05b72d1d` and branch identity. No rebasing onto or direct write to `main`; no application/runtime source change is part of this handover reconciliation.
+- PR #431 and PR #390 remain open, ready for review and unmerged. Reviews currently recorded are COMMENTED by the repository owner; independent maintainer approval is still outstanding. Do not merge without it.
+- Cloudflare validation run `48413251123` skipped Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification. Cloudflare Git integration separately created an automatic PR preview for the earlier `59cb9af` commit; it was not production. Keep all future production deployment steps separate and skipped during validation.
+- Frontend source remains frozen; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing, production deployment, merge or recovery-snapshot mutation. Preserve every verified recovery snapshot.
+
+---
+
 # M5 FINAL READY-FOR-REVIEW CANDIDATE — EXACT VALIDATION PASSED — 2026-12-09
 
 - Exact private PR #431 head `59cb9af96745f3411a2897436554b85e57f573b5` was asserted by paired private regression `48413251330` and runner validation `48413250989`.
