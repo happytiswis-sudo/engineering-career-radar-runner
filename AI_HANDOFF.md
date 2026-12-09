@@ -1,3 +1,12 @@
+# M5 FINAL REVIEW TEST-CORRECTION PIN — 2026-12-09
+
+- Final review hardening code commit `ef7cb3d5385d0629921f65aaf30052fa6c23fe97`; test correction commit `f10b8feff60b984e8b1de6fd357b4ba66a826709`.
+- Previous exact candidate `555e811de6866f9e3033aafae674eda68738c972` passed exact checkout/compile but full suite produced 0 failures and 1 test error: new metadata-alignment test looked for source text in the adjudicated assessment, whose contract exposes IDs/modality/state/gate data instead. Test now asserts stable adjudicated row and gate identity directly.
+- Private handover sync produced final exact private head `252e0686dec34a68da71dd0a17563391a5ba2a9e`. Runner MUST assert and validate this exact SHA with full private suite and all downstream checks. Prior candidates do not validate it.
+- Preserve frontend freeze, Direct Match 70%, no production scan/deployment/provider/Supabase mutation, no merge and all verified recovery snapshots.
+
+---
+
 # M5 FINAL REVIEW-CORRECTION EXACT-HEAD PIN — 2026-12-09
 
 - Private branch `feat/hr-readiness-agent-integration-20261209`, PR #431. Prior implementation candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed 975/975 tests and all downstream paired checks.
