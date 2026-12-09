@@ -5473,3 +5473,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous exact private candidate 32477752faaf433f9911e1e651945b870268ec49 passed 900/900 Python tests, 13 synthetic multilingual Phase 2 benchmark cases, frontend syntax/contracts, Chromium interaction (0 uncaught page errors), extension/public retrieval checks and runner validation.
 - New final refinements add mixed-polarity/negated/unnegated diagnostics and strengthen the adjacent CAD false-positive test so a shared-vocabulary BM25 result must explicitly remain discovery-only. Re-run exact-candidate regression before acceptance.
 - No frontend edits, scanner integration, score changes, database writes, deployment, live scan or recovery-snapshot changes.
+## Milestone 2 backward-compatibility review — revalidation
+
+- Previous exact private candidate passed 900/900 Python tests, 13 synthetic benchmark cases, frontend contracts, Chromium dashboard interaction (0 uncaught errors), extension/public retrieval checks and runner validation.
+- Final code review preserved legacy alias IDs for FMEA/FMECA, V&V, SysML, AMDEC and requirements traceability instead of silently remapping them to new typed concepts. Added compatibility coverage and updated synthetic FMEA evidence to use the full canonical phrase.
+- Re-run exact private regression on the latest branch head. Production deployment, scans, DB changes and all recovery snapshot operations remain prohibited.
