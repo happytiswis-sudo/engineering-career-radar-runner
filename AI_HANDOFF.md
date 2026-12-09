@@ -5243,3 +5243,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Post-deployment health/configuration, backup readiness/Guardian freshness and Hugging Face CORS preflight passed. Existing encrypted Bridge secrets preserved. No recovery snapshots or backup objects modified.
 - No production scan or public vacancy publication has yet been launched. Controlled scan requires blank `search_request`, `enable_production_publish=false`, `enable_private_archive=true`, `enable_private_telemetry=true`, `enable_private_results=true`.
 - Product/release name is **Phase 4 — Final**, with no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final production scan #50 NameError follow-up
+
+- Private scanner production scan workflow_dispatch run #50 failed before retrieval/persistence with a sanitized `NameError` at `radar.py` module entry (line 3707) and `run()` (line 2143). The uploaded report omits the exception text; exact source inspection identified the undefined `run_rotation` argument in the Indeed track-query planner.
+- Private corrective commit: `2cf0aabaa72b8d1e5bee7fe4c3fa61c0659475c2` on `fix/phase-4-final-production-nameerror-20261209`; PR #427: https://github.com/happytiswis-sudo/engineering-career-radar/pull/427. Fix uses the GitHub run ID as rotation input.
+- No Actions workflow runs/status contexts were returned for this PR head at the time of this handover update. Do not infer CI success from the prior 865-test run, which validated a different commit.
+- Runner-side paired validation must target the exact private corrective head SHA above and report actual jobs, logs and test counts. Keep deployment separate; do not deploy until the exact commit passes the full regression gate.
+- After merge and separate Guardian-gated deployment, manually run the production scan with public publication disabled, private archive/telemetry/results enabled. Verify all 801 terminal outcomes and independent Career-Change Agent 55 evidence/classifications.
+- Preserve verified recovery snapshots and existing production archives. Product/release name remains **Phase 4 — Final**, with no 4.x follow-on.
