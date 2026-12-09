@@ -1,3 +1,16 @@
+# GUARDIAN WATCHDOG CI ACCEPTANCE UPDATE — 2026-12-09
+
+- Runner PR #393 CI is green on the corrected workflow title/candidate routing:
+  - Runner validation run `48425841686`: validate passed; credential-presence passed; exact private-candidate regression passed; optional duplicate private-candidate job skipped by design.
+  - Full private suite run `48425841676`: passed, 977 tests, zero failures/errors/skips.
+  - Logs confirm synthetic multilingual benchmark: 13 cases; Chromium regression: PASS with zero uncaught page errors; public retrieval regression: 135 tests passed.
+  - The PR-triggered Cloudflare deployment workflow had all production Guardian/deploy/post-deploy steps skipped. No production deployment.
+- Implementation workflow file is `.github/workflows/r2-guardian-freshness-watchdog.yml`, threshold 65 minutes, check cadence 10 minutes, active-run grace 25 minutes. It only dispatches the existing Guardian workflow. The 90-minute Bridge gate remains unchanged.
+- Runner PR #393 and private handover PR #433 remain open. No merge has been performed. No Cloudflare production deployment, production scan, Supabase mutation, R2 write, or recovery snapshot operation.
+- Before merge, verify final PR head SHAs and compare changed files: runner PR must contain only watchdog workflow and AI_HANDOFF; private PR must contain only AI_HANDOFF. After merge, verify the scheduled watchdog workflow appears in Actions, then perform a controlled manual execution while ensuring it does not cause an unnecessary Guardian dispatch when a recent successful run exists. Only after this should we consider enabling it for normal scheduled operation. No production Worker deployment is needed for this GitHub Actions watchdog.
+
+---
+
 # GUARDIAN WATCHDOG PR VALIDATION GREEN — 2026-12-09
 
 - Corrected runner PR #393 candidate routing using the `test:` PR title convention. The latest run against head `b5e7194af3431e1695ffd425c5ce5823cd6f2835` passed:
