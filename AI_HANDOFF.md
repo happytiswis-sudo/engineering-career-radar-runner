@@ -5263,3 +5263,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare PR build was a preview only. No production Worker deployment or production vacancy publication was initiated by this correction.
 - Remaining acceptance is the manual production scan on runner `main` with blank `search_request`, publication false, and private archive/telemetry/results true; verify all 801 distinct role outcomes plus independent Career-Change Agent 55 evidence/classifications. Scan #50 is not valid coverage evidence.
 - Preserve all verified recovery snapshots and production archives. Release name remains **Phase 4 — Final**; no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final paired release handovers closed out
+
+- Runner handover PR #382 merged to runner `main` as `d3fd04070cdae530df0b321feb56d78fca72e6b5`; obsolete duplicate handover PR #381 was closed.
+- Repeated exact candidate regression run #48257570891 (run #908) also completed successfully after the final paired handover update. Runner workflow validation run #48257571069 (run #1032) completed successfully. This supplements, but does not replace, exact candidate run #48257034940 (run #907).
+- Private production main contains the fix at merge commit `63793300e439e8707ad66c98bc0f33eb5db08415`. The final source line now supplies run rotation from `GITHUB_RUN_ID`; no Cloudflare production deployment was required for this Python scanner fix.
+- Runner main push deployment workflow #48257844182 was skipped; no Cloudflare production upload occurred. Runner smoke #48257844235 passed.
+- Outstanding: manual production-scan workflow dispatch. The available GitHub connector exposes run inspection/rerun but not workflow_dispatch creation. Operator must launch from runner Actions `production-scan.yml` on `main`, with blank search request, publication false, and private archive/telemetry/results true. Then inspect the resulting artifact/telemetry for 801 unique role outcomes and Career-Change Agent 55 evidence. Do not certify Phase 4 production acceptance before this scan.
+- No verified recovery snapshots or production archives were changed. Release label remains **Phase 4 — Final** only.
