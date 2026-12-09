@@ -1,8 +1,7 @@
 name: R2 Guardian freshness watchdog
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
+  # Scheduled activation is intentionally held until explicit production-release authorization.
   workflow_dispatch:
 
 permissions:
