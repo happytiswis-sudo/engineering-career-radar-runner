@@ -5547,3 +5547,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added adversarial flags for structured claim contradictions and unverified credential validity. Added tests for credential audit, quantified-claim audit, unverified-outcome non-promotion, structured contradiction flags and specialist timeout behavior.
 - Latest runtime/test candidate before handover synchronization: `f8fb916a8f10b6c4caf64d01a97ef5483a690687`. The previous exact-candidate run passed 925/925 tests, but it predates this DAG expansion; a new full exact-candidate regression is required.
 - No live scanner integration, Direct Match change, UI modification, Supabase/provider/scan/publication/deployment operation or recovery-snapshot mutation.
+
+
+## 2026-12-09 — Milestone 3 validation result (runtime candidate PASS; handover sync pending)
+
+- Exact private feature-branch candidate `9104d4deff2bc7414b5f416747914ae5c04e6410` passed paired private regression run #939 / run ID `48319918105`: **930 tests, 0 failures, 0 errors, 0 skipped**.
+- The 13-case synthetic multilingual Phase 2 retrieval benchmark passed again: hybrid nDCG@10 Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. This is a small synthetic retrieval benchmark, not a universal accuracy claim.
+- Frontend syntax/contracts, dashboard public role-catalogue checks, extension manifest/API/discovery/schema, Arbeitsagentur, public retrieval and extension packaging/upload passed. Genuine Chromium dashboard boot/interaction regression passed with **0 uncaught page errors**.
+- Runner workflow validation #1062 / run `48319917949` passed; public runner smoke #1802 / run `48319917926` passed.
+- Cloudflare validation workflow #529 / run `48319917928` completed with R2 Guardian admission, Dashboard Worker deployment, Bridge deployment and post-deployment verification all **skipped**. No production deployment occurred.
+- The private PR diff allowlist is expected to contain only `AI_HANDOFF.md`, `docs/HR_SATISFACTION_AGENT_ARCHITECTURE.md`, backend Python modules and Python tests/fixtures. Recheck after final handover sync. No frontend path is allowed.
+- Milestone 3 implementation: requirement decomposition; stable, bounded candidate evidence extraction; eight-state requirement adjudication; exact evidence citations; ontology-linked transfer with explicit rationale; mixed/negated evidence handling; structured contradiction detection; credential/achievement evidence-quality audits; adversarial review; and a six-node specialist DAG with cycle/missing-dependency checks, bounded execution, timeout/failure isolation and downstream skip semantics.
+- Existing Direct Match score and 70% threshold are unchanged. New HR evidence intelligence remains isolated from production scanner, provider calls, Supabase and UI. No live scan, database mutation, secret/config change, public vacancy publishing, Hugging Face deployment, R2 operation or recovery-snapshot mutation occurred.
+- Both PRs remain open/draft and paired for human review; no merge or production deployment is authorized by this milestone. This result validates the exact runtime candidate above; any subsequent handover-only commit requires a fresh exact-candidate confirmation.
