@@ -5317,3 +5317,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Standalone `public/intelligence.html` and verified-outcome APIs remain intact but are no longer linked as a separate dashboard destination. No production scan, Supabase data change, or recovery snapshot change was made by this UI work.
 - Production dashboard/asset deployment remains pending a separate runner deployment PR with `[dashboard-deploy]`, fresh signed R2 Guardian admission, Cloudflare upload, and post-deployment health checks. Do not claim the new UX is live until deployment and live smoke are verified.
 - Release identity remains **Phase 4 — Final** only. Preserve verified recovery snapshots and all production archives.
+
+
+## Deployment request — Phase 4 Final inline career-change Results UX
+
+- Dedicated deployment PR publishes the already merged private dashboard UI commit `448b6c4db11ff934300186cdc805a34e81991048` from private `main`.
+- User-facing changes: remove separate Career Intelligence Lab sidebar link; add evidence-backed `Show career-change opportunities` checkbox to Discover → Results → Filters; filter existing retrieved Results only; show adjacent/cross-domain transition labels and count. No new search, no duplicate retrieval, no change to Direct Match score or 70% threshold.
+- Exact private candidate regression run #48262063276 passed (865 Python tests, dashboard contracts, API contracts, Chromium browser regression, extension checks); runner workflow validation #48262063408 passed; runner smoke passed.
+- This PR is intentionally documentation-only and is titled with `[dashboard-deploy]` so its squash merge commit triggers the existing main-only Cloudflare deployment workflow. PR validation itself must not upload production assets.
+- Production deploy must pass fresh signed R2 Guardian admission before any Cloudflare upload, then deploy dashboard Worker and public assets, preserve encrypted Bridge secrets, and complete dashboard health/backup readiness/HF CORS checks. If Guardian is stale or incomplete, fail closed and do not deploy.
+- No scan dispatch or public vacancy publication is authorized by this deployment. No recovery snapshots or archive objects may be overwritten/deleted.
+- Release label remains **Phase 4 — Final**; no 4.x follow-on.
