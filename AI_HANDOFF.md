@@ -6046,3 +6046,20 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate fix restores caller-supplied structured category and modality before deriving hard-gate state, preserving only an explicit `hard_gate is True` with modality `mandatory`. A new preferred-requirement regression protects against promotion to a hard gate.
 - The prior runner full-suite failure (974 tests, one failing test) remains the latest executed test result. A new exact-SHA run for `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` has not yet appeared; no acceptance claim is permitted until it passes.
 - Keep both PRs open/draft. Do not merge, deploy, scan production, publish vacancies, mutate Supabase/R2, or alter protected recovery snapshots. Frontend and Direct Match remain frozen.
+
+
+## 2026-12-10 — Guardian freshness watchdog merged; production remains untouched
+
+- Runner implementation PR #393 was squash-merged to runner `main` at `79f8094dd0a5c0873fd5e2e92d2f44baf645d799`. The merged candidate was `2de717aa1830373cc34c884a9281fadd74d75e59`.
+- Private handover PR #433 was squash-merged to private `main` at `e45ff5835694257c929570d12debc2e0e3fd8e41`. The PRs remained separate and were merged in documentation-first, implementation-second order.
+- Final runner CI for the exact implementation head completed successfully:
+  - Runner validation run `48426521235`: validate, credential-presence, and exact private-candidate regression passed; duplicate private-candidate job skipped by design.
+  - Private full-suite job: **977 tests, 0 failures, 0 errors, 0 skipped**; exact private candidate SHA assertion passed.
+  - Synthetic Phase 2 benchmark: 13 cases (Arabic 2, German 5, English 3, French 3).
+  - Chromium dashboard boot/interactions passed with `uncaughtPageErrors=0`.
+  - Public retrieval regression: 135 tests passed.
+  - Public runner smoke run `48426521188`: passed; authenticated Bridge canary reports `r2_write=none`.
+  - Cloudflare deployment workflow run `48426520920`: source/asset checks passed; production Guardian gate, dashboard Worker deploy, Bridge deploy, and post-deploy checks were all skipped on the PR event.
+- The watchdog workflow `.github/workflows/r2-guardian-freshness-watchdog.yml` is present on runner `main`; GitHub reports workflow ID `447648444`, state `active`. It is scheduled every 10 minutes, uses `actions:write` and `contents:read`, checks completed-run age from `updated_at`, checks active-run age from `run_started_at` (fallback `created_at`), dispatches only the existing Guardian workflow after 65 minutes, and suppresses duplicate dispatch while a recent active run is within its 25-minute grace.
+- **Operational boundary:** no watchdog manual dispatch or scheduled execution has been used as a production test; no Guardian refresh was triggered by this merge verification. No Cloudflare production deployment, production scan, Supabase mutation, R2 object mutation, or recovery snapshot operation was performed. Existing signed-report validation and Bridge's strict 90-minute freshness gate are unchanged. Frontend remains frozen; Direct Match/70% unchanged.
+- Next safe action requires separate production-release authorization: first review current Guardian freshness and release window, then authorize a controlled watchdog execution. Do not deploy Cloudflare for this GitHub Actions-only watchdog. Never overwrite or delete verified recovery snapshots.
