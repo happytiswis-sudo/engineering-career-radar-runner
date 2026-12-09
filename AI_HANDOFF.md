@@ -5411,3 +5411,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Existing `deterministic_assessment.py`, Direct Match score semantics, 70% threshold, scanner runtime wiring and frontend are unchanged. Frontend freeze remains absolute: no `public/frontend-v3.js`, `public/index.html`, CSS, embedded UI assets or dashboard behavior changes.
 - Added focused contract tests; exact-candidate full private regression has not yet been confirmed. Do not merge or deploy until runner validation checks out the exact private feature branch SHA and passes.
 - No production scan, provider call, database mutation/migration, public publication, Cloudflare/HF deployment, secret/config change, or R2 operation occurred. Verified recovery snapshots remain untouched.
+
+
+- Validation routing for runner PR #388: title carries `[validate-private-branch]`; the paired workflow must check out and test private repo branch `feat/hr-satisfaction-agent-layers-20261209`, not runner PR SHA. This is non-publishing CI only.
