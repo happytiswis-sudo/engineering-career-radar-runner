@@ -5446,3 +5446,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Frontend freeze: do not edit `public/frontend-v3.js`, `public/index.html`, CSS, HTML/JS assets, dashboard behavior, or any user-facing files. Review changed-file lists and reject any frontend path.
 - Tests will cover cross-language exact identity, Arabic terminology, tools vs methods vs standards vs credentials, alias ambiguity, negation, false-positive boundaries, adjacent concepts, deterministic ranking, bounded evidence, empty inputs and optional embedding failure. Use synthetic-only fixtures; no candidate CV or live vacancy data.
 - No network/provider calls, model downloads, live scan, DB writes/migrations, production config changes, public publishing, Cloudflare/HF deployment, or R2 operations. Preserve all verified recovery snapshots.
+
+
+## 2026-12-09 — Milestone 2 implementation staged; regression pending
+
+- Extended the canonical `engineering_knowledge_graph.py` in place with 39 typed concepts covering engineering tools/software, methods, standards and credentials. Terms include EN/DE/FR/NL and Arabic where curated. Existing concept IDs and legacy matching behavior are retained; no external ESCO/O*NET equivalence is claimed.
+- Added isolated backend module `hr_skill_retrieval.py` (ontology v2.0.0; retrieval v1.0.0): deterministic exact cross-language concept identity, bounded query expansion, BM25 + existing optional local E5 candidate ranking, alias-collision diagnostics, multilingual negation states, bounded evidence excerpts, source/evidence IDs, and per-result retrieval traces.
+- Added synthetic-only fixture `tests/fixtures/hr_skill_retrieval_v2.json` and focused tests in `tests/test_hr_skill_retrieval.py`. Coverage includes cross-language EN/DE/FR/NL/Arabic, tools vs methods vs standards vs credentials, adjacent-tool false positives, ambiguous aliases, negation, discovery-only BM25, optional ranker failure, deterministic expansion, privacy bounds and empty inputs.
+- Safety contract: an exact textual mention is only an attributable mention, never competence proof; semantic/lexical ranking and graph adjacency remain discovery-only; a credential mention is never verified credential proof. No live CV/vacancy text is used.
+- The new HR retrieval module is intentionally not connected to the live scanner, Direct Match scorer, legacy CV extraction, production provider settings, Supabase or frontend. Existing Direct Match score and 70% threshold remain unchanged.
+- Frontend freeze remains absolute. Current feature-branch tree contains no changed frontend paths; do not modify UI assets.
+- No production deployment, live scan, provider/network call, model download, DB write/migration, public vacancy publishing, secret/config mutation or R2 operation. All verified recovery snapshots remain untouched.
+- Exact-candidate paired full regression is now required. Do not mark Milestone 2 accepted until tests pass against the latest private branch SHA and changed-file allowlist is rechecked.
