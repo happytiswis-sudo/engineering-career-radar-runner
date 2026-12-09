@@ -5357,3 +5357,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #386 uses `[space-ui-sync]` to trigger the allowlisted Hugging Face UI sync after merge. Its first private regression attempt failed before tests because `private-scanner-regression.yml` treated the runner PR SHA as a private scanner SHA.
 - Corrected runner workflow routing: PRs marked `[space-ui-sync]` now validate private `main`, not the unrelated runner branch SHA. Added `test_space_ui_sync_pr_routes_to_private_main_before_runner_sha_fallback` to prevent recurrence.
 - Retry full PR validation. Only after green validation should PR #386 merge and trigger the main-only Hugging Face sync. The HF storage Guardian remains mandatory and fail-closed; no deletion or bypass if admission is denied.
+
+
+## 2026-12-09 — Phase 4 Final inline Results career-change UX deployed
+
+- Private dashboard UX commit `448b6c4db11ff934300186cdc805a34e81991048` merged through PR #428. Runner deployment PR #385 merged as `9c54f76ed155b00237c5c321c18a497fa8ede6a7`.
+- Fresh exact private regression run #48263021459 completed successfully; paired runner workflow validation #48263021454 completed successfully. Earlier exact candidate run #48262063276 recorded 865/865 Python tests, 0 failures/errors/skips, frontend/API contracts, genuine Chromium boot/interaction and extension validation. The final post-source-correction run was rerun successfully before deployment.
+- Deployment workflow #48263300635 completed SUCCESS on runner main. Fresh signed R2 Guardian admission PASS before uploads. Dashboard Worker deployed version `0d7554da-7952-45d4-b50b-8aa93a2db3d9`; Bridge Worker deployed version `44edd06f-923b-421f-ab34-6cffaba9a71f`. Post-deploy bridge health, Guardian-fresh backup readiness, and Hugging Face CORS preflight PASS. Runner smoke run #48263300623 PASS.
+- Dashboard URL remains https://career-radar-dashboard.happytiswis.workers.dev . UX is now Discover → Results → Filters → `Show career-change opportunities`; it filters already-retrieved opportunities only, using independent Agent 55 assessment evidence. No separate Intelligence Lab navigation tab. Direct Match score and 70% threshold unchanged. Standalone intelligence page and verified outcomes workflow remain unlinked, not deleted.
+- This deployment did not dispatch a production scan or enable public vacancy publication. The exhaustive 801-role per-scan production acceptance and real Agent 55 production evidence remain a separate gate. Do not claim that gate is passed until the user starts a private scan and results are audited.
+- No verified recovery snapshots or backup objects were modified. Preserve encrypted Bridge secrets. Release name remains **Phase 4 — Final**; no 4.x follow-on.
