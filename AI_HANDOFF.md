@@ -5243,3 +5243,23 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Post-deployment health/configuration, backup readiness/Guardian freshness and Hugging Face CORS preflight passed. Existing encrypted Bridge secrets preserved. No recovery snapshots or backup objects modified.
 - No production scan or public vacancy publication has yet been launched. Controlled scan requires blank `search_request`, `enable_production_publish=false`, `enable_private_archive=true`, `enable_private_telemetry=true`, `enable_private_results=true`.
 - Product/release name is **Phase 4 — Final**, with no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final production scan #50 NameError follow-up
+
+- Private scanner production scan workflow_dispatch run #50 failed before retrieval/persistence with a sanitized `NameError` at `radar.py` module entry (line 3707) and `run()` (line 2143). The uploaded report omits the exception text; exact source inspection identified the undefined `run_rotation` argument in the Indeed track-query planner.
+- Private corrective commit: `2cf0aabaa72b8d1e5bee7fe4c3fa61c0659475c2` on `fix/phase-4-final-production-nameerror-20261209`; PR #427: https://github.com/happytiswis-sudo/engineering-career-radar/pull/427. Fix uses the GitHub run ID as rotation input.
+- Paired runner PR uses the same branch name to trigger exact candidate validation. Validate the current private branch head after the handover commit, not the prior runtime-only commit.
+- Keep deployment separate; do not deploy until the exact commit passes the full regression gate.
+- After merge and separate Guardian-gated deployment, manually run the production scan with public publication disabled, private archive/telemetry/results enabled. Verify all 801 terminal outcomes and independent Career-Change Agent 55 evidence/classifications.
+- Preserve verified recovery snapshots and existing production archives. Product/release name remains **Phase 4 — Final**, with no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final NameError correction merged and exact regression PASS
+
+- Private scanner PR #427 merged to private `main` as `63793300e439e8707ad66c98bc0f33eb5db08415` after exact candidate regression.
+- Exact private candidate `ad864fce8820a8ed6bb71dc6aa7876467529123b` was revision-asserted by paired runner private regression run #48257034940 (run #907); branch `fix/phase-4-final-production-nameerror-20261209`. Full-private-suite job concluded success.
+- Passed regression stages: private Python suite, synthetic retrieval benchmark, frontend syntax/contracts, dashboard role-catalogue, extension scripts/API/discovery/schema, Arbeitsagentur API, genuine Chromium dashboard interaction, and public retrieval-engine tests. Runner workflow validation run #48257035051 passed; its workflow gate reports 134 tests. Private suite output is intentionally suppressed, so no private test count is claimed.
+- Cloudflare PR build was a preview only. No production Worker deployment or production vacancy publication was initiated by this correction.
+- Remaining acceptance is the manual production scan on runner `main` with blank `search_request`, publication false, and private archive/telemetry/results true; verify all 801 distinct role outcomes plus independent Career-Change Agent 55 evidence/classifications. Scan #50 is not valid coverage evidence.
+- Preserve all verified recovery snapshots and production archives. Release name remains **Phase 4 — Final**; no 4.x follow-on.
