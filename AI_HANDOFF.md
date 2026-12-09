@@ -5629,3 +5629,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner validation must check out and assert the exact private feature-branch SHA, run focused integration tests, the complete private Python regression, retrieval benchmarks, frontend frozen-contract/syntax and Chromium tests, extension/API/schema/public retrieval checks, plus runner smoke/validation.
 - This is validation-only. Do not merge PRs, deploy Cloudflare/Hugging Face, start a production scan, publish vacancies, mutate Supabase/R2, change secrets/configuration, or modify/delete verified recovery snapshots. Frontend is frozen and Direct Match/70% threshold remain unchanged.
 - Pre-work only; no workflow code or production state is changed.
+
+
+## 2026-12-09 — Milestone 5 integration validation candidate
+
+- Private source branch: `feat/hr-readiness-agent-integration-20261209`; current candidate: `634412616d33e0ac0a39a5ba044e07b6b773d782`, stacked on Milestone 4 candidate `ee4e83a26b599e2299dfafa0b4f33b4aa5a7a0a0`.
+- Added a nine-stage, typed backend-only HR orchestration pipeline joining Milestone 3 evidence/retrieval/adjudication to Milestone 4 scoring. Focused tests include shared retriever use, evidence provenance, mandatory-gate review/fail, bounded retry, failure isolation and no-score abstention.
+- Validation must assert the exact private source SHA above, then run focused and full private Python suites, retrieval benchmark, frontend frozen-contract/syntax and Chromium regression, extension/API/schema/public retrieval regression, runner workflow validation and public smoke.
+- Keep all workflow/deploy separation strict. No Cloudflare Worker deploy, Hugging Face sync, production scan, public vacancy publication, Supabase/R2 mutation or recovery-snapshot operation. No merge. Frontend is frozen and Direct Match/70% behavior remains unchanged.
+- Candidate regression is pending. Do not report Milestone 5 as complete until exact-candidate logs confirm success and both handovers carry that result.
