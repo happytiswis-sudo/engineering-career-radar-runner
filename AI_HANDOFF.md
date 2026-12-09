@@ -1,3 +1,12 @@
+# M5 FINAL REVIEW-CORRECTION CANDIDATE PIN — 2026-12-09
+
+- Previous private candidate `eec70ae2cc27defa30398beb68c0025ddd158999` passed both paired full suites: 975 tests, 0 failures, 0 errors, 0 skipped; Chromium dashboard interaction, public retrieval and extension packaging/upload passed. Runner validation, public smoke passed; Cloudflare deployment steps were skipped.
+- Final PR review found three uncovered edge cases: context hash omitted structured requirements/input quality; structured metadata restoration could misalign after blank/deduplicated rows; timeout overrides accepted bool/NaN. Private backend-only corrections and tests are now committed.
+- Current private candidate before private handover update: `981c4e5bc7589d0b6afc6ecaf1580b6926f39406`; private handover update produced exact new private head `19ee58f0b984e0c502c0b6df087dcac16be49a71`. Runner MUST assert and validate this exact SHA with full private Python suite and all downstream browser/frontend-contract/extension/API/schema/public retrieval checks.
+- No frontend source change, Direct Match/70% change, production scan, Supabase/provider mutation, publishing, production deployment, merge or recovery-snapshot mutation. Keep PRs draft/open/unmerged; preserve all verified recovery snapshots.
+
+---
+
 # MILESTONE 5 FINAL EXACT-CANDIDATE RESULT — 2026-12-09
 
 - Final private PR #431 head `eec70ae2cc27defa30398beb68c0025ddd158999` was asserted exactly by paired regression runs `48410145080` and runner validation `48410145010`.
