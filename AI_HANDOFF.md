@@ -5328,3 +5328,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Production deploy must pass fresh signed R2 Guardian admission before any Cloudflare upload, then deploy dashboard Worker and public assets, preserve encrypted Bridge secrets, and complete dashboard health/backup readiness/HF CORS checks. If Guardian is stale or incomplete, fail closed and do not deploy.
 - No scan dispatch or public vacancy publication is authorized by this deployment. No recovery snapshots or archive objects may be overwritten/deleted.
 - Release label remains **Phase 4 — Final**; no 4.x follow-on.
+
+
+## 2026-12-09 — Phase 4 Final inline career-change Results UX deployed
+
+- Dedicated deployment PR #385 merged to runner `main` as `9c54f76ed155b00237c5c321c18a497fa8ede6a7` with `[dashboard-deploy]` marker.
+- Production deployment workflow run #48263300635 completed **success**. Fresh signed R2 Guardian admission passed before upload. Dashboard Worker deployed: `career-radar-dashboard`, version `0d7554da-7952-45d4-b50b-8aa93a2db3d9`. Search Bridge Worker deployed: `career-radar-bridge`, version `44edd06f-923b-421f-ab34-6cffaba9a71f`. Existing encrypted Bridge secrets preserved.
+- Post-deployment Bridge health/configuration, Guardian backup readiness/freshness, and Hugging Face CORS preflight passed. Public runner smoke run #48263300623 passed, including authenticated Bridge Guardian route without R2 writes and privacy-safe retrieval checks.
+- The deployed UI now removes the separate Career Intelligence Lab sidebar link and exposes `Show career-change opportunities` inside Discover → Results → Filters. It filters only the already loaded Results collection using Agent 55's saved `career_change` assessment; no new search is started. Inline labels identify adjacent/cross-domain transitions.
+- Private UI PR #428 merged as `448b6c4db11ff934300186cdc805a34e81991048`; exact candidate run #48262063276 passed 865/865 Python tests, all frontend/API contracts, and Chromium with zero uncaught page errors. Runner validation #48262063408 passed.
+- Direct Match scoring and the 70% threshold were not modified. The match score remains a CV-fit signal, not a calibrated HR acceptance probability. Qualitative hiring feasibility remains separate. The standalone intelligence page and verified-outcome API are retained but no longer linked from dashboard navigation.
+- No production scan was dispatched and no public vacancy publication was authorized. No verified recovery snapshots, archive objects, Supabase records or existing encrypted secrets were modified by this UI deployment.
+- Next operator UX check: refresh the live dashboard, open Discover → Results → Filters, enable `Show career-change opportunities`, and confirm the result count/card labels against the saved scan data. Then keep production-scan acceptance separate: a fresh manual scan is still needed to verify 801-role outcomes and career-change classifications at scale.
+- Product release remains **Phase 4 — Final**. No Phase 4.x follow-on.
