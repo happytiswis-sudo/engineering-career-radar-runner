@@ -5504,3 +5504,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation #48284576047 and public runner smoke #48284576205 passed. Deployment workflow #48284576032 had Guardian admission, both Worker deployment steps and post-deploy verification skipped.
 - Private PR changed-file allowlist was checked: AI handover, architecture docs, backend Python and synthetic Python tests/fixture only. No frontend paths were changed.
 - No production deployment, scan, provider call, DB mutation, secret/config change, public publishing or R2 operation occurred. Keep PR #388 draft/open and paired with private PR #429; do not merge independently or deploy.
+
+
+## 2026-12-09 — Milestone 3 implementation plan (pre-work)
+
+- User authorized Milestone 3: requirement-to-evidence intelligence and agent orchestration. Continue only on `feat/hr-satisfaction-agent-layers-20261209`; keep production `main` unchanged.
+- Backend-only scope: vacancy requirement decomposition with source provenance; bounded CV evidence extraction and stable evidence IDs; requirement adjudication (`proven`, `supported_transferable`, `partial`, `not_demonstrated`, `contradicted`, `not_required`, `ambiguous`, `not_applicable`); contradiction/unsupported-claim checks; versioned specialist registry and dependency DAG with cycle/missing-dependency validation, bounded execution, deterministic ordering and isolated failure diagnostics.
+- Exact evidence traceability is mandatory. Keyword/semantic retrieval is discovery only; no unsupported competence, credential validity, years, metrics, language level or outcomes may be inferred. Transferability requires explicit rationale and cited evidence. Agent failure/skips must never be treated as negative candidate evidence.
+- Preserve the Milestone 1/2 contracts and ontology/retrieval compatibility. Do not connect the new engine to the production scanner, Direct Match score, provider calls, Supabase, or UI in this milestone.
+- Frontend freeze is absolute: no HTML, CSS, JavaScript, assets, UI components or dashboard interactions may change. Preserve Direct Match semantics and its 70% threshold.
+- Before acceptance, run focused new tests and the paired exact-candidate full regression/benchmark. Keep private PR #429 and runner PR #388 paired and draft; do not merge or deploy. No production scan, database mutation, provider call, publication, Cloudflare/Hugging Face deployment, secrets/config changes or R2 operations. Never modify/delete verified recovery snapshots.
+- This entry records scope before implementation; no runtime code or production state is changed by this handover update.
