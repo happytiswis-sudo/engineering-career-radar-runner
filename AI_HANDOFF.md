@@ -5495,3 +5495,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Milestone 2 is complete as an isolated backend ontology/retrieval capability. It is not integrated into the live scanner, current Direct Match/CV-fit score, production providers, Supabase or frontend. Existing Direct Match semantics and 70% threshold remain unchanged.
 - No production scan, provider call, database write/migration, public vacancy publishing, secret/config change, Cloudflare/Hugging Face deployment or R2 operation occurred. Verified recovery snapshots remain untouched.
 - Keep both PRs open as drafts pending human review/merge. Do not merge or deploy automatically. Next milestone is Milestone 3: evidence adjudication and requirement-to-CV evidence matching, still backend-only unless the user separately authorizes frontend changes.
+
+
+## 2026-12-09 — Milestone 2 paired validation confirmation
+
+- Runner PR #388 paired workflow #48284576021 checked out the exact private source candidate `3e2fae0984444f7224f07a76bc7aa0c9bfc67ae5` and verified its SHA; the private candidate merged cleanly with main in the runner's temporary validation workspace only.
+- Private full-suite job passed; 13-case synthetic Phase 2 retrieval benchmark passed (hybrid nDCG@10: Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449). Frontend contracts and Chromium interaction checks passed with 0 uncaught page errors.
+- Runner workflow validation #48284576047 and public runner smoke #48284576205 passed. Deployment workflow #48284576032 had Guardian admission, both Worker deployment steps and post-deploy verification skipped.
+- Private PR changed-file allowlist was checked: AI handover, architecture docs, backend Python and synthetic Python tests/fixture only. No frontend paths were changed.
+- No production deployment, scan, provider call, DB mutation, secret/config change, public publishing or R2 operation occurred. Keep PR #388 draft/open and paired with private PR #429; do not merge independently or deploy.
