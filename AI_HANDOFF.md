@@ -1,3 +1,16 @@
+# M5 BOTH PRS MERGED — PRODUCTION DEPLOYMENT ASSESSMENT PENDING — 2026-12-09
+
+- User authorized merging without independent maintainer reviews and separately requested production deployment.
+- Private implementation PR #431 merged into `feat/hr-readiness-scoring-20261209`: source head `83930f3aa86a65f2840d8dd752ff036d3de52df4`, merge commit `763ca7dafe7f101ed4e9b16d80425744effc531f`.
+- Runner handover PR #390 merged into runner `main`: source head `0b397df1fd242c6fce1a67fa21df26e1929875cc`, merge commit `24b995dc55884b26c68deb3223fbba02db395acb`.
+- Latest tested application-code candidate `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: 977 tests, 0 failures/errors/skips; 13-case multilingual benchmark; frontend syntax/contracts/assets; extension/API/schema; Arbeitsagentur; Chromium (`uncaughtPageErrors=0`); public retrieval; extension package/upload; public smoke `48415368381`.
+- Final private head `83930f3...` is a handover-only commit relative to the tested code candidate. Runner PR #390 changed only `AI_HANDOFF.md`.
+- Production deployment is NOT yet confirmed. Cloudflare validation `48415368731` completed source/contract checks but skipped fresh signed R2 Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment verification. Do not treat PR preview deployments as production.
+- Next: inspect current production deployment workflow and Guardian readiness; deploy only when required signed admission and all production credentials/readiness checks are satisfied. Verify live dashboard health, backup readiness, Bridge, and Hugging Face CORS after deployment. Keep code validation and production deployment separate.
+- Preserve every verified recovery snapshot. Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing or unrelated runtime change during the merge sequence.
+
+---
+
 # M5 PRIVATE IMPLEMENTATION MERGED — RUNNER PR READY TO MERGE — 2026-12-09
 
 - User explicitly waived independent maintainer reviews and authorized merge/deploy. Private PR #431 is merged into `feat/hr-readiness-scoring-20261209`.
