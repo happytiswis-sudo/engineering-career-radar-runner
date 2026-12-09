@@ -50,8 +50,11 @@ jobs:
               return;
             }
 
-            const ageMinutes = (now - Date.parse(latest.run_started_at || latest.created_at)) / 60000;
             const active = latest.status === "queued" || latest.status === "in_progress";
+            const referenceTime = active
+              ? (latest.run_started_at || latest.created_at)
+              : (latest.updated_at || latest.created_at);
+            const ageMinutes = (now - Date.parse(referenceTime)) / 60000;
 
             if (active && ageMinutes < activeGraceMinutes) {
               core.notice(`Guardian run #${latest.run_number} is ${latest.status} (${ageMinutes.toFixed(1)}m old); no duplicate dispatch.`);
