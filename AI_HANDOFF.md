@@ -5341,3 +5341,19 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production scan was dispatched and no public vacancy publication was authorized. No verified recovery snapshots, archive objects, Supabase records or existing encrypted secrets were modified by this UI deployment.
 - Next operator UX check: refresh the live dashboard, open Discover → Results → Filters, enable `Show career-change opportunities`, and confirm the result count/card labels against the saved scan data. Then keep production-scan acceptance separate: a fresh manual scan is still needed to verify 801-role outcomes and career-change classifications at scale.
 - Product release remains **Phase 4 — Final**. No Phase 4.x follow-on.
+
+
+## Final frontend distribution — Hugging Face Space UI sync
+
+- Cloudflare production deployment run #48263300635 is already green. Dashboard Worker version `0d7554da-7952-45d4-b50b-8aa93a2db3d9`; Bridge Worker version `44edd06f-923b-421f-ab34-6cffaba9a71f`; Guardian and health/CORS checks passed.
+- The production Hugging Face Space is a separate frontend distribution target. Sync only the allowlisted UI assets from private `main` using `.github/workflows/sync-space-ui.yml` and its mandatory account-wide HF storage Guardian. This PR is docs-only with `[space-ui-sync]` in the squash commit title to trigger the existing main-only workflow.
+- The workflow may publish only README.md, index.html, frontend-v3.js/css, ui-v2.js/css, and roles-manager.js. It must not upload jobs, CV, secrets, scan history, archives or private telemetry. If HF storage admission is not allowed, do not delete Space files or bypass the guard; report that sync was blocked.
+- User-visible behavior remains Results-inline career change: no standalone Career Intelligence sidebar link; filter only already-retrieved Results using Agent 55 classifications. No production scan dispatch/public vacancy publication.
+- Preserve recovery snapshots and Phase 4 — Final release naming.
+
+
+## 2026-12-09 — Hugging Face Space sync routing correction
+
+- Runner PR #386 uses `[space-ui-sync]` to trigger the allowlisted Hugging Face UI sync after merge. Its first private regression attempt failed before tests because `private-scanner-regression.yml` treated the runner PR SHA as a private scanner SHA.
+- Corrected runner workflow routing: PRs marked `[space-ui-sync]` now validate private `main`, not the unrelated runner branch SHA. Added `test_space_ui_sync_pr_routes_to_private_main_before_runner_sha_fallback` to prevent recurrence.
+- Retry full PR validation. Only after green validation should PR #386 merge and trigger the main-only Hugging Face sync. The HF storage Guardian remains mandatory and fail-closed; no deletion or bypass if admission is denied.

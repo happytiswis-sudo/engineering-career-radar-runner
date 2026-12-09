@@ -156,6 +156,9 @@ jobs:
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[dashboard-deploy]"* ]]; then
             # A public-runner release PR is not a private scanner branch; validate current private main.
             candidate="main"
+          elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[space-ui-sync]"* ]]; then
+            # A public-runner Hugging Face UI sync PR publishes private main assets; validate private main, not the runner PR SHA.
+            candidate="main"
           elif [[ "$EVENT_NAME" == "pull_request" && -z "${PRIVATE_REF:-}" && "$PR_TITLE" == *"[workday-query-resilience]"* ]]; then
             # The paired Guardian PR validates the private scanner candidate through
             # r2-guardian-private-regression.yml; this standalone runner handover
