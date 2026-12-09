@@ -1,3 +1,12 @@
+# WATCHDOG AGE CALCULATION HARDENING — 2026-12-09
+
+- Code review found that completed Guardian run age must be measured from workflow completion/update time, not its start time. The watchdog now uses `updated_at` for completed runs and `run_started_at` (fallback `created_at`) for queued/in-progress runs. This avoids prematurely dispatching a duplicate refresh after a long-running Guardian job.
+- Runner implementation follow-up commit: `e94f4ab32ae6c7d3b81e9933fbcea1d99b19a8f5`.
+- This change requires a fresh GitHub Actions validation cycle. Prior green results apply to the previous implementation head and are not final acceptance for this updated head.
+- Production remains untouched; no R2, Cloudflare, Supabase, scan, or recovery snapshot operation.
+
+---
+
 # GUARDIAN WATCHDOG CI ACCEPTANCE UPDATE — 2026-12-09
 
 - Runner PR #393 CI is green on the corrected workflow title/candidate routing:
