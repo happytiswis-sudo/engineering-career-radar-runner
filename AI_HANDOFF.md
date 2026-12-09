@@ -1,3 +1,16 @@
+# GUARDIAN FRESHNESS WATCHDOG — IMPLEMENTATION IN REVIEW — 2026-12-09
+
+- User explicitly authorized full implementation authority and confirmed production must remain untouched until separate release authorization.
+- Dedicated runner branch: `feat/guardian-freshness-watchdog-20261209`; base: runner `main`. New workflow: `.github/workflows/r2-guardian-freshness-watchdog.yml`.
+- Design: scheduled every 10 minutes; uses the repository-scoped GitHub Actions token with only `actions:write` and `contents:read`; checks the latest Guardian workflow run and dispatches the existing `r2-free-tier-guardian.yml` only when no recent/active run protects freshness. The watchdog does not read/write R2, access secrets, alter Guardian logic, or change the Bridge 90-minute freshness policy.
+- Existing Guardian workflow and `scripts/r2_free_tier_guard.py` remain unchanged. The existing signed HMAC publication path and Bridge admission checks remain authoritative. Guardian report freshness is targeted with a 35-minute dispatch threshold; recent active runs receive a 25-minute grace period.
+- Initial implementation commit: `d3300346912601d386208fc00d9b85da3b4f5963`. Static review and workflow validation are pending; do not claim tests passed until CI evidence exists.
+- Separate private-repository documentation branch: `docs/guardian-watchdog-handover-20261209`. Keep private and runner PRs separate.
+- Production boundary: no Cloudflare Worker deployment, Bridge deployment, production scan, Supabase mutation, or backup/snapshot operation is authorized by this implementation task. No recovery snapshot may be modified or deleted. Frontend remains frozen; Direct Match/70% unchanged.
+- After PR creation and validation, synchronize both handovers with exact PR numbers, commit SHAs, workflow run results, and any limitations. Keep PRs open unless validation justifies merge; no production deployment.
+
+---
+
 # GUARDIAN REFRESHED — BRIDGE ASSESSED — BACKUP VERIFIED — 2026-12-09 22:46 UTC
 
 - Controlled Guardian refresh trigger PR #391 merged to runner `main` at `e2bc7cffa6cea5d0a02c15aa14b3eb4dcbfc5bfb`. The change was one audit comment in the existing Guardian workflow; no runtime logic, credentials, backup objects, or recovery snapshots changed.
