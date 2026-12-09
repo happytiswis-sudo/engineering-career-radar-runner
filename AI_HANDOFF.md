@@ -5305,3 +5305,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Manual PR diff review caught a temporary edit-marker string `remove standalone nav link` accidentally inserted before the Profile navigation button while removing the old Career Intelligence Lab anchor. It was removed from `public/index.html` on the candidate branch before merge.
 - Added an explicit dashboard navigation contract assertion that this edit marker must never appear. Exact-candidate regression must rerun against the newest branch head; previous 865-test PASS predates this final correction and is not sufficient for merge.
 - Recheck the final diff around the sidebar: Discover, Scans, Applications, Profile remain; no standalone Career Intelligence link and no stray text. Production deployment remains separate.
+
+
+## 2026-12-09 — Results-inline career-change UX merged; production deployment pending
+
+- Private dashboard UI PR #428 merged to private `main` as `448b6c4db11ff934300186cdc805a34e81991048`. Runner paired handover/validation PR #384 merged to runner `main` as `ecc8c959e10c17d7add93261553f05206e3f552d`.
+- Final exact candidate was validated by runner regression run #48262063276: private Python suite **865/865**, 0 failures/errors/skips; dashboard frontend/contract tests passed; verified-outcome API contract passed with the new no-separate-navigation expectation; genuine Chromium dashboard boot/interaction passed with zero uncaught page errors; extension package validation passed. Runner workflow validation run #48262063408 passed; runner smoke passed.
+- Final code review confirmed sidebar retains Discover, Scans, Applications, Profile only; no Intelligence Lab nav link or stray edit marker. The embedded JS and CSS in `public/index.html` are byte-identical to `public/frontend-v3.js` and `public/frontend-v3.css`.
+- User-facing UX: Discover → Results → Filters → `Show career-change opportunities`. It filters the existing Results collection only; no new search or duplicated retrieval. Cards show adjacent/cross-domain labels from saved Agent 55 assessments. Same-domain moves remain regular direct-match results; unknown background evidence and mandatory-qualification exclusions are not surfaced as credible career transitions.
+- Direct Match score/70% threshold and Agent 55 independent classification remain unchanged. Do not represent CV match as a validated HR acceptance probability; show it as CV-fit score and explain qualitative hiring feasibility separately.
+- Standalone `public/intelligence.html` and verified-outcome APIs remain intact but are no longer linked as a separate dashboard destination. No production scan, Supabase data change, or recovery snapshot change was made by this UI work.
+- Production dashboard/asset deployment remains pending a separate runner deployment PR with `[dashboard-deploy]`, fresh signed R2 Guardian admission, Cloudflare upload, and post-deployment health checks. Do not claim the new UX is live until deployment and live smoke are verified.
+- Release identity remains **Phase 4 — Final** only. Preserve verified recovery snapshots and all production archives.
