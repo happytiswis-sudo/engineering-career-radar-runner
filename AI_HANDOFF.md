@@ -1,3 +1,13 @@
+# LATEST STATUS — Milestone 5 paired validation correction (2026-12-09)
+
+- Paired private candidate branch: `feat/hr-readiness-agent-integration-20261209`; private PR #431. Runner PR #390 remains draft, open and unmerged.
+- Previous private candidate `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` was checked out exactly. Private full suite: 975 tests, 1 failure in the structured mandatory-degree hard-gate test. Runner control validation and Cloro credential-presence checks passed. Downstream frontend/browser/extension/public retrieval checks were skipped due to the failed dependency; they are not passes.
+- Failure diagnosis: the test incorrectly expected a self-reported CV degree to pass a mandatory “valid degree” gate, despite keyword-only, unverified evidence. Corrected expectation is a preserved hard gate with `review`, not pass. This keeps qualification verification fail-closed.
+- Private test correction commit: `a30d59277585ce388ffdb7b65a6913d829c391fb`. Private handover synchronization commit: `e141e76b92f53235d9a5b9524185c080f63793d7`. The runner must validate the exact final private PR #431 head after these updates; do not rely on the earlier SHA.
+- No frontend changes, Direct Match changes, production scan, Supabase/provider operation, production deployment, publication, or recovery-snapshot mutation. Keep both PRs unmerged until the full exact-candidate suite and all downstream checks pass. Preserve all verified recovery snapshots.
+
+---
+
 ## 2026-12-08 — Phase 4 baseline inspection (pre-work)
 
 - Paired runner handover for Phase 4 baseline work. The user's two defining acceptance criteria are exhaustive per-role scan coverage and a separate evidence-backed Career-Change Intelligence assessment on every scan.
