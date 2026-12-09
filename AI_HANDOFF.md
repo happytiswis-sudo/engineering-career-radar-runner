@@ -5646,3 +5646,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Corrected private candidate now at `ba06efda2633f47f2515f2bd09537704459f92f2`. Changes: clear the transient exception state after retry success; instantiate retrieval engine within each failure test; pass `extract_candidate_evidence(...)["evidence"]` as the shared evidence list while retaining extractor diagnostics.
 - Rerun must assert this exact private SHA before tests. Run full private suite, benchmark, frontend-frozen checks, Chromium, extension/API/schema/public retrieval tests and runner workflow validation/smoke.
 - First attempt did not merge/deploy; downstream tests were skipped after the regression gate failed. Keep validation separate from deployment. Do not initiate production scan, publication, database/R2 operation, Worker/Space deployment, or snapshot mutation. Frontend and Direct Match remain frozen.
+
+
+## 2026-12-09 — Milestone 5 latest regression candidate
+
+- Latest private source candidate before this note: `7f93620990635da3b40eb139b5c538797336c882` on `feat/hr-readiness-agent-integration-20261209`.
+- Prior exact candidate `ba06efda2633f47f2515f2bd09537704459f92f2` passed exact-ref and compile checks but failed 8 of 977 tests (0 errors). The latest source now corrects the independent evidence test shape and adds bounded per-agent error messages to identify remaining failures safely.
+- Trigger a new paired run, assert the exact private SHA above, then run the full Python suite and downstream benchmark/frontend/Chromium/extension/API/schema/public retrieval validation. Keep deployment, scan and publish actions separate and skipped; no R2/snapshot mutation or Supabase change.
