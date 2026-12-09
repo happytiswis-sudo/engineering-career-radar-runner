@@ -5400,3 +5400,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Existing Direct Match score semantics and 70% threshold remain unchanged. New HR Readiness output must remain backend-only until separately authorized for frontend integration.
 - Add an explicit changed-file allowlist / frontend-diff rejection check to the implementation review. If a proposed change requires frontend edits, stop and report the dependency instead of changing the frontend.
 - No frontend files have been changed by this scope amendment. No production action, deployment, scan, database mutation, or recovery-snapshot operation is authorized.
+
+
+## 2026-12-09 — Milestone 1 implementation staged; exact validation pending
+
+- Implemented backend-only HR Readiness foundation on `feat/hr-satisfaction-agent-layers-20261209`: `hr_readiness_contract.py` and `tests/test_hr_readiness_contract.py`.
+- Contract includes schema/engine versions, nine score dimensions with fixed weights totaling 100, requirement modality/state enums, typed evidence references and requirement assessments, gate rules, evidence-strength classification, and strict payload validation.
+- Evidence taxonomy differentiates verified outcomes, professional/project delivery, contextual exposure, training-only, keyword-only, transferable inference, unsupported and contradicted evidence. Unknown labels fail closed; contradiction overrides a positive label; semantic similarity is not proof.
+- Proven/transferable findings require evidence references. Only mandatory requirements can be hard gates. Explicitly not-required requirements remain distinct. Confidence/completeness/coverage are separate from score.
+- Existing `deterministic_assessment.py`, Direct Match score semantics, 70% threshold, scanner runtime wiring and frontend are unchanged. Frontend freeze remains absolute: no `public/frontend-v3.js`, `public/index.html`, CSS, embedded UI assets or dashboard behavior changes.
+- Added focused contract tests; exact-candidate full private regression has not yet been confirmed. Do not merge or deploy until runner validation checks out the exact private feature branch SHA and passes.
+- No production scan, provider call, database mutation/migration, public publication, Cloudflare/HF deployment, secret/config change, or R2 operation occurred. Verified recovery snapshots remain untouched.
