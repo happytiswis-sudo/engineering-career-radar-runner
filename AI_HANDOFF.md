@@ -1,3 +1,12 @@
+# RUNNER CI CANDIDATE ROUTING CORRECTION — 2026-12-09
+
+- Runner PR #393 title is now `test: add Guardian freshness watchdog workflow`. This is required by the existing `private-scanner-regression.yml` router so a runner-side workflow PR validates against private `main`, rather than attempting to check out the runner PR SHA from the private repository.
+- The first two private-regression attempts were triggered before this PR-title correction and failed at checkout because the runner SHA was not a private-repository commit. No private regression tests ran in those attempts; this was a workflow candidate-routing issue, not an application regression.
+- A new runner handover commit is being pushed after the title correction to trigger the corrected CI routing. Keep the failed attempts visible in history; do not misreport them as test failures in the product.
+- Dashboard deployment workflow remains safe on pull_request: its production Guardian gate and dashboard/Bridge deployment steps are explicitly skipped.
+
+---
+
 # GITHUB VALIDATION UPDATE — DEPLOYMENT SAFELY SKIPPED — 2026-12-09
 
 - Runner workflow validation run `48425508639`: credential-presence and safeguard-validation jobs passed; full private regression is still running.
