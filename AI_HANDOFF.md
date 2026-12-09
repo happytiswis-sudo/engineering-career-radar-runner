@@ -5350,3 +5350,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The workflow may publish only README.md, index.html, frontend-v3.js/css, ui-v2.js/css, and roles-manager.js. It must not upload jobs, CV, secrets, scan history, archives or private telemetry. If HF storage admission is not allowed, do not delete Space files or bypass the guard; report that sync was blocked.
 - User-visible behavior remains Results-inline career change: no standalone Career Intelligence sidebar link; filter only already-retrieved Results using Agent 55 classifications. No production scan dispatch/public vacancy publication.
 - Preserve recovery snapshots and Phase 4 — Final release naming.
+
+
+## 2026-12-09 — Hugging Face Space sync routing correction
+
+- Runner PR #386 uses `[space-ui-sync]` to trigger the allowlisted Hugging Face UI sync after merge. Its first private regression attempt failed before tests because `private-scanner-regression.yml` treated the runner PR SHA as a private scanner SHA.
+- Corrected runner workflow routing: PRs marked `[space-ui-sync]` now validate private `main`, not the unrelated runner branch SHA. Added `test_space_ui_sync_pr_routes_to_private_main_before_runner_sha_fallback` to prevent recurrence.
+- Retry full PR validation. Only after green validation should PR #386 merge and trigger the main-only Hugging Face sync. The HF storage Guardian remains mandatory and fail-closed; no deletion or bypass if admission is denied.
