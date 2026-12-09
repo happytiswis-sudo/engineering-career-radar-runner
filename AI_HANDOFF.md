@@ -1,3 +1,16 @@
+# M5 USER-AUTHORIZED RELEASE SEQUENCE — EXACT PRIVATE HANDOVER HEAD PINNED — 2026-12-09
+
+- User explicitly waived the independent maintainer review gate and authorized merge of private PR #431, then paired runner PR #390, followed by separate production deployment assessment/execution. Do not block on independent review approval.
+- Private PR #431 received a documentation-only pre-merge authorization handover commit `83930f3aa86a65f2840d8dd752ff036d3de52df4`. This is the current exact private candidate to validate; it supersedes `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1`.
+- The immediately preceding candidate `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: **977 tests, 0 failures, 0 errors, 0 skipped**, all retrieval/frontend/extension/API/schema/Arbeitsagentur/Chromium/public retrieval/package gates green; Chromium `uncaughtPageErrors=0`; public runner smoke `48415368381` passed.
+- Cloudflare source/contract validation `48415368731` passed; Guardian admission, Worker deployment, Bridge deployment and post-deployment verification were skipped. No production deployment occurred.
+- REQUIRED BEFORE MERGE: paired full regression and runner validation must assert exact private candidate `83930f3aa86a65f2840d8dd752ff036d3de52df4` and pass all gates; public runner smoke must pass. The private commit is handover-only, but do not inherit the prior SHA's results as proof for the new head.
+- Then merge private PR #431 first using expected head SHA; merge runner PR #390 second only after confirming paired validation tracks the resulting private merge state or the exact approved implementation candidate. Use expected head SHA for runner merge too.
+- Production deployment is a separate stage after both merges. Require fresh signed R2 Guardian admission and production readiness; if absent, stop before deployment. After actual deployment, verify dashboard health, backup readiness and Hugging Face CORS.
+- Backend-only scope; frontend source unchanged and Direct Match/70% unchanged. Preserve every verified recovery snapshot. No production scan, Supabase/provider mutation, vacancy publishing or unrelated runtime change during merge.
+
+---
+
 # M5 LATEST EXACT-CANDIDATE VALIDATION PASSED — 2026-12-09
 
 - Current exact private PR #431 head `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` on `feat/hr-readiness-agent-integration-20261209` was asserted by both paired full regressions: run `48414898022` and runner validation run `48414897981`.
