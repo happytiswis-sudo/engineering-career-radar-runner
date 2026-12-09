@@ -5584,3 +5584,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This remains backend-only. Do not integrate into production scanner, Direct Match, provider calls, Supabase, public vacancy publishing, dashboard/UI or browser extension. Frontend freeze remains absolute; existing Direct Match score and 70% threshold are unchanged.
 - No production scan, database mutation/migration, provider/model call, secret/config change, deployment, R2 operation or recovery-snapshot mutation. Keep production deployment separate from code validation.
 - Initial implementation candidate adds `hr_readiness_scoring.py` and `tests/test_hr_readiness_scoring.py`; focused and exact-candidate paired regression are pending. Update both AI handovers again after significant milestones and before final acceptance.
+
+
+## 2026-12-09 — Milestone 4 first CI dispatch correction
+
+- Runner PR #389 initially triggered run #942 / `48323408804`, but inspection of the raw job log showed `CANDIDATE_REF=main` and candidate/base SHA `2521e3ed9be2e5500a987872dc96302b05b72d1d`. The workflow therefore tested the runner-selected main candidate, not the Milestone 4 private branch. Its 865-test pass and browser checks are **not** accepted as Milestone 4 validation.
+- Root cause: paired runner PR title lacked the required `[validate-private-branch]` marker. Corrected both paired PR titles and runner PR body to identify private PR #430. A new runner-branch handover commit will retrigger validation; inspect logs and require the exact private candidate SHA before accepting any result.
+- No runtime code changed as part of this dispatch correction. The Milestone 4 private source PR remains draft/open. No production activity occurred.
