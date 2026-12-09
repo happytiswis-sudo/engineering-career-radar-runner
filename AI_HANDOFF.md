@@ -1,3 +1,15 @@
+# M5 PRIVATE IMPLEMENTATION MERGED — RUNNER PR READY TO MERGE — 2026-12-09
+
+- User explicitly waived independent maintainer reviews and authorized merge/deploy. Private PR #431 is merged into `feat/hr-readiness-scoring-20261209`.
+- Private merge commit: `763ca7dafe7f101ed4e9b16d80425744effc531f`; merged source head: `83930f3aa86a65f2840d8dd752ff036d3de52df4`.
+- The tested application-code parent `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: 977 tests, 0 failures/errors/skips; multilingual 13-case retrieval, frontend syntax/contracts/assets, extension/API/schema, Arbeitsagentur, Chromium (`uncaughtPageErrors=0`), public retrieval, extension packaging/upload and runner smoke `48415368381` passed.
+- The merged final private head `83930f3...` differs from tested `67e0936...` only in `AI_HANDOFF.md`; no application/runtime/test/frontend source changed.
+- This runner PR #390 contains only `AI_HANDOFF.md` (validation handover documentation). It is based on runner `main`; no production or runtime deployment behavior is included. User authorized merge without independent maintainer reviews.
+- After merging PR #390, update the runner default-branch handover with its merge SHA and production status. Production deployment is separate: require fresh signed R2 Guardian admission and production readiness; stop before deployment if absent. No production deployment has occurred; Cloudflare validation `48415368731` skipped Guardian admission, Worker/Bridge deployment and post-deployment checks.
+- Preserve every verified recovery snapshot. Frontend source unchanged; Direct Match/70% unchanged. No production scan, Supabase/provider mutation, vacancy publishing or unrelated runtime changes.
+
+---
+
 # M5 USER-AUTHORIZED RELEASE SEQUENCE — EXACT PRIVATE HANDOVER HEAD PINNED — 2026-12-09
 
 - User explicitly waived the independent maintainer review gate and authorized merge of private PR #431, then paired runner PR #390, followed by separate production deployment assessment/execution. Do not block on independent review approval.
