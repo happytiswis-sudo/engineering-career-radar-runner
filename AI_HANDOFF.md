@@ -5515,3 +5515,17 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Frontend freeze is absolute: no HTML, CSS, JavaScript, assets, UI components or dashboard interactions may change. Preserve Direct Match semantics and its 70% threshold.
 - Before acceptance, run focused new tests and the paired exact-candidate full regression/benchmark. Keep private PR #429 and runner PR #388 paired and draft; do not merge or deploy. No production scan, database mutation, provider call, publication, Cloudflare/Hugging Face deployment, secrets/config changes or R2 operations. Never modify/delete verified recovery snapshots.
 - This entry records scope before implementation; no runtime code or production state is changed by this handover update.
+
+
+## 2026-12-09 — Milestone 3 implementation candidate (validation pending)
+
+- Added isolated backend module `hr_evidence_intelligence.py` (version `hr-evidence-intelligence/1.0.0`) and focused tests `tests/test_hr_evidence_intelligence.py`.
+- Requirement decomposition accepts structured requirement records or bounded vacancy sentences; preserves mandatory/preferred/optional/not-required/responsibility modality, category, stable IDs, source excerpts, confidence and explicit hard-gate status. Heuristic parsing is marked provisional; only recognized explicit mandatory categories can become hard gates.
+- Candidate evidence extraction creates stable source/section-bound IDs and excerpts capped at 320 characters. Quantified claims are flagged for verification and never labelled verified outcomes by extraction. Keyword-only/contextual evidence is not automatically promoted to professional proof.
+- Requirement adjudication returns typed states, evidence IDs, confidence, explanation and missing proof. Exact multilingual concept evidence is retrieved through Milestone 2; BM25/semantic discovery remains non-proof. Positive evidence needs an explicit provenance strength; transfer needs an explicit rationale and cited evidence; negation and mixed polarity remain visible.
+- Added structured contradiction detection and adversarial review for unsupported positives, overstated proof, unresolved mandatory gates, unverified outcomes and unverified quantified claims.
+- Added versioned specialist registry/DAG with missing-dependency and cycle rejection, deterministic output ordering, bounded parallelism, per-agent timeout/failure states, and downstream skip propagation without suppressing independent specialists.
+- Reference core DAG contains requirement decomposition, CV evidence extraction, adjudication and adversarial review. This is backend-only scaffolding, not connected to the live scanner, Direct Match, Supabase, providers or UI.
+- Candidate code/test head: `c33790a7aaf723ad718cdc84bf11a05c16371148`. Focused/full paired regression is pending; do not call Milestone 3 accepted until exact-head validation completes.
+- Frontend freeze, Direct Match score/70% threshold, production isolation, no database/provider/scan/publication/deployment changes, and verified recovery-snapshot preservation remain mandatory.
+- Changed-file allowlist intended: `AI_HANDOFF.md`, architecture docs, new backend module and new Python test only. Verify the actual PR diff before acceptance.
