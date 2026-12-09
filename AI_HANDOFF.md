@@ -5538,3 +5538,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Tightened verified-outcome handling: an evidence item labelled `verified_outcome` is not accepted as such unless `verification_status=verified`. Mixed positive/negative mentions remain partial and require human clarification.
 - Added test fixture metadata for the explicit SOLIDWORKS-to-CATIA transfer route. Latest candidate after correction: `e14f5e28bc286bd159ee373ff74a94eb3ede7bc6`. A fresh exact-candidate paired full regression is mandatory; prior failure must not be represented as a pass.
 - No production integration, scanner/Direct Match changes, UI changes, database/provider/scan/publication/deployment operations or recovery snapshot mutations.
+
+
+## 2026-12-09 — Milestone 3 specialist coverage expansion (validation pending)
+
+- Expanded the reference specialist DAG from four to six nodes: vacancy requirement decomposition, candidate evidence extraction, evidence-quality audit, structured claim consistency, requirement adjudication and adversarial review. The challenge stage consumes both claim-conflict and evidence-quality outputs.
+- Added evidence-quality diagnostics for credential mentions requiring independent verification, quantified CV claims awaiting verification, keyword-only evidence, training-only evidence and contextual evidence. The audit does not verify credentials or metrics; it only flags what needs proof.
+- Added adversarial flags for structured claim contradictions and unverified credential validity. Added tests for credential audit, quantified-claim audit, unverified-outcome non-promotion, structured contradiction flags and specialist timeout behavior.
+- Latest runtime/test candidate before handover synchronization: `f8fb916a8f10b6c4caf64d01a97ef5483a690687`. The previous exact-candidate run passed 925/925 tests, but it predates this DAG expansion; a new full exact-candidate regression is required.
+- No live scanner integration, Direct Match change, UI modification, Supabase/provider/scan/publication/deployment operation or recovery-snapshot mutation.
