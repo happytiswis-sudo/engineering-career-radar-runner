@@ -1,3 +1,19 @@
+# GUARDIAN WATCHDOG PR VALIDATION GREEN — 2026-12-09
+
+- Corrected runner PR #393 candidate routing using the `test:` PR title convention. The latest run against head `b5e7194af3431e1695ffd425c5ce5823cd6f2835` passed:
+  - Runner workflow validation run `48425841686`: success.
+  - Private scanner regression run `48425841676`: success; **977 tests, 0 failures, 0 errors, 0 skipped**.
+  - Synthetic Phase 2 benchmark: 13 cases, completed successfully.
+  - Frontend syntax/contracts, dashboard asset checks, extension/API/schema, Arbeitsagentur, public retrieval, Chromium dashboard boot/interactions all passed; Chromium reported `uncaughtPageErrors=0`.
+  - Public runner smoke run `48425841675`: success.
+  - Cloudflare deployment workflow run `48425841653`: completed successfully with Guardian pre-deploy gate, dashboard deploy, Bridge deploy, and post-deploy verification all skipped on the PR event.
+- Initial private regression attempts `48425508768` and `48425645083` failed only because the PR title did not yet select the runner-side `test:` route; no tests executed in those attempts. The corrected route is now covered by runner validation and the final private regression run passed.
+- Local watchdog checks: YAML structure/permissions assertions passed; JavaScript syntax passed; five mocked decision-path tests passed, including no duplicate at 60 minutes and dispatch at 70 minutes.
+- PR #393 is validated and ready to merge. PR #433 is documentation-only and synchronizes the private AI handover.
+- Production remains untouched: no Cloudflare deployment, production scan, Supabase mutation, R2 backup-object operation, or recovery snapshot modification/deletion. Existing Guardian and Bridge 90-minute policy unchanged. Frontend frozen; Direct Match/70% unchanged.
+
+---
+
 # RUNNER CI CANDIDATE ROUTING CORRECTION — 2026-12-09
 
 - Runner PR #393 title is now `test: add Guardian freshness watchdog workflow`. This is required by the existing `private-scanner-regression.yml` router so a runner-side workflow PR validates against private `main`, rather than attempting to check out the runner PR SHA from the private repository.
