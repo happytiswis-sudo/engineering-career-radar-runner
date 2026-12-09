@@ -1,3 +1,17 @@
+# M2–M5 COMPLETE MERGE SEQUENCE — DASHBOARD DEPLOYED — GUARDIAN GATE BLOCKS BRIDGE/ARCHIVE — 2026-12-09
+
+- User explicitly waived independent maintainer reviews and authorized merge/deploy. All stacked private HR Readiness PRs are merged to private `main`: PR #429 (M2–M3) merge `2d9cba575a3863eafa31424710467ce510d42f72`; PR #430 (M4 with M5 included) merge `8c24913a8b3d46f2b98ec412be079e606dbc7b23`. PR #431 (M5) was merged first into the M4 branch at `763ca7dafe7f101ed4e9b16d80425744effc531f`, then included by PR #430.
+- Runner PR #390 merged to runner `main` at `24b995dc55884b26c68deb3223fbba02db395acb`.
+- Validation evidence: M2–M3 final code candidate `122c36aabc956cf2d6f8aef94447f9b4081b2e23` passed 930 tests; M4 candidate `2c9d3dbf762b98e165c449dd0a0f9deb271555fb` passed 962 tests; M4+M5 candidate `67e0936d3e56b07d9e58bbcc6204345e9e7e83c1` passed paired runs `48415368504` and `48415368633`: **977 tests, 0 failures/errors/skips**, with multilingual retrieval, frontend contracts/assets, extension/API/schema, Arbeitsagentur, Chromium (`uncaughtPageErrors=0`), public retrieval, extension packaging/upload and public smoke green. Current merged private heads after the tested candidate changed only `AI_HANDOFF.md`; no runtime/frontend source changed.
+- Cloudflare Git integration deployed dashboard Worker `career-radar-dashboard` after private-main merge: version `4bb813c7-b22d-4e9d-b53c-ec0e2a296363`, 100% traffic, created `2026-12-09T22:24:51.376228Z`. Read-only browser smoke passed: Discover page rendered 514 opportunities, no fatal/browser/API banners; status `Connected · partial data`.
+- Bridge Worker `career-radar-bridge` was not redeployed; active version remains `44edd06f-923b-421f-ab34-6cffaba9a71f`. No Bridge source change was included in these PRs.
+- Production recovery/Bridge gate is currently blocked: R2 Guardian report `career-radar/_guard/latest.json` observed at `2026-12-09T14:58:31Z`, although admitted and metrics-complete, is older than Bridge's strict 90-minute freshness limit. The dashboard UI smoke found no Recovery backups section; live backup readiness is unverified. Never bypass the signed Guardian gate, read/write backup objects while stale, or redeploy Bridge until a fresh signed Guardian report is produced and verified.
+- Runner deployment workflow run `48419200495` on runner-main merge was skipped; it was a documentation-only runner PR merge, not the production deploy trigger. Earlier Cloudflare validation `48415368731` skipped Guardian admission, Bridge deployment and post-deploy verification. The dashboard auto-deploy above is confirmed separately.
+- Hugging Face static Space remains unchanged intentionally to preserve the frozen frontend. No production scan or Supabase/provider mutation was run. HR Readiness modules are merged to private `main`; no live scan was launched, so do not claim production scoring integration or outcomes are verified.
+- Frontend source unchanged; Direct Match/70% unchanged. Preserve all verified recovery snapshots. Production validation and deployment remain separate; no archive/Bridge operation without fresh Guardian admission.
+
+---
+
 # M5 BOTH PRS MERGED — PRODUCTION DEPLOYMENT ASSESSMENT PENDING — 2026-12-09
 
 - User authorized merging without independent maintainer reviews and separately requested production deployment.
