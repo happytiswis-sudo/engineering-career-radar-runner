@@ -1,3 +1,12 @@
+# M5 EXACT CANDIDATE PIN — 2026-12-09
+
+- Paired validation must check out private repository `happytiswis-sudo/engineering-career-radar`, branch `feat/hr-readiness-agent-integration-20261209`, exact SHA `e141e76b92f53235d9a5b9524185c080f63793d7`.
+- The prior exact SHA `d15f0e766b2c7cb8f0381e5ae283fa6952c31f81` ran 975 tests with one failed assertion. The failed test incorrectly expected a CV self-report of a degree to pass a mandatory “valid degree” gate. It now expects `review` while asserting the hard gate remains true.
+- No downstream frontend/browser/extension/public retrieval stages passed on the failed run; rerun them after the private suite passes. Do not merge or deploy.
+- Runner PR #390 remains draft and unmerged. Preserve frontend freeze, Direct Match threshold, production boundary and all verified recovery snapshots.
+
+---
+
 # LATEST STATUS — Milestone 5 paired validation correction (2026-12-09)
 
 - Paired private candidate branch: `feat/hr-readiness-agent-integration-20261209`; private PR #431. Runner PR #390 remains draft, open and unmerged.
