@@ -5661,3 +5661,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous exact private candidate `7f93620990635da3b40eb139b5c538797336c882` failed 8/977 tests. One remaining failure was the independent-stage fixture omitting evidence source/section provenance; private candidate `d8afee457356fd556068cd96b043644c3e08ca58` now supplies those fields. The seven pipeline cases remain under investigation with bounded agent diagnostics.
 - This PR update re-triggers the private exact-candidate regression. Runner must assert SHA `d8afee457356fd556068cd96b043644c3e08ca58` before proceeding. Keep downstream validation gated on the full Python suite.
 - Do not merge or deploy. No production scan, vacancy publishing, Supabase/R2 write, Worker/Space change, or recovery snapshot operation.
+
+
+## 2026-12-09 — Milestone 5 next regression candidate
+
+- Private branch head before runner trigger: `b63201665f7029c14ae70132a24de34ea4c29496`.
+- Prior fourth run reported 977 tests / 8 failures / 0 errors. Sanitized follow-up diagnostic disagreed with its captured suite count, so no pass is inferred. The new candidate adds isolated tests for evidence-provenance rejection and independent-stage completion after a dependency failure.
+- Trigger exact private SHA assertion on the candidate above; full suite must pass before benchmark/frontend/browser/extension checks. No merge, production scan, deploy, publish, Supabase/R2 or recovery operation.
