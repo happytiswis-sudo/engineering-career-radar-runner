@@ -1,3 +1,13 @@
+# M5 FINAL EXACT-HEAD PIN — 2026-12-09
+
+- Previous private implementation candidate `6861b6f0269233b2885baff17ff83a87a7afb4a3` passed paired full regression `48409490942`: 975 tests, 0 failures, 0 errors, 0 skipped, plus synthetic benchmark, frontend contracts/assets, extension/API/discovery/schema, Arbeitsagentur, genuine Chromium interaction, public retrieval and extension packaging/upload.
+- Runner validation `48409490921` passed all non-skipped jobs including its private-candidate regression. Public runner smoke `48409490914` passed.
+- Cloudflare validation `48409490943` performed no production deployment: Guardian admission, dashboard Worker deploy, Bridge deploy and post-deploy verification were skipped.
+- Private PR #431 handover was updated after those results, creating a documentation-only new private head: `eec70ae2cc27defa30398beb68c0025ddd158999`. Runner must check out this exact SHA, assert it, and complete the paired regression before merge. The prior SHA result does not validate this new head.
+- PR #390 remains draft/open/unmerged; human review required. No merge, production scan, Supabase/provider operation, publishing, deployment, or recovery-snapshot mutation. Frontend and Direct Match 70% remain frozen.
+
+---
+
 # FINAL M5 EXACT-HEAD REVALIDATION — 2026-12-09
 
 - Private PR #431 head to validate: `6861b6f0269233b2885baff17ff83a87a7afb4a3` on `feat/hr-readiness-agent-integration-20261209`.
