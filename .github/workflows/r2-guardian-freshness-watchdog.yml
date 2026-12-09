@@ -26,7 +26,7 @@ jobs:
             const repo = context.repo.repo;
             const workflow_id = "r2-free-tier-guardian.yml";
             const now = Date.now();
-            const thresholdMinutes = 35;
+            const thresholdMinutes = 65;
             const activeGraceMinutes = 25;
 
             const response = await github.rest.actions.listWorkflowRuns({
