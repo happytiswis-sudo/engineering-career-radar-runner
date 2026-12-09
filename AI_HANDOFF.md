@@ -5273,3 +5273,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner main push deployment workflow #48257844182 was skipped; no Cloudflare production upload occurred. Runner smoke #48257844235 passed.
 - Outstanding: manual production-scan workflow dispatch. The available GitHub connector exposes run inspection/rerun but not workflow_dispatch creation. Operator must launch from runner Actions `production-scan.yml` on `main`, with blank search request, publication false, and private archive/telemetry/results true. Then inspect the resulting artifact/telemetry for 801 unique role outcomes and Career-Change Agent 55 evidence. Do not certify Phase 4 production acceptance before this scan.
 - No verified recovery snapshots or production archives were changed. Release label remains **Phase 4 — Final** only.
+
+
+## 2026-12-09 — Exact candidate regression routing for inline career-change filter
+
+- Paired runner candidate branch `feat/results-inline-career-change-filter-20261209` exists solely to route the private scanner regression workflow to the exact same-named private dashboard candidate branch.
+- Private scanner candidate: `happytiswis-sudo/engineering-career-radar:feat/results-inline-career-change-filter-20261209`; UI PR #428. It removes the separate Career Intelligence Lab sidebar destination and adds the Agent 55 evidence-backed checkbox inside Discover → Results → Filters.
+- Runner PR #383 is a docs-only baseline validation and does not test the private candidate. The paired PR titled with `[validate-private-branch]` must be used as exact-candidate evidence.
+- No public runner runtime/workflow or production deployment change is intended. Production deployment remains separate and must not be inferred from a PR preview.
+- Preserve Phase 4 — Final release naming and all verified recovery snapshots.
