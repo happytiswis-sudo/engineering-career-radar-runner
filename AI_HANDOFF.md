@@ -5478,3 +5478,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Previous exact private candidate passed 900/900 Python tests, 13 synthetic benchmark cases, frontend contracts, Chromium dashboard interaction (0 uncaught errors), extension/public retrieval checks and runner validation.
 - Final code review preserved legacy alias IDs for FMEA/FMECA, V&V, SysML, AMDEC and requirements traceability instead of silently remapping them to new typed concepts. Added compatibility coverage and updated synthetic FMEA evidence to use the full canonical phrase.
 - Re-run exact private regression on the latest branch head. Production deployment, scans, DB changes and all recovery snapshot operations remain prohibited.
+## Milestone 2 validation result — PASS (runtime candidate; final handover-only sync pending)
+
+- Runtime candidate `f87780d280b297637ac4fc998e962ace5a02a0a2` passed exact private regression workflow #48283908329: **901 tests, 0 failures, 0 errors, 0 skipped**.
+- Synthetic 13-case hybrid retrieval benchmark passed; hybrid nDCG@10 Arabic 1.0000, German 0.9504, English 0.9173, French 0.9449. Synthetic results do not establish all-case production coverage.
+- Frontend syntax/contracts, Chromium dashboard interaction (0 uncaught page errors), extension/API/discovery/schema/Arbeitsagentur/public retrieval checks and extension artifact creation/upload passed.
+- Runner workflow validation #48283908372 and public runner smoke #48283909583 passed. Cloudflare deployment workflow #48283909548 skipped Guardian admission, Dashboard Worker deploy, Bridge deploy and post-deploy verification.
+- PR diff contains only AI_HANDOFF.md, architecture docs, backend Python files and Python tests/fixture; no frontend paths. No scanner integration, DB mutation, live scan, public publishing, secrets/config changes or R2 operations.
