@@ -5676,3 +5676,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Nine versioned specialists integrate integrity, shared multilingual ontology, vacancy decomposition, CV evidence extraction, evidence-quality audit, contradictions, adjudication, adversarial review and final M4 score composition. The same HRSkillRetrievalEngine is shared by retrieval-dependent agents.
 - Focused tests now exercise the existing DAG contracts (failure isolation, dependent skip, independent work, timeout) and the end-to-end score/abstention behavior. The old private executor tests were removed.
 - Exact private candidate to validate: `97cd1146640c78559dd6b1dcf1e92fed34fcafaa`. Full regression and downstream benchmark/browser/API/extension gates are pending. No deployment, production scan, Supabase/R2 operation, recovery snapshot mutation, merge or frontend change.
+
+
+## 2026-12-09 — Paired validation for Milestone 5 targeted correction
+
+- Private source candidate to validate: `172defbbaa55897254d60c9c24f7712b7c8b1b42` on `feat/hr-readiness-agent-integration-20261209`.
+- Previous exact run on `97cd1146640c78559dd6b1dcf1e92fed34fcafaa`: 974 tests, 2 failures, 0 errors. Failed cases: structured hard-gate metadata preservation and ontology-invalid failure/abstention.
+- Candidate `172defbbaa55897254d60c9c24f7712b7c8b1b42` includes targeted fixes: structured requirements restore caller-supplied hard_gate/category/modality after requirement decomposition; ontology-invalid reports now raise within the specialist stage so failure isolation skips dependants and final result abstains without score.
+- New runner handover commit will trigger exact SHA regression. Require full private suite and then all downstream retrieval/frontend syntax/Chromium/extension/API/schema/public retrieval and runner validation checks before considering the milestone ready.
+- Cloudflare deployment, Hugging Face sync, production scan, vacancy publishing, Supabase/R2 mutation, recovery snapshot mutation and merge remain prohibited for this milestone. Frontend/Direct Match/threshold protected.
