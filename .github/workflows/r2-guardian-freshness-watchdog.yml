@@ -1,6 +1,12 @@
 name: R2 Guardian freshness watchdog
 
 on:
+  # Run once when this workflow is merged/changed on main so the first
+  # post-merge decision is observable instead of waiting for the next cron.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/r2-guardian-freshness-watchdog.yml
   schedule:
     # Avoid the busiest top-of-hour scheduling window on GitHub Actions.
     - cron: "7,17,27,37,47,57 * * * *"
