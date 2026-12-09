@@ -5357,3 +5357,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #386 uses `[space-ui-sync]` to trigger the allowlisted Hugging Face UI sync after merge. Its first private regression attempt failed before tests because `private-scanner-regression.yml` treated the runner PR SHA as a private scanner SHA.
 - Corrected runner workflow routing: PRs marked `[space-ui-sync]` now validate private `main`, not the unrelated runner branch SHA. Added `test_space_ui_sync_pr_routes_to_private_main_before_runner_sha_fallback` to prevent recurrence.
 - Retry full PR validation. Only after green validation should PR #386 merge and trigger the main-only Hugging Face sync. The HF storage Guardian remains mandatory and fail-closed; no deletion or bypass if admission is denied.
+
+
+## 2026-12-09 — Fix Hugging Face UI sync marker trigger
+
+- The merged sync PR #386 had the `[space-ui-sync]` marker, but the workflow did not start because `sync-space-ui.yml` push trigger had a `paths:` restriction that only allowed changes to the workflow file itself. This contradicted the explicit commit-marker gate.
+- Corrected trigger to listen to pushes on `main`; actual sync job remains guarded by `github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[space-ui-sync]')`. Ordinary main pushes start a skipped job and do not write to HF.
+- Updated `test_production_workflow_contract.py` to assert the main-only push trigger, absence of the misleading path filter, and the exact marker gate.
+- After this PR is merged with a squash commit title containing `[space-ui-sync]`, the allowlisted UI sync should run and enforce account-wide HF storage Guardian before any upload.
