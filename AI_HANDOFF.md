@@ -6104,3 +6104,33 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Existing Guardian run #72 (`48423137417`) completed successfully at `2026-12-09T22:43:09Z`; its signed report observation is `2026-12-09T22:43:03Z`. At 23:21 UTC the report was approximately 38 minutes old, still inside the strict 90-minute Bridge freshness limit and below the watchdog's 65-minute dispatch threshold.
 - No manual watchdog dispatch was performed: the connected GitHub actions available in this session provide read-only workflow-run inspection but no workflow-dispatch operation. Do not claim the first scheduled tick succeeded. Recheck the next scheduled interval; if still absent, investigate GitHub schedule delivery and use an authorized manual workflow dispatch when available. With a recent Guardian run, the expected watchdog decision is to skip dispatch.
 - No Guardian refresh was triggered by this verification. No R2 object, recovery snapshot, manifest, archive, or encrypted backup was written, overwritten, or deleted. No Cloudflare Worker/Bridge deployment, production scan, or Supabase mutation occurred. Frontend and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — Watchdog verification handover PRs merged
+
+- Runner PR #399 was squash-merged to runner `main` at `71c765bde5ff3649a59f5c5513727e0b7966b4bd`; private Career Radar PR #438 was squash-merged at `d22b8eb113c05e3b7f727d9effb74d18b79fcc63`.
+- Runner PR validation completed successfully: full private suite, synthetic retrieval benchmark, frontend syntax/contracts, dashboard role-catalogue asset regression, extension manifest/API/discovery/schema and Arbeitsagentur tests, Chromium dashboard boot/interactions, public retrieval regression, extension package/upload, runner workflow validation and public runner smoke.
+- Private PR #438's Cloudflare Workers preview build check completed successfully.
+- Post-merge runner Cloudflare deployment workflow completed with `deploy-dashboard` skipped; public runner smoke passed. No production Worker deployment occurred.
+- The watchdog definition on runner main remains configured for every 10 minutes with manual dispatch retained, 65-minute completed-run threshold, 25-minute active-run grace, and unchanged Guardian signed-report/Bridge 90-minute admission controls.
+- The next expected schedule tick after the merge is 2026-12-09 23:30 UTC (2026-12-10 00:30 Africa/Algiers). At the time of this handover update, no post-merge scheduled watchdog run had yet been observed. A one-time follow-up check is scheduled for 00:32 Africa/Algiers to inspect the run and its decision logs. Do not claim the schedule has executed until a `schedule` event for workflow ID `447648444` is observed and its job logs are inspected.
+- No manual Guardian dispatch, R2 object write, Cloudflare production deployment, production scan, Supabase mutation, or recovery snapshot/manifest/archive/encrypted-backup modification occurred. Preserve all verified recovery snapshots. Frontend and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — Post-merge watchdog tick verification (23:33:53 UTC)
+
+- Re-fetched the watchdog workflow metadata: workflow ID `447648444`, state `active`. Main-branch YAML still declares `schedule: cron: "*/10 * * * *"` and `workflow_dispatch`.
+- Queried GitHub Actions scheduled-event history after the documentation PR merges. No `event: schedule` run for workflow ID `447648444` was present as of 23:33:53 UTC, including after the expected 23:30 UTC tick. Therefore there are no watchdog job steps or decision logs to inspect, and no skip/dispatch decision is confirmed.
+- Latest signed Guardian report remains from run #72 (`48423137417`), which completed successfully at 22:43:09 UTC. Its job log confirms observation `2026-12-09T22:43:03Z`, `admitted=true`, `metrics_complete=true`, `guardian_error=null`, storage upper bound `0.168655 GB`, Class A 110, Class B 294, and zero unknown operations.
+- At 23:33:53 UTC, report age was 50m50s: below the watchdog's 65-minute completed-run dispatch threshold and within the Bridge's strict 90-minute admission limit. If a watchdog tick had run at this observation, its expected action would be to skip dispatch; this is an inference from the code and report age, not a logged execution result.
+- The next cron boundary is 23:40 UTC (00:40 Africa/Algiers). If no newer Guardian run appears, the 65-minute threshold is crossed at 23:48:03 UTC; the 23:50 UTC watchdog tick should therefore dispatch the existing Guardian workflow. Continue to require a real `event: schedule` run and inspect its logs before claiming execution.
+- No manual workflow dispatch was performed (the available GitHub connector exposes read-only Actions inspection, not workflow dispatch). No Guardian refresh, R2 write, recovery-snapshot/manifest/archive/encrypted-backup mutation, Cloudflare deployment, production scan, or Supabase mutation was performed. Preserve all verified recovery snapshots; frontend and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — User authorization for automatic Guardian refresh and watchdog reliability fix
+
+- User explicitly authorized the watchdog to dispatch the existing R2 Guardian workflow automatically when the latest completed Guardian run reaches the 65-minute stale threshold. The dispatch writes the Guardian's signed freshness report to R2; this is now authorized within the existing Guardian's safety controls.
+- Authorized scope: adjust only the runner watchdog schedule/diagnostics through a dedicated branch and PR; keep the existing 65-minute completed-run threshold, 25-minute active-run grace, signed-report admission checks, and Bridge strict 90-minute freshness gate unchanged.
+- Reliability change prepared on dedicated branch `fix/guardian-watchdog-schedule-reliability-20261210`: move the 10-minute cron from minute 0/10/20/... to minute 7/17/27/... to avoid common GitHub Actions peak scheduling minutes, and add explicit event/time/latest-run/age decision telemetry. GitHub schedule delivery is best-effort; this reduces peak contention but cannot guarantee every tick.
+- The current GitHub connector exposes read-only Actions run inspection and no workflow-dispatch operation. Do not claim a manual dispatch or a Guardian refresh occurred. The first due automatic scheduled dispatch must be verified from actual watchdog job logs and the resulting Guardian run.
+- No verified recovery snapshot, manifest, archive, or encrypted backup may be overwritten or deleted. Keep production Cloudflare deployment, production scan, and Supabase mutation separate; this workflow change does not require a Cloudflare Worker deployment. Frontend and Direct Match/70% remain unchanged.
