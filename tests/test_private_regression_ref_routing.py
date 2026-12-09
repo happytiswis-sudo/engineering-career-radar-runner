@@ -44,6 +44,15 @@ class PrivateRegressionRefRoutingTests(unittest.TestCase):
         marker = 'if [[ "$candidate_ref" == "feat/application-checklist-reminders-employer-normalization-20261129" && "$actual_sha" != "$EXPECTED_APPLICATION_WORKFLOW_CANDIDATE_SHA" ]]; then'
         self.assertIn(marker, assertion)
 
+    def test_space_ui_sync_pr_routes_to_private_main_before_runner_sha_fallback(self):
+        workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
+        marker = 'PR_TITLE:-}" == *"[space-ui-sync]"*'
+        self.assertIn(marker, workflow)
+        start = workflow.index(marker)
+        end = workflow.index('elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == docs:* ]]; then', start)
+        self.assertIn('candidate="main"', workflow[start:end])
+        self.assertLess(start, workflow.index('candidate="$PR_HEAD_SHA"', end))
+
     def test_docs_prs_use_private_main_before_generic_runner_sha_fallback(self):
         workflow = Path(".github/workflows/private-scanner-regression.yml").read_text(encoding="utf-8")
         docs_marker = 'PR_TITLE" == docs:*'
