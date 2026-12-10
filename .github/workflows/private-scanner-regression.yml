@@ -566,6 +566,14 @@ jobs:
           cd private-source
           timeout --signal=TERM --kill-after=10s 120s node tests/extension_schema_contract.test.js
 
+      - name: Run private HR acceptance report Worker security and encryption regression
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          timeout --signal=TERM --kill-after=10s 120s node tests/hr_acceptance_report_worker.test.mjs
+
       - name: Install Chromium for genuine dashboard browser regression
         timeout-minutes: 8
         shell: bash
