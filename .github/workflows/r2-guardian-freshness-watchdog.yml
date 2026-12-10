@@ -1,4 +1,4 @@
-# Release preflight refresh request: ensure signed Guardian evidence is fresh before the HR acceptance Bridge deployment (2026-12-10).
+# Release preflight refresh request: signed Guardian report aged beyond 65 minutes; watchdog push warm-start will evaluate and dispatch existing Guardian if due (2026-12-10).
 name: R2 Guardian freshness watchdog
 
 on:
