@@ -6204,6 +6204,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The merged work is a controlled acceptance harness, not production scanner or dashboard integration. Any live integration/report delivery is a separate release gate.
 
 
+## 2026-12-10 — Validate corrective restoration of private main
+
+- Private cleanup branch `revert/accidental-hr-worker-test-20261210` removes only the accidentally-added test-only file `tests/hr_acceptance_report_worker.test.mjs` from the previous direct-main commit. No runtime or production files are changed.
+- Exact private cleanup candidate SHA: `45cbcd4b185a6cf4731a00e94561b0eddb63f500`.
+- Paired validation PR title uses `[validate-private-branch]` so the private scanner regression checks this exact cleanup branch before the corrective private PR is merged.
+- This is a repository hygiene correction only; no deployment, database operation, scan, publication or recovery snapshot change.
+
+
 ## 2026-12-10 — Private HR acceptance-report channel work started
 
 - Paired branch: `feat/private-hr-acceptance-report-channel-20261210`, based on runner `main` at `0926b757818a64b1c87ba835aae4db3189ad2fa6`.
