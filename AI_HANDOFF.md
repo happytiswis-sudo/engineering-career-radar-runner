@@ -6523,3 +6523,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Retry the existing protected dashboard/Bridge release workflow using a documentation-only PR whose merge commit title includes `[dashboard-deploy]`. The workflow must independently recheck live backup-health and signed Guardian freshness before deploying. Preserve encrypted Worker secrets and every verified recovery snapshot.
 - After deployment passes health, backup readiness, Guardian freshness and HF CORS, the owner must start exactly one manual-only `hr-acceptance-report.yml` workflow_dispatch (`confirm_private_report=true`). The connected GitHub tools have no workflow_dispatch mutation action; do not simulate it. Then inspect the sanitized finite subject classification. Authorization remains fail-closed until exact live identity evidence is observed.
 - No AES-256-GCM report storage/read-back or actual FERCHAU assessment has yet been verified for this acceptance attempt. No public publication or recovery snapshot mutation. Preserve all verified recovery snapshots.
+
+
+# PAIRED VALIDATION — PRIVATE HR OIDC DIAGNOSTIC TEST FIX — 2026-12-10
+
+- Paired with private Bridge PR #457, branch `fix/hr-oidc-repository-id-test-auth-header-20261210`, which adds the required `X-Dashboard-Key` to the synthetic repository-ID OIDC test request. No runtime auth policy changes.
+- The paired runner PR title includes `[validate-private-branch]` so the regression checks out the exact same-named private candidate branch, not the public runner SHA. Require full private suite, HR Bridge OIDC/AES-GCM tests, frontend/extension checks, runner workflow validation and smoke tests to pass before merging either PR.
+- Production diagnostic Bridge remains deployed (dashboard `595d913a-e163-4c69-9f2b-0483ff9b5a93`; Bridge `ad0ea06c-8709-48d4-a128-c43c800fd3a0`) with protected Guardian gate and post-deploy health/CORS all passed. The actual subject format is still unobserved until one owner-triggered manual report run.
+- Supabase `career_radar_private.hr_acceptance_reports`: RLS enabled, anon/authenticated SELECT denied, service_role SELECT only; report_count=0. No encrypted payload or actual FERCHAU report has yet been stored/read back.
+- Preserve every verified recovery snapshot; no R2 mutation, public publication, or Supabase report write.
