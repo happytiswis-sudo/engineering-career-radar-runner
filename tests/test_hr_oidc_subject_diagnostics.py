@@ -1,0 +1,56 @@
+import base64
+import json
+import unittest
+
+from scripts.hr_oidc_subject_diagnostics import classify_subject, decode_unverified_claims, ephemeral_subject_fingerprint
+
+
+class OidcSubjectDiagnosticsTests(unittest.TestCase):
+    def test_expected_repository_branch_matches_claims(self):
+        claims = {"sub": "repo:happytiswis-sudo/engineering-career-radar-runner:ref:refs/heads/main",
+                  "repository": "happytiswis-sudo/engineering-career-radar-runner", "ref": "refs/heads/main"}
+        result = classify_subject(claims)
+        self.assertEqual(result["subject_kind"], "branch_or_tag_ref")
+        self.assertTrue(result["subject_repo_matches_repository_claim"])
+        self.assertTrue(result["subject_ref_matches_ref_claim"])
+        self.assertTrue(result["subject_matches_signed_repository_ref"])
+
+    def test_different_repository_is_not_accepted(self):
+        claims = {"sub": "repo:attacker/other:ref:refs/heads/main",
+                  "repository": "happytiswis-sudo/engineering-career-radar-runner", "ref": "refs/heads/main"}
+        result = classify_subject(claims)
+        self.assertFalse(result["subject_repo_matches_repository_claim"])
+        self.assertFalse(result["subject_matches_signed_repository_ref"])
+
+    def test_wrong_ref_is_not_accepted(self):
+        claims = {"sub": "repo:happytiswis-sudo/engineering-career-radar-runner:ref:refs/heads/feature",
+                  "repository": "happytiswis-sudo/engineering-career-radar-runner", "ref": "refs/heads/main"}
+        result = classify_subject(claims)
+        self.assertFalse(result["subject_ref_matches_ref_claim"])
+        self.assertFalse(result["subject_matches_signed_repository_ref"])
+
+    def test_repository_id_subject_is_classified_not_authorized(self):
+        result = classify_subject({"sub": "repo:1455010889:ref:refs/heads/main",
+                                   "repository": "happytiswis-sudo/engineering-career-radar-runner",
+                                   "ref": "refs/heads/main", "repository_id": "1455010889"})
+        self.assertEqual(result["subject_kind"], "repository_id_subject")
+        self.assertTrue(result["subject_repo_matches_repository_id_claim"])
+        self.assertTrue(result["subject_ref_matches_ref_claim"])
+        self.assertFalse(result["subject_matches_signed_repository_ref"])
+
+    def test_pull_request_and_environment_subjects_are_distinguished(self):
+        self.assertEqual(classify_subject({"sub": "repo:owner/repo:pull_request"})["subject_kind"], "pull_request")
+        self.assertEqual(classify_subject({"sub": "repo:owner/repo:environment:prod"})["subject_kind"], "environment")
+
+    def test_decode_is_explicitly_unverified_and_malformed_is_safe(self):
+        payload = base64.urlsafe_b64encode(json.dumps({"sub": "repo:owner/repo:pull_request"}).encode()).decode().rstrip("=")
+        self.assertEqual(decode_unverified_claims("a." + payload + ".c")["sub"], "repo:owner/repo:pull_request")
+        self.assertEqual(decode_unverified_claims("not-a-jwt"), {})
+
+    def test_fingerprint_does_not_equal_subject(self):
+        self.assertNotEqual(ephemeral_subject_fingerprint("private-subject"), "private-subject")
+        self.assertEqual(ephemeral_subject_fingerprint(None), "unavailable")
+
+
+if __name__ == "__main__":
+    unittest.main()

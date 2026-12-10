@@ -122,6 +122,19 @@ jobs:
           if not isinstance(token, str) or len(token) < 100:
               raise SystemExit("Workflow identity token response was invalid.")
 
+          # Decode claims for diagnostics only. The Bridge remains the sole
+          # signature/authorization verifier; no raw claims or token material are logged.
+          from scripts.hr_oidc_subject_diagnostics import (
+              classify_subject, decode_unverified_claims, ephemeral_subject_fingerprint,
+          )
+          claims = decode_unverified_claims(token)
+          diagnostic = classify_subject(claims)
+          diagnostic["subject_fingerprint"] = ephemeral_subject_fingerprint(claims.get("sub"))
+          print("Private HR OIDC subject diagnostic: " + " ".join(
+              f"{key}={str(value).lower() if isinstance(value, bool) else value}"
+              for key, value in diagnostic.items()
+          ))
+
           upload = Request(
               "https://career-radar-dashboard.happytiswis.workers.dev/api/bridge/hr-acceptance-reports",
               data=report_bytes,

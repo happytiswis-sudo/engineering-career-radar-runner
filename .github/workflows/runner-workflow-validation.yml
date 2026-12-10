@@ -245,6 +245,8 @@ jobs:
           PY
       - name: Test private HR acceptance report workflow safeguards
         run: python -m unittest discover -s tests -p 'test_hr_acceptance_report_workflow.py' -v
+      - name: Test privacy-safe HR OIDC subject diagnostics
+        run: python -m unittest discover -s tests -p 'test_hr_oidc_subject_diagnostics.py' -v
       - name: Test Supabase persistence workflow gates
         run: python -m unittest discover -s tests -p 'test_production_scan_gates.py' -v
       - name: Test private R2 ATS cooldown state restore
