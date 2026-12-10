@@ -41,7 +41,7 @@ class PrivateHRAcceptanceWorkflowTests(unittest.TestCase):
         self.assertIn("response withheld", upload["run"])
         self.assertNotIn("upload-artifact", workflow_text)
         self.assertNotIn("GITHUB_STEP_SUMMARY", workflow_text)
-        self.assertIn("if: always()", cleanup["if"])
+        self.assertEqual(cleanup["if"], "always()")
         self.assertIn("private-source", cleanup["run"])
         self.assertIn("hr-acceptance-report.json", cleanup["run"])
         self.assertNotIn("set -x", workflow_text)
