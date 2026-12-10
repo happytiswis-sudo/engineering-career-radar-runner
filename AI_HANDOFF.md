@@ -6210,3 +6210,92 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private cleanup candidate SHA: `45cbcd4b185a6cf4731a00e94561b0eddb63f500`.
 - Paired validation PR title uses `[validate-private-branch]` so the private scanner regression checks this exact cleanup branch before the corrective private PR is merged.
 - This is a repository hygiene correction only; no deployment, database operation, scan, publication or recovery snapshot change.
+
+
+## 2026-12-10 — Private HR acceptance-report channel work started
+
+- Paired branch: `feat/private-hr-report-channel-v2-20261210`, based on runner `main` at `0926b757818a64b1c87ba835aae4db3189ad2fa6`.
+- Planned companion workflow: manual-only report generation from private scanner `main`, exact private source checkout via the existing read-only source token, and a GitHub OIDC-authenticated POST to the protected Bridge. No report JSON, score or CV evidence may be printed or uploaded as a public workflow artifact.
+- Implementation and validation will be paired with private branch `feat/private-hr-report-channel-v2-20261210`; runner PR title will use the exact-private-branch validation routing.
+- No production scan, Supabase migration, Cloudflare deployment, publication, R2 operation or recovery-snapshot modification.
+
+
+## 2026-12-10 — Private HR acceptance-report workflow implemented; validation pending
+
+- Paired private candidate SHA: `c3b7881e7d01e30afca2ee1ac17775c74851271d` on `feat/private-hr-report-channel-v2-20261210`; current runner candidate SHA before this handover append: `d9b93e1411e28ff9215d3fb2940a5a744951f15a`.
+- Added manual-only `.github/workflows/hr-acceptance-report.yml`. It requires `confirm_private_report=true`, runs only on runner `main`, checks out private Career Radar `main` with the existing read-only token, generates a private report in ephemeral runner temp storage and uploads directly to the Bridge using GitHub OIDC. No report artifact or workflow summary is created; the private checkout and report file are removed in an always-run cleanup step.
+- The Bridge accepts only the pinned workflow/ref/repository/event/audience and unique run attempt. The full report is encrypted in the Bridge before Supabase private-schema storage. Public runner logs expose only private source revision, report UUID and completed/abstained status; never score or evidence text.
+- Added runner YAML/security contract tests and added the private Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression to the paired private scanner workflow.
+- Production deployment remains separate. No migration applied, Cloudflare secret set, workflow dispatched, report generated, production scan, publication, Supabase write, R2 operation or recovery-snapshot change. Exact-candidate regression and runner workflow validation are pending.
+
+
+## 2026-12-10 — Reconciled v2 HR report candidate synchronized
+
+- Exact private candidate branch tip to validate: `afb5b016d232c98601edef7dcf4ca8322ac529f6` on `feat/private-hr-report-channel-v2-20261210`. The implementation/test files are the same as the original draft branch, now copied onto a branch based on the current private `main` after PR #442 cleanup.
+- Runner branch before this handover append: `a6c7c2e649bf767fa786a6957f9a6da38e748aac`; current branch is `feat/private-hr-report-channel-v2-20261210`, based on runner `main` after corrective runner handover PR #405.
+- The previous paired draft PRs #443/#406 were closed because their branch history diverged from current `main`; no implementation was merged or lost. This v2 pair is the clean-base replacement.
+- Exact-candidate private regression, Worker cryptographic test, runner workflow validation, and non-publishing smoke checks are pending.
+- No migration application, Cloudflare secret provisioning/deployment, report workflow dispatch, report storage, production scan, publication, R2 operation or recovery-snapshot modification.
+
+
+## 2026-12-10 — HR acceptance-report CI failure triage (pre-fix)
+
+- Current private PR #444 branch head observed: `8935106c0ecbda78bc116272beaa099b00ad8966`; paired runner PR #407 branch head: `e8d64482e8c248dbe6527640fdca7d1d9889662f`. Runner job logs confirm the private branch checkout resolved to the exact `8935106c0ecbda78bc116272beaa099b00ad8966` head (the PR description's older `afb5b016d232c98601edef7dcf4ca8322ac529f6` candidate is stale and must be corrected).
+- Exact private suite run `48515210836` and paired runner validation `48515210949` each reached 988 tests and failed on exactly two contract assertions: (1) migration test expected four occurrences of the phrase `security invoker`, but the migration has four executable clauses plus one explanatory comment; (2) static-button interaction contract lacks a route-map entry for `hrReportRefresh`, although the actual frontend event listener exists and calls `crHrReportLoad()`.
+- Dashboard PR validation `48515211049` also failed the same static-button route contract before any credential, Guardian, Worker or Bridge deployment step; all production deployment steps were skipped. Public runner smoke `48515210823` passed. Runner workflow YAML/security contract validation passed in `48515210949`.
+- Planned correction on this existing dedicated paired branch only: make the SQL assertion count executable `SECURITY INVOKER` clauses rather than comment text, add the existing refresh-button handler to the static interaction contract, synchronize both handovers and rerun the exact private candidate plus paired runner gates. Do not weaken the RLS/grant/scoreless-abstention assertions or bypass the frontend contract.
+- No production scan, report dispatch/generation/upload, Supabase migration application or write, Cloudflare secret change/deployment, public publication, R2 operation or recovery-snapshot modification occurred. Preserve every verified recovery snapshot; Direct Match/70% and frontend freeze remain in force.
+
+
+## 2026-12-10 — HR acceptance-report paired revalidation triggered
+
+- Private branch `feat/private-hr-report-channel-v2-20261210` includes the two test-only corrections documented in the private handover. Current private branch tip after the private handover sync: `a2630d62585c5ea8a972c89a8c46dc32d1f81b6d`.
+- SQL contract now counts four executable standalone `SECURITY INVOKER` clauses rather than counting the explanatory comment; frontend interaction contract now documents the existing `hrReportRefresh` click handler. No runtime assessment, privacy, authorization, encryption, or database behavior changed.
+- Runner PR #407 must validate this exact private branch tip. Earlier paired runs `48515210836` and `48515210949` failed at 988 tests on the two corrected contract assertions; public runner smoke `48515210823` passed. Dashboard validation `48515211049` failed on the same missing interaction-map entry, with all production deployment steps skipped.
+- New exact-candidate private regression, Worker OIDC/AES-GCM/password/abstention test, runner workflow validation, and dashboard PR validation are pending. No merge until final branch-tip CI is green.
+- No production scan, report workflow dispatch, report generation/upload, migration application, Cloudflare secret/deployment, public publication, Supabase/R2 mutation or recovery snapshot operation. Preserve verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — HR report Worker regression Node runtime compatibility triage (pre-fix)
+
+- Fresh private exact-candidate workflow `48525813026` checked out the intended private branch and passed the full 988-test suite, synthetic multilingual benchmark, frontend syntax/contracts, dashboard role-catalogue asset, extension manifest/scripts/API/discovery/schema and Arbeitsagentur tests. The only failing step was the new isolated HR report Worker test.
+- Worker test failure is test-harness initialization, not Worker behavior: Node.js 22.23.5 exposes `globalThis.crypto` as a getter, so the test's assignment `globalThis.crypto = webcrypto` throws before the Worker test executes. The Worker OIDC, AES-GCM, owner-password and scoreless-abstention assertions have therefore not yet run in CI.
+- Runner workflow validation `48525813333` passed, including the manual-only OIDC/report workflow safeguards. Dashboard PR validation `48525813141` passed its source and frontend contracts; Guardian admission, dashboard/Bridge deployment and post-deploy verification were all skipped.
+- Planned correction: use Node's native Web Crypto global when present and define a fallback only when absent, without assigning to the read-only global. Then synchronize the exact private candidate and rerun all paired gates. No weakening or skipping of the Worker security regression.
+- No report dispatch/generation/upload, production scan, Supabase migration/write, Cloudflare secret/deployment, publication, R2 operation or recovery snapshot change. Preserve all verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — HR report Worker regression re-run triggered
+
+- Latest private candidate branch tip: `c5423d46e8d09beb0d3b026e6b42c1ca2ca06b31` on `feat/private-hr-report-channel-v2-20261210`.
+- Worker test harness now uses Node's native Web Crypto global when available and only defines a fallback if absent; no application Worker/security logic changed.
+- Prior run `48525813026`: 988 private tests passed; synthetic benchmark, frontend, role catalogue, extension, API, schema and Arbeitsagentur checks passed. Worker security test alone failed before execution because Node.js 22.23.5 rejects assignment to its getter-only `globalThis.crypto`. This has been corrected; new exact-candidate validation pending.
+- Runner workflow validation `48525813333` passed. Dashboard source validation `48525813141` passed and all production deployment steps were skipped.
+- No report dispatch/upload, migration application, Cloudflare secret/deployment, production scan, publication, Supabase/R2 mutation or recovery snapshot operation. Preserve verified snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — Public retrieval regression missing PyYAML dependency (pre-fix)
+
+- Paired validation run `48526432003` passed exact private branch checkout, the 988-test private suite, synthetic multilingual benchmark, frontend contracts, dashboard role catalogue, extension scripts/API/discovery/schema, Arbeitsagentur tests, and the private HR report Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression. Genuine Chromium dashboard interaction regression also passed.
+- The final public retrieval-engine test discovery failed importing runner test `tests/test_hr_acceptance_report_workflow.py` because it imports `yaml` and the isolated public retrieval test job does not install PyYAML. This is a runner test-environment dependency omission, not an application or report workflow failure.
+- The runner workflow-validation job itself already installs PyYAML and its workflow/security contract test passed. The paired regression job is separate and therefore needs its own explicit test dependency installation before public test discovery.
+- Planned correction on the same dedicated paired branch: install PyYAML in the public retrieval regression step before unittest discovery, then rerun the exact private candidate and all paired gates. Do not remove or skip the workflow contract test.
+- No production scan, report dispatch/generation/upload, Supabase migration/write, Cloudflare secret/deployment, public publication, R2 operation or recovery snapshot change. Preserve verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — Public retrieval PyYAML dependency fix (revalidation pending)
+
+- Updated runner `.github/workflows/private-scanner-regression.yml` so the public retrieval-engine test step installs pinned `PyYAML==6.0.2` before unittest discovery. This supplies the dependency required by the new workflow-contract test; the test remains enabled and is not bypassed.
+- No private scanner, assessment, report exporter, Bridge, encryption, database or dashboard runtime behavior changed. Prior exact candidate passed 988 private tests, synthetic multilingual benchmark, frontend/extension/schema/API/Arbeitsagentur checks, HR Worker security regression and Chromium; only public retrieval discovery failed on the missing `yaml` module.
+- Fresh paired CI must validate the runner workflow change and exact private candidate before merge. No production scan, report dispatch/upload, Supabase migration/write, Cloudflare secret/deployment, publication, R2 operation or recovery snapshot modification occurred. Preserve all verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — HR acceptance-report channel exact-candidate validation GREEN
+
+- Final private branch candidate tested: `d13c85cdad12e2d9bf09770e1537d326f7fc2567`; runner job log explicitly checked out this exact private SHA. Paired runner private regression `48527307651` and runner workflow validation `48527307758` completed successfully.
+- Exact private Python suite: **988 tests, 0 failures, 0 errors, 0 skipped**. The 13-case synthetic multilingual retrieval benchmark passed.
+- Additional green gates: private frontend syntax/contracts; Dashboard public role catalogue; extension scripts/manifest, API, discovery batching and schema; Arbeitsagentur; HR report Worker security regression (pinned GitHub OIDC allowlist, owner-password gate, AES-GCM encryption/decryption round-trip, scoreless abstention); genuine Chromium dashboard boot/interactions with `uncaughtPageErrors=0`; public retrieval regression **138 tests passed**; tested extension package uploaded to runner workflow artifact and private checkout cleanup succeeded.
+- Runner workflow validation `48527307758` passed; public runner smoke `48527307780` passed. Dashboard source validation `48527307702` passed; Guardian admission, dashboard Worker deployment, Bridge deployment and post-deployment checks were explicitly skipped. These are validation/preview results, not production release.
+- Exact private Master CV remained read-only and private. CI logs contain only the test summary and safe diagnostics; no CV text, report excerpts, assessment score or report body was logged or uploaded as a public artifact. The manual report workflow was not dispatched.
+- PR #444 and paired runner PR #407 remain open and unmerged to preserve the production boundary. Supabase migration has not been applied; `HR_REPORT_ENCRYPTION_KEY` has not been provisioned; no Cloudflare Worker/Bridge deployment, report upload, live scan, publication, Supabase/R2 write, or recovery-snapshot modification occurred. Preserve every verified recovery snapshot. Direct Match/70% and frontend freeze unchanged.
+- Next release gate is a separate, explicit authorization to apply the private-schema migration, provision the Cloudflare encryption secret, deploy the Bridge/dashboard through Guardian controls, then manually generate and inspect the private acceptance report. Do not perform these release actions as part of code validation.
