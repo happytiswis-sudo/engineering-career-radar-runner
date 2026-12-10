@@ -6281,3 +6281,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The runner workflow-validation job itself already installs PyYAML and its workflow/security contract test passed. The paired regression job is separate and therefore needs its own explicit test dependency installation before public test discovery.
 - Planned correction on the same dedicated paired branch: install PyYAML in the public retrieval regression step before unittest discovery, then rerun the exact private candidate and all paired gates. Do not remove or skip the workflow contract test.
 - No production scan, report dispatch/generation/upload, Supabase migration/write, Cloudflare secret/deployment, public publication, R2 operation or recovery snapshot change. Preserve verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — Public retrieval PyYAML dependency fix (revalidation pending)
+
+- Updated runner `.github/workflows/private-scanner-regression.yml` so the public retrieval-engine test step installs pinned `PyYAML==6.0.2` before unittest discovery. This supplies the dependency required by the new workflow-contract test; the test remains enabled and is not bypassed.
+- No private scanner, assessment, report exporter, Bridge, encryption, database or dashboard runtime behavior changed. Prior exact candidate passed 988 private tests, synthetic multilingual benchmark, frontend/extension/schema/API/Arbeitsagentur checks, HR Worker security regression and Chromium; only public retrieval discovery failed on the missing `yaml` module.
+- Fresh paired CI must validate the runner workflow change and exact private candidate before merge. No production scan, report dispatch/upload, Supabase migration/write, Cloudflare secret/deployment, publication, R2 operation or recovery snapshot modification occurred. Preserve all verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
