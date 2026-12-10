@@ -6545,3 +6545,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Supabase report table exists in private schema, RLS enabled, anon/authenticated SELECT denied, service_role SELECT only. report_count=0. AES-256-GCM envelope implementation is verified in code, but no actual report ciphertext/read-back or FERCHAU assessment is verified until the controlled manual run succeeds.
 - Supabase separate security review: 167 public tables have RLS disabled, but effective privilege query returned zero with anon/authenticated privileges; this is a defense-in-depth concern, not evidence of current Data API exposure. 13 private tables have RLS without policies, including HR report table, and leaked-password protection is disabled. Do not auto-change these unrelated controls without a policy/access review.
 - Preserve all verified recovery snapshots. No public vacancy publication or R2 recovery-object mutation.
+
+
+---
+
+# PRIVATE HR ACCEPTANCE OIDC SUBJECT DIAGNOSIS — 2026-12-11
+
+- Reviewed runner workflow-dispatch run `48673196451` (runner commit `658c9313cfc3ba25568edbab4e7f08d43e1e9ed2`) and failed job `149604351038`. Generation, read-only private-source checkout, and cleanup all succeeded; only the OIDC-authenticated upload failed.
+- Sanitized diagnostic: HTTP 401, `failed_claims=sub`, `subject_format=different_repository_subject`, Cloudflare Ray ID `a6800bf84d73f086-DFW`. The raw JWT and claim values were not exposed in logs.
+- Inspected the GitHub runner workflow: it runs in `happytiswis-sudo/engineering-career-radar-runner`, on `refs/heads/main`, triggered by `workflow_dispatch`, with audience `career-radar-hr-acceptance`.
+- Inspected private source `cloudflare/search-worker.js` and the currently active Cloudflare Bridge deployment (version 135, deployed 2026-12-10 16:13:44 UTC). The deployed Worker source pins `HR_REPORT_REPOSITORY` to the runner repository and pins the exact workflow path/ref. Its subject validator rejects any other repository subject. Therefore this is not evidence that the private-source checkout changed the OIDC repository context; the rejected token's `sub` did not match the pinned runner repository subject.
+- The live diagnostic is sufficient to classify the failure as a subject-claim mismatch, but it does not reveal the raw `sub` (deliberately withheld). The GitHub connector does not expose the repository/org OIDC subject-customization settings endpoint. Do not broaden the Bridge allowlist, accept arbitrary `repo:` subjects, or infer a replacement subject.
+- Next safe step: obtain a fresh, privacy-preserving subject-shape diagnostic from a controlled manual run (e.g. compare parsed subject repository/ref shape with the signed `repository` and `ref` claims, emitting only fixed enums/booleans and a one-way fingerprint), then make the narrowest exact-match policy correction with regression coverage.
+- No production deployment, secret change, Supabase write, report upload/read-back, live scanner run, R2 operation, or recovery-snapshot modification/deletion was performed. Production remains unchanged; preserve all verified recovery snapshots.
