@@ -6144,3 +6144,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Post-merge workflow invocation #48433041590 (`event=push`) completed successfully at 2026-12-09T23:42:48Z. Its actual log recorded Guardian run #72, success, completed at 22:43:09Z, age 59.6 minutes, and the decision `refresh not yet due`. This proves the workflow's decision path runs; it correctly did not dispatch while the report was below threshold.
 - At the warm-start observation, the 65-minute threshold was due at 23:48:09Z. If no newer Guardian run appears, the 23:47Z tick is still below threshold and the 23:57Z tick is expected to dispatch. This is a prediction; verify a real `event=schedule` run and its logs plus the resulting Guardian workflow run before claiming the dispatch happened.
 - No manual dispatch or Guardian refresh was performed. Warm-start decision did not write R2. No Cloudflare Worker deployment, production scan, Supabase mutation, or recovery snapshot/manifest/archive/encrypted-backup modification occurred. Preserve all verified recovery snapshots. Frontend and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — Paired HR scanner acceptance harness (pre-work)
+
+- Paired with private Career Radar branch `feat/hr-scanner-acceptance-harness-20261210` for a controlled, non-publishing HR scanner acceptance harness.
+- Runner-side work is limited to synchronizing this handover and invoking the existing exact-private-candidate regression for the same branch name. No production scan, publishing, deployment, Supabase/R2 mutation, or recovery snapshot operation is authorized or required.
+- The private candidate will exercise the existing HR orchestrator against a real vacancy snapshot and the private Master CV after the existing CV sanitizer. Tests must not print or upload raw CV content or evidence excerpts.
+- Preserve the frontend freeze and Direct Match/70% behavior. No runner production workflow behavior or credentials are to be changed for this acceptance harness.
+- Pre-work note only; implementation and validation have not started.
