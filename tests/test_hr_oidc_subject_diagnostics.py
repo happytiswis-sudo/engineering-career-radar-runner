@@ -30,10 +30,12 @@ class OidcSubjectDiagnosticsTests(unittest.TestCase):
         self.assertFalse(result["subject_matches_signed_repository_ref"])
 
     def test_repository_id_subject_is_classified_not_authorized(self):
-        result = classify_subject({"sub": "repo_id:1455010889:ref:refs/heads/main",
+        result = classify_subject({"sub": "repo:1455010889:ref:refs/heads/main",
                                    "repository": "happytiswis-sudo/engineering-career-radar-runner",
                                    "ref": "refs/heads/main", "repository_id": "1455010889"})
         self.assertEqual(result["subject_kind"], "repository_id_subject")
+        self.assertTrue(result["subject_repo_matches_repository_id_claim"])
+        self.assertTrue(result["subject_ref_matches_ref_claim"])
         self.assertFalse(result["subject_matches_signed_repository_ref"])
 
     def test_pull_request_and_environment_subjects_are_distinguished(self):
