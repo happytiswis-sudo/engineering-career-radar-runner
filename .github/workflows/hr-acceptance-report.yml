@@ -148,6 +148,7 @@ jobs:
               body = error.read(4096)
               classification = safe_failure_class(error.code, content_type, body)
               failed_claims = []
+              subject_format = "unavailable"
               try:
                   payload = json.loads(body.decode("utf-8", errors="replace"))
                   candidates = payload.get("failed_claims", []) if isinstance(payload, dict) else []
@@ -156,8 +157,16 @@ jobs:
                       "repository_owner", "ref", "event_name", "workflow_ref", "sub",
                       "run_id", "run_attempt"
                   }
+                  allowed_subject_formats = {
+                      "expected_branch_subject", "pull_request_subject", "environment_subject",
+                      "branch_or_tag_subject_other", "workflow_subject", "repository_scoped_other",
+                      "different_repository_subject", "missing_or_non_string", "unrecognized_subject_format"
+                  }
                   if isinstance(candidates, list):
                       failed_claims = sorted({x for x in candidates if isinstance(x, str) and x in allowed_claims})
+                  candidate_format = payload.get("subject_format") if isinstance(payload, dict) else None
+                  if isinstance(candidate_format, str) and candidate_format in allowed_subject_formats:
+                      subject_format = candidate_format
               except (ValueError, UnicodeError):
                   pass
               ray_id = headers.get("CF-Ray", "unavailable")
@@ -165,9 +174,10 @@ jobs:
               print(
                   "Private report upload diagnostic: "
                   "http_status=%d response_type=%s classification=%s "
-                  "cf_ray=%s server=%s failed_claims=%s"
+                  "cf_ray=%s server=%s failed_claims=%s subject_format=%s"
                   % (error.code, response_type, classification, ray_id, server,
-                     ",".join(failed_claims) if failed_claims else "unavailable")
+                     ",".join(failed_claims) if failed_claims else "unavailable",
+                     subject_format)
               )
               raise SystemExit("Private report upload rejected; response withheld.") from None
           except (URLError, TimeoutError, ValueError):
