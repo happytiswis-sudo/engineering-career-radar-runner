@@ -161,6 +161,7 @@ jobs:
                       "expected_branch_subject", "pull_request_subject", "environment_subject",
                       "branch_or_tag_subject_other", "workflow_subject", "repository_scoped_other",
                       "private_source_repository_subject", "private_source_repository_subject_other",
+              "repository_id_branch_subject", "repository_id_subject_other",
                       "different_repository_subject", "missing_or_non_string", "unrecognized_subject_format"
                   }
                   if isinstance(candidates, list):
