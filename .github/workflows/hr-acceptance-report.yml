@@ -53,7 +53,7 @@ jobs:
           private_sha="$(git -C private-source rev-parse HEAD)"
           echo "Private source revision: ${private_sha}"
           cd private-source
-          python scripts/generate_hr_acceptance_report.py \
+          PYTHONPATH=. python scripts/generate_hr_acceptance_report.py \
             --output "$RUNNER_TEMP/hr-acceptance-report.json" \
             --source-revision "$private_sha"
           test -s "$RUNNER_TEMP/hr-acceptance-report.json"
@@ -61,9 +61,6 @@ jobs:
 
       - name: Obtain short-lived GitHub OIDC identity and upload encrypted report
         shell: bash
-        env:
-          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
-          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -71,8 +68,7 @@ jobs:
           import os
           from pathlib import Path
           from urllib.error import HTTPError, URLError
-          from urllib.parse import urlsplit
-          from urllib.request import Request, urlopen
+                    from urllib.request import Request, urlopen
 
           report_path = Path(os.environ["RUNNER_TEMP"]) / "hr-acceptance-report.json"
           report_bytes = report_path.read_bytes()
