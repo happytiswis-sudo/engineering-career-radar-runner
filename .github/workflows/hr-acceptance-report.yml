@@ -147,13 +147,27 @@ jobs:
               )
               body = error.read(4096)
               classification = safe_failure_class(error.code, content_type, body)
+              failed_claims = []
+              try:
+                  payload = json.loads(body.decode("utf-8", errors="replace"))
+                  candidates = payload.get("failed_claims", []) if isinstance(payload, dict) else []
+                  allowed_claims = {
+                      "signature", "iss", "aud", "exp", "nbf", "iat", "repository",
+                      "repository_owner", "ref", "event_name", "workflow_ref", "sub",
+                      "run_id", "run_attempt"
+                  }
+                  if isinstance(candidates, list):
+                      failed_claims = sorted({x for x in candidates if isinstance(x, str) and x in allowed_claims})
+              except (ValueError, UnicodeError):
+                  pass
               ray_id = headers.get("CF-Ray", "unavailable")
               server = headers.get("Server", "unavailable")
               print(
                   "Private report upload diagnostic: "
                   "http_status=%d response_type=%s classification=%s "
-                  "cf_ray=%s server=%s"
-                  % (error.code, response_type, classification, ray_id, server)
+                  "cf_ray=%s server=%s failed_claims=%s"
+                  % (error.code, response_type, classification, ray_id, server,
+                     ",".join(failed_claims) if failed_claims else "unavailable")
               )
               raise SystemExit("Private report upload rejected; response withheld.") from None
           except (URLError, TimeoutError, ValueError):
