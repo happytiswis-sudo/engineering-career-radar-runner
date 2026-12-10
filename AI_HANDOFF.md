@@ -6202,3 +6202,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Acceptance uses the FERCHAU aerospace vacancy snapshot plus the private Master CV after its existing sanitizer. The test requires traceable vacancy requirements and CV evidence, and verifies valid HR Readiness output or explicit no-score abstention. Low-quality inputs and specialist failure must abstain. Candidate-specific score/status and CV excerpts remain absent from public CI output.
 - No production scan, publication, deployment, Supabase/R2 mutation, or recovery snapshot operation. Cloudflare Guardian admission and all production deployment/post-deployment steps were skipped. Frontend freeze and Direct Match/70% remain unchanged.
 - The merged work is a controlled acceptance harness, not production scanner or dashboard integration. Any live integration/report delivery is a separate release gate.
+
+
+## 2026-12-10 — Private HR acceptance-report channel work started
+
+- Paired branch: `feat/private-hr-acceptance-report-channel-20261210`, based on runner `main` at `0926b757818a64b1c87ba835aae4db3189ad2fa6`.
+- Planned companion workflow: manual-only report generation from private scanner `main`, exact private source checkout via the existing read-only source token, and a GitHub OIDC-authenticated POST to the protected Bridge. No report JSON, score or CV evidence may be printed or uploaded as a public workflow artifact.
+- Implementation and validation will be paired with private branch `feat/private-hr-acceptance-report-channel-20261210`; runner PR title will use the exact-private-branch validation routing.
+- No production scan, Supabase migration, Cloudflare deployment, publication, R2 operation or recovery-snapshot modification.
