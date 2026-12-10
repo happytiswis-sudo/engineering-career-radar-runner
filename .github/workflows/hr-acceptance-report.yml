@@ -70,6 +70,37 @@ jobs:
           from urllib.error import HTTPError, URLError
           from urllib.request import Request, urlopen
 
+          def safe_failure_class(status, content_type, response_body):
+              """Map known gateway errors to fixed labels; never emit upstream text."""
+              try:
+                  payload = json.loads(response_body.decode("utf-8", errors="replace"))
+              except (ValueError, UnicodeError):
+                  payload = {}
+              message = payload.get("error") if isinstance(payload, dict) else None
+              known = {
+                  "Origin not allowed": "bridge_cors_origin_rejected",
+                  "Dashboard origin not allowed": "bridge_cors_dashboard_origin_rejected",
+                  "Requested browser header is not allowed": "bridge_cors_header_rejected",
+                  "Unauthorized dashboard API request": "bridge_gateway_key_rejected",
+                  "GitHub Actions identity token required": "bridge_oidc_token_missing",
+                  "Invalid workflow identity token": "bridge_oidc_token_malformed",
+                  "Workflow identity is not authorized to publish private acceptance reports": "bridge_oidc_claims_rejected",
+                  "Workflow identity signature invalid": "bridge_oidc_signature_rejected",
+                  "Workflow identity signing key not recognized": "bridge_oidc_signing_key_unrecognized",
+                  "Workflow identity verification unavailable": "bridge_oidc_verification_unavailable",
+                  "Private report storage unavailable": "bridge_supabase_storage_unavailable",
+                  "Private report encryption is not configured": "bridge_encryption_not_configured",
+              }
+              if isinstance(message, str) and message in known:
+                  return known[message]
+              if status == 403 and "text/html" in (content_type or "").lower():
+                  return "cloudflare_edge_access_or_waf_rejection"
+              if status == 403:
+                  return "http_403_unclassified"
+              if status in (401, 403):
+                  return "authorization_rejected_unclassified"
+              return "http_error_unclassified"
+
           report_path = Path(os.environ["RUNNER_TEMP"]) / "hr-acceptance-report.json"
           report_bytes = report_path.read_bytes()
           if not report_bytes or len(report_bytes) > 1_500_000:
@@ -98,6 +129,7 @@ jobs:
                   "Authorization": "Bearer " + token,
                   "Content-Type": "application/json",
                   "Accept": "application/json",
+                  "User-Agent": "CareerRadar-HRAcceptance/1.0 (GitHub Actions)",
               },
               method="POST",
           )
@@ -106,12 +138,29 @@ jobs:
                   result = json.loads(response.read().decode("utf-8"))
                   status = response.status
           except HTTPError as error:
-              # Never print the response body or report payload in public CI logs.
-              raise SystemExit("Private report upload rejected (HTTP %d); response withheld." % error.code) from None
+              # Emit only response metadata and a fixed allowlisted classification.
+              # Never print response text, report content, tokens, or request headers.
+              headers = error.headers or {}
+              content_type = headers.get("Content-Type", "")
+              response_type = "json" if "json" in content_type.lower() else (
+                  "html" if "text/html" in content_type.lower() else "other"
+              )
+              body = error.read(4096)
+              classification = safe_failure_class(error.code, content_type, body)
+              ray_id = headers.get("CF-Ray", "unavailable")
+              server = headers.get("Server", "unavailable")
+              print(
+                  "Private report upload diagnostic: "
+                  "http_status=%d response_type=%s classification=%s "
+                  "cf_ray=%s server=%s"
+                  % (error.code, response_type, classification, ray_id, server)
+              )
+              raise SystemExit("Private report upload rejected; response withheld.") from None
           except (URLError, TimeoutError, ValueError):
               raise SystemExit("Private report upload failed; response withheld.") from None
 
           if status != 201 or result.get("stored") is not True:
+              print("Private report upload diagnostic: http_status=%d response_type=json classification=success_contract_rejected cf_ray=unavailable server=unavailable" % status)
               raise SystemExit("Private report storage did not confirm success.")
           report_id = result.get("report_id")
           report_status = result.get("status")
