@@ -10,6 +10,8 @@ from typing import Any
 
 EXPECTED_REPOSITORY = "happytiswis-sudo/engineering-career-radar-runner"
 EXPECTED_REF = "refs/heads/main"
+EXPECTED_PRIVATE_SOURCE_REPOSITORY = "happytiswis-sudo/engineering-career-radar"
+EXPECTED_PRIVATE_SOURCE_REPOSITORY_ID = "1433030579"
 
 
 def decode_unverified_claims(jwt: str) -> dict[str, Any]:
@@ -37,7 +39,7 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
             subject_repo, suffix = sub[5:].split(":", 1)
             if suffix.startswith("ref:"):
                 subject_ref = suffix[4:]
-                if subject_repo.isdigit() and str(claims.get("repository_id") or "") == subject_repo:
+                if subject_repo.isdigit():
                     kind = "repository_id_subject"
                 else:
                     kind = "branch_or_tag_ref"
@@ -58,10 +60,17 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
         "subject_is_string": is_string,
         "subject_repo_matches_repository_claim": bool(subject_repo is not None and subject_repo == repository),
         "subject_ref_matches_ref_claim": bool(subject_ref is not None and subject_ref == ref),
+        "subject_repo_is_numeric": bool(subject_repo is not None and subject_repo.isdigit()),
         "subject_repo_matches_repository_id_claim": bool(
             subject_repo is not None and subject_repo.isdigit()
             and subject_repo == str(claims.get("repository_id") or "")
         ),
+        "subject_repo_matches_repository_owner_id_claim": bool(
+            subject_repo is not None and subject_repo.isdigit()
+            and subject_repo == str(claims.get("repository_owner_id") or "")
+        ),
+        "subject_repo_matches_private_source_repository_claim": subject_repo == EXPECTED_PRIVATE_SOURCE_REPOSITORY,
+        "subject_repo_matches_private_source_repository_id": subject_repo == EXPECTED_PRIVATE_SOURCE_REPOSITORY_ID,
         "repository_claim_matches_expected": repository == EXPECTED_REPOSITORY,
         "ref_claim_matches_expected": ref == EXPECTED_REF,
         "subject_matches_signed_repository_ref": bool(is_string and sub == f"repo:{repository}:ref:{ref}"),
