@@ -6367,3 +6367,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - CI routing correction for paired validation: runner PR #409 uses the `[validate-private-branch]` marker so the reusable regression checks out the same-named private branch `fix/hr-oidc-claim-diagnostics-20261210`, not the unrelated runner commit SHA. The first attempt before adding this marker failed at checkout with `upload-pack: not our ref`; it did not execute private tests. A fresh exact-branch regression is required before merge.
+
+
+# OIDC CLAIM DIAGNOSTIC PR CI STATUS — 2026-12-10 13:33 UTC
+
+- Paired PRs: private #446 and runner #409. Runner PR title now carries `[validate-private-branch]` so CI resolves the matching private branch ref. The initial failed run `48556998496` was a test-routing failure (attempted to checkout runner SHA `7d582321320c43e8668fc55f2aadee8f14bb4528` from the private repository); no tests ran in that attempt. The routing marker was added and a fresh run was triggered.
+- Fresh private regression run `48557381467` is in progress at `Run private full Python suite without printing private test output`; checkout and initial setup steps succeeded, no test failures reported yet. Runner workflow validation `48557381523` is in progress at the same private full-suite reusable job; its local YAML/security validation and Cloro credential-presence steps passed. Public runner smoke `48557381476` passed. Dashboard deployment workflow `48557381450` passed with production deployment steps skipped for this PR.
+- Do not merge until the exact private-branch regression completes green. No Cloudflare Worker deployment, Supabase mutation, report storage, production scan, publication, R2 change or recovery-snapshot modification has occurred. Preserve all verified recovery snapshots.
