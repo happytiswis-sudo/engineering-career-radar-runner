@@ -6555,3 +6555,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Local classification checks cover expected repository/ref, unrelated repository, wrong branch, repository-ID subject, pull-request subject and environment subject. GitHub Actions CI is still required for the branch's exact head.
 - The diagnostic must be observed in a new controlled manual workflow_dispatch before any exact authorization correction. Do not infer the live subject format from an earlier run or accept arbitrary repository subjects.
 - No production deployment, secret mutation, Supabase write, report upload, R2 operation, or recovery-snapshot mutation/deletion. Preserve all verified recovery snapshots.
+
+- Follow-up CI wiring: `.github/workflows/runner-workflow-validation.yml` now runs the seven subject-diagnostic unit tests as a dedicated step. This was added after initial CI started, so the latest branch head must receive a fresh complete validation cycle before merge.
