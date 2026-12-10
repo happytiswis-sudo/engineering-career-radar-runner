@@ -6461,3 +6461,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No report storage or Supabase read-back occurred in run #4. No production deployment, public vacancy publication, R2 mutation or recovery-snapshot modification. Preserve all verified recovery snapshots.
 
 - PR #417 title carries `[validate-private-branch]` so the runner regression resolves the same-named private Bridge branch, not the public runner commit SHA. A follow-up commit was pushed after adding this marker to ensure the CI event resolves the intended private candidate.
+
+
+# HR OIDC SUBJECT REPOSITORY DIAGNOSTIC — MERGED / PROTECTED RELEASE PREFLIGHT — 2026-12-10
+
+- Manual run #4 evidence: HTTP 401, failed claim `sub` only, sanitized enum `different_repository_subject`. All other identity predicates passed. No report stored.
+- Private PR #453 merged as `b3c740f00e90d7a7ef99adff91fa9d1aea8317ff`; runner PR #417 merged as `00becb8da24659d85bfe5d68652f7ec7d1aa532b`.
+- Full exact private branch regression run `48569509010` SUCCESS, including Python, synthetic retrieval, frontend, extension/API/schema, Arbeitsagentur, HR Bridge security/encryption, Chromium dashboard interactions, public retrieval and extension packaging. Runner workflow validation `48569509014` SUCCESS; public smoke `48569509052` SUCCESS; private Worker preview build passed. PR-stage production deployment steps were skipped.
+- The merged Bridge only adds safe classification for exact/private-source-scoped subject shapes. It continues to reject private-source subjects pending evidence and retains all signed claim checks. No authorization relaxation is deployed.
+- Release: trigger the existing `deploy-cloudflare-dashboard.yml` using a dedicated documentation-only runner PR whose squash commit title includes `[dashboard-deploy]`. The workflow must require Cloudflare credentials and fresh signed Guardian/backup-health admission before deploying dashboard/Bridge; do not bypass the gate. Preserve encrypted Worker secrets and all verified recovery snapshots.
+- After protected deployment and post-deploy health/Guardian/CORS checks pass, request exactly one owner-triggered manual-only `hr-acceptance-report.yml` run with `confirm_private_report=true`. Inspect finite subject classification only. If it identifies exact private-source main-ref subject, consider a narrow dual-claim policy retaining signed runner `repository`, owner, ref, event, workflow_ref, audience, issuer, signature, expiry and run ID/attempt checks. Never allow arbitrary, unknown, environment, pull_request or alternate-ref subjects.
+- No Supabase report write/read-back or public vacancy publication occurred. No R2 object or recovery snapshot was modified. Preserve every verified recovery snapshot.
