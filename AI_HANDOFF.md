@@ -6422,3 +6422,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Dedicated branch: fix/hr-oidc-subject-shape-20261210. Runner upload diagnostics now accept and log only a finite allowlist of Bridge subject-format enum labels. No JWT, claim value, environment name, report content, CV content, or secret is logged.
 - Pending: paired private/runner PR CI and full private regression must pass against exact heads. Do not merge until green. After merge, protected Guardian-gated Bridge deployment is required; then the owner must trigger exactly one manual-only acceptance run to observe the sanitized subject format.
 - No production scan/publication, Supabase write, encrypted report storage, R2 mutation, or recovery-snapshot modification occurred. Preserve every verified recovery snapshot.
+
+
+# HR OIDC SUBJECT-SHAPE CI FOLLOW-UP — 2026-12-10
+
+- Paired PRs opened: private #450 and runner #414. Runner workflow validation run 48566143448 passed its YAML/security/workflow safeguards. Full private regression is still running; do not treat it as green until complete and confirm the exact private candidate SHA.
+- PR deployment-validation run 48566143376 failed at the pre-deploy private-source JavaScript syntax check because the first private branch revision temporarily contained a duplicate subject-classifier declaration. No production deployment steps ran: credential check, Guardian gate, Dashboard deploy, Bridge deploy, and post-deploy verification were all skipped. The duplicate declaration was removed in private branch commit 5dfbb99445ebf7d14ca1fc555eeb64bd656e0c8d. Re-trigger validation against this corrected private head before merge.
+- No production resources were changed. Preserve all verified recovery snapshots.
