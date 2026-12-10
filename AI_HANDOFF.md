@@ -6494,3 +6494,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No Supabase write/read-back, production publication, R2 mutation or recovery snapshot changes. Preserve all verified snapshots.
 
 - CI routing note: the first runner PR validation selected the public runner PR SHA as a private scanner candidate because the initial PR title did not match the workflow's documented `test:`/`docs:` routing rules; that checkout failure was a validation-routing issue, not a test assertion. PR #420 title was corrected to `test:` so the next CI event selects private `main` for baseline regression. No production action.
+
+
+# HR OIDC REPOSITORY-ID SUBJECT DIAGNOSTIC — RELEASE PREFLIGHT — 2026-12-10
+
+- Paired diagnostic PRs merged after green checks: private Bridge PR #456 -> `2941ef1999caa4d84b03fae9d338314a8e56184b`; runner PR #420 -> `43cf97bc2e0ae1e658f79c7143047dd5d91c7453`.
+- Runner exact-candidate regression run `48587112851` SUCCESS: private Python suite, synthetic retrieval benchmark, frontend contracts, dashboard asset regression, extension manifest/API/schema, Arbeitsagentur, HR Bridge OIDC/encryption security tests, Chromium interactions, public retrieval regression and package upload all passed. Runner validation `48587108908`, public smoke `48587108807`, and Cloudflare preview build check passed.
+- Diagnostic change adds finite classification for a repository-ID-shaped `sub` only when the signed `repository_id` claim equals the pinned runner repository ID. It remains fail-closed and explicitly tested to reject that subject; no Supabase call occurs. This is diagnostic evidence gathering, not authorization.
+- Next release: protected Cloudflare dashboard/Bridge deployment via this workflow's existing [dashboard-deploy] push marker. Pre-deploy signed R2 Guardian/backup-health gate must pass; retain Cloudflare encrypted secrets and do not mutate backup objects or verified recovery snapshots. Verify post-deploy health, Guardian freshness/readiness and HF CORS.
+- After deployment, one manual-only acceptance run is needed to obtain the finite subject classification from the production Bridge. Never inspect or log JWT values. Only if the observed enum is the exact repository-ID/main subject and all other signed runner claims remain pinned may a separate narrowly scoped auth PR be prepared. Otherwise stay fail-closed.
+- No acceptance report has been stored for this run; no AES-GCM read-back or actual FERCHAU assessment is yet verified. No public publication, R2 mutation or recovery-snapshot change. Preserve every verified recovery snapshot.
