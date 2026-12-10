@@ -6210,3 +6210,20 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact private cleanup candidate SHA: `45cbcd4b185a6cf4731a00e94561b0eddb63f500`.
 - Paired validation PR title uses `[validate-private-branch]` so the private scanner regression checks this exact cleanup branch before the corrective private PR is merged.
 - This is a repository hygiene correction only; no deployment, database operation, scan, publication or recovery snapshot change.
+
+
+## 2026-12-10 — Private HR acceptance-report channel work started
+
+- Paired branch: `feat/private-hr-report-channel-v2-20261210`, based on runner `main` at `0926b757818a64b1c87ba835aae4db3189ad2fa6`.
+- Planned companion workflow: manual-only report generation from private scanner `main`, exact private source checkout via the existing read-only source token, and a GitHub OIDC-authenticated POST to the protected Bridge. No report JSON, score or CV evidence may be printed or uploaded as a public workflow artifact.
+- Implementation and validation will be paired with private branch `feat/private-hr-report-channel-v2-20261210`; runner PR title will use the exact-private-branch validation routing.
+- No production scan, Supabase migration, Cloudflare deployment, publication, R2 operation or recovery-snapshot modification.
+
+
+## 2026-12-10 — Private HR acceptance-report workflow implemented; validation pending
+
+- Paired private candidate SHA: `c3b7881e7d01e30afca2ee1ac17775c74851271d` on `feat/private-hr-report-channel-v2-20261210`; current runner candidate SHA before this handover append: `d9b93e1411e28ff9215d3fb2940a5a744951f15a`.
+- Added manual-only `.github/workflows/hr-acceptance-report.yml`. It requires `confirm_private_report=true`, runs only on runner `main`, checks out private Career Radar `main` with the existing read-only token, generates a private report in ephemeral runner temp storage and uploads directly to the Bridge using GitHub OIDC. No report artifact or workflow summary is created; the private checkout and report file are removed in an always-run cleanup step.
+- The Bridge accepts only the pinned workflow/ref/repository/event/audience and unique run attempt. The full report is encrypted in the Bridge before Supabase private-schema storage. Public runner logs expose only private source revision, report UUID and completed/abstained status; never score or evidence text.
+- Added runner YAML/security contract tests and added the private Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression to the paired private scanner workflow.
+- Production deployment remains separate. No migration applied, Cloudflare secret set, workflow dispatched, report generated, production scan, publication, Supabase write, R2 operation or recovery-snapshot change. Exact-candidate regression and runner workflow validation are pending.
