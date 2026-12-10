@@ -6263,3 +6263,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation `48525813333` passed, including the manual-only OIDC/report workflow safeguards. Dashboard PR validation `48525813141` passed its source and frontend contracts; Guardian admission, dashboard/Bridge deployment and post-deploy verification were all skipped.
 - Planned correction: use Node's native Web Crypto global when present and define a fallback only when absent, without assigning to the read-only global. Then synchronize the exact private candidate and rerun all paired gates. No weakening or skipping of the Worker security regression.
 - No report dispatch/generation/upload, production scan, Supabase migration/write, Cloudflare secret/deployment, publication, R2 operation or recovery snapshot change. Preserve all verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — HR report Worker regression re-run triggered
+
+- Latest private candidate branch tip: `c5423d46e8d09beb0d3b026e6b42c1ca2ca06b31` on `feat/private-hr-report-channel-v2-20261210`.
+- Worker test harness now uses Node's native Web Crypto global when available and only defines a fallback if absent; no application Worker/security logic changed.
+- Prior run `48525813026`: 988 private tests passed; synthetic benchmark, frontend, role catalogue, extension, API, schema and Arbeitsagentur checks passed. Worker security test alone failed before execution because Node.js 22.23.5 rejects assignment to its getter-only `globalThis.crypto`. This has been corrected; new exact-candidate validation pending.
+- Runner workflow validation `48525813333` passed. Dashboard source validation `48525813141` passed and all production deployment steps were skipped.
+- No report dispatch/upload, migration application, Cloudflare secret/deployment, production scan, publication, Supabase/R2 mutation or recovery snapshot operation. Preserve verified snapshots; Direct Match/70% and frontend freeze unchanged.
