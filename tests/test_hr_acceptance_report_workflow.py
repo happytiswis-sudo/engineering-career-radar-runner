@@ -45,6 +45,14 @@ class PrivateHRAcceptanceWorkflowTests(unittest.TestCase):
         self.assertIn("private-source", cleanup["run"])
         self.assertIn("hr-acceptance-report.json", cleanup["run"])
         self.assertNotIn("set -x", workflow_text)
+        self.assertIn("CF-Ray", upload["run"])
+        self.assertIn("Content-Type", upload["run"])
+        self.assertIn("safe_failure_class", upload["run"])
+        self.assertIn("cloudflare_edge_access_or_waf_rejection", upload["run"])
+        self.assertIn("bridge_oidc_claims_rejected", upload["run"])
+        self.assertIn("User-Agent", upload["run"])
+        self.assertNotIn("error.read().decode", upload["run"])
+        self.assertIn("response withheld", upload["run"])
 
 
 if __name__ == "__main__":
