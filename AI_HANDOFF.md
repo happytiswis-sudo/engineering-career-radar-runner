@@ -6210,3 +6210,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Planned companion workflow: manual-only report generation from private scanner `main`, exact private source checkout via the existing read-only source token, and a GitHub OIDC-authenticated POST to the protected Bridge. No report JSON, score or CV evidence may be printed or uploaded as a public workflow artifact.
 - Implementation and validation will be paired with private branch `feat/private-hr-acceptance-report-channel-20261210`; runner PR title will use the exact-private-branch validation routing.
 - No production scan, Supabase migration, Cloudflare deployment, publication, R2 operation or recovery-snapshot modification.
+
+
+## 2026-12-10 — Private HR acceptance-report workflow implemented; validation pending
+
+- Paired private candidate SHA: `c3b7881e7d01e30afca2ee1ac17775c74851271d` on `feat/private-hr-acceptance-report-channel-20261210`; current runner candidate SHA before this handover append: `d9b93e1411e28ff9215d3fb2940a5a744951f15a`.
+- Added manual-only `.github/workflows/hr-acceptance-report.yml`. It requires `confirm_private_report=true`, runs only on runner `main`, checks out private Career Radar `main` with the existing read-only token, generates a private report in ephemeral runner temp storage and uploads directly to the Bridge using GitHub OIDC. No report artifact or workflow summary is created; the private checkout and report file are removed in an always-run cleanup step.
+- The Bridge accepts only the pinned workflow/ref/repository/event/audience and unique run attempt. The full report is encrypted in the Bridge before Supabase private-schema storage. Public runner logs expose only private source revision, report UUID and completed/abstained status; never score or evidence text.
+- Added runner YAML/security contract tests and added the private Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression to the paired private scanner workflow.
+- Production deployment remains separate. No migration applied, Cloudflare secret set, workflow dispatched, report generated, production scan, publication, Supabase write, R2 operation or recovery-snapshot change. Exact-candidate regression and runner workflow validation are pending.
