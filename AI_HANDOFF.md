@@ -6227,3 +6227,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The Bridge accepts only the pinned workflow/ref/repository/event/audience and unique run attempt. The full report is encrypted in the Bridge before Supabase private-schema storage. Public runner logs expose only private source revision, report UUID and completed/abstained status; never score or evidence text.
 - Added runner YAML/security contract tests and added the private Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression to the paired private scanner workflow.
 - Production deployment remains separate. No migration applied, Cloudflare secret set, workflow dispatched, report generated, production scan, publication, Supabase write, R2 operation or recovery-snapshot change. Exact-candidate regression and runner workflow validation are pending.
+
+
+## 2026-12-10 — Reconciled v2 HR report candidate synchronized
+
+- Exact private candidate branch tip to validate: `afb5b016d232c98601edef7dcf4ca8322ac529f6` on `feat/private-hr-report-channel-v2-20261210`. The implementation/test files are the same as the original draft branch, now copied onto a branch based on the current private `main` after PR #442 cleanup.
+- Runner branch before this handover append: `a6c7c2e649bf767fa786a6957f9a6da38e748aac`; current branch is `feat/private-hr-report-channel-v2-20261210`, based on runner `main` after corrective runner handover PR #405.
+- The previous paired draft PRs #443/#406 were closed because their branch history diverged from current `main`; no implementation was merged or lost. This v2 pair is the clean-base replacement.
+- Exact-candidate private regression, Worker cryptographic test, runner workflow validation, and non-publishing smoke checks are pending.
+- No migration application, Cloudflare secret provisioning/deployment, report workflow dispatch, report storage, production scan, publication, R2 operation or recovery-snapshot modification.
