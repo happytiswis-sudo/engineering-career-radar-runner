@@ -6450,3 +6450,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Remaining owner action: start exactly one manual-only GitHub Actions run from runner main, workflow `Private HR Readiness acceptance report (manual only)` / `hr-acceptance-report.yml`, workflow ID `448402831`, input `confirm_private_report=true`. Open Actions -> workflow -> Run workflow -> main; set the confirmation input to true and start it once. The connected GitHub integration has no workflow_dispatch mutation operation; do not bypass this gate or retry the old failed run.
 - Inspect the resulting sanitized `subject_format` and allowlisted failed claim names. Correct only the exact demonstrated OIDC subject mismatch while retaining repository/workflow/ref identity pinning. Then verify AES-256-GCM Supabase storage and owner-authenticated read-back before claiming success or analyzing the private FERCHAU assessment.
 - No report storage/read-back or public vacancy publication is confirmed yet. No R2 recovery snapshot was modified. Preserve every verified recovery snapshot.
+
+
+# HR OIDC SUBJECT REPOSITORY MISMATCH — RUN #4 EVIDENCE — 2026-12-10
+
+- Manual acceptance run #4 on main rejected upload with HTTP 401. Safe diagnostics: `failed_claims=sub`, `subject_format=different_repository_subject`; no token or raw claim value was logged. All other OIDC predicates passed, including signed repository, owner, ref, manual event, exact workflow_ref, audience and signature.
+- The enum only proves the subject repository differs from the pinned runner repository; it does not yet prove whether the subject is the private source repository or an unrelated repository. Keep authorization fail-closed.
+- Paired fix branch `fix/hr-oidc-subject-repository-diagnosis-20261210`: private Bridge classifies exact known private-source subject and other private-source-scoped subjects separately, without echoing any subject value. Regression keeps private-source subject rejected and asserts no Supabase calls. Runner logger allowlists the new enums.
+- If the next owner-triggered manual run returns `private_source_repository_subject`, consider allowing only exact private-source repository + main-ref subject while continuing to require signed repository/owner/ref/event/workflow_ref claims pinned to the runner. Never allow private-source other-ref, unknown repo, environment, pull_request, or arbitrary subject. Otherwise investigate the observed finite enum; no broadening.
+- No report storage or Supabase read-back occurred in run #4. No production deployment, public vacancy publication, R2 mutation or recovery-snapshot modification. Preserve all verified recovery snapshots.
+
+- PR #417 title carries `[validate-private-branch]` so the runner regression resolves the same-named private Bridge branch, not the public runner commit SHA. A follow-up commit was pushed after adding this marker to ensure the CI event resolves the intended private candidate.
