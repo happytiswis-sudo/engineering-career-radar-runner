@@ -54,6 +54,29 @@ class OidcSubjectDiagnosticsTests(unittest.TestCase):
         self.assertTrue(result["subject_ref_matches_ref_claim"])
         self.assertFalse(result["subject_matches_signed_repository_ref"])
 
+    def test_expected_repository_and_owner_ids_match_signed_claims(self):
+        result = classify_subject({
+            "sub": "repo:1433030579:ref:refs/heads/main",
+            "repository": "happytiswis-sudo/engineering-career-radar-runner",
+            "repository_id": "1455010889",
+            "repository_owner_id": "242049587",
+            "ref": "refs/heads/main",
+        })
+        self.assertTrue(result["repository_id_claim_matches_expected"])
+        self.assertTrue(result["repository_owner_id_claim_matches_expected"])
+
+    def test_unrelated_repository_and_owner_ids_do_not_match(self):
+        result = classify_subject({
+            "sub": "repo:999999999:ref:refs/heads/main",
+            "repository": "happytiswis-sudo/engineering-career-radar-runner",
+            "repository_id": "999999999",
+            "repository_owner_id": "999",
+            "ref": "refs/heads/main",
+        })
+        self.assertFalse(result["repository_id_claim_matches_expected"])
+        self.assertFalse(result["repository_owner_id_claim_matches_expected"])
+        self.assertFalse(result["subject_repo_matches_private_source_repository_id"])
+
     def test_pull_request_and_environment_subjects_are_distinguished(self):
         self.assertEqual(classify_subject({"sub": "repo:owner/repo:pull_request"})["subject_kind"], "pull_request")
         self.assertEqual(classify_subject({"sub": "repo:owner/repo:environment:prod"})["subject_kind"], "environment")
