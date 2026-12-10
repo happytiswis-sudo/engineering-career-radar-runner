@@ -122,80 +122,18 @@ jobs:
           if not isinstance(token, str) or len(token) < 100:
               raise SystemExit("Workflow identity token response was invalid.")
 
-          # Decode only for privacy-safe diagnostics. Signature, issuer, audience,
-          # expiry and all authorization predicates remain independently verified
-          # by the Bridge. Never log raw JWT claims or token material.
-          import base64
-          import hashlib
-          import hmac
-          import secrets
-
-          def _decode_claims_without_logging(jwt):
-              parts = jwt.split(".")
-              if len(parts) != 3:
-                  return {}
-              try:
-                  encoded = parts[1] + "=" * (-len(parts[1]) % 4)
-                  return json.loads(base64.urlsafe_b64decode(encoded.encode("ascii")))
-              except (ValueError, UnicodeError, json.JSONDecodeError):
-                  return {}
-
-          claims = _decode_claims_without_logging(token)
-          expected_repository = "happytiswis-sudo/engineering-career-radar-runner"
-          expected_ref = "refs/heads/main"
-          subject = claims.get("sub") if isinstance(claims, dict) else None
-          repository_claim = claims.get("repository") if isinstance(claims, dict) else None
-          ref_claim = claims.get("ref") if isinstance(claims, dict) else None
-          subject_is_string = isinstance(subject, str) and bool(subject)
-          subject_repo = None
-          subject_ref = None
-          subject_kind = "missing_or_non_string"
-          if subject_is_string:
-              if subject.startswith("repo:") and ":" in subject[5:]:
-                  subject_repo, suffix = subject[5:].split(":", 1)
-                  if suffix.startswith("ref:"):
-                      subject_kind = "branch_or_tag_ref"
-                      subject_ref = suffix[4:]
-                  elif suffix == "pull_request":
-                      subject_kind = "pull_request"
-                  elif suffix.startswith("environment:"):
-                      subject_kind = "environment"
-                  elif suffix.startswith("workflow:"):
-                      subject_kind = "workflow"
-                  else:
-                      subject_kind = "repository_scoped_other"
-              elif subject.startswith("repo_id:"):
-                  subject_kind = "repository_id_subject"
-              else:
-                  subject_kind = "non_repository_subject"
-          # A per-run random HMAC key makes this fingerprint useful only for
-          # correlating this diagnostic line; it cannot be used to guess sub.
-          fingerprint_key = secrets.token_bytes(32)
-          subject_fingerprint = (
-              hmac.new(fingerprint_key, subject.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
-              if subject_is_string else "unavailable"
+          # Decode claims for diagnostics only. The Bridge remains the sole
+          # signature/authorization verifier; no raw claims or token material are logged.
+          from scripts.hr_oidc_subject_diagnostics import (
+              classify_subject, decode_unverified_claims, ephemeral_subject_fingerprint,
           )
-          print(
-              "Private HR OIDC subject diagnostic: "
-              "signature_verified_by_runner=false "
-              "subject_kind=%s subject_is_string=%s "
-              "subject_repo_matches_repository_claim=%s "
-              "subject_ref_matches_ref_claim=%s "
-              "repository_claim_matches_expected=%s ref_claim_matches_expected=%s "
-              "subject_matches_signed_repository_ref=%s "
-              "repository_id_claim_present=%s subject_fingerprint=%s"
-              % (
-                  subject_kind,
-                  str(subject_is_string).lower(),
-                  str(subject_repo == repository_claim and subject_repo is not None).lower(),
-                  str(subject_ref == ref_claim and subject_ref is not None).lower(),
-                  str(repository_claim == expected_repository).lower(),
-                  str(ref_claim == expected_ref).lower(),
-                  str(subject == ("repo:" + str(repository_claim) + ":ref:" + str(ref_claim))).lower(),
-                  str(bool(claims.get("repository_id"))).lower() if isinstance(claims, dict) else "false",
-                  subject_fingerprint,
-              )
-          )
+          claims = decode_unverified_claims(token)
+          diagnostic = classify_subject(claims)
+          diagnostic["subject_fingerprint"] = ephemeral_subject_fingerprint(claims.get("sub"))
+          print("Private HR OIDC subject diagnostic: " + " ".join(
+              f"{key}={str(value).lower() if isinstance(value, bool) else value}"
+              for key, value in diagnostic.items()
+          ))
 
           upload = Request(
               "https://career-radar-dashboard.happytiswis.workers.dev/api/bridge/hr-acceptance-reports",
