@@ -51,6 +51,8 @@ class PrivateHRAcceptanceWorkflowTests(unittest.TestCase):
         self.assertIn("cloudflare_edge_access_or_waf_rejection", upload["run"])
         self.assertIn("bridge_oidc_claims_rejected", upload["run"])
         self.assertIn("failed_claims", upload["run"])
+        self.assertIn("failed_claims", workflow_text)
+        self.assertIn("allowed_claims", upload["run"])
         self.assertIn('"workflow_ref"', upload["run"])
         self.assertIn("allowed_claims", upload["run"])
         self.assertIn("User-Agent", upload["run"])
