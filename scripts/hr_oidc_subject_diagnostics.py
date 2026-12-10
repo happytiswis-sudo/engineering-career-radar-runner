@@ -36,7 +36,11 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
         if sub.startswith("repo:") and ":" in sub[5:]:
             subject_repo, suffix = sub[5:].split(":", 1)
             if suffix.startswith("ref:"):
-                kind, subject_ref = "branch_or_tag_ref", suffix[4:]
+                subject_ref = suffix[4:]
+                if subject_repo.isdigit() and str(claims.get("repository_id") or "") == subject_repo:
+                    kind = "repository_id_subject"
+                else:
+                    kind = "branch_or_tag_ref"
             elif suffix == "pull_request":
                 kind = "pull_request"
             elif suffix.startswith("environment:"):
@@ -54,6 +58,10 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
         "subject_is_string": is_string,
         "subject_repo_matches_repository_claim": bool(subject_repo is not None and subject_repo == repository),
         "subject_ref_matches_ref_claim": bool(subject_ref is not None and subject_ref == ref),
+        "subject_repo_matches_repository_id_claim": bool(
+            subject_repo is not None and subject_repo.isdigit()
+            and subject_repo == str(claims.get("repository_id") or "")
+        ),
         "repository_claim_matches_expected": repository == EXPECTED_REPOSITORY,
         "ref_claim_matches_expected": ref == EXPECTED_REF,
         "subject_matches_signed_repository_ref": bool(is_string and sub == f"repo:{repository}:ref:{ref}"),
