@@ -68,7 +68,7 @@ jobs:
           import os
           from pathlib import Path
           from urllib.error import HTTPError, URLError
-                    from urllib.request import Request, urlopen
+          from urllib.request import Request, urlopen
 
           report_path = Path(os.environ["RUNNER_TEMP"]) / "hr-acceptance-report.json"
           report_bytes = report_path.read_bytes()
