@@ -38,6 +38,22 @@ class OidcSubjectDiagnosticsTests(unittest.TestCase):
         self.assertTrue(result["subject_ref_matches_ref_claim"])
         self.assertFalse(result["subject_matches_signed_repository_ref"])
 
+    def test_numeric_subject_id_is_classified_even_when_claim_ids_do_not_match(self):
+        result = classify_subject({
+            "sub": "repo:1433030579:ref:refs/heads/main",
+            "repository": "happytiswis-sudo/engineering-career-radar-runner",
+            "repository_id": "1455010889",
+            "repository_owner_id": "242049587",
+            "ref": "refs/heads/main",
+        })
+        self.assertEqual(result["subject_kind"], "repository_id_subject")
+        self.assertTrue(result["subject_repo_is_numeric"])
+        self.assertFalse(result["subject_repo_matches_repository_id_claim"])
+        self.assertFalse(result["subject_repo_matches_repository_owner_id_claim"])
+        self.assertTrue(result["subject_repo_matches_private_source_repository_id"])
+        self.assertTrue(result["subject_ref_matches_ref_claim"])
+        self.assertFalse(result["subject_matches_signed_repository_ref"])
+
     def test_pull_request_and_environment_subjects_are_distinguished(self):
         self.assertEqual(classify_subject({"sub": "repo:owner/repo:pull_request"})["subject_kind"], "pull_request")
         self.assertEqual(classify_subject({"sub": "repo:owner/repo:environment:prod"})["subject_kind"], "environment")
