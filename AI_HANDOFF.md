@@ -6254,3 +6254,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #407 must validate this exact private branch tip. Earlier paired runs `48515210836` and `48515210949` failed at 988 tests on the two corrected contract assertions; public runner smoke `48515210823` passed. Dashboard validation `48515211049` failed on the same missing interaction-map entry, with all production deployment steps skipped.
 - New exact-candidate private regression, Worker OIDC/AES-GCM/password/abstention test, runner workflow validation, and dashboard PR validation are pending. No merge until final branch-tip CI is green.
 - No production scan, report workflow dispatch, report generation/upload, migration application, Cloudflare secret/deployment, public publication, Supabase/R2 mutation or recovery snapshot operation. Preserve verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — HR report Worker regression Node runtime compatibility triage (pre-fix)
+
+- Fresh private exact-candidate workflow `48525813026` checked out the intended private branch and passed the full 988-test suite, synthetic multilingual benchmark, frontend syntax/contracts, dashboard role-catalogue asset, extension manifest/scripts/API/discovery/schema and Arbeitsagentur tests. The only failing step was the new isolated HR report Worker test.
+- Worker test failure is test-harness initialization, not Worker behavior: Node.js 22.23.5 exposes `globalThis.crypto` as a getter, so the test's assignment `globalThis.crypto = webcrypto` throws before the Worker test executes. The Worker OIDC, AES-GCM, owner-password and scoreless-abstention assertions have therefore not yet run in CI.
+- Runner workflow validation `48525813333` passed, including the manual-only OIDC/report workflow safeguards. Dashboard PR validation `48525813141` passed its source and frontend contracts; Guardian admission, dashboard/Bridge deployment and post-deploy verification were all skipped.
+- Planned correction: use Node's native Web Crypto global when present and define a fallback only when absent, without assigning to the read-only global. Then synchronize the exact private candidate and rerun all paired gates. No weakening or skipping of the Worker security regression.
+- No report dispatch/generation/upload, production scan, Supabase migration/write, Cloudflare secret/deployment, publication, R2 operation or recovery snapshot change. Preserve all verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
