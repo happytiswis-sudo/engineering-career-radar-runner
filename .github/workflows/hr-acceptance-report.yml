@@ -1,0 +1,129 @@
+name: Private HR Readiness acceptance report (manual only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_private_report:
+        description: "Confirm reading the private Master CV and storing one encrypted HR acceptance report."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: private-hr-acceptance-report-main
+  cancel-in-progress: false
+
+jobs:
+  generate-and-store:
+    if: github.ref == 'refs/heads/main' && inputs.confirm_private_report == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout public runner workflow
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Checkout private Career Radar main (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: happytiswis-sudo/engineering-career-radar
+          ref: main
+          token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Generate sanitized HR acceptance report in private runner memory
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          private_sha="$(git -C private-source rev-parse HEAD)"
+          echo "Private source revision: ${private_sha}"
+          cd private-source
+          PYTHONPATH=. python scripts/generate_hr_acceptance_report.py \
+            --output "$RUNNER_TEMP/hr-acceptance-report.json" \
+            --source-revision "$private_sha"
+          test -s "$RUNNER_TEMP/hr-acceptance-report.json"
+          chmod 600 "$RUNNER_TEMP/hr-acceptance-report.json"
+
+      - name: Obtain short-lived GitHub OIDC identity and upload encrypted report
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "hr-acceptance-report.json"
+          report_bytes = report_path.read_bytes()
+          if not report_bytes or len(report_bytes) > 1_500_000:
+              raise SystemExit("Private HR report size is outside the accepted limit.")
+
+          oidc_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          separator = "&" if "?" in oidc_url else "?"
+          oidc_url += separator + "audience=career-radar-hr-acceptance"
+          oidc_request = Request(
+              oidc_url,
+              headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]},
+          )
+          try:
+              with urlopen(oidc_request, timeout=20) as response:
+                  token_payload = json.loads(response.read().decode("utf-8"))
+          except (HTTPError, URLError, TimeoutError, ValueError):
+              raise SystemExit("Could not obtain the short-lived workflow identity token.") from None
+          token = token_payload.get("value")
+          if not isinstance(token, str) or len(token) < 100:
+              raise SystemExit("Workflow identity token response was invalid.")
+
+          upload = Request(
+              "https://career-radar-dashboard.happytiswis.workers.dev/api/bridge/hr-acceptance-reports",
+              data=report_bytes,
+              headers={
+                  "Authorization": "Bearer " + token,
+                  "Content-Type": "application/json",
+                  "Accept": "application/json",
+              },
+              method="POST",
+          )
+          try:
+              with urlopen(upload, timeout=60) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+                  status = response.status
+          except HTTPError as error:
+              # Never print the response body or report payload in public CI logs.
+              raise SystemExit("Private report upload rejected (HTTP %d); response withheld." % error.code) from None
+          except (URLError, TimeoutError, ValueError):
+              raise SystemExit("Private report upload failed; response withheld.") from None
+
+          if status != 201 or result.get("stored") is not True:
+              raise SystemExit("Private report storage did not confirm success.")
+          report_id = result.get("report_id")
+          report_status = result.get("status")
+          if not isinstance(report_id, str) or report_status not in {"completed", "abstained"}:
+              raise SystemExit("Private report storage response failed its metadata contract.")
+          print("Private HR acceptance report stored: id=%s status=%s." % (report_id, report_status))
+          PY
+
+      - name: Remove private CV checkout and report material
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          rm -rf private-source
+          rm -f "$RUNNER_TEMP/hr-acceptance-report.json"
