@@ -6202,3 +6202,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Acceptance uses the FERCHAU aerospace vacancy snapshot plus the private Master CV after its existing sanitizer. The test requires traceable vacancy requirements and CV evidence, and verifies valid HR Readiness output or explicit no-score abstention. Low-quality inputs and specialist failure must abstain. Candidate-specific score/status and CV excerpts remain absent from public CI output.
 - No production scan, publication, deployment, Supabase/R2 mutation, or recovery snapshot operation. Cloudflare Guardian admission and all production deployment/post-deployment steps were skipped. Frontend freeze and Direct Match/70% remain unchanged.
 - The merged work is a controlled acceptance harness, not production scanner or dashboard integration. Any live integration/report delivery is a separate release gate.
+
+
+## 2026-12-10 — Validate corrective restoration of private main
+
+- Private cleanup branch `revert/accidental-hr-worker-test-20261210` removes only the accidentally-added test-only file `tests/hr_acceptance_report_worker.test.mjs` from the previous direct-main commit. No runtime or production files are changed.
+- Exact private cleanup candidate SHA: `45cbcd4b185a6cf4731a00e94561b0eddb63f500`.
+- Paired validation PR title uses `[validate-private-branch]` so the private scanner regression checks this exact cleanup branch before the corrective private PR is merged.
+- This is a repository hygiene correction only; no deployment, database operation, scan, publication or recovery snapshot change.
