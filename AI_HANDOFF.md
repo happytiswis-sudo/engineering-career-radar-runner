@@ -6545,3 +6545,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Supabase report table exists in private schema, RLS enabled, anon/authenticated SELECT denied, service_role SELECT only. report_count=0. AES-256-GCM envelope implementation is verified in code, but no actual report ciphertext/read-back or FERCHAU assessment is verified until the controlled manual run succeeds.
 - Supabase separate security review: 167 public tables have RLS disabled, but effective privilege query returned zero with anon/authenticated privileges; this is a defense-in-depth concern, not evidence of current Data API exposure. 13 private tables have RLS without policies, including HR report table, and leaked-password protection is disabled. Do not auto-change these unrelated controls without a policy/access review.
 - Preserve all verified recovery snapshots. No public vacancy publication or R2 recovery-object mutation.
+
+
+# HR OIDC SUBJECT-SHAPE DIAGNOSTIC IMPLEMENTED — 2026-12-11
+
+- Dedicated runner branch: `fix/hr-oidc-subject-shape-diagnostic-20261211`.
+- Added `scripts/hr_oidc_subject_diagnostics.py` and seven focused unit tests. The manual HR acceptance workflow now emits only finite subject-shape classifications, signed-claim comparison booleans, repository-ID-claim presence, and a per-invocation HMAC fingerprint. It never logs raw JWT claims, token fragments, report data, or request headers.
+- Important trust boundary: runner-side JWT payload decoding is explicitly unverified and diagnostic only. The deployed Bridge remains the sole verifier of RS256 signature, issuer, audience, expiry and authorization. No authorization policy was relaxed or changed.
+- Local classification checks cover expected repository/ref, unrelated repository, wrong branch, repository-ID subject, pull-request subject and environment subject. GitHub Actions CI is still required for the branch's exact head.
+- The diagnostic must be observed in a new controlled manual workflow_dispatch before any exact authorization correction. Do not infer the live subject format from an earlier run or accept arbitrary repository subjects.
+- No production deployment, secret mutation, Supabase write, report upload, R2 operation, or recovery-snapshot mutation/deletion. Preserve all verified recovery snapshots.
