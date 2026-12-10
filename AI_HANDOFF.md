@@ -6144,3 +6144,51 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Post-merge workflow invocation #48433041590 (`event=push`) completed successfully at 2026-12-09T23:42:48Z. Its actual log recorded Guardian run #72, success, completed at 22:43:09Z, age 59.6 minutes, and the decision `refresh not yet due`. This proves the workflow's decision path runs; it correctly did not dispatch while the report was below threshold.
 - At the warm-start observation, the 65-minute threshold was due at 23:48:09Z. If no newer Guardian run appears, the 23:47Z tick is still below threshold and the 23:57Z tick is expected to dispatch. This is a prediction; verify a real `event=schedule` run and its logs plus the resulting Guardian workflow run before claiming the dispatch happened.
 - No manual dispatch or Guardian refresh was performed. Warm-start decision did not write R2. No Cloudflare Worker deployment, production scan, Supabase mutation, or recovery snapshot/manifest/archive/encrypted-backup modification occurred. Preserve all verified recovery snapshots. Frontend and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — Paired HR scanner acceptance harness (pre-work)
+
+- Paired with private Career Radar branch `feat/hr-scanner-acceptance-harness-20261210` for a controlled, non-publishing HR scanner acceptance harness.
+- Runner-side work is limited to synchronizing this handover and invoking the existing exact-private-candidate regression for the same branch name. No production scan, publishing, deployment, Supabase/R2 mutation, or recovery snapshot operation is authorized or required.
+- The private candidate will exercise the existing HR orchestrator against a real vacancy snapshot and the private Master CV after the existing CV sanitizer. Tests must not print or upload raw CV content or evidence excerpts.
+- Preserve the frontend freeze and Direct Match/70% behavior. No runner production workflow behavior or credentials are to be changed for this acceptance harness.
+- Pre-work note only; implementation and validation have not started.
+
+
+## 2026-12-10 — HR scanner acceptance candidate synchronized (validation pending)
+
+- Paired private candidate branch: `feat/hr-scanner-acceptance-harness-20261210`, exact private head `fc52ba23ad0e82046063acb954991b06783af985`. Runner handover-only branch is `feat/hr-scanner-acceptance-harness-20261210`; both branches are based on their respective `main` refs.
+- Private candidate adds a controlled non-publishing HR scanner adapter, bounded requirement-source/CV-evidence provenance, and tests pairing a real FERCHAU aerospace vacancy snapshot with the private Master CV after the existing sanitizer. It abstains without a numeric score when coverage/confidence is insufficient or orchestration fails.
+- Runner PR title will include `[validate-private-branch]` and use this exact matching branch name so `private-scanner-regression.yml` checks out the private branch, not the runner PR SHA. Runner PR path change is limited to this handover; no workflow code change is needed.
+- Exact private candidate regression is pending. Do not report tests green until runner logs confirm the exact private SHA and full suite results. No production scan, publication, deployment, Supabase/R2 mutation, or recovery-snapshot operation occurred. Frontend freeze and Direct Match/70% remain unchanged.
+
+
+## 2026-12-10 — HR acceptance candidate SHA refreshed after privacy-log hardening
+
+- Current exact private candidate is `9a73eb104556b24e652f36dbf50a2bdbeba7a8fe` on `feat/hr-scanner-acceptance-harness-20261210`. The earlier run started before this private test-only privacy correction and must not be used as final acceptance evidence.
+- This handover-only runner commit intentionally triggers a fresh `[validate-private-branch]` paired regression against the latest private branch head. Tests now use fixed failure messages so CV excerpts cannot be printed by assertion failures.
+- Production, publication, deployment, Supabase/R2, and recovery snapshots remain untouched.
+
+
+## 2026-12-10 — HR acceptance exact candidate updated for provenance assertions
+
+- Exact private candidate head is now `6e0a046f33a44676281990df76e3b61d9cba4eca` on `feat/hr-scanner-acceptance-harness-20261210`. The real-case test now requires non-empty vacancy requirement decomposition, CV evidence extraction, source excerpts, and explanations. All assertion failure messages remain content-safe.
+- Synchronize this runner handover commit to trigger the exact private candidate regression for the latest head. Earlier in-progress runs are superseded and must not be used as final acceptance evidence.
+- No production scan, publishing, deployment, database/Supabase/R2 mutation, or recovery snapshot operation.
+
+
+## 2026-12-10 — Exact private branch head recorded for acceptance regression
+
+- The private implementation commit is `6e0a046f33a44676281990df76e3b61d9cba4eca`; the current private branch head checked out by the paired runner is `ecaba3f83815611aa3843e9138abe4add83069dd`, which also includes the append-only private handover update.
+- The regression run must verify this current branch head in its exact-candidate checkout log. The earlier implementation SHA remains the code-change commit; do not confuse it with the branch tip used by CI.
+- No production scan, publication, deployment, Supabase/R2 mutation, or recovery snapshot operation.
+
+
+## 2026-12-10 — HR scanner acceptance exact-candidate regression passed
+
+- Validated private implementation SHA: `ecaba3f83815611aa3843e9138abe4add83069dd`; current private branch tip after the append-only validation handover update: `241e6c6a28a8a87aac47a5d0cb4504033e8d941a`. The runtime implementation is unchanged by that documentation-only update.
+- Runner private-scanner regression #48503899383 and runner validation #48503899509 completed successfully against the exact implementation SHA: **982 private tests, 0 failures, 0 errors, 0 skipped**.
+- Additional checks passed: 13-case synthetic multilingual benchmark; 135 public retrieval tests; frontend and extension contracts; Arbeitsagentur; genuine Chromium dashboard interactions (`uncaughtPageErrors=0)); extension package/upload.
+- The private acceptance test uses the FERCHAU Design Engineer vacancy snapshot and the private Master CV after `radar.sanitized_cv`; it requires traceable vacancy/CV evidence and explanations, and verifies abstention without a score for low-quality inputs or specialist failure. No CV text or evidence excerpts appear in CI logs/artifacts.
+- Cloudflare Guardian admission, dashboard Worker, Bridge and post-deployment checks were skipped. No production scan, publication, deployment, Supabase/R2 mutation, or recovery-snapshot operation occurred.
+- Scope is the non-publishing acceptance harness only; no live scanner integration or frontend change. Preserve Direct Match/70% and the frontend freeze.
