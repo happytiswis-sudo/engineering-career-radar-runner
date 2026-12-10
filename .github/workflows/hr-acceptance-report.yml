@@ -155,7 +155,7 @@ jobs:
                   "cf_ray=%s server=%s"
                   % (error.code, response_type, classification, ray_id, server)
               )
-              raise SystemExit("Private report upload rejected; response body withheld.") from None
+              raise SystemExit("Private report upload rejected; response withheld.") from None
           except (URLError, TimeoutError, ValueError):
               raise SystemExit("Private report upload failed; response withheld.") from None
 
