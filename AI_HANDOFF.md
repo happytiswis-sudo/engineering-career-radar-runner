@@ -6182,3 +6182,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private implementation commit is `6e0a046f33a44676281990df76e3b61d9cba4eca`; the current private branch head checked out by the paired runner is `ecaba3f83815611aa3843e9138abe4add83069dd`, which also includes the append-only private handover update.
 - The regression run must verify this current branch head in its exact-candidate checkout log. The earlier implementation SHA remains the code-change commit; do not confuse it with the branch tip used by CI.
 - No production scan, publication, deployment, Supabase/R2 mutation, or recovery snapshot operation.
+
+
+## 2026-12-10 — HR scanner acceptance exact-candidate regression passed
+
+- Validated private implementation SHA: `ecaba3f83815611aa3843e9138abe4add83069dd`; current private branch tip after the append-only validation handover update: `241e6c6a28a8a87aac47a5d0cb4504033e8d941a`. The runtime implementation is unchanged by that documentation-only update.
+- Runner private-scanner regression #48503899383 and runner validation #48503899509 completed successfully against the exact implementation SHA: **982 private tests, 0 failures, 0 errors, 0 skipped**.
+- Additional checks passed: 13-case synthetic multilingual benchmark; 135 public retrieval tests; frontend and extension contracts; Arbeitsagentur; genuine Chromium dashboard interactions (`uncaughtPageErrors=0)); extension package/upload.
+- The private acceptance test uses the FERCHAU Design Engineer vacancy snapshot and the private Master CV after `radar.sanitized_cv`; it requires traceable vacancy/CV evidence and explanations, and verifies abstention without a score for low-quality inputs or specialist failure. No CV text or evidence excerpts appear in CI logs/artifacts.
+- Cloudflare Guardian admission, dashboard Worker, Bridge and post-deployment checks were skipped. No production scan, publication, deployment, Supabase/R2 mutation, or recovery-snapshot operation occurred.
+- Scope is the non-publishing acceptance harness only; no live scanner integration or frontend change. Preserve Direct Match/70% and the frontend freeze.
