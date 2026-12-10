@@ -6153,3 +6153,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private candidate will exercise the existing HR orchestrator against a real vacancy snapshot and the private Master CV after the existing CV sanitizer. Tests must not print or upload raw CV content or evidence excerpts.
 - Preserve the frontend freeze and Direct Match/70% behavior. No runner production workflow behavior or credentials are to be changed for this acceptance harness.
 - Pre-work note only; implementation and validation have not started.
+
+
+## 2026-12-10 — HR scanner acceptance candidate synchronized (validation pending)
+
+- Paired private candidate branch: `feat/hr-scanner-acceptance-harness-20261210`, exact private head `fc52ba23ad0e82046063acb954991b06783af985`. Runner handover-only branch is `feat/hr-scanner-acceptance-harness-20261210`; both branches are based on their respective `main` refs.
+- Private candidate adds a controlled non-publishing HR scanner adapter, bounded requirement-source/CV-evidence provenance, and tests pairing a real FERCHAU aerospace vacancy snapshot with the private Master CV after the existing sanitizer. It abstains without a numeric score when coverage/confidence is insufficient or orchestration fails.
+- Runner PR title will include `[validate-private-branch]` and use this exact matching branch name so `private-scanner-regression.yml` checks out the private branch, not the runner PR SHA. Runner PR path change is limited to this handover; no workflow code change is needed.
+- Exact private candidate regression is pending. Do not report tests green until runner logs confirm the exact private SHA and full suite results. No production scan, publication, deployment, Supabase/R2 mutation, or recovery-snapshot operation occurred. Frontend freeze and Direct Match/70% remain unchanged.
