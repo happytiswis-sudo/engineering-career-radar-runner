@@ -6168,3 +6168,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Current exact private candidate is `9a73eb104556b24e652f36dbf50a2bdbeba7a8fe` on `feat/hr-scanner-acceptance-harness-20261210`. The earlier run started before this private test-only privacy correction and must not be used as final acceptance evidence.
 - This handover-only runner commit intentionally triggers a fresh `[validate-private-branch]` paired regression against the latest private branch head. Tests now use fixed failure messages so CV excerpts cannot be printed by assertion failures.
 - Production, publication, deployment, Supabase/R2, and recovery snapshots remain untouched.
+
+
+## 2026-12-10 — HR acceptance exact candidate updated for provenance assertions
+
+- Exact private candidate head is now `6e0a046f33a44676281990df76e3b61d9cba4eca` on `feat/hr-scanner-acceptance-harness-20261210`. The real-case test now requires non-empty vacancy requirement decomposition, CV evidence extraction, source excerpts, and explanations. All assertion failure messages remain content-safe.
+- Synchronize this runner handover commit to trigger the exact private candidate regression for the latest head. Earlier in-progress runs are superseded and must not be used as final acceptance evidence.
+- No production scan, publishing, deployment, database/Supabase/R2 mutation, or recovery snapshot operation.
