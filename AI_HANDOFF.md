@@ -6272,3 +6272,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Prior run `48525813026`: 988 private tests passed; synthetic benchmark, frontend, role catalogue, extension, API, schema and Arbeitsagentur checks passed. Worker security test alone failed before execution because Node.js 22.23.5 rejects assignment to its getter-only `globalThis.crypto`. This has been corrected; new exact-candidate validation pending.
 - Runner workflow validation `48525813333` passed. Dashboard source validation `48525813141` passed and all production deployment steps were skipped.
 - No report dispatch/upload, migration application, Cloudflare secret/deployment, production scan, publication, Supabase/R2 mutation or recovery snapshot operation. Preserve verified snapshots; Direct Match/70% and frontend freeze unchanged.
+
+
+## 2026-12-10 — Public retrieval regression missing PyYAML dependency (pre-fix)
+
+- Paired validation run `48526432003` passed exact private branch checkout, the 988-test private suite, synthetic multilingual benchmark, frontend contracts, dashboard role catalogue, extension scripts/API/discovery/schema, Arbeitsagentur tests, and the private HR report Worker OIDC/AES-GCM/owner-password/scoreless-abstention regression. Genuine Chromium dashboard interaction regression also passed.
+- The final public retrieval-engine test discovery failed importing runner test `tests/test_hr_acceptance_report_workflow.py` because it imports `yaml` and the isolated public retrieval test job does not install PyYAML. This is a runner test-environment dependency omission, not an application or report workflow failure.
+- The runner workflow-validation job itself already installs PyYAML and its workflow/security contract test passed. The paired regression job is separate and therefore needs its own explicit test dependency installation before public test discovery.
+- Planned correction on the same dedicated paired branch: install PyYAML in the public retrieval regression step before unittest discovery, then rerun the exact private candidate and all paired gates. Do not remove or skip the workflow contract test.
+- No production scan, report dispatch/generation/upload, Supabase migration/write, Cloudflare secret/deployment, public publication, R2 operation or recovery snapshot change. Preserve verified recovery snapshots; Direct Match/70% and frontend freeze unchanged.
