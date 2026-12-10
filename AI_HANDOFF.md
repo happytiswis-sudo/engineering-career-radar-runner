@@ -6561,3 +6561,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - CI routing correction: the first private-suite attempt tried to fetch the runner commit SHA from the private repository because the PR title did not select the paired-branch route. Created a same-named private validation alias branch at private `main` (no private code changes) and changed runner PR #426 to the `[validate-private-branch]` route. A fresh synchronize-triggered CI cycle is required; the earlier checkout failure is routing-only and no private tests ran.
 
 - Classifier refinement from Bridge source inspection: repository-ID subject is represented as `repo:<numeric-repository-id>:ref:<branch>` (not a `repo_id:` prefix). Updated the helper and negative/positive fixture to classify this exact shape only when it matches the signed `repository_id` claim; branch comparison remains independently checked against signed `ref`. New exact-head CI is required.
+
+
+# HR OIDC DIAGNOSTIC CI AND MERGE UPDATE — 2026-12-11
+
+- Diagnostic implementation PR #426 merged to runner main. Merge commit: `6ad2fee10b86806714579aa32585519872714350`.
+- Exact-head full private regression run `48674747993` passed, including private Python suite, Phase 2 benchmark, frontend/extension checks, HR Bridge OIDC and AES-256-GCM security/encryption regression, Chromium dashboard interaction, public retrieval-engine tests, extension packaging and cleanup. Exact-head runner workflow validation `48674748005` passed; public runner smoke `48674748022` passed.
+- Cloudflare deploy workflow's deployment steps were skipped; production remains untouched.
+- Remaining external action: GitHub connector does not expose workflow dispatch. An authorized operator must manually run this workflow from runner `main` with `confirm_private_report=true`. No new manual acceptance run is claimed until a workflow_dispatch run ID is observed.
+- After the run, review only safe subject-kind classification, signed-claim comparison booleans and ephemeral HMAC fingerprint. Keep raw JWT/claims/subject/token/report/CV out of logs. Implement any authorization change only in a separate private Bridge PR after observing the exact subject, with all signature, issuer, audience, expiry and negative authorization checks retained.
+- No encrypted report row, authenticated decryption/read-back or actual FERCHAU assessment has yet been verified. Preserve all verified recovery snapshots. No production deployment, secret mutation, R2 mutation or public vacancy publication.
