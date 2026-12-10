@@ -6192,3 +6192,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private acceptance test uses the FERCHAU Design Engineer vacancy snapshot and the private Master CV after `radar.sanitized_cv`; it requires traceable vacancy/CV evidence and explanations, and verifies abstention without a score for low-quality inputs or specialist failure. No CV text or evidence excerpts appear in CI logs/artifacts.
 - Cloudflare Guardian admission, dashboard Worker, Bridge and post-deployment checks were skipped. No production scan, publication, deployment, Supabase/R2 mutation, or recovery-snapshot operation occurred.
 - Scope is the non-publishing acceptance harness only; no live scanner integration or frontend change. Preserve Direct Match/70% and the frontend freeze.
+
+
+## 2026-12-10 — HR scanner acceptance harness merged and validated
+
+- Private Career Radar PR #440 merged at `b69877d6f12bd3668472df1701a3773c8912644`; paired runner PR #403 merged at `5fbf1ebda65019843fadebd1ddf49eb3d6b9d47e`.
+- Final private branch-tip SHA validated: `241e6c6a28a8a87aac47a5d0cb4504033e8d941a`. Runner private-scanner regression #48504507175 and runner validation #48504507154 succeeded. Exact private suite: **982 tests, 0 failures, 0 errors, 0 skipped**.
+- Additional checks: 13-case synthetic multilingual benchmark; 135 public retrieval tests; frontend/extension contracts; Arbeitsagentur; genuine Chromium dashboard interactions (`uncaughtPageErrors=0`); extension package/upload.
+- Acceptance uses the FERCHAU aerospace vacancy snapshot plus the private Master CV after its existing sanitizer. The test requires traceable vacancy requirements and CV evidence, and verifies valid HR Readiness output or explicit no-score abstention. Low-quality inputs and specialist failure must abstain. Candidate-specific score/status and CV excerpts remain absent from public CI output.
+- No production scan, publication, deployment, Supabase/R2 mutation, or recovery snapshot operation. Cloudflare Guardian admission and all production deployment/post-deployment steps were skipped. Frontend freeze and Direct Match/70% remain unchanged.
+- The merged work is a controlled acceptance harness, not production scanner or dashboard integration. Any live integration/report delivery is a separate release gate.
