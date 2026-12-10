@@ -6504,3 +6504,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Next release: protected Cloudflare dashboard/Bridge deployment via this workflow's existing [dashboard-deploy] push marker. Pre-deploy signed R2 Guardian/backup-health gate must pass; retain Cloudflare encrypted secrets and do not mutate backup objects or verified recovery snapshots. Verify post-deploy health, Guardian freshness/readiness and HF CORS.
 - After deployment, one manual-only acceptance run is needed to obtain the finite subject classification from the production Bridge. Never inspect or log JWT values. Only if the observed enum is the exact repository-ID/main subject and all other signed runner claims remain pinned may a separate narrowly scoped auth PR be prepared. Otherwise stay fail-closed.
 - No acceptance report has been stored for this run; no AES-GCM read-back or actual FERCHAU assessment is yet verified. No public publication, R2 mutation or recovery-snapshot change. Preserve every verified recovery snapshot.
+
+
+# HR BRIDGE RELEASE — GUARDIAN REFRESH REQUIRED — 2026-12-10
+
+- Diagnostic-only Bridge PR #456 and runner PR #420 merged. Deployment trigger PR #421 merged as `7045250cd3854ed5460cb34af6703000594bb8a2`.
+- Protected deployment run `48588479067` correctly failed closed at pre-deploy Guardian gate: backup-health HTTP 503, `guardian_fresh=false`, `ready=false`; no Worker deploy steps ran and no R2/recovery objects were modified.
+- Last known successful Guardian workflow run `48560081145` completed `2026-12-10T13:47:04Z`, so it is stale relative to the 16:06 UTC release attempt. Existing watchdog `.github/workflows/r2-guardian-freshness-watchdog.yml` has a path-scoped push warm-start and dispatches the existing Guardian only when the latest completed run exceeds its 65-minute threshold; it preserves signed report validation and does not touch recovery snapshots.
+- This branch changes only the watchdog's top comment to trigger the existing push warm-start after merge. No watchdog logic, schedule, Guardian policy, R2 object selection, or recovery snapshot operation is changed. Expected outcome is dispatch of the existing Guardian workflow if its age check remains due.
+- After watchdog decision, verify a real Guardian run completed with admitted=true, metrics_complete=true, guardian_error=null, unknown_operation_count=0. Then retry protected deployment only after live backup-health endpoint reports ready=true and guardian_fresh=true. Preserve all verified recovery snapshots.
