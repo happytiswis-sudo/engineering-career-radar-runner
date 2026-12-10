@@ -6483,3 +6483,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The Bridge diagnostic distinguishes the exact known private-source repository subject from other repository subjects without returning raw JWT claim values. Authorization remains fail-closed; the private-source subject is still rejected.
 - Next owner action: start exactly one new manual-only `hr-acceptance-report.yml` run on main, input `confirm_private_report=true`. The new deployment must return the more precise finite enum. If exact private-source main-ref subject is confirmed, make a narrowly scoped allowlist requiring that exact subject AND signed runner `repository`, owner, main `ref`, `workflow_dispatch`, exact `workflow_ref`, issuer, audience, signature, expiry and run ID/attempt. Reject unknown repos, other refs, environment, pull_request and all other formats.
 - No Supabase report write/read-back has occurred. No public vacancy publication or R2 recovery-snapshot change. Preserve all verified recovery snapshots.
+
+
+# HR OIDC RUN 6 INVESTIGATION — 2026-12-10
+
+- Manual run #6 (`48585655382`, runner main commit `084cb03eba96f208f623e941238cecce54bb0c10`) successfully generated the sanitized report but Bridge rejected upload: HTTP 401, failed claim `sub`, finite classification `different_repository_subject`; CF Ray `a67d6bf43ab54786-DFW`. No report was stored.
+- Current policy pins runner repository name, owner, main ref, workflow_dispatch and exact workflow_ref; only `sub` fails. Do not loosen or infer a new subject from the enum alone.
+- Investigation hypothesis: repository-level/org OIDC subject customization may use a stable repository identifier instead of `owner/name`. Public GitHub metadata confirms runner repository ID `1455010889`; private source repository ID `1433030579`. This is a hypothesis, not yet evidence of the token's actual subject.
+- Dedicated paired diagnostic branch adds finite, non-echoing detection for a subject whose repository component equals the signed `repository_id` claim. It must remain fail-closed and must not authorize upload. Next: run tests, merge only after checks; protected Guardian deployment; one owner-triggered manual run to observe the finite enum. Only then consider exact pinned ID-subject authorization if all signed claims align.
+- No Supabase write/read-back, production publication, R2 mutation or recovery snapshot changes. Preserve all verified snapshots.
+
+- CI routing note: the first runner PR validation selected the public runner PR SHA as a private scanner candidate because the initial PR title did not match the workflow's documented `test:`/`docs:` routing rules; that checkout failure was a validation-routing issue, not a test assertion. PR #420 title was corrected to `test:` so the next CI event selects private `main` for baseline regression. No production action.
