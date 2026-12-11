@@ -6761,3 +6761,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The old drawer warning claiming prompts use placeholders when fewer than two local preview sections are loaded is replaced: it now explains that each copy action fetches the latest private Master CV after password verification. This keeps local preview state distinct from the authoritative GitHub source.
 - Added prompt regression assertions for full Master CV embedding, SHA provenance, all three prompt variants, and enhancement evidence classifications. Runner private-scanner workflow can validate this branch by using the PR title marker `[validate-private-branch]`, which selects the PR head ref.
 - No production Worker deployment, Supabase mutation, R2 write, HR report change, or recovery snapshot mutation/deletion is part of this candidate. Merge only after exact-branch regression and browser tests pass; keep deployment separate.
+
+
+- Paired validation trigger for private prompt candidate: runner PR title must include `[validate-private-branch]` and its head branch must match private candidate `feat/application-prompt-master-cv-20261211`. This causes the private scanner regression workflow to check out the exact private candidate branch, including its frontend prompt test. No deployment is authorized by this validation.
