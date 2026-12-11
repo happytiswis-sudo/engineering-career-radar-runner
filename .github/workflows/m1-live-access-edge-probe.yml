@@ -23,7 +23,7 @@ jobs:
           for path in / /healthz /mcp; do
             headers="$(mktemp)"
             status="$(curl -sS --max-time 20 --max-redirs 0 -D "$headers" -o /dev/null -w '%{http_code}' "$base$path" || true)"
-            location="$(grep -i '^location:' "$headers" | head -n 1 | cut -d ' ' -f 2- | tr -d '\r')"
+            location="$(grep -i '^location:' "$headers" | head -n 1 | cut -d ' ' -f 2- | tr -d '\r' || true)"
             location="${location%%\?*}"
             echo "path=$path status=$status location=$location"
             if [[ "$status" =~ ^30[1278]$ && "$location" == "$expected"* ]]; then
