@@ -7055,3 +7055,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Bridge source routes and live Supabase function signatures were verified read-only; no private records were queried. M2 pagination uses `total_shortlisted`, and the UI's original vacancy links accept only HTTP(S).
 - M1 actual ChatGPT host UX acceptance remains pending for the personal Go account. Do not start M3 or claim complete M2 acceptance until final paired regression and that host-specific gate are resolved or formally superseded.
 - No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production mutation, R2 operation or recovery snapshot modification.
+
+
+## Final M2/M3 boundary candidate — rerun full private regression — 2026-12-11
+
+- M2/M3 boundary correction PR #488 merged into the M2 feature branch as `7b1edd2aa2418137b692da16017b9ea7cf6bd9f2`. Exact-head Actions run #48843508746 passed all workspace source, React, Worker syntax, MCP owner-auth/protocol, Vite build and bundle steps.
+- M2 live tool catalogue no longer exposes `get_master_cv`; the Master CV reader helper and call handler were removed. Only scan history, saved opportunities, selected vacancy details and workspace rendering remain. No CV content was accessed.
+- The paired private regression alias branch `docs/m2-validation-handover-20261211` was synchronized file-by-file to the corrected M2 feature branch to avoid a large AI_HANDOFF merge conflict. Exact code sync commits: Worker `64fb4c42b74f64f6bc30f72321bd913d8f1a388a`; tests `419d5d7b1bfe085d36de3e4f226e9e45a7f416aa`; alias handover `42401d72b861ce85e2949bf4ed1980033627d97f`.
+- Previous paired run #48843164747 tested the candidate before the Master CV boundary fix and is not final acceptance. Run a new full private regression against this exact alias branch now.
+- Require all private Python, frontend syntax/contract, MCP security/protocol, private HR acceptance security/encryption, Chromium dashboard and extension tests to pass. Verify Cloudflare deploy steps skip Worker/Bridge deployment and do not mutate R2.
+- M1 ChatGPT host UX acceptance remains a separate manual limitation on the personal Go account. Do not mark M2 fully accepted or open M3 until final paired regression and the host gate are resolved/formally superseded.
+- No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production changes, R2 operation or recovery snapshot overwrite/deletion.
