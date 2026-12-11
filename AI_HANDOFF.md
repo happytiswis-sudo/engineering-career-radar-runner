@@ -7052,3 +7052,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - A separate runner dashboard validation workflow #48846493611 completed successfully on a pull-request event; the Cloudflare Guardian, dashboard Worker deployment, Bridge deployment and post-deployment steps were skipped. No production deployment occurred.
 - M2 remains unaccepted. Do not merge PR #483 or start M3 until a completed green full paired regression is proven against the exact frozen M2 head and all required steps are successful.
 - Preserve all verified recovery snapshots. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations or credential changes.
+
+
+## M2 exact-head regression attempt 2 — 2026-12-11 23:14 UTC
+
+- M2 PR #483 remains open/draft/unmerged at exact candidate SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
+- Prior run #48846493511 attempt 1 was green but tested SHA `6d70fb1f0350e08e083963add9e98c04a67bee23`, so it did not satisfy the exact-current-head gate.
+- Run #48846493511 attempt 2 was started by rerunning the complete `full-private-suite` job (new job ID `150374862763`). The private candidate checkout and `Assert exact private candidate revision` passed; isolated integration merge and diff check also passed. The full private Python suite is still running; no final conclusion is available yet.
+- The current PR #483 head is still `3ea070d3afdb81dbf729cca546a306e5e034d02b`. Final job logs must prove the checked-out private candidate SHA equals this exact SHA. Do not accept M2 until attempt 2 is completed with workflow conclusion `success`, all required tests successful, and exact SHA confirmed.
+- Runner trigger PR #459 is only a test trigger; do not merge it. Temporary caller PR #460 is closed. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or verified recovery snapshot mutations.
+- M2 remains unaccepted; M3 remains not started.
