@@ -6772,3 +6772,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private dashboard source currently intentionally blocks public vacancy/history reads; Bridge's `/supabase-jobs` route is gateway-key protected and reads the Career Radar Supabase RPC. The MCP must authenticate independently and use the existing private results contract, never public static assets.
 - No MCP source code, secrets, Access application, Worker deployment, production configuration, Supabase mutation, or recovery-snapshot operation has been changed at this checkpoint. The existing production Bridge remains untouched.
 - Next: inspect exact Supabase vacancy RPC contract and Access MCP application schema; implement a separate Worker project under a dedicated directory with strict JWT/owner checks, read-only GitHub/Supabase credentials, per-call no-store retrieval, JSON-RPC Streamable HTTP protocol, request/response size limits, redacted error handling, and tests; add runner CI route; update both handovers with exact commits/PRs and evidence. Deploy only an isolated preview after tests pass and all required secret/identity configuration is validated.
+
+
+## MCP regression integration milestone — 2026-12-11
+
+- Added a dedicated PR-title selector so a runner PR containing `[career-radar-mcp]` checks out the matching private candidate branch `feat/career-radar-mcp-20261211` rather than unrelated private main.
+- Added CI step `Run Career Radar MCP security and protocol tests` to execute `node --check cloudflare/mcp-server/worker.js` and `node --test cloudflare/mcp-server/tests/worker.test.js` against the exact checked-out private candidate.
+- Runner workflow commit: `083844bd9bd41209c96a1a252238f2fe5edc2026`; paired runner branch: `test/career-radar-mcp-20261211`.
+- Private candidate local tests passed 5/5 and JavaScript syntax check passed before CI wiring. Full paired regression has not yet run; it will be triggered by the runner PR.
+- No runner main changes, no deployment, and no production resources modified.
