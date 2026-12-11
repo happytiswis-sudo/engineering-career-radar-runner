@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   probe:
-    name: Verify unauthenticated requests are intercepted by the exact Access app
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -19,27 +18,21 @@ jobs:
         run: |
           set -euo pipefail
           base="https://career-radar-mcp-preview.happytiswis.workers.dev"
-          expected_host="mute-cake-176d.cloudflareaccess.com"
+          expected="https://mute-cake-176d.cloudflareaccess.com/cdn-cgi/access/login"
           failed=0
-
-          for path in "/" "/healthz" "/mcp"; do
+          for path in / /healthz /mcp; do
             headers="$(mktemp)"
-            status="$(curl --silent --show-error --max-time 20 --max-redirs 0 -D "$headers" -o /dev/null -w '%{http_code}' "$base$path" || true)"
-            location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print; exit}' "$headers")"
-            safe_location="${location%%\?*}"
-            echo "path=$path status=$status location=${safe_location:-<none>}"
-
-            if [[ "$status" =~ ^30[1278]$ ]] && [[ "$location" == https://$expected_host/cdn-cgi/access/login* ]]; then
-              echo "PASS: $path redirected to the dedicated Access login."
+            status="$(curl -sS --max-time 20 --max-redirs 0 -D "$headers" -o /dev/null -w '%{http_code}' "$base$path" || true)"
+            location="$(grep -i '^location:' "$headers" | head -n 1 | cut -d ' ' -f 2- | tr -d '\r')"
+            location="${location%%\?*}"
+            echo "path=$path status=$status location=$location"
+            if [[ "$status" =~ ^30[1278]$ && "$location" == "$expected"* ]]; then
+              echo "PASS: $path is intercepted by the dedicated Access login."
             else
-              echo "::error::Access did not prove interception for $path."
+              echo "::error::No verified Access redirect for $path."
               failed=1
             fi
             rm -f "$headers"
           done
-
-          if [[ "$failed" -ne 0 ]]; then
-            echo "At least one preview endpoint was not intercepted by the dedicated Access login."
-            exit 1
-          fi
-          echo "All unauthenticated preview endpoints are intercepted by the dedicated Access application."
+          if [[ "$failed" -ne 0 ]]; then exit 1; fi
+          echo "All preview paths are intercepted by the dedicated Access application."
