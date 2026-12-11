@@ -7032,3 +7032,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M2 remains read-only and excludes Master CV/evidence intelligence and application writes. M3 stays closed pending final regression and formal M2 acceptance.
 - Actual ChatGPT host UX acceptance remains a distinct known limitation on the personal Go account, not a code-regression result.
 - No production deploy, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot overwrite/deletion are authorized by this validation task. Preserve all verified recovery snapshots.
+
+
+## M2 exact candidate retargeting — 2026-12-11
+
+- The first green run #48844531797 remains non-qualifying for M2 because it tested private candidate SHA `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`, not the M2 PR #483 head.
+- The M2 feature branch received a documentation-only handover evidence commit after that run, so PR #483 now points to exact head `6d70fb1f0350e08e083963add9e98c04a67bee23`. This is the current SHA that must be tested; the earlier `05cd97cc9f6826a59f20c5196452c1f9a83be6cc` is superseded.
+- Exact candidate runner PR #457 uses the same branch name as the private M2 branch and started full private regression run #48846493511. Verify the logged pre-merge Candidate SHA equals `6d70fb1f0350e08e083963add9e98c04a67bee23` before considering the run relevant. Run was in progress at this handover update.
+- A separate dashboard workflow run #48846493611 was triggered by the PR path filter. Its job completed with source validation success; all Guardian/deploy/production-health steps were explicitly skipped because the event was `pull_request`. No Cloudflare Worker deploy occurred. PR #457 was closed immediately after detecting the extra workflow trigger; the exact private regression run was already underway and is being monitored.
+- M2 remains unaccepted. Do not merge PR #483 or start M3 until exact candidate SHA and all required regression checks are green.
