@@ -6846,3 +6846,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare preview verification found `career-radar-mcp-preview` is **not deployed**. The Cloudflare bot preview comment on PR #475 is for `career-radar-dashboard`, not the MCP Worker. Existing `career-radar-bridge` is running and remains unchanged.
 - Merge gate: full regression is green. Before merging, ensure the two AI handovers both carry this exact validation record. After merge, create only isolated MCP preview after securely provisioning the GitHub Contents:read token and Bridge gateway key, then create/attach dedicated Access Managed OAuth app and enforce exact owner email. Do not claim preview authentication until owner-allow/non-owner-deny and OAuth/MCP live tests pass.
 - No production dashboard or Bridge deployment, no Supabase mutation, no R2 operation, and no verified recovery snapshot modification/deletion occurred. Keep production release separate from code validation.
+
+
+## Private MCP implementation merged — isolated deployment remains gated — 2026-12-11
+
+- Private implementation PR #475 merged as `7f79f310786f750d76cf9e49fd1463e758eded4f`; source validated at `4f6e54f4fcac2e576b03387a171dd37a4d44d492`, with only a subsequent 13-line AI handover update before merge.
+- Exact-candidate private regression run `48812852855` passed: **992 tests, 0 failures/errors/skips**; MCP Node tests **6/6**; genuine Chromium dashboard interaction regression PASS (0 uncaught page errors); runner tests **152 passed**. Chrome extension test artifact ID `16537703628`, SHA-256 `99f67ccb584e4aa5c4ea3c94822725aa3d9d2d6f3786ae408282a825bc6fdde5`.
+- Paired harness PR #445 merged as `a4320fc8733e9d8f631b82f586f7f7e34699a062`. Both AI handovers have recorded the exact run and evidence.
+- Cloudflare check: `career-radar-mcp-preview` does not yet exist. PR bot preview was for `career-radar-dashboard`, not MCP.
+- No MCP Worker deploy, Access application attachment, or Worker secret provisioning. Do not state the MCP is live or owner-authenticated until the live OAuth and owner/non-owner tests pass.
+- Next steps are strictly isolated preview setup: encrypted GitHub fine-grained Contents:read token + copied Bridge gateway key, Access Managed OAuth app with exact owner policy and dedicated One-time PIN IdP, audience configuration, deploy only `career-radar-mcp-preview`, then live protocol/security/data freshness validation. Production deployment remains separate. Preserve every verified recovery snapshot.
