@@ -6768,3 +6768,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Initial exact-branch syntax validation caught an escaped newline accidentally inserted into the prompt metadata array. Corrected in private candidate commit e19dea36ab3f2a33e4a7759d97ba04b7ec5df97e; rerun the complete exact-branch regression after this correction.
 
 - Second syntax gate found a second literal escaped newline in the context array after the first correction. Corrected in private candidate commit df56435f541640fe6d779a5035208eafeed790d7. Both syntax defects are confined to generated source string separators; rerun syntax and full exact-branch suite before merge.
+
+- After JavaScript syntax passed, the paired dashboard contract detected the required embedded-asset parity invariant: public/index.html embeds public/frontend-v3.js. Synced the embedded script byte-for-byte in private candidate commit 000770eefa2504839651a53689d728972098e235. No UI layout or button placement changes. Rerun exact-branch validation including frontend_v3_contract.test.js and application_prompts_v3.test.js.
