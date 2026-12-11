@@ -62,3 +62,11 @@
 - Rerun of paired workflow #48846493511 is at attempt 2, job `150374862763`. Private checkout and exact revision assertion passed; full Python suite is still running. No final success conclusion yet.
 - Attempt 1 was green but tested previous SHA `6d70fb1f0350e08e083963add9e98c04a67bee23`; it cannot authorize M2 acceptance.
 - M2 is unaccepted; M3 remains blocked. Require attempt 2 to finish green and verify candidate SHA in logs equals current PR #483 head before merging.
+
+
+## Career Radar M2 dependency gate update — 2026-12-12
+
+- M2 exact-head paired regression attempt 2, runner workflow #48846493511, completed successfully against private candidate SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`, exactly matching PR #483 at test time.
+- Required functional regression stages passed, including private Python, synthetic retrieval benchmark, frontend contracts, MCP security/protocol, extension/API/schema, Arbeitsagentur, private HR Worker security/encryption, genuine Chromium dashboard interaction and public retrieval regression. The conditional failure-diagnostics step was skipped normally.
+- PR #483 remains open/draft while the branch is reconciled with newer main handover-only commits. The reconciled candidate SHA must receive a fresh exact-head full regression before merge.
+- M3 implementation remains NOT STARTED and blocked until M2 is accepted. No Master CV/evidence intelligence, application writes, production deployment, live-data activation, or changes to verified recovery snapshots.
