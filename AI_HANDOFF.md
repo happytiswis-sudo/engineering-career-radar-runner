@@ -6826,3 +6826,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The private-scanner workflow now includes `AI_HANDOFF.md` in push paths and the exact `[career-radar-mcp]` selector, but no run is visible for the latest main merge commit.
 - GitHub connector has no workflow_dispatch action. Manual operator dispatch is required on runner main with `private_ref=feat/career-radar-mcp-20261211` and `private_base_ref=main`. Verify the exact private candidate SHA and require all full-suite and MCP Node tests to pass before merging private PR #475.
 - Private implementation PR #475 remains open/unmerged. Isolated Cloudflare preview, Access application, and secrets are not yet deployed/configured. Keep production deployment separate and preserve all verified recovery snapshots.
+
+
+## Latest MCP candidate check — 2026-12-11
+
+- Private PR #475 latest candidate adds explicit `cache: no-store` for each GitHub Master CV fetch and a pre-decode file-size guard. Exact-source local MCP suite passes 6/6 and Worker syntax check passes.
+- Full paired private regression is still not visible. Manual workflow_dispatch on runner main remains required with `private_ref=feat/career-radar-mcp-20261211` and `private_base_ref=main`.
+- Do not merge private PR #475 or deploy the isolated Worker until the exact-head full suite is green. Production deployment remains separate; preserve all verified recovery snapshots.
