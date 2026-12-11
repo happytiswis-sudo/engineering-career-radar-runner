@@ -7051,3 +7051,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #458 is the new exact-candidate regression trigger. It must resolve the private ref `feat/m2-secure-data-integration-20261211` and the job's logged pre-merge candidate SHA must equal `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
 - M2 remains unaccepted; PR #483 must not merge and M3 must not start until this new run completes green with the exact candidate SHA and all required test steps successful.
 - No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot mutations.
+
+- Exact candidate trigger PR #458 title includes `[validate-private-branch]`; its next synchronize event must run the private suite against the matching private M2 branch ref, with expected candidate SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
