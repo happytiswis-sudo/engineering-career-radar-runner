@@ -38,3 +38,11 @@
 - M2 explicitly excludes Master CV access, CV/evidence intelligence, and application writes. The removal in PR #488 preserves this milestone boundary.
 - Do not begin, prototype, deploy or enable M3 until M2 final paired regression succeeds and PR #483 is formally accepted. Preserve the existing private intelligence branches and all verified recovery snapshots; do not overwrite or delete snapshots.
 - Cloudflare bot evidence records a feature-branch preview deployment associated with candidate commit `5f33b14c9d01370753a6e7ed91d83685b52451fd`. This is not evidence of production deployment. Production dashboard/Bridge remain separate and untouched.
+
+
+## M2 exact-candidate regression gate — 2026-12-11
+
+- Runner run `48844531797` completed green, but it resolved and tested private candidate ref `docs/m2-validation-handover-20261211`, candidate SHA `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`.
+- M2 PR #483 exact head is `05cd97cc9f6826a59f20c5196452c1f9a83be6cc`; these SHAs differ. The green run is not valid exact-candidate acceptance evidence.
+- M2 remains unaccepted and M3 implementation remains **not started**. Require a fresh full paired regression against exact ref `feat/m2-secure-data-integration-20261211` / SHA `05cd97cc9f6826a59f20c5196452c1f9a83be6cc`, verify the job's candidate SHA before merge equals that SHA, and confirm all required jobs/tests passed before accepting PR #483.
+- Preserve all verified recovery snapshots. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or M3 work.
