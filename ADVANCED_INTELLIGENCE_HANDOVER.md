@@ -54,3 +54,11 @@
 - Run #48846493511 is an exact-branch-name paired regression attempt; its checkout/ref assertion passed, but it was still running at last inspection and may predate the current frozen head. Inspect its logged candidate SHA after completion.
 - If #48846493511 did not test the exact frozen head, rerun the full paired suite against that SHA. M2 remains unaccepted; M3 implementation remains not started.
 - Pull-request validation run #48846493611 skipped all Cloudflare production deploy steps; no production deployment occurred.
+
+
+## M2 exact-head regression attempt 2 — 2026-12-11
+
+- Current M2 candidate PR #483 head: `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
+- Rerun of paired workflow #48846493511 is at attempt 2, job `150374862763`. Private checkout and exact revision assertion passed; full Python suite is still running. No final success conclusion yet.
+- Attempt 1 was green but tested previous SHA `6d70fb1f0350e08e083963add9e98c04a67bee23`; it cannot authorize M2 acceptance.
+- M2 is unaccepted; M3 remains blocked. Require attempt 2 to finish green and verify candidate SHA in logs equals current PR #483 head before merging.
