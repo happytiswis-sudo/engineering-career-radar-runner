@@ -28,3 +28,13 @@
 - Run #957 validates the prior candidate; this exact new source head must pass a fresh paired full regression before merge.
 
 - Latest source head `4527c0d7ae6810efc42971d1e692c72d4da1d415` corrects the word-boundary escaping in the multilingual "not required" detector. Run #958 was launched against the preceding candidate; validate this exact head before merging.
+
+
+## Career Radar M2 dependency gate — 2026-12-11
+
+- M3 implementation remains **not started**. The current task is still M2 acceptance, not advanced-intelligence implementation.
+- Main repository M2 PR #483 is open/draft. Component implementation PRs #485, #486, #488 and #490 are merged only into the isolated M2 feature branch.
+- Final paired regression is runner workflow #48844531797, run against the private candidate via runner PR #456. At the latest verified inspection it is still in progress: private Python, frontend, MCP security/protocol, extension/API/schema and HR acceptance tests have passed; Chromium browser interaction and later workflow cleanup/packaging steps are pending. Full regression must be green before M2 acceptance.
+- M2 explicitly excludes Master CV access, CV/evidence intelligence, and application writes. The removal in PR #488 preserves this milestone boundary.
+- Do not begin, prototype, deploy or enable M3 until M2 final paired regression succeeds and PR #483 is formally accepted. Preserve the existing private intelligence branches and all verified recovery snapshots; do not overwrite or delete snapshots.
+- Cloudflare bot evidence records a feature-branch preview deployment associated with candidate commit `5f33b14c9d01370753a6e7ed91d83685b52451fd`. This is not evidence of production deployment. Production dashboard/Bridge remain separate and untouched.
