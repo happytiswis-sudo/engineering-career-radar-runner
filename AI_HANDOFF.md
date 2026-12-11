@@ -7062,3 +7062,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The current PR #483 head is still `3ea070d3afdb81dbf729cca546a306e5e034d02b`. Final job logs must prove the checked-out private candidate SHA equals this exact SHA. Do not accept M2 until attempt 2 is completed with workflow conclusion `success`, all required tests successful, and exact SHA confirmed.
 - Runner trigger PR #459 is only a test trigger; do not merge it. Temporary caller PR #460 is closed. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or verified recovery snapshot mutations.
 - M2 remains unaccepted; M3 remains not started.
+
+
+## Career Radar M2 exact-head paired regression completed — 2026-12-12
+
+- Runner workflow #48846493511 attempt 2 completed successfully. The `full-private-suite` job log verifies private candidate ref `feat/m2-secure-data-integration-20261211` at exact SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`, matching M2 PR #483 at test time.
+- All functional regression steps passed, including Python, synthetic retrieval benchmark, frontend contracts, MCP security/protocol, role catalogue, extension API/discovery/schema, Arbeitsagentur, private HR Worker security/encryption, Chromium dashboard interactions, public retrieval regression and extension packaging/upload. The conditional sanitized diagnostic step was skipped because there was no failure to diagnose.
+- Test artifact `career-radar-chrome-extension`: 29,380 bytes; SHA-256 `5f46890e82b69f27e605c715afd180f12ee2ac53af7aeff1d88ea4f3e606a73f`. Artifact is validation-only, not a release.
+- PR #483 is still open/draft. Main repository has two newer handover-only commits; safe branch integration is underway. Any resulting candidate SHA must pass a fresh exact-head paired regression before merge.
+- M2 remains read-only; no Master CV/evidence intelligence or application writes. M3 remains blocked. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes or verified recovery snapshot mutations.
