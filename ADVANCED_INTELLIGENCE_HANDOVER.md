@@ -70,3 +70,11 @@
 - Required functional regression stages passed, including private Python, synthetic retrieval benchmark, frontend contracts, MCP security/protocol, extension/API/schema, Arbeitsagentur, private HR Worker security/encryption, genuine Chromium dashboard interaction and public retrieval regression. The conditional failure-diagnostics step was skipped normally.
 - PR #483 remains open/draft while the branch is reconciled with newer main handover-only commits. The reconciled candidate SHA must receive a fresh exact-head full regression before merge.
 - M3 implementation remains NOT STARTED and blocked until M2 is accepted. No Master CV/evidence intelligence, application writes, production deployment, live-data activation, or changes to verified recovery snapshots.
+
+
+## M2 exact candidate revalidation required — 2026-12-12
+
+- Reconciled M2 PR #483 head is `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`, now based on current main with zero commits behind and mergeable=true.
+- The previous green exact-head regression covered `3ea070d3afdb81dbf729cca546a306e5e034d02b`; a fresh paired regression is required for the reconciled SHA.
+- Runner workflow #48846493511 attempt 3 has been queued. Confirm its private checkout and exact-revision assertion name `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`, then require every functional regression step to pass.
+- M3 remains NOT STARTED and blocked. No Master CV/evidence intelligence, application writes, production deployment, live-data activation, or recovery snapshot changes.
