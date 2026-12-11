@@ -7032,3 +7032,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M2 also still requires workspace integration for history, opportunity pagination and vacancy details, plus Bridge contract evidence. M3 Master CV/evidence stays blocked until M2 passes.
 - M1 app implementation and isolated-preview configuration are merged. The private preview Worker has not been deployed and actual ChatGPT host acceptance remains outstanding under the manual acceptance checklist.
 - Preserve strict boundary: no production deployment, no live-data activation, no Master CV integration, no Supabase writes, no Bridge production mutation, and no recovery snapshot overwrite/deletion. This is a handover-only change.
+
+
+## Career Radar M2 continuation — syntax repair and Bridge contract evidence — 2026-12-11
+
+- Clean private fix PR #485 merged into private M2 feature branch as `79f51d461018f72c88d8df4bbbe1686e6944be60`. Exact tested head `3d53767e73e0a7dda07890d53c828774a6239b33`, Actions run `48841191403`, passed all 10 steps: source tests 6/6, React 4/4, Worker syntax, MCP owner-auth/protocol suite, TypeScript/Vite build and self-contained bundle.
+- Prior private fix PR #484 was closed unmerged because its diff accidentally truncated thousands of lines from Worker and AI_HANDOFF. Never merge/reopen #484. Clean replacement PR #485 restored full source/handover and is merged only into M2 feature branch, not main.
+- M2 backend routes were verified by read-only inspection of deployed Bridge Worker source: GET `/supabase-history?limit=` returns JSON containing `runs[]` and `total_runs`; GET `/supabase-jobs?run_id=&limit=&offset=` returns JSON containing `jobs[]` and echoes `run_id`. Bridge limits: history max 100, jobs max 250. The Worker-to-Worker hop must carry `X-Dashboard-Key` and omit browser Origin for trusted internal request. No private live data was requested.
+- Full M2 workspace UI and Bridge payload-shape validation remain pending. Existing Worker tests mock Bridge responses; they are not proof of live payload compatibility.
+- Next paired regression should target the exact private M2 candidate branch, using this runner PR's branch name as the private ref alias if needed. Run the full private suite only after M2 workspace implementation is ready.
+- Preserve M1 manual ChatGPT host acceptance gate; M3 remains blocked until M2 code, full regression, Bridge contracts and host gate are accepted.
+- No production or preview deployment, no live-data activation, no Master CV access, no Supabase mutation, no Bridge production changes, no R2 operation, and no recovery snapshot mutation.
