@@ -6988,3 +6988,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The workflow validates unauthenticated requests are redirected to the dedicated Access login. It is isolated from the existing dashboard/Bridge deployment workflow.
 - PR #448 checks: runner smoke passed; workflow validation passed. Existing private candidate regression is still running at handover time.
 - The preview Worker remains undeployed until PR #448 is merged and the deployment is explicitly dispatched. No production service changes.
+
+
+## M1 private preview deployment workflow merged — 2026-12-11
+
+- Runner PR #448 merged to main as `d41072439a1ad0440244b86f3b3c596af5dc8ca3`.
+- New workflow `.github/workflows/deploy-private-mcp-preview.yml` is `workflow_dispatch` only and requires exact input `DEPLOY_PRIVATE_PREVIEW`. It runs workspace/Worker regression and build checks, enforces mock-only/no-live-data configuration, deploys only `career-radar-mcp-preview`, then verifies unauthenticated traffic is redirected to Cloudflare Access.
+- Runner workflow validation (17/17) and public runner smoke passed; post-merge public runner smoke passed. Broader private candidate regression run `48825898653` remains in progress, separate from the preview workflow.
+- Cloudflare Access Managed OAuth is enabled and read-back verified; owner-only policy is exact.
+- No preview Worker deployment has occurred yet. The workflow must be manually dispatched once with `DEPLOY_PRIVATE_PREVIEW`. No production dashboard/Bridge, Supabase, R2 or recovery snapshots changed.
