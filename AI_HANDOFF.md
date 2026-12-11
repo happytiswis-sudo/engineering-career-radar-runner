@@ -6761,3 +6761,42 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The old drawer warning claiming prompts use placeholders when fewer than two local preview sections are loaded is replaced: it now explains that each copy action fetches the latest private Master CV after password verification. This keeps local preview state distinct from the authoritative GitHub source.
 - Added prompt regression assertions for full Master CV embedding, SHA provenance, all three prompt variants, and enhancement evidence classifications. Runner private-scanner workflow can validate this branch by using the PR title marker `[validate-private-branch]`, which selects the PR head ref.
 - No production Worker deployment, Supabase mutation, R2 write, HR report change, or recovery snapshot mutation/deletion is part of this candidate. Merge only after exact-branch regression and browser tests pass; keep deployment separate.
+
+
+- Paired validation trigger for private prompt candidate: runner PR title must include `[validate-private-branch]` and its head branch must match private candidate `feat/application-prompt-master-cv-20261211`. This causes the private scanner regression workflow to check out the exact private candidate branch, including its frontend prompt test. No deployment is authorized by this validation.
+
+- Initial exact-branch syntax validation caught an escaped newline accidentally inserted into the prompt metadata array. Corrected in private candidate commit e19dea36ab3f2a33e4a7759d97ba04b7ec5df97e; rerun the complete exact-branch regression after this correction.
+
+- Second syntax gate found a second literal escaped newline in the context array after the first correction. Corrected in private candidate commit df56435f541640fe6d779a5035208eafeed790d7. Both syntax defects are confined to generated source string separators; rerun syntax and full exact-branch suite before merge.
+
+- After JavaScript syntax passed, the paired dashboard contract detected the required embedded-asset parity invariant: public/index.html embeds public/frontend-v3.js. Synced the embedded script byte-for-byte in private candidate commit 000770eefa2504839651a53689d728972098e235. No UI layout or button placement changes. Rerun exact-branch validation including frontend_v3_contract.test.js and application_prompts_v3.test.js.
+
+
+## ChatGPT App integration request — architecture and hosting prerequisite — 2026-12-11
+
+- User requested a private ChatGPT App connected to Career Radar, with the current private GitHub Master CV available to ChatGPT and refreshed automatically after GitHub edits, plus vacancy-aware CV, cover-letter and application-email assistance.
+- Correct data model: do not upload or duplicate a static Master CV attachment into the plugin package. Expose an owner-authenticated, read-only MCP tool such as `get_master_cv` that fetches `private/master_cv.md` from the private GitHub repository on every invocation and returns the complete Markdown, GitHub blob SHA and retrieval timestamp. The next tool call then sees the latest GitHub revision; no background sync or stale second copy is needed. ChatGPT receives the returned content in the current conversation/tool context; this is not a permanently attached file.
+- The app should also expose a least-privilege vacancy-context tool backed by Career Radar's authenticated opportunity data, and instruct ChatGPT to generate Markdown CV, Markdown cover letter and application email from the actual vacancy plus current Master CV. Keep private candidate enhancement notes separate and classify VERIFIED, TRANSFERABLE, CONFIRM WITH CANDIDATE, DEVELOPMENT PROJECT and UNVERIFIED HYPOTHESIS; never represent unverified claims as facts.
+- Security requirements: private single-user app; owner-only authentication; read-only GitHub token restricted to the one private repository and Contents:read; keep token in server-side secret storage; never include CV text or tokens in plugin archives, static dashboard assets, logs, analytics, browser storage or public prompts unless the user explicitly copies the prompt. Do not give the app write access to the Master CV.
+- ChatGPT plugin/App creation was investigated. The installed Plugin Creator workflow's default cloud-hosting prerequisite is the Sites MCP skill/backend, but no Sites MCP skill or Sites MCP tools are available in this environment. No verified MCP endpoint currently exists. Do not invent an endpoint, create a placeholder plugin, publish a nonfunctional app, or substitute a different host without the user's explicit choice. Ask whether to wait for Sites MCP availability or explicitly authorize using the project's existing Cloudflare Worker as the MCP host. This is a hosting decision, not a code/credential issue.
+- The dashboard prompt upgrade is independent and continues through PR #474 with paired runner validation PR #444. No ChatGPT App has been published or connected, and no production deployment has been made for this request.
+
+- Full private Python suite passed on the prior exact candidate (992 tests, zero failures/errors/skips; synthetic benchmark passed), and frontend source syntax plus embedded asset parity passed. The focused application_prompts_v3.test.js itself then failed to parse because its new fixture line contained a literal escaped newline separator outside the string. Fixed the test source in private candidate commit 82fb3fa6fcece2d5a1ccdf271f492fb529278e9d. Rerun exact-branch full validation; no runtime defect remains identified from this failure.
+
+
+## Paired application prompt validation — frontend test failure and hosting authorization — 2026-12-11
+
+- User authorized the existing Cloudflare Worker infrastructure as the host for Career Radar AI Assistant MCP; dashboard architecture shows existing `BRIDGE` binding to `career-radar-bridge`, to be evaluated as an integration point. No MCP server has yet been built or exposed.
+- Paired private scanner run `48805764061` (run #1084) failed at `Run private frontend syntax and contract tests`. Python suite passed 992/992 and synthetic 13-case retrieval benchmark passed. The focused `tests/application_prompts_v3.test.js` failed at line 16 due to literal escaped `\\n` text between JavaScript assertions. Later frontend/extension/security/browser steps were skipped, not passed.
+- Correct only the candidate test syntax, validate `node --check` and run the test, then re-trigger the exact private candidate regression. Keep PR #444 branch/title convention `[validate-private-branch]` and private candidate branch `feat/application-prompt-master-cv-20261211` aligned.
+- Cloudflare PR preview generated for private candidate `184b5bbd04d809ecda142965c3c5382c63cb4351`; preview-only. Production dashboard version `999252bb-7f9c-43fa-83d7-aabffd916676` remains unchanged. Production release is separate.
+- Do not change production deployments, secrets, Supabase data, R2, HR reports or any recovery snapshot during this validation. Preserve all verified recovery snapshots.
+
+## Prompt regression retry status — 2026-12-11
+
+- Fixed the malformed prompt regression test separators in private candidate commit `176a3a3273f07f2852fb1ba569129772cc7f308b`; read-back verifies valid separate JavaScript assertion lines.
+- This runner handover is updated in `56e3f4e41bd5db833db2f174100bd55d1e089be7`; private handover update `11486200f3bd318ddb2f5d9d738d0522e3ce6c1a`.
+- Rerun of the previously failed full-private-suite job was accepted. New exact-candidate paired run `48806722406` is in progress; do not call it passed until final job conclusion and all later skipped checks have completed successfully.
+- Do not merge PR #474 or #444 until fresh exact-head regression and browser checks pass. Cloudflare branch preview only; production Worker deploy remains separate.
+- User authorized existing Cloudflare infrastructure for the MCP service, but no MCP endpoint or app is implemented or connected yet. Keep implementation isolated and owner-authenticated with server-side credentials.
+- No production deployments, secret changes, Supabase/R2/report writes or recovery-snapshot operations. Preserve every verified recovery snapshot.
