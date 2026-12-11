@@ -7021,3 +7021,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation (17/17) and public runner smoke passed; post-merge public runner smoke passed. Broader private candidate regression run `48825898653` remains in progress, separate from the preview workflow.
 - Cloudflare Access Managed OAuth is enabled and read-back verified; owner-only policy is exact.
 - No preview Worker deployment has occurred yet. The workflow must be manually dispatched once with `DEPLOY_PRIVATE_PREVIEW`. No production dashboard/Bridge, Supabase, R2 or recovery snapshots changed.
+
+
+## Career Radar M2 final paired regression — 2026-12-11
+
+- Main project M2 feature PR #483 remains open/draft on `feat/m2-secure-data-integration-20261211`; component PRs #485, #486, #488 and #490 have merged into that feature branch.
+- Paired runner PR #456 targets the exact candidate; final workflow run #48844531797 is currently in progress at runner head `c75b9616f61a4ad38a05901ed58fb7a38c833e0d`.
+- Completed successfully so far: private Python full suite, frontend syntax/contracts, Career Radar MCP security/protocol, dashboard public role-catalogue asset, extension manifest/API/discovery/schema and Arbeitsa gentur API, and private HR acceptance Worker security/encryption regression. Chromium install remains active; genuine Chromium dashboard boot/interaction, public retrieval regression, extension packaging/upload and cleanup are not yet completed. Do not mark the run passed until GitHub reports conclusion=success.
+- Cloudflare's PR bot recorded a feature-branch preview deployment for source candidate `5f33b14c9d01370753a6e7ed91d83685b52451fd`. This is a preview only; do not confuse it with production. Earlier blanket statements that no preview was deployed are superseded by this evidence. Production dashboard/Bridge remain out of scope.
+- M2 remains read-only and excludes Master CV/evidence intelligence and application writes. M3 stays closed pending final regression and formal M2 acceptance.
+- Actual ChatGPT host UX acceptance remains a distinct known limitation on the personal Go account, not a code-regression result.
+- No production deploy, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot overwrite/deletion are authorized by this validation task. Preserve all verified recovery snapshots.
