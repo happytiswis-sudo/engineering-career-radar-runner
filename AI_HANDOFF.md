@@ -7066,3 +7066,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Require all private Python, frontend syntax/contract, MCP security/protocol, private HR acceptance security/encryption, Chromium dashboard and extension tests to pass. Verify Cloudflare deploy steps skip Worker/Bridge deployment and do not mutate R2.
 - M1 ChatGPT host UX acceptance remains a separate manual limitation on the personal Go account. Do not mark M2 fully accepted or open M3 until final paired regression and the host gate are resolved/formally superseded.
 - No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production changes, R2 operation or recovery snapshot overwrite/deletion.
+
+
+## Final M2 candidate with provenance — paired regression required — 2026-12-11
+
+- Private M2 provenance/freshness PR #490 merged into `feat/m2-secure-data-integration-20261211` as `5f33b14c9d01370753a6e7ed91d83685b52451fd`. Exact tested head `b4de0b28e3457303416c3041dc97b126ad9e6936`; Actions run #48844244431 passed source/contract, React, Worker syntax, MCP owner-auth/protocol, Vite build and bundle.
+- M2 selected-vacancy result now carries `source`, `retrieved_at` and upstream `generated_at`; scan history and opportunity pages also return source/freshness, and the workspace displays these values.
+- The final private regression alias `docs/m2-validation-handover-20261211` was synchronized file-by-file to the exact M2 feature code. Alias commits: Worker `e6acc9154334ac7322895f51dd925ea151d0322d`, Worker tests `bcfabed9a8c04f698c9b057baf28802051a8e9bc`, App `6bde2c946ad5071a63da1fbdf598d13f888aa57a`, App tests `b9ef00e94722172a8b1dcfc1c6db4ab1775e5b19`, styles `bb468fbc2ed22525a6de2d10261ac010f954260d`, handover `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`.
+- Prior full private run #48843811667 passed all 28 steps on the same UI/M3-boundary candidate before provenance metadata was added. It is baseline only. Trigger and complete a final exact-alias full private regression now.
+- Confirm the final run includes Python suite, synthetic benchmark, private frontend syntax/contract, MCP security/protocol, dashboard assets, extension manifest/API/schema, private HR security/encryption, Chromium dashboard interactions, public retrieval tests and packaging. Cloudflare deploy job must continue to skip actual Worker/Bridge deployment.
+- M2 still exposes no Master CV tool or application writes. No private CV or vacancy records were read during source/schema contract checks.
+- No production/preview deployment, live-data activation, Supabase mutation, Bridge production changes, R2 operation or recovery snapshot overwrite/deletion. M3 remains unopened until M2 acceptance.
