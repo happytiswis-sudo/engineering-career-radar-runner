@@ -118,6 +118,39 @@ jobs:
           fi
           echo "Unauthenticated preview request is protected by Cloudflare Access."
 
+
+
+      - name: Assert Access verification predicate rejects unprotected responses
+        shell: bash
+        run: |
+          set -euo pipefail
+          is_access_response() {
+            local status="$1" headers="$2" login_origin="$3"
+            if [[ "$status" =~ ^30[1278]$ ]] && grep -Eiq "^location: ${login_origin}/" "$headers"; then return 0; fi
+            if [[ "$status" == "403" ]] && grep -Eiq '^cf-mitigated: challenge' "$headers"; then return 0; fi
+            if [[ "$status" == "401" ]] && grep -Eiq '^server: cloudflare' "$headers"; then return 0; fi
+            return 1
+          }
+          good="$RUNNER_TEMP/access-good.headers"
+          printf 'Location: https://mute-cake-176d.cloudflareaccess.com/cdn-cgi/access/login\n' > "$good"
+          is_access_response 302 "$good" "https://mute-cake-176d.cloudflareaccess.com"
+          printf 'cf-mitigated: challenge\n' > "$good"
+          is_access_response 403 "$good" "https://mute-cake-176d.cloudflareaccess.com"
+          printf 'server: cloudflare\n' > "$good"
+          is_access_response 401 "$good" "https://mute-cake-176d.cloudflareaccess.com"
+          bad="$RUNNER_TEMP/access-bad.headers"
+          printf 'server: cloudflare\n' > "$bad"
+          if is_access_response 404 "$bad" "https://mute-cake-176d.cloudflareaccess.com"; then
+            echo "::error::A raw Cloudflare 404 must not satisfy Access protection."
+            exit 1
+          fi
+          printf 'content-type: text/html\n' > "$bad"
+          if is_access_response 200 "$bad" "https://mute-cake-176d.cloudflareaccess.com"; then
+            echo "::error::An ordinary Worker response must not satisfy Access protection."
+            exit 1
+          fi
+          echo "Access response predicate positive and negative fixtures passed."
+
       - name: Remove private source checkout
         if: always()
         shell: bash
