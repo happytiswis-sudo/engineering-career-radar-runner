@@ -6802,3 +6802,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private MCP candidate now retrieves vacancy details only through the existing read-only Career Radar Bridge `/supabase-jobs` endpoint using a service binding and the Bridge gateway key. The new Worker no longer has a direct Supabase service-role dependency.
 - Exact-candidate tests were updated to assert the Bridge binding and `X-Dashboard-Key`; the regression suite continues to run against private branch `feat/career-radar-mcp-20261211`.
 - The new Worker still requires a dedicated read-only GitHub token and a copy of the existing Bridge gateway key as encrypted Worker secrets. No production deployment or Bridge source modification has occurred.
+
+
+## Current runner PR execution status — 2026-12-11
+
+- Runner PR #445 remains open. The private-scanner regression workflow has not yet surfaced a run for the PR merge commit, despite the changed paths matching the workflow trigger; investigate trigger visibility before merge.
+- The separate dashboard deploy workflow run `48810225654` completed and skipped its actual dashboard and Bridge deployment steps. Production remains unchanged.
+- Do not merge the private implementation PR until the exact candidate private regression and MCP Node tests pass. No production deployment is authorized by this runner PR.
