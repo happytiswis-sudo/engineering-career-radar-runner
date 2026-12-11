@@ -167,7 +167,7 @@ jobs:
                   candidates = payload.get("failed_claims", []) if isinstance(payload, dict) else []
                   allowed_claims = {
                       "signature", "iss", "aud", "exp", "nbf", "iat", "repository",
-                      "repository_owner", "ref", "event_name", "workflow_ref", "sub",
+                      "repository_owner", "ref", "event_name", "workflow_ref", "job_workflow_ref", "sub",
                       "run_id", "run_attempt"
                   }
                   allowed_subject_formats = {
