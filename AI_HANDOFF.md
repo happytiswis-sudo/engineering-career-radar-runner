@@ -6691,3 +6691,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #465 merged as `ac4089a13da01f4023d89a2accb6e748dc6800a5`. This is backend evidence decomposition/orchestration/scanner acceptance work only.
 - The prior handover instruction to wait for the paired regression is superseded: the exact-head paired regression passed and both PRs are merged. Post-merge private main CI still needs verification.
 - No runner runtime change, deployment, production scan/write, R2 operation, or recovery snapshot mutation occurred. Preserve all verified snapshots.
+
+
+## Post-merge FERCHAU acceptance validation — 2026-12-11
+
+- Private implementation PR #465 is merged to private main at `ac4089a13da01f4023d89a2accb6e748dc6800a5`; private handover-only follow-up is `8676ff662af6cfbfea8d9f64adea80f9ff5990dd`.
+- Runner main push validation after the previous handover update: runner smoke run `48778487850` succeeded; Cloudflare dashboard deployment workflow `48778487913` was skipped. No production deployment occurred.
+- This PR is a validation trigger only. Its title includes `[cloro-ai-diagnostics-postmerge]` so the existing `private-scanner-regression.yml` selects private `main`, not a feature branch. Run the full private suite against current merged private main; do not upload a report or deploy from this PR.
+- Supabase report table currently contains one existing FERCHAU row from workflow `48683099156`, private source revision `b99247ed49fbbb39752f7a50ac545d566ba546dc`, status `abstained`, score NULL. Envelope metadata is `A256GCM`, version 1, 12-byte IV, 33,710-byte ciphertext. This predates the newly merged evidence-attribution fix and must not be overwritten or deleted.
+- Existing report owner-authenticated read-back/decryption is still unverified. Do not inspect/decrypt through SQL or bypass the Bridge owner-auth path.
+- The manual-only `hr-acceptance-report.yml` workflow requires `workflow_dispatch` on runner `main` with `confirm_private_report=true`. The connected GitHub tools expose no workflow-dispatch action; a human must trigger exactly one run in Actions after main regression passes. No report-generation/upload was started by this PR.
+- Production deployment remains explicitly disabled. Preserve all verified recovery snapshots; no Supabase writes, R2 operations, secret changes, or recovery snapshot mutations.
