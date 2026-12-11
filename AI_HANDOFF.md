@@ -7032,3 +7032,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M2 remains read-only and excludes Master CV/evidence intelligence and application writes. M3 stays closed pending final regression and formal M2 acceptance.
 - Actual ChatGPT host UX acceptance remains a distinct known limitation on the personal Go account, not a code-regression result.
 - No production deploy, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot overwrite/deletion are authorized by this validation task. Preserve all verified recovery snapshots.
+
+
+## M2 paired regression result — run 48844531797 — 2026-12-11
+
+- GitHub Actions reports workflow status `completed`, conclusion `success`; workflow: `Private scanner regression and extension package validation (non-publishing)`; run URL: https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/48844531797.
+- The single required job `full-private-suite` completed successfully. Its 30 steps completed; 29 succeeded and one diagnostic-only step (`Diagnose private regression failures (sanitized)`) was skipped under its conditional failure-diagnostics behavior. No functional regression/test step was skipped.
+- Successful test/validation stages included private Python suite, synthetic retrieval benchmark, frontend syntax/contracts, MCP security/protocol, dashboard role-catalogue asset, extension manifest/API/discovery/schema, Arbeitsagentur API, private HR acceptance Worker security/encryption, genuine Chromium dashboard boot/interaction, public retrieval-engine regression, extension packaging/artifact upload and private-checkout cleanup.
+- **This run is not accepted as M2 candidate evidence.** The runner PR head was `c75b9616f61a4ad38a05901ed58fb7a38c833e0d`, and the workflow resolved the private candidate ref to `docs/m2-validation-handover-20261211`. The private checkout candidate SHA logged by the job was `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`, not the M2 PR #483 head `05cd97cc9f6826a59f20c5196452c1f9a83be6cc`. The candidate SHA comparison is explicitly false.
+- Therefore the green run is valid evidence that its selected candidate passed the runner regression, but it does not satisfy the exact-M2-candidate acceptance gate. Do not merge PR #483, do not declare M2 accepted, and do not start M3 on this evidence.
+- Corrective action: trigger a fresh full paired regression with the private candidate ref exactly `feat/m2-secure-data-integration-20261211` (or immutable SHA `05cd97cc9f6826a59f20c5196452c1f9a83be6cc`), verify the job's pre-merge candidate SHA equals that exact SHA, then inspect every job and step again.
+- M2 scope remains read-only; no Master CV/evidence intelligence or application writes. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes or verified recovery snapshot mutations. Preserve all verified recovery snapshots.
