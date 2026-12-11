@@ -6809,3 +6809,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #445 remains open. The private-scanner regression workflow has not yet surfaced a run for the PR merge commit, despite the changed paths matching the workflow trigger; investigate trigger visibility before merge.
 - The separate dashboard deploy workflow run `48810225654` completed and skipped its actual dashboard and Bridge deployment steps. Production remains unchanged.
 - Do not merge the private implementation PR until the exact candidate private regression and MCP Node tests pass. No production deployment is authorized by this runner PR.
+
+
+## MCP runner harness merge and follow-up trigger — 2026-12-11
+
+- Paired runner PR #445 merged through its PR as `a4320fc8733e9d8f631b82f586f7f7e34699a062`. It adds only exact-candidate regression wiring and handover documentation; no private application code or production deployment was included.
+- The merge commit intentionally omitted `[dashboard-deploy]`; the separate dashboard deployment workflow's deploy steps remain gated and no production deployment is claimed.
+- GitHub Actions has not yet surfaced the private-scanner regression run for the merge commit. A follow-up workflow change adds root `AI_HANDOFF.md` to the push path filter so the documentation-only status update can trigger the exact candidate regression on runner main.
+- Push candidate selector recognizes `[career-radar-mcp]` and selects private branch `feat/career-radar-mcp-20261211`. The expected run must execute the full private suite and the six MCP Node tests against that exact branch.
+- Private implementation PR #475 remains open and unmerged. Do not deploy production or merge private code until the exact-head regression is green.

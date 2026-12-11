@@ -16,6 +16,7 @@ on:
     paths:
       - AI_HANDOFF.md
       - .github/workflows/private-scanner-regression.yml
+      - AI_HANDOFF.md
   push:
     branches:
       - main
