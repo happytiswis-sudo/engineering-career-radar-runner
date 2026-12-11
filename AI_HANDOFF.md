@@ -6833,3 +6833,16 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #475 latest candidate adds explicit `cache: no-store` for each GitHub Master CV fetch and a pre-decode file-size guard. Exact-source local MCP suite passes 6/6 and Worker syntax check passes.
 - Full paired private regression is still not visible. Manual workflow_dispatch on runner main remains required with `private_ref=feat/career-radar-mcp-20261211` and `private_base_ref=main`.
 - Do not merge private PR #475 or deploy the isolated Worker until the exact-head full suite is green. Production deployment remains separate; preserve all verified recovery snapshots.
+
+
+## MCP full regression passed — merge gate satisfied — 2026-12-11
+
+- Runner private-scanner regression run **48812852855** completed successfully on 2026-12-11. The manually dispatched `full-private-suite` job checked out the exact private candidate `feat/career-radar-mcp-20261211` (PR #475 head `4f6e54f4fcac2e576b03387a171dd37a4d44d492`) and reconciled it with current private `main` in the runner workspace only.
+- Full Python suite: **992 tests, 0 failures, 0 errors, 0 skipped**. MCP security/protocol suite: **6/6 passed**. Chromium dashboard browser regression: PASS, **0 uncaught page errors**, 45 API requests, all interaction checks passed. Python runner tests: **152 passed**. Other frontend/API/extension/Arbeitsagentur/retrieval/HR acceptance contracts passed.
+- Synthetic Phase 2 retrieval benchmark completed (13 synthetic cases; Arabic 2, German 5, English 3, French 3). Results remain a synthetic comparison only, not a general AI superiority claim.
+- Tested Chrome extension artifact `career-radar-chrome-extension` uploaded as artifact ID `16537703628`, SHA-256 `99f67ccb584e4aa5c4ea3c94822725aa3d9d2d6f3786ae408282a825bc6fdde5`. Artifact is a test package, not an extension store publication.
+- PR #475 is open and unmerged; branch is 24 commits ahead and 0 behind main; exact diff remains limited to `AI_HANDOFF.md` and the five new `cloudflare/mcp-server/` files. GitHub reports mergeable; no review submissions or inline review threads exist. Paired runner PR #445 is merged as `a4320fc8733e9d8f631b82f586f7f7e34699a062`.
+- This run was dispatched on the runner repository. GitHub exposes no conventional private-repository commit status for the private PR head; record the manually dispatched exact-candidate run as the validation evidence, not as a PR-attached check.
+- Cloudflare preview verification found `career-radar-mcp-preview` is **not deployed**. The Cloudflare bot preview comment on PR #475 is for `career-radar-dashboard`, not the MCP Worker. Existing `career-radar-bridge` is running and remains unchanged.
+- Merge gate: full regression is green. Before merging, ensure the two AI handovers both carry this exact validation record. After merge, create only isolated MCP preview after securely provisioning the GitHub Contents:read token and Bridge gateway key, then create/attach dedicated Access Managed OAuth app and enforce exact owner email. Do not claim preview authentication until owner-allow/non-owner-deny and OAuth/MCP live tests pass.
+- No production dashboard or Bridge deployment, no Supabase mutation, no R2 operation, and no verified recovery snapshot modification/deletion occurred. Keep production release separate from code validation.
