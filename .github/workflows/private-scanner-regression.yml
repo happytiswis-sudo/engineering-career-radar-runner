@@ -168,6 +168,8 @@ jobs:
             # Documentation/handover PR SHAs belong to this public runner repo, not the private scanner repo.
             # Validate the current private main baseline instead of checking out an unrelated SHA.
             candidate="main"
+          elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[career-radar-mcp]"* ]]; then
+            candidate="feat/career-radar-mcp-20261211"
           elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == test:* ]]; then
             # Runner-side workflow/test changes have no matching private scanner commit SHA.
             # Validate private main rather than attempting to check out a public runner SHA.
@@ -508,6 +510,15 @@ jobs:
               echo "Candidate-only regression not present on this private ref: $test_file"
             fi
           done
+
+      - name: Run Career Radar MCP security and protocol tests
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          node --check cloudflare/mcp-server/worker.js
+          node --test cloudflare/mcp-server/tests/worker.test.js
 
       - name: Run Dashboard public role-catalogue asset regression
         shell: bash
