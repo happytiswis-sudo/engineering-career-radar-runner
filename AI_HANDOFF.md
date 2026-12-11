@@ -7021,3 +7021,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation (17/17) and public runner smoke passed; post-merge public runner smoke passed. Broader private candidate regression run `48825898653` remains in progress, separate from the preview workflow.
 - Cloudflare Access Managed OAuth is enabled and read-back verified; owner-only policy is exact.
 - No preview Worker deployment has occurred yet. The workflow must be manually dispatched once with `DEPLOY_PRIVATE_PREVIEW`. No production dashboard/Bridge, Supabase, R2 or recovery snapshots changed.
+
+
+## Career Radar M2 paired validation status — 2026-12-11
+
+- Private Career Radar PR #483 adds a read-only Bridge-backed MCP slice for recent scan runs and paginated saved opportunities. It is still draft and not accepted.
+- Exact PR validation run #48839809954 failed at Worker syntax check (line 267, unexpected `}`) after workspace source tests 6/6 and React tests 4/4 passed. The Worker protocol/security suite and build were skipped.
+- Private fix PR #484 was opened on `fix/m2-worker-syntax-20261211`, targeting PR #483's feature branch. Commit: `302f404716cde3ceee9a7428d9686709ef2dd90a`. The duplicate declaration fragment was removed. Paired fix validation run #48840487720 was queued/in progress at the time of this update.
+- Runner task when resumed: add an exact-candidate regression trigger against private PR #483 plus its corrective branch/commit; run Worker syntax, complete MCP protocol/security tests, workspace source/React/build/bundle tests, and any existing private full-regression checks relevant to M2. Do not dispatch any production or preview deployment.
+- M2 also still requires workspace integration for history, opportunity pagination and vacancy details, plus Bridge contract evidence. M3 Master CV/evidence stays blocked until M2 passes.
+- M1 app implementation and isolated-preview configuration are merged. The private preview Worker has not been deployed and actual ChatGPT host acceptance remains outstanding under the manual acceptance checklist.
+- Preserve strict boundary: no production deployment, no live-data activation, no Master CV integration, no Supabase writes, no Bridge production mutation, and no recovery snapshot overwrite/deletion. This is a handover-only change.
