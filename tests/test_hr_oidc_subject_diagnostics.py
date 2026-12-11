@@ -96,7 +96,7 @@ class OidcSubjectDiagnosticsTests(unittest.TestCase):
         self.assertFalse(result["job_workflow_ref_repository_present"])
 
     def test_repository_component_shape_is_coarse_and_safe(self):
-        claims = self.base_claims("repo:odd:component:shape:ref:refs/heads/main")
+        claims = self.base_claims("repo:odd/component/shape:ref:refs/heads/main")
         result = classify_subject(claims)
         self.assertEqual(result["subject_kind"], "other_repository_component_ref")
         self.assertFalse(result["subject_repo_component_has_owner_repo_shape"])
