@@ -7041,3 +7041,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact candidate runner PR #457 uses the same branch name as the private M2 branch and started full private regression run #48846493511. Verify the logged pre-merge Candidate SHA equals `6d70fb1f0350e08e083963add9e98c04a67bee23` before considering the run relevant. Run was in progress at this handover update.
 - A separate dashboard workflow run #48846493611 was triggered by the PR path filter. Its job completed with source validation success; all Guardian/deploy/production-health steps were explicitly skipped because the event was `pull_request`. No Cloudflare Worker deploy occurred. PR #457 was closed immediately after detecting the extra workflow trigger; the exact private regression run was already underway and is being monitored.
 - M2 remains unaccepted. Do not merge PR #483 or start M3 until exact candidate SHA and all required regression checks are green.
+
+
+## M2 exact-candidate regression tracking — 2026-12-11
+
+- Current M2 PR #483 remains open/draft/unmerged. Its current feature-branch head is `3ea070d3afdb81dbf729cca546a306e5e034d02b`; this SHA is frozen as the candidate for the next acceptance run.
+- Run #48844531797 completed green but tested private candidate SHA `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`; it is not M2 acceptance evidence.
+- Exact-ref run #48846493511 is running from a runner PR branch named to resolve the private candidate ref `feat/m2-secure-data-integration-20261211`. Its private checkout and exact-ref assertion passed; the full private Python suite was still in progress at the latest check. Its checkout occurred before the M2 feature branch was advanced to the current frozen SHA, so it must not be presumed to validate current head until the job log proves the candidate SHA.
+- After #48846493511 finishes, verify its logged candidate SHA. If it is not exactly `3ea070d3afdb81dbf729cca546a306e5e034d02b`, trigger a fresh full paired run against the now-frozen branch and validate the logged SHA.
+- A separate runner dashboard validation workflow #48846493611 completed successfully on a pull-request event; the Cloudflare Guardian, dashboard Worker deployment, Bridge deployment and post-deployment steps were skipped. No production deployment occurred.
+- M2 remains unaccepted. Do not merge PR #483 or start M3 until a completed green full paired regression is proven against the exact frozen M2 head and all required steps are successful.
+- Preserve all verified recovery snapshots. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations or credential changes.
