@@ -6782,3 +6782,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The dashboard prompt upgrade is independent and continues through PR #474 with paired runner validation PR #444. No ChatGPT App has been published or connected, and no production deployment has been made for this request.
 
 - Full private Python suite passed on the prior exact candidate (992 tests, zero failures/errors/skips; synthetic benchmark passed), and frontend source syntax plus embedded asset parity passed. The focused application_prompts_v3.test.js itself then failed to parse because its new fixture line contained a literal escaped newline separator outside the string. Fixed the test source in private candidate commit 82fb3fa6fcece2d5a1ccdf271f492fb529278e9d. Rerun exact-branch full validation; no runtime defect remains identified from this failure.
+
+
+## Paired application prompt validation — frontend test failure and hosting authorization — 2026-12-11
+
+- User authorized the existing Cloudflare Worker infrastructure as the host for Career Radar AI Assistant MCP; dashboard architecture shows existing `BRIDGE` binding to `career-radar-bridge`, to be evaluated as an integration point. No MCP server has yet been built or exposed.
+- Paired private scanner run `48805764061` (run #1084) failed at `Run private frontend syntax and contract tests`. Python suite passed 992/992 and synthetic 13-case retrieval benchmark passed. The focused `tests/application_prompts_v3.test.js` failed at line 16 due to literal escaped `\\n` text between JavaScript assertions. Later frontend/extension/security/browser steps were skipped, not passed.
+- Correct only the candidate test syntax, validate `node --check` and run the test, then re-trigger the exact private candidate regression. Keep PR #444 branch/title convention `[validate-private-branch]` and private candidate branch `feat/application-prompt-master-cv-20261211` aligned.
+- Cloudflare PR preview generated for private candidate `184b5bbd04d809ecda142965c3c5382c63cb4351`; preview-only. Production dashboard version `999252bb-7f9c-43fa-83d7-aabffd916676` remains unchanged. Production release is separate.
+- Do not change production deployments, secrets, Supabase data, R2, HR reports or any recovery snapshot during this validation. Preserve all verified recovery snapshots.
