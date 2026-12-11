@@ -6627,3 +6627,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Next required step: one owner-triggered `workflow_dispatch` of `hr-acceptance-report.yml` on runner `main`, with `confirm_private_report=true`. The connected GitHub toolset has no workflow-dispatch mutation action; do not claim a run occurred until a new run ID appears. Inspect only fixed diagnostic booleans/enums, never raw JWT/sub/claim values.
 - After the new run confirms the exact immutable identity, prepare a separate private Bridge PR that accepts only the exact expected immutable subject with pinned owner/repository IDs and all existing signed issuer, audience, expiry, repository, owner, main-ref, manual-event, workflow_ref and run constraints. Keep unrelated repositories, IDs, refs, events and reusable workflows rejected.
 - Supabase read-only report count remains zero (`career_radar_private.hr_acceptance_reports`). No report ciphertext, authenticated decryption, owner read-back or FERCHAU assessment exists yet. No Bridge production deployment, secret change, Supabase mutation, R2 operation, scanner run, or recovery-snapshot modification/deletion. Preserve all verified recovery snapshots.
+
+
+# POST-MERGE MAIN REGRESSION STATUS — 2026-12-11
+
+- Merge-triggered runner workflow run `48682433501` on `main` is still in progress. Its `full-private-suite` job has completed checkout/ref validation, candidate reconciliation and compilation successfully; it is currently in `Run private full Python suite without printing private test output`. No conclusion is available yet. The pre-merge exact-head full regression remains green as recorded above.
+- Do not treat the merge-triggered run as passed until the full suite, synthetic benchmark, HR OIDC/AES-GCM, Chromium, public retrieval, extension package/upload and cleanup all complete successfully.
+- The single manual diagnostic workflow run should be performed only against merged runner `main`; it will remain fail-closed until a separate Bridge PR is validated and deployed.
