@@ -6959,3 +6959,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M1 React workspace, official MCP Apps SDK bridge, owner-authenticated UI resource/render tool, single-file HTML build and independent regression suite are merged.
 - Actual ChatGPT host compatibility and private preview UX acceptance remain pending. No preview or production Worker deployment was performed.
 - No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots were changed.
+
+
+## M1 private ChatGPT preview isolation prepared — 2026-12-11
+
+- Main repo PR #477: `security: isolate private M1 ChatGPT preview and acceptance gates`, branch `feat/m1-private-chatgpt-preview-acceptance-20261211`. The PR is ready for merge after its exact-head CI passed.
+- Preview Worker config `career-radar-mcp-preview` uses `PREVIEW_MODE=true`; only `open_career_radar_workspace` is discoverable, and direct Master CV/vacancy calls fail closed. No Bridge binding or GitHub/Dashboard/Supabase/R2 credentials are present.
+- Dedicated Cloudflare Access app `Career Radar MCP Private Preview` was created and read-back verified on `career-radar-mcp-preview.happytiswis.workers.dev`, with Cloudflare-managed identity provider and exact owner-email allow rule, one-hour session. Audience is pinned in preview-only Wrangler config.
+- No preview Worker deployment has occurred yet; no production deployment or service changes.
+- Exact PR head `2d22c137e551ddd540629069ca73ea5ce69f95cf` passed Actions run `48824878937`: source tests 6/6, React 4/4, Worker auth/resource/preview tests 11/11, syntax, TypeScript/Vite build and self-contained bundle.
+- Acceptance checklist is `docs/M1_PRIVATE_PREVIEW_ACCEPTANCE.md`. Actual ChatGPT host checks remain pending; M2 must remain blocked until evidence is recorded.
+- No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots changed.
