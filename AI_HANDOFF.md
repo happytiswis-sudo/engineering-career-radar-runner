@@ -6682,3 +6682,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Safety invariant: an incomplete DAG remains `status=abstained`, `assessment=None`, and has no numeric score. Partial artifacts are explicitly traceability-only; they do not feed scoring or override failed/timed-out specialist states. No thresholds, hard-gate rules, OIDC, Bridge, AES-GCM, Supabase, frontend, Direct Match, Guardian, deployment, R2, or recovery snapshots were changed.
 - Commits: orchestrator `7d7da7ab221f7f4fd2e769144d8e160a84a37ed2`; scanner `fb7f210d323e895c73444e0afc204ac35f186ef6`.
 - Required next gate: run exact-head paired private regression (991 tests) and inspect sanitized agent status/error codes if any failures remain. Do not merge either PR until green. No production scan, report upload, DB write, deployment or recovery snapshot operation was performed.
+
+
+## Paired FERCHAU evidence-attribution validation — 2026-12-11
+
+- Runner PR #435 merged to runner main as `0c761a00b0cefccfdfb30aaae91a9d5d29c6f827`; it is validation-trigger documentation only.
+- Workflow run `48777302456` / #1066 tested private candidate `8eb40fa7fbeac934f81bab67ce2607e916a90d8e`; `full-private-suite` passed (991 tests, zero failures/errors). The exact tested SHA matched private PR #465 head.
+- Private PR #465 merged as `ac4089a13da01f4023d89a2accb6e748dc6800a5`. This is backend evidence decomposition/orchestration/scanner acceptance work only.
+- The prior handover instruction to wait for the paired regression is superseded: the exact-head paired regression passed and both PRs are merged. Post-merge private main CI still needs verification.
+- No runner runtime change, deployment, production scan/write, R2 operation, or recovery snapshot mutation occurred. Preserve all verified snapshots.
