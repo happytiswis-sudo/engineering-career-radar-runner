@@ -7043,3 +7043,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Therefore the green run is valid evidence that its selected candidate passed the runner regression, but it does not satisfy the exact-M2-candidate acceptance gate. Do not merge PR #483, do not declare M2 accepted, and do not start M3 on this evidence.
 - Corrective action: trigger a fresh full paired regression with the private candidate ref exactly `feat/m2-secure-data-integration-20261211` (or immutable SHA `05cd97cc9f6826a59f20c5196452c1f9a83be6cc`), verify the job's pre-merge candidate SHA equals that exact SHA, then inspect every job and step again.
 - M2 scope remains read-only; no Master CV/evidence intelligence or application writes. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes or verified recovery snapshot mutations. Preserve all verified recovery snapshots.
+
+
+## Exact M2 candidate rerun trigger — 2026-12-11
+
+- Run #48846493511 completed successfully, but its job log recorded private candidate SHA `6d70fb1f0350e08e083963add9e98c04a67bee23`, not the current M2 PR #483 head `3ea070d3afdb81dbf729cca546a306e5e034d02b`. It is not acceptance evidence for the current head.
+- Runner PR #458 is the new exact-candidate regression trigger. It must resolve the private ref `feat/m2-secure-data-integration-20261211` and the job's logged pre-merge candidate SHA must equal `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
+- M2 remains unaccepted; PR #483 must not merge and M3 must not start until this new run completes green with the exact candidate SHA and all required test steps successful.
+- No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot mutations.
