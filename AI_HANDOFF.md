@@ -6818,3 +6818,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - GitHub Actions has not yet surfaced the private-scanner regression run for the merge commit. A follow-up workflow change adds root `AI_HANDOFF.md` to the push path filter so the documentation-only status update can trigger the exact candidate regression on runner main.
 - Push candidate selector recognizes `[career-radar-mcp]` and selects private branch `feat/career-radar-mcp-20261211`. The expected run must execute the full private suite and the six MCP Node tests against that exact branch.
 - Private implementation PR #475 remains open and unmerged. Do not deploy production or merge private code until the exact-head regression is green.
+
+
+## MCP regression dispatch gate — 2026-12-11
+
+- Runner PR #445 merged as `a4320fc8733e9d8f631b82f586f7f7e34699a062`; runner PR #446 merged as `1deb71628990c515af3bff858d4866b6bc32036a`. Both changes are test-harness/handover only and intentionally omit `[dashboard-deploy]`; no production deployment is claimed.
+- The private-scanner workflow now includes `AI_HANDOFF.md` in push paths and the exact `[career-radar-mcp]` selector, but no run is visible for the latest main merge commit.
+- GitHub connector has no workflow_dispatch action. Manual operator dispatch is required on runner main with `private_ref=feat/career-radar-mcp-20261211` and `private_base_ref=main`. Verify the exact private candidate SHA and require all full-suite and MCP Node tests to pass before merging private PR #475.
+- Private implementation PR #475 remains open/unmerged. Isolated Cloudflare preview, Access application, and secrets are not yet deployed/configured. Keep production deployment separate and preserve all verified recovery snapshots.
