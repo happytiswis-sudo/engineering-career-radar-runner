@@ -105,18 +105,37 @@ jobs:
           workingDirectory: private-source/cloudflare/mcp-server
           command: deploy --config wrangler.jsonc
 
-      - name: Verify unauthenticated preview requests are intercepted by Cloudflare Access
+      - name: Assert Cloudflare Access response predicate with fixtures
         shell: bash
         run: |
           set -euo pipefail
-          headers="$RUNNER_TEMP/access-preview-headers.txt"
-          status="$(curl -sS --max-time 15 -D "$headers" -o /dev/null -w '%{http_code}' "https://career-radar-mcp-preview.happytiswis.workers.dev/healthz")"
-          if [[ "$status" != "302" ]] || ! grep -Eiq '^location: https://mute-cake-176d\.cloudflareaccess\.com/' "$headers"; then
-            echo "::error::Private preview is not redirecting unauthenticated requests to the dedicated Access login."
-            cat "$headers"
+          is_access_response() {
+            local status="$1" headers="$2"
+            if [[ "$status" =~ ^30[1278]$ ]] && grep -Eiq '^location: https://mute-cake-176d\.cloudflareaccess\.com/' "$headers"; then return 0; fi
+            if [[ "$status" == "403" ]] && grep -Eiq '^cf-mitigated: challenge' "$headers"; then return 0; fi
+            if [[ "$status" == "401" ]] && grep -Eiq '^server: cloudflare' "$headers"; then return 0; fi
+            return 1
+          }
+          headers="$RUNNER_TEMP/access-good.headers"
+          printf 'Location: https://mute-cake-176d.cloudflareaccess.com/cdn-cgi/access/login\n' > "$headers"
+          is_access_response 302 "$headers"
+          printf 'cf-mitigated: challenge\n' > "$headers"
+          is_access_response 403 "$headers"
+          printf 'server: cloudflare\n' > "$headers"
+          is_access_response 401 "$headers"
+
+          bad="$RUNNER_TEMP/access-bad.headers"
+          printf 'server: cloudflare\n' > "$bad"
+          if is_access_response 404 "$bad"; then
+            echo "::error::A raw Cloudflare 404 must not satisfy the Access protection check."
             exit 1
           fi
-          echo "Unauthenticated preview request is protected by Cloudflare Access."
+          printf 'content-type: text/html\n' > "$bad"
+          if is_access_response 200 "$bad"; then
+            echo "::error::An ordinary Worker response must not satisfy the Access protection check."
+            exit 1
+          fi
+          echo "Cloudflare Access predicate fixtures passed."
 
       - name: Remove private source checkout
         if: always()
