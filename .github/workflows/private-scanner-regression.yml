@@ -19,6 +19,7 @@ on:
   push:
     branches:
       - main
+      - test/career-radar-mcp-20261211
     paths:
       # Changes to this workflow run the private candidate regression against the feature branch.
       - .github/workflows/private-scanner-regression.yml
@@ -71,7 +72,7 @@ concurrency:
 
 jobs:
   full-private-suite:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_call' || github.event_name == 'pull_request'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test/career-radar-mcp-20261211' || github.event_name == 'workflow_call' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -178,6 +179,7 @@ jobs:
             candidate="$PR_HEAD_SHA"
           elif [[ "$EVENT_NAME" == "push" && -z "${PRIVATE_REF:-}" ]]; then
             if [[ "$HEAD_COMMIT_MESSAGE" == *"[dashboard-deploy]"* ]]; then candidate="main";
+            elif [[ "$HEAD_COMMIT_MESSAGE" == *"[career-radar-mcp]"* ]]; then candidate="feat/career-radar-mcp-20261211";
             elif [[ "$HEAD_COMMIT_MESSAGE" == *"[r2-guardian]"* ]]; then candidate="main";
             elif [[ "$HEAD_COMMIT_MESSAGE" == *"[extension-results-workspace]"* ]]; then candidate="feat/extension-results-dashboard-autopilot-ux";
             elif [[ "$HEAD_COMMIT_MESSAGE" == *"[extension-autostart-rich-results-ux]"* ]]; then candidate="fix/extension-autostart-rich-results-ux";
