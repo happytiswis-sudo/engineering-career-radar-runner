@@ -26,6 +26,12 @@ jobs:
             location="$(grep -i '^location:' "$headers" | head -n 1 | cut -d ' ' -f 2- | tr -d '\r' || true)"
             location="${location%%\?*}"
             echo "path=$path status=$status location=$location"
+            grep -Ei "^(HTTP/|server:|cf-ray:|cf-access-|www-authenticate:|cf-mitigated:|content-type:)" "$headers" || true
+            body="$(mktemp)"
+            curl -sS --max-time 20 --max-redirs 0 -o "$body" "$base$path" || true
+            head -c 300 "$body" | tr "\n" " " || true
+            echo
+            rm -f "$body"
             if [[ "$status" =~ ^30[1278]$ && "$location" == "$expected"* ]]; then
               echo "PASS: $path is intercepted by the dedicated Access login."
             else
