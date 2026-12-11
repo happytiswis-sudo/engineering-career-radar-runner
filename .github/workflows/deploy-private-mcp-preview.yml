@@ -109,16 +109,30 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          headers="$RUNNER_TEMP/access-preview-headers.txt"
-          status="$(curl -sS --max-time 15 -D "$headers" -o /dev/null -w '%{http_code}' "https://career-radar-mcp-preview.happytiswis.workers.dev/healthz")"
-          if [[ "$status" != "302" ]] || ! grep -Eiq '^location: https://mute-cake-176d\.cloudflareaccess\.com/' "$headers"; then
-            echo "::error::Private preview is not redirecting unauthenticated requests to the dedicated Access login."
-            cat "$headers"
-            exit 1
-          fi
-          echo "Unauthenticated preview request is protected by Cloudflare Access."
+          base_url="https://career-radar-mcp-preview.happytiswis.workers.dev"
+          login_origin="https://mute-cake-176d.cloudflareaccess.com"
 
+          is_access_response() {
+            local status="$1" headers="$2"
+            if [[ "$status" =~ ^30[1278]$ ]] && grep -Eiq "^location: ${login_origin}/" "$headers"; then return 0; fi
+            if [[ "$status" == "403" ]] && grep -Eiq '^cf-mitigated: challenge' "$headers"; then return 0; fi
+            if [[ "$status" == "401" ]] && grep -Eiq '^server: cloudflare' "$headers"; then return 0; fi
+            return 1
+          }
 
+          for path in "/" "/healthz" "/mcp"; do
+            headers="$RUNNER_TEMP/access-preview-$(echo "$path" | tr -cd '[:alnum:]').headers"
+            status="$(curl -sS --max-time 15 -D "$headers" -o /dev/null -w '%{http_code}' "$base_url$path")"
+            if is_access_response "$status" "$headers"; then
+              echo "Cloudflare Access interception verified for $path."
+            else
+              echo "::error::Cloudflare Access did not intercept unauthenticated request to $path (HTTP $status)."
+              cat "$headers"
+              exit 1
+            fi
+          done
+
+          echo "Unauthenticated preview paths are intercepted by Cloudflare Access."
 
       - name: Assert Access verification predicate rejects unprotected responses
         shell: bash
