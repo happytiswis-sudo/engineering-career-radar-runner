@@ -6622,3 +6622,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Extended PR #462 Worker contract tests with explicit negative cases for case-only subject changes and numeric-only repository subjects. Both must return HTTP 401 with only `sub` failed and zero Supabase writes. The accepted subject remains one exact immutable owner@owner-ID/repository@repository-ID/main-ref string; no case-folded or numeric-only alternate is accepted.
 - Latest private candidate implementation/test commits now include the handover note and case-sensitivity regression. Re-run the paired runner private regression against the latest private branch head before merging.
+
+
+# PROTECTED BRIDGE RELEASE BLOCKED BY STALE GUARDIAN — WATCHDOG REFRESH TRIGGER PR — 2026-12-11
+
+- Bridge OIDC authorization PR #462 was merged to private main as `b99247ed49fbbb39752f7a50ac545d566ba546dc` after the paired full private OIDC/AES-256-GCM regression passed. Runner PR #431 merged as `91cd4977b089133b17920c32a32868e94c516803`; its push triggered the protected Cloudflare release workflow run `48684892776`.
+- Production dashboard/Bridge deployment was correctly BLOCKED at the pre-deploy Guardian gate: `GET /api/bridge/backup-health` returned HTTP 503 with `configured=true`, `guardian_fresh=false`, `ready=false`; reason: signed Guardian report stale/incomplete/not admitted. Both deployment steps were skipped. Production Bridge remains on its prior deployment. No secrets, Supabase rows, R2 recovery snapshots, manifests or archives were changed.
+- Latest known Guardian workflow run #77 (`48667447435`) completed successfully at 2026-12-10 22:56 UTC, now older than the watchdog's 65-minute threshold. The watchdog's last recorded run #4 is 2026-12-10 16:11 UTC; the scheduled watchdog has not produced a newer run. User previously authorized the watchdog to dispatch the existing Guardian automatically when the 65-minute threshold is reached.
+- Created a dedicated ops branch `ops/guardian-watchdog-refresh-trigger-20261211` and a comment-only update to `.github/workflows/r2-guardian-freshness-watchdog.yml` so merge to main triggers its existing `push` event. The existing watchdog code alone decides whether to dispatch the Guardian. It must not be bypassed or modified to weaken admission. Guardian publication remains limited to the signed `career-radar/_guard/latest.json` report; preserve every verified recovery snapshot and archive object.
+- The protected Bridge release must be retried only after a fresh Guardian run is successful and `/api/bridge/backup-health` reports configured/ready/guardian_fresh/admitted/metrics_complete/fresh all true. No production deploy, R2 recovery-object mutation, report upload, or secret change in this PR.
+
+
+- Validation-routing correction: PR #432 is titled `docs:` so the runner's existing private regression workflow validates the private `main` baseline rather than attempting to check out a public runner SHA in the private repository. This is documentation/trigger-only; no runtime changes.

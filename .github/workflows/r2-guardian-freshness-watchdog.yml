@@ -1,3 +1,4 @@
+# Ops nudge: merge triggers one existing watchdog evaluation after the protected release correctly blocked on stale signed Guardian (2026-12-11).
 # Release preflight refresh request: signed Guardian report aged beyond 65 minutes; watchdog push warm-start will evaluate and dispatch existing Guardian if due (2026-12-10).
 # Validation trigger refresh after runner-side private-main routing was confirmed.
 name: R2 Guardian freshness watchdog
