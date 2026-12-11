@@ -6979,3 +6979,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Preview Worker configuration is mock-only, no Bridge binding, no data credentials and preview URLs disabled. Worker has not been deployed; no public preview endpoint is available.
 - Actual ChatGPT host acceptance remains pending. M2 live data stays blocked until all manual tests and evidence are complete.
 - No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots were modified.
+
+
+## Managed OAuth and preview deployment workflow — 2026-12-11
+
+- Cloudflare Access Managed OAuth is explicitly enabled and read-back verified on the dedicated `Career Radar MCP Private Preview` self-hosted app, alongside exact owner-email Allow policy and one-hour session.
+- Runner PR #448 adds a `workflow_dispatch`-only deployment workflow with exact confirmation `DEPLOY_PRIVATE_PREVIEW`; it runs UI/Worker regression and build checks, asserts mock-only configuration and deploys only `career-radar-mcp-preview`.
+- The workflow validates unauthenticated requests are redirected to the dedicated Access login. It is isolated from the existing dashboard/Bridge deployment workflow.
+- PR #448 checks: runner smoke passed; workflow validation passed. Existing private candidate regression is still running at handover time.
+- The preview Worker remains undeployed until PR #448 is merged and the deployment is explicitly dispatched. No production service changes.
