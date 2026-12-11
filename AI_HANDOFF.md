@@ -6597,3 +6597,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Updated runner PR #430 diagnostics to recognize the documented immutable `OWNER@OWNER-ID/REPO@REPO-ID` component and compare owner/repository names and IDs separately against signed claims and expected immutable IDs. Legacy, case-fold, workflow_ref and job_workflow_ref checks remain distinct. Bridge auth is unchanged.
 - GitHub source: https://docs.github.com/en/actions/reference/security/oidc (immutable subject rollout date and syntax). A fresh controlled workflow_dispatch after exact-head CI is required to confirm the live finite classification before any Bridge policy change.
 - No production deployment, secret change, Supabase report write/read, R2 operation, scanner run, or recovery-snapshot modification/deletion. Preserve all verified recovery snapshots.
+
+
+# OIDC IMMUTABLE SUBJECT PARSER ADDED TO RUNNER PR — 2026-12-11
+
+- Runner PR #430 latest head is `646e191edf55e14a43807133174098a06a30edb0`. It now recognizes GitHub's documented immutable subject component `OWNER@OWNER-ID/REPO@REPO-ID`, and emits only fixed `subject_kind=immutable_owner_repo_id_ref` plus booleans matching owner name/ID, repository name/ID, signed repository/ref, workflow_ref, job_workflow_ref and exact/case-folded comparisons.
+- This is motivated by official GitHub documentation: repositories created after 2026-07-15 use immutable default subjects; the runner repository was created 2026-11-12. This is the leading explanation for the prior nonnumeric subject mismatch. The new code tests immutable IDs separately; it does not authorize or change Bridge behavior.
+- Latest exact-head workflow validation run `48682106321`: `validate` job SUCCESS; credential-presence SUCCESS; paired `full-private-suite` is still running. Public runner smoke run `48682106133` SUCCESS. Do not call the full regression green until the full-private-suite concludes.
+- GitHub repo/org subject customization settings are still not directly readable via the connected GitHub API surface. Do not claim the `use_default` or `include_claim_keys` setting was inspected. A fresh manual run on the merged diagnostic code is required to confirm the immutable classification.
+- Supabase read-only check confirms `career_radar_private.hr_acceptance_reports` currently has `report_count=0`. No encrypted row/read-back or FERCHAU assessment exists. No writes, production deployment, R2 operation, scanner run, secret change, or recovery-snapshot modification/deletion.
