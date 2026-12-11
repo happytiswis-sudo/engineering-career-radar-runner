@@ -7080,3 +7080,17 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Full private paired regression attempt 3 has been queued by rerunning job `150374862763` in runner workflow #48846493511. The private candidate ref resolver uses the same exact branch name; the job log must confirm it checks out `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`.
 - Do not merge runner trigger PR #459. Do not merge main PR #483 until attempt 3 is fully green and exact SHA is confirmed. No production/preview deployment or live-data activation.
 - M2 remains read-only; Master CV/evidence intelligence and application writes are excluded. M3 remains blocked. Preserve all verified recovery snapshots.
+
+
+## M2 reconciled exact-candidate paired regression — attempt 3 verified — 2026-12-12
+
+- Workflow run `48846493511` completed with GitHub Actions status `completed`, conclusion `success`: https://github.com/happytiswis-sudo/engineering-career-radar-runner/actions/runs/48846493511.
+- Latest attempt job `150379306948`, `full-private-suite`, completed successfully. This is the latest execution for the run; it supersedes attempt-2 job `150374862763`.
+- Exact private candidate ref: `feat/m2-secure-data-integration-20261211`. The job log confirms the checked-out candidate SHA is `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`, exactly matching main project PR #483 head at verification time.
+- The ephemeral integration step merged current private `main` into the candidate workspace, reported a clean three-way merge (merge base `1a4ec11562b3dda42d0c7e502d9ee260a19812dc`), and explicitly did not push a branch.
+- Complete workflow job list: one required job, `full-private-suite`. It has 32 step entries including setup and post-cleanup. All required functional/test/validation/package steps succeeded. The only skipped step was conditional sanitized failure diagnostics, which correctly skipped because no failures required diagnosis. No required test was skipped.
+- Private Python suite: 992 tests, 0 failures, 0 errors, 0 skipped. Synthetic retrieval benchmark, frontend syntax/contracts, MCP security/protocol, dashboard role-catalogue asset, extension manifest/API/discovery/schema, Arbeitsagentur API, private HR acceptance Worker security/encryption, Chromium dashboard boot/interactions, public retrieval regression, extension packaging/upload and private checkout cleanup all passed.
+- Validation-only Chrome extension artifact: 29,378 bytes; digest `sha256:f1b3091df9f553de96e855d83cd0b5cf9296e71226247e49803fa94d3ec28a7c`. Not a production release.
+- Trigger provenance: the run is the latest rerun of workflow #48846493511, originally associated with closed runner PR #457 (runner head `dfd160ab1fd039ef9c4473e8ea6dbf2f03e7277b`). The `[validate-private-branch]` resolver used the runner PR head ref to select the private M2 branch. Runner PR #459 is a separate later trigger and is not the source of this successful run.
+- M2 exact-candidate automated regression gate is satisfied for `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`. Main project PR #483 remains open/draft/unmerged pending explicit acceptance/merge decision. M3 remains blocked until PR #483 is formally accepted and merged. Personal ChatGPT Go host UX acceptance remains a separate manual limitation, not a code-regression result.
+- No production deployment or live-data activation was performed by this regression. No Supabase/Bridge writes, R2 operations, credential changes or verified recovery snapshot overwrite/deletion. Preserve all verified recovery snapshots.
