@@ -1,3 +1,13 @@
+# M1 CI FIXTURE ACCEPTANCE UPDATE — 2026-12-11
+
+- Runner PR #450 test-only branch `test/m1-access-probe-ci`, head `efb5dd095c643352813a7fa16486aa07b494ddb1`, changed only `.github/workflows/deploy-private-mcp-preview.yml` and temporarily replaces the live deployment probe with deterministic shell response fixtures. The positive cases cover Access-login redirect, `cf-mitigated: challenge`, and Cloudflare 401; negative cases cover raw 404 and ordinary 200.
+- PR #450 CI: runner workflow validation run `48828395144` had its YAML/safeguard validation job passed; the private baseline checkout and SHA verification also passed, then full private Python suite remained in progress at last check. Public runner smoke run `48828394985` passed. No PR-only deployment job was triggered by PR #450. Verify final run completion before calling the full CI green.
+- Fixture tests validate response predicate logic only. They do not demonstrate actual edge interception by the Access application. Do not merge this temporary test-only replacement into deployment workflow or deploy it.
+- Documentation synchronization PRs: runner #451 and private #478. Both are doc-only, branch `docs/m1-private-preview-handover`; verify checks and merge as documentation sync only if all gates are safe. No production deployment, no runtime code, no recovery object edits.
+- Initial deployment failure and all security boundaries remain as documented below.
+
+---
+
 # M1 PRIVATE PREVIEW ACCESS CHECK — 2026-12-11
 
 - Initial preview workflow run 48826820468: workspace tests, MCP syntax/security regression, build, preview-only deployment boundary, Cloudflare credential checks, and deployment all succeeded. The deployed preview Worker version is `72e95c88-ca19-4f32-9b5f-fb2abd7f07e3`.
