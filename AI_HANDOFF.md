@@ -6892,3 +6892,24 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Other planned skills: interview scheduling/prep, application correspondence matching, reminders/follow-up cadence, skills-gap development, German/English application coaching, offer comparison/negotiation prep.
 - Milestone structure remains six (M0–M5). M4 is expanded to Applications & Communication Intelligence; M5 includes private preview and end-to-end acceptance. M1–M3 remain read-only foundation; write capability is added later behind confirmation and audit.
 - No implementation of these features yet; this is requirements/architecture update only. No Outlook account has been connected by the custom app, no email accessed or sent, no LinkedIn activity, no production deployment, no Supabase changes, and no recovery snapshot touched.
+
+
+## Programme roadmap expanded to 10 milestones — 2026-12-11
+
+- User requested that the milestones be updated to cover full development of the Career Radar ChatGPT application.
+- Architecture document updated in feature branch: `docs/CHATGPT_CAREER_RADAR_WORKSPACE_ARCHITECTURE.md`, commit `1fffe1fb9950707def1a44b6e6facb83667fe30d`.
+- The programme now has **10 milestones M0–M9**:
+  - M0 Product architecture & governance.
+  - M1 ChatGPT workspace foundation (React/TypeScript UI, MCP Apps resource/bridge, navigation, responsive/accessibility, render tools).
+  - M2 Secure Career Radar data integration (runs, opportunities, history, saved jobs, vacancy details).
+  - M3 Master CV & evidence intelligence (provenance, verified/transferable/unverified evidence).
+  - M4 Applications Command Center (pipeline, user-confirmed status writes, notes, follow-ups, audit/idempotency).
+  - M5 People & employer intelligence (permitted public research, source links/confidence; no LinkedIn scraping or automated activity).
+  - M6 Outlook & communication assistant (delegated least-privilege OAuth, email discovery, thread matching, drafts, explicit-confirmation sends).
+  - M7 Application Studio & career coach (CV/cover letters, German/English, interview simulations, skills and offer support).
+  - M8 Workflow intelligence & integrations (next actions, follow-ups, authorized calendar/search actions).
+  - M9 Private preview, hardening & acceptance (owner-only Access, regression, manual ChatGPT acceptance; preview only).
+- M0 remains documented in open draft PR #476. M1 is the next implementation milestone; no M1 application code has yet been committed in this update.
+- Dependencies: M2/M3 read-only trust foundation before M4 writes; M5/M6 separately permissioned integrations; M7 uses verified evidence; M8 orchestrates only authorized tested capabilities; M9 first deployment.
+- Keep all work on `feat/chatgpt-career-radar-workspace-20261211`; do not experiment on `main`.
+- Production dashboard, Bridge, Supabase, Hugging Face, R2 and verified recovery snapshots remain protected.
