@@ -1,3 +1,16 @@
+# M1 PRIVATE REGRESSION + ACCESS EDGE + DCR HARDENING — 2026-12-11
+
+- Full private regression passed in runner Actions run `48828395144`; all private suite steps passed, including Python, Phase 2 benchmark, frontend, MCP security/protocol, dashboard assets, extension API/schema/discovery, Arbeitsagentur, private HR acceptance Worker security/encryption, genuine Chromium dashboard boot/interactions, public retrieval, and non-publishing extension packaging. Public runner smoke passed.
+- Live Cloudflare Access edge acceptance passed in run `48830281713` (including rerun attempt 2 after DCR redirect hardening). Protected-resource metadata HTTP 200 with `protected=true`, exact preview resource and dedicated team authorization server; unauthenticated `/`, `/healthz`, `/mcp` return HTTP 401 with Cloudflare Access OAuth `invalid_token` challenge referencing that metadata.
+- Corrected Access app from account-member-only Cloudflare IdP to dedicated `Career Radar MCP Owner OTP` One-time PIN IdP; preserved exact owner-email allow policy, Managed OAuth and 1h session. DCR redirect allowlist now only ChatGPT production callbacks `https://chatgpt.com/connector/oauth/*` and `https://chatgpt.com/connector_platform_oauth_redirect`; localhost and loopback DCR callbacks disabled. Post-change API and metadata checks passed.
+- Runner PR #452 merged: adds a manually runnable read-only live Access edge probe. Runner PR #453 merged: updates preview deploy workflow to verify Managed OAuth protected-resource metadata and 401 OAuth challenges rather than the obsolete 302 redirect expectation. No Worker redeploy was run after these CI changes.
+- Runner handover synchronization PR #451 was superseded because main advanced while it was open; use this new doc-only PR from current main instead. Earlier PR #449 and #450 remain closed unmerged.
+- Preview Worker remains version `72e95c88-ca19-4f32-9b5f-fb2abd7f07e3`, ASSETS binding only, workers.dev enabled, preview URLs disabled, `PREVIEW_MODE=true`, matching issuer/audience. No Bridge, Master CV, vacancies, Supabase, GitHub CV token or dashboard API key.
+- ChatGPT manual host acceptance is pending. OpenAI Help Center documents custom MCP server connections/full MCP support for Business and Enterprise/Edu web, not personal Go. An eligible workspace and owner permission are needed. Connect `https://career-radar-mcp-preview.happytiswis.workers.dev/mcp`, authenticate through OTP, and complete the manual checklist in the private repo `docs/M1_PRIVATE_PREVIEW_ACCEPTANCE.md`. Do not start M2 until all host tests and evidence pass.
+- No production deployment. No recovery snapshots modified, deleted or overwritten.
+
+---
+
 # WATCHDOG AGE CALCULATION HARDENING — 2026-12-09
 
 - Code review found that completed Guardian run age must be measured from workflow completion/update time, not its start time. The watchdog now uses `updated_at` for completed runs and `run_started_at` (fallback `created_at`) for queued/in-progress runs. This avoids prematurely dispatching a duplicate refresh after a long-running Guardian job.
