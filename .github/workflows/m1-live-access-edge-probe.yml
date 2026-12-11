@@ -1,6 +1,7 @@
 name: M1 private preview live Access edge probe
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - test/m1-live-access-probe
