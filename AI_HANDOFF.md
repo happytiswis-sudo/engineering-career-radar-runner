@@ -6691,3 +6691,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private PR #465 merged as `ac4089a13da01f4023d89a2accb6e748dc6800a5`. This is backend evidence decomposition/orchestration/scanner acceptance work only.
 - The prior handover instruction to wait for the paired regression is superseded: the exact-head paired regression passed and both PRs are merged. Post-merge private main CI still needs verification.
 - No runner runtime change, deployment, production scan/write, R2 operation, or recovery snapshot mutation occurred. Preserve all verified snapshots.
+
+
+## FERCHAU manual acceptance run #11 — 2026-12-11
+
+- Post-merge manual-only workflow run #11: runner Actions run `48779647108`, commit `9c046d41572a05ca73cbc04c3b62b3ab57037266`, completed SUCCESS. All seven job execution/cleanup steps completed successfully, including read-only checkout of private Career Radar `main`, report generation, OIDC upload and private checkout cleanup.
+- Exact private source revision assessed: `8676ff662af6cfbfea8d9f64adea80f9ff5990dd`. Report ID `258abe18-3a50-4aab-aa6c-186dc989e5b8`; vacancy Design Engineer (m/f/d) Aerospace — FERCHAU; report status `abstained`; 8 requirements and 90 evidence records.
+- Read-only Supabase verification found exactly this report row. Envelope metadata: version `1`, algorithm `A256GCM`, 12-byte IV (16 Base64 characters), ciphertext present (48,448 Base64 characters). Score, score band, recommendation, gate status and confidence are all NULL. No plaintext or encryption key was queried.
+- This confirms successful generation, OIDC-authorized encrypted persistence and scoreless abstention on the merged private-main revision. It does NOT yet prove owner-authenticated retrieval or AES-GCM authenticated decryption/read-back, nor does it prove that the user-facing requirement-level findings improved. The remaining read-back must be performed through Dashboard → Profile → HR Readiness using the existing Master CV password; do not send the password in chat.
+- Keep the report abstained unless attributable evidence meets existing confidence/coverage gates. Do not lower thresholds, promote unverified evidence, alter OIDC/Bridge authorization, or change AES-GCM/Supabase boundaries. Production deployment remains disabled; no production vacancy scan, public publication, secret change, R2 operation, or recovery-snapshot mutation. Preserve all verified recovery snapshots.
+- Next gate: owner-authenticated retrieval of this exact report; verify authenticated AES-GCM decryption, requirement-level evidence/source attribution, and explicit abstention reasons. Only then assess a protected production release separately.
