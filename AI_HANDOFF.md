@@ -6950,3 +6950,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M1 automated implementation gate passed. Real ChatGPT host compatibility and private preview UX acceptance remain pending; do not mark full product acceptance complete.
 - Production dashboard/Bridge, Supabase, Hugging Face, R2, credentials and verified recovery snapshots remain untouched.
 - This update changes only the runner AI handover; no runner code, workflows or deployments changed.
+
+
+## M1 workspace merged to main — 2026-12-11
+
+- Main repository PR #476 was squash-merged as `47d9c8cd90851d0338a69209c0264e6a7e822455` after Actions run `48823106935` passed all ten validation steps.
+- The exact tested application tree was commit `09923011695f66537a14cd93435cb2a875924c18`; only AI_HANDOFF.md and architecture documentation changed after the test run and before merge.
+- M1 React workspace, official MCP Apps SDK bridge, owner-authenticated UI resource/render tool, single-file HTML build and independent regression suite are merged.
+- Actual ChatGPT host compatibility and private preview UX acceptance remain pending. No preview or production Worker deployment was performed.
+- No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots were changed.
