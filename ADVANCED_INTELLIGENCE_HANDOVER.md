@@ -45,3 +45,12 @@
 - Current M2 PR #483 head after the documentation-only evidence update: `6d70fb1f0350e08e083963add9e98c04a67bee23`.
 - Exact paired regression run #48846493511 is in progress and must log that exact candidate SHA before it can count. Previous green run #48844531797 tested a different SHA and is not acceptance evidence.
 - Dashboard workflow #48846493611 was a pull-request validation only; production deployment steps were skipped. M3 remains not started; M2 remains unaccepted.
+
+
+## M2 exact-candidate gate — current status — 2026-12-11
+
+- Current frozen M2 PR #483 head: `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
+- Run #48844531797 is green but invalid for M2 acceptance because it tested a different private candidate SHA.
+- Run #48846493511 is an exact-branch-name paired regression attempt; its checkout/ref assertion passed, but it was still running at last inspection and may predate the current frozen head. Inspect its logged candidate SHA after completion.
+- If #48846493511 did not test the exact frozen head, rerun the full paired suite against that SHA. M2 remains unaccepted; M3 implementation remains not started.
+- Pull-request validation run #48846493611 skipped all Cloudflare production deploy steps; no production deployment occurred.
