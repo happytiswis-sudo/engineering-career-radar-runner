@@ -6634,3 +6634,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Merge-triggered runner workflow run `48682433501` on `main` is still in progress. Its `full-private-suite` job has completed checkout/ref validation, candidate reconciliation and compilation successfully; it is currently in `Run private full Python suite without printing private test output`. No conclusion is available yet. The pre-merge exact-head full regression remains green as recorded above.
 - Do not treat the merge-triggered run as passed until the full suite, synthetic benchmark, HR OIDC/AES-GCM, Chromium, public retrieval, extension package/upload and cleanup all complete successfully.
 - The single manual diagnostic workflow run should be performed only against merged runner `main`; it will remain fail-closed until a separate Bridge PR is validated and deployed.
+
+
+# POST-MERGE PRIVATE REGRESSION GREEN — 2026-12-11
+
+- Runner main merge-triggered regression run `48682433501` completed SUCCESS on merge commit `5bb9bb8087db74757cd94df2fe5c0bb59d95afb5`. Full Python suite, synthetic benchmark, frontend/extension contracts, role catalogue, Arbeitsagentur, HR Bridge OIDC/AES-256-GCM, Chromium dashboard boot/interactions, public retrieval, extension packaging/upload, and private checkout cleanup all passed.
+- Runner PR #430 implementation is now merged and validated both on exact PR head and after merge to main. No production deployment was triggered; the run was validation-only.
+- Ready for exactly one owner-triggered manual `workflow_dispatch` of `hr-acceptance-report.yml` on runner main with `confirm_private_report=true`. It will print the new finite immutable-subject classification and booleans before the Bridge request. Bridge remains fail-closed, so expect the upload to remain rejected until the separate Bridge PR is validated/deployed. No report should be stored during this diagnostic-only run.
+- Supabase `career_radar_private.hr_acceptance_reports` count remains 0 from the last read-only check. No encrypted report read-back or FERCHAU assessment is verified. Do not deploy Bridge or change secrets until the safe live diagnostic proves the exact subject. Preserve every verified recovery snapshot.
