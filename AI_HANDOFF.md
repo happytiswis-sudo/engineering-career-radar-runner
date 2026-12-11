@@ -7053,3 +7053,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes, or recovery snapshot mutations.
 
 - Exact candidate trigger PR #458 title includes `[validate-private-branch]`; its next synchronize event must run the private suite against the matching private M2 branch ref, with expected candidate SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`.
+
+
+## M2 reconciled candidate retest trigger — 2026-12-12
+
+- Main repository M2 feature branch has been reconciled with current main using a two-parent merge commit; no product code was changed by reconciliation.
+- New exact candidate SHA: `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`.
+- Main PR #483 now reports mergeable=true, with zero commits behind main. The previous green run tested pre-reconciliation SHA `3ea070d3afdb81dbf729cca546a306e5e034d02b`; it does not qualify for the new candidate.
+- Trigger a fresh complete paired private regression and verify the logged private candidate SHA equals `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`. Do not merge PR #483 until that exact-head run is green.
+- This runner PR is a validation trigger only. Do not merge it and do not deploy. M2 remains read-only; M3 remains blocked.
