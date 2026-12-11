@@ -7021,3 +7021,59 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation (17/17) and public runner smoke passed; post-merge public runner smoke passed. Broader private candidate regression run `48825898653` remains in progress, separate from the preview workflow.
 - Cloudflare Access Managed OAuth is enabled and read-back verified; owner-only policy is exact.
 - No preview Worker deployment has occurred yet. The workflow must be manually dispatched once with `DEPLOY_PRIVATE_PREVIEW`. No production dashboard/Bridge, Supabase, R2 or recovery snapshots changed.
+
+
+## Career Radar M2 paired validation status — 2026-12-11
+
+- Private Career Radar PR #483 adds a read-only Bridge-backed MCP slice for recent scan runs and paginated saved opportunities. It is still draft and not accepted.
+- Exact PR validation run #48839809954 failed at Worker syntax check (line 267, unexpected `}`) after workspace source tests 6/6 and React tests 4/4 passed. The Worker protocol/security suite and build were skipped.
+- Private fix PR #484 was opened on `fix/m2-worker-syntax-20261211`, targeting PR #483's feature branch. Commit: `302f404716cde3ceee9a7428d9686709ef2dd90a`. The duplicate declaration fragment was removed. Paired fix validation run #48840487720 was queued/in progress at the time of this update.
+- Runner task when resumed: add an exact-candidate regression trigger against private PR #483 plus its corrective branch/commit; run Worker syntax, complete MCP protocol/security tests, workspace source/React/build/bundle tests, and any existing private full-regression checks relevant to M2. Do not dispatch any production or preview deployment.
+- M2 also still requires workspace integration for history, opportunity pagination and vacancy details, plus Bridge contract evidence. M3 Master CV/evidence stays blocked until M2 passes.
+- M1 app implementation and isolated-preview configuration are merged. The private preview Worker has not been deployed and actual ChatGPT host acceptance remains outstanding under the manual acceptance checklist.
+- Preserve strict boundary: no production deployment, no live-data activation, no Master CV integration, no Supabase writes, no Bridge production mutation, and no recovery snapshot overwrite/deletion. This is a handover-only change.
+
+
+## Career Radar M2 continuation — syntax repair and Bridge contract evidence — 2026-12-11
+
+- Clean private fix PR #485 merged into private M2 feature branch as `79f51d461018f72c88d8df4bbbe1686e6944be60`. Exact tested head `3d53767e73e0a7dda07890d53c828774a6239b33`, Actions run `48841191403`, passed all 10 steps: source tests 6/6, React 4/4, Worker syntax, MCP owner-auth/protocol suite, TypeScript/Vite build and self-contained bundle.
+- Prior private fix PR #484 was closed unmerged because its diff accidentally truncated thousands of lines from Worker and AI_HANDOFF. Never merge/reopen #484. Clean replacement PR #485 restored full source/handover and is merged only into M2 feature branch, not main.
+- M2 backend routes were verified by read-only inspection of deployed Bridge Worker source: GET `/supabase-history?limit=` returns JSON containing `runs[]` and `total_runs`; GET `/supabase-jobs?run_id=&limit=&offset=` returns JSON containing `jobs[]` and echoes `run_id`. Bridge limits: history max 100, jobs max 250. The Worker-to-Worker hop must carry `X-Dashboard-Key` and omit browser Origin for trusted internal request. No private live data was requested.
+- Full M2 workspace UI and Bridge payload-shape validation remain pending. Existing Worker tests mock Bridge responses; they are not proof of live payload compatibility.
+- Next paired regression should target the exact private M2 candidate branch, using this runner PR's branch name as the private ref alias if needed. Run the full private suite only after M2 workspace implementation is ready.
+- Preserve M1 manual ChatGPT host acceptance gate; M3 remains blocked until M2 code, full regression, Bridge contracts and host gate are accepted.
+- No production or preview deployment, no live-data activation, no Master CV access, no Supabase mutation, no Bridge production changes, no R2 operation, and no recovery snapshot mutation.
+
+
+## Final M2 UI-integrated candidate — paired full regression required — 2026-12-11
+
+- Private M2 backend syntax fix PR #485 and workspace integration PR #486 are merged only into `feat/m2-secure-data-integration-20261211`, not main. M2 umbrella PR #483 remains open/draft.
+- Workspace exact head `4e3ded6c069098014cf9716e92f16a559b702a76` passed Actions run #48842873701: workspace source/contract tests, React interaction tests, Worker syntax, MCP owner-auth/protocol, Vite build and self-contained bundle. The UI now calls only MCP server tools via the official Apps SDK after host connection, and includes history, pagination and vacancy detail.
+- The regression alias branch in the private repo, `docs/m2-validation-handover-20261211`, was synchronized to the UI-integrated M2 feature branch through PR #487, merge commit `74a5d93277454ae3fcdf48a2ee31c0f07448ab9d`. The alias is the exact candidate to test now.
+- Baseline full private regression #48841756175 passed before the workspace UI merge; it is not the final candidate acceptance.
+- Trigger and complete a new full private regression against the alias branch now. Require the full Python suite, private frontend/source tests, MCP security/protocol tests, genuine Chromium dashboard regression, extension contracts, private HR acceptance security/encryption tests, and all non-publishing safety gates to pass. Verify any deployment job skips actual Worker deployment and production changes.
+- Bridge source routes and live Supabase function signatures were verified read-only; no private records were queried. M2 pagination uses `total_shortlisted`, and the UI's original vacancy links accept only HTTP(S).
+- M1 actual ChatGPT host UX acceptance remains pending for the personal Go account. Do not start M3 or claim complete M2 acceptance until final paired regression and that host-specific gate are resolved or formally superseded.
+- No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production mutation, R2 operation or recovery snapshot modification.
+
+
+## Final M2/M3 boundary candidate — rerun full private regression — 2026-12-11
+
+- M2/M3 boundary correction PR #488 merged into the M2 feature branch as `7b1edd2aa2418137b692da16017b9ea7cf6bd9f2`. Exact-head Actions run #48843508746 passed all workspace source, React, Worker syntax, MCP owner-auth/protocol, Vite build and bundle steps.
+- M2 live tool catalogue no longer exposes `get_master_cv`; the Master CV reader helper and call handler were removed. Only scan history, saved opportunities, selected vacancy details and workspace rendering remain. No CV content was accessed.
+- The paired private regression alias branch `docs/m2-validation-handover-20261211` was synchronized file-by-file to the corrected M2 feature branch to avoid a large AI_HANDOFF merge conflict. Exact code sync commits: Worker `64fb4c42b74f64f6bc30f72321bd913d8f1a388a`; tests `419d5d7b1bfe085d36de3e4f226e9e45a7f416aa`; alias handover `42401d72b861ce85e2949bf4ed1980033627d97f`.
+- Previous paired run #48843164747 tested the candidate before the Master CV boundary fix and is not final acceptance. Run a new full private regression against this exact alias branch now.
+- Require all private Python, frontend syntax/contract, MCP security/protocol, private HR acceptance security/encryption, Chromium dashboard and extension tests to pass. Verify Cloudflare deploy steps skip Worker/Bridge deployment and do not mutate R2.
+- M1 ChatGPT host UX acceptance remains a separate manual limitation on the personal Go account. Do not mark M2 fully accepted or open M3 until final paired regression and the host gate are resolved/formally superseded.
+- No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production changes, R2 operation or recovery snapshot overwrite/deletion.
+
+
+## Final M2 candidate with provenance — paired regression required — 2026-12-11
+
+- Private M2 provenance/freshness PR #490 merged into `feat/m2-secure-data-integration-20261211` as `5f33b14c9d01370753a6e7ed91d83685b52451fd`. Exact tested head `b4de0b28e3457303416c3041dc97b126ad9e6936`; Actions run #48844244431 passed source/contract, React, Worker syntax, MCP owner-auth/protocol, Vite build and bundle.
+- M2 selected-vacancy result now carries `source`, `retrieved_at` and upstream `generated_at`; scan history and opportunity pages also return source/freshness, and the workspace displays these values.
+- The final private regression alias `docs/m2-validation-handover-20261211` was synchronized file-by-file to the exact M2 feature code. Alias commits: Worker `e6acc9154334ac7322895f51dd925ea151d0322d`, Worker tests `bcfabed9a8c04f698c9b057baf28802051a8e9bc`, App `6bde2c946ad5071a63da1fbdf598d13f888aa57a`, App tests `b9ef00e94722172a8b1dcfc1c6db4ab1775e5b19`, styles `bb468fbc2ed22525a6de2d10261ac010f954260d`, handover `6ff68dd231575e1dd8d9b6082df6cb56e95405bf`.
+- Prior full private run #48843811667 passed all 28 steps on the same UI/M3-boundary candidate before provenance metadata was added. It is baseline only. Trigger and complete a final exact-alias full private regression now.
+- Confirm the final run includes Python suite, synthetic benchmark, private frontend syntax/contract, MCP security/protocol, dashboard assets, extension manifest/API/schema, private HR security/encryption, Chromium dashboard interactions, public retrieval tests and packaging. Cloudflare deploy job must continue to skip actual Worker/Bridge deployment.
+- M2 still exposes no Master CV tool or application writes. No private CV or vacancy records were read during source/schema contract checks.
+- No production/preview deployment, live-data activation, Supabase mutation, Bridge production changes, R2 operation or recovery snapshot overwrite/deletion. M3 remains unopened until M2 acceptance.
