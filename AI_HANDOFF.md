@@ -6795,3 +6795,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner regression PR #445 is open: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/445.
 - It targets private implementation PR #475 and selects exact private branch `feat/career-radar-mcp-20261211` using the `[career-radar-mcp]` PR-title marker.
 - Changed files are exactly the private regression workflow and this handover. Workflow must run the existing full private suite plus the MCP worker syntax/security tests. Check run status before any merge.
+
+
+## MCP Bridge-only vacancy path — 2026-12-11
+
+- Private MCP candidate now retrieves vacancy details only through the existing read-only Career Radar Bridge `/supabase-jobs` endpoint using a service binding and the Bridge gateway key. The new Worker no longer has a direct Supabase service-role dependency.
+- Exact-candidate tests were updated to assert the Bridge binding and `X-Dashboard-Key`; the regression suite continues to run against private branch `feat/career-radar-mcp-20261211`.
+- The new Worker still requires a dedicated read-only GitHub token and a copy of the existing Bridge gateway key as encrypted Worker secrets. No production deployment or Bridge source modification has occurred.
