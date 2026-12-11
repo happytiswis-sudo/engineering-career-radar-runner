@@ -1,3 +1,14 @@
+# M1 HANDOVER FINAL PR STATUS CORRECTION — 2026-12-11
+
+- Runner PR #452 (manual live Access edge probe) and PR #453 (Managed OAuth deployment verifier) are merged.
+- Runner PR #454 (handover synchronization) is now merged. PR #451 was closed as stale/conflicted; it is not the current handover.
+- Private PR #479 (acceptance plan + handover) and PR #480 (OAuth DCR handover) are merged. Private PR #481 (final host-acceptance handover) is merged.
+- The live Access probe rerun attempt 2 in run `48830281713` passed after restricting DCR redirect URIs. Private full regression run `48831455248` passed. Runner validation run `48831455271` had passed its validate and credential checks and was completing the full private candidate suite/Chromium stage at the time of this note; verify its final result before describing that particular run as green.
+- ChatGPT host acceptance remains pending because the current personal Go plan is not listed for custom MCP server connections. Use a ChatGPT Business or Enterprise/Edu workspace with permission to create custom MCP connections. Do not start M2 until host acceptance and evidence are complete.
+- M1 remains mock-only. No production deployment or recovery snapshot mutation.
+
+---
+
 # M1 PRIVATE REGRESSION + ACCESS EDGE + DCR HARDENING — 2026-12-11
 
 - Full private regression passed in runner Actions run `48828395144`; all private suite steps passed, including Python, Phase 2 benchmark, frontend, MCP security/protocol, dashboard assets, extension API/schema/discovery, Arbeitsagentur, private HR acceptance Worker security/encryption, genuine Chromium dashboard boot/interactions, public retrieval, and non-publishing extension packaging. Public runner smoke passed.
