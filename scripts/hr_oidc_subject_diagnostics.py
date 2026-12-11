@@ -9,6 +9,8 @@ import secrets
 from typing import Any
 
 EXPECTED_REPOSITORY = "happytiswis-sudo/engineering-career-radar-runner"
+EXPECTED_REPOSITORY_ID = "1455010889"
+EXPECTED_REPOSITORY_OWNER_ID = "242049587"
 EXPECTED_REF = "refs/heads/main"
 EXPECTED_PRIVATE_SOURCE_REPOSITORY = "happytiswis-sudo/engineering-career-radar"
 EXPECTED_PRIVATE_SOURCE_REPOSITORY_ID = "1433030579"
@@ -75,6 +77,8 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
         "ref_claim_matches_expected": ref == EXPECTED_REF,
         "subject_matches_signed_repository_ref": bool(is_string and sub == f"repo:{repository}:ref:{ref}"),
         "repository_id_claim_present": bool(claims.get("repository_id")),
+        "repository_id_claim_matches_expected": str(claims.get("repository_id") or "") == EXPECTED_REPOSITORY_ID,
+        "repository_owner_id_claim_matches_expected": str(claims.get("repository_owner_id") or "") == EXPECTED_REPOSITORY_OWNER_ID,
     }
 
 
