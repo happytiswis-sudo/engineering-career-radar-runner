@@ -1,0 +1,60 @@
+name: M1 private preview live Access edge probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Access protected-resource metadata and unauthenticated challenges
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://career-radar-mcp-preview.happytiswis.workers.dev"
+          team="mute-cake-176d.cloudflareaccess.com"
+          metadata="$RUNNER_TEMP/access-resource.json"
+          status="$(curl -sS --max-time 20 -o "$metadata" -w '%{http_code}' "$base/.well-known/cloudflare-access-protected-resource/")"
+          echo "resource_metadata_status=$status"
+          if [[ "$status" != "200" ]]; then
+            echo "::error::Access protected-resource metadata endpoint did not return HTTP 200."
+            cat "$metadata"
+            exit 1
+          fi
+          jq -e --arg resource "$base" --arg team "$team" '
+            .protected == true and
+            .resource == $resource and
+            .team_domain == $team and
+            (.authorization_servers | index("https://" + $team)) != null
+          ' "$metadata" >/dev/null
+          echo "PASS: metadata confirms protected=true and the dedicated Access authorization server."
+
+          failed=0
+          for path in / /healthz /mcp; do
+            headers="$RUNNER_TEMP/access-headers-$(echo "$path" | tr -cd '[:alnum:]').txt"
+            body="$RUNNER_TEMP/access-body-$(echo "$path" | tr -cd '[:alnum:]').txt"
+            status="$(curl -sS --max-time 20 --max-redirs 0 -D "$headers" -o "$body" -w '%{http_code}' "$base$path" || true)"
+            www_auth="$(grep -i '^www-authenticate:' "$headers" | head -n 1 | tr -d '\r' || true)"
+            echo "path=$path status=$status"
+            grep -Ei '^(HTTP/|server:|cf-ray:)' "$headers" || true
+            if [[ "$status" == "401" ]] &&
+               [[ "$www_auth" == *'error="invalid_token"'* ]] &&
+               [[ "$www_auth" == *"$base/.well-known/cloudflare-access-protected-resource"* ]] &&
+               grep -qi '^server: cloudflare' "$headers"; then
+              echo "PASS: $path returned the Cloudflare Access OAuth challenge tied to its protected-resource metadata."
+            else
+              echo "::error::No verified Cloudflare Access OAuth challenge for $path."
+              echo "www_authenticate_present=$([[ -n "$www_auth" ]] && echo yes || echo no)"
+              head -c 250 "$body" || true
+              echo
+              failed=1
+            fi
+          done
+          if [[ "$failed" -ne 0 ]]; then
+            exit 1
+          fi
+          echo "All unauthenticated preview paths are protected by the dedicated Cloudflare Access application."
