@@ -6927,3 +6927,26 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M1 remains in progress: validate actual build, harden MCP Apps protocol compatibility, integrate built HTML as MCP resource/render tool with owner auth and CSP, then update tests and review PR #476. Production remains untouched.
 - Existing worker auth/data tools, production dashboard/Bridge, Supabase, Hugging Face, R2 and verified recovery snapshots remain protected.
 - PR #476 remains draft/unmerged; all implementation remains on the isolated feature branch.
+
+
+## Career Radar ChatGPT workspace M1 continuation — 2026-12-11
+
+- Main project repo PR #476 continues on isolated branch `feat/chatgpt-career-radar-workspace-20261211`; no merge or production deployment.
+- Workspace UI now uses the official `@modelcontextprotocol/ext-apps` SDK client (2.0.4), React 19, TypeScript and Vite. The hand-written JSON-RPC transport was removed. Host display-mode support is checked against host context before fullscreen requests; stale async connections are guarded against unmount/reconnect races.
+- First independent CI gate passed on run `48821677799`: dependency install, workspace tests, TypeScript compilation and Vite build.
+- M1 has progressed to the MCP Apps resource/render integration: `ui://career-radar/workspace-v1.html`, `text/html;profile=mcp-app`, tool metadata `_meta.ui.resourceUri`, owner-authenticated `resources/list` / `resources/read`, restrictive empty-domain CSP, and a Cloudflare Assets binding for the single-file HTML bundle. The render tool returns only a mock-preview message; no live data is loaded.
+- Worker regression tests were extended for tool-resource linking, resource listing/reading, unknown URI rejection and owner-only resource access. The expanded CI run `48822026270` is currently in progress; do not claim it passed until all workspace, worker, syntax and bundle checks complete.
+- No production Bridge/dashboard, Supabase, Hugging Face, R2, secrets, or verified recovery snapshots were changed. No deployment occurred.
+- This runner handover synchronization is documentation-only and must not be treated as a runner implementation change.
+
+
+## M1 workspace automated gate passed — 2026-12-11
+
+- Main repository PR #476 remains draft/open/unmerged on `feat/chatgpt-career-radar-workspace-20261211`.
+- Full Actions run `48823106935` passed all ten steps: workspace contract tests 6/6, interactive React tests 4/4, MCP Worker syntax, Worker protocol/security regression 9/9, TypeScript/Vite build and single-file bundle validation.
+- MCP Apps UI uses official `@modelcontextprotocol/ext-apps` App SDK. The private Worker exposes `open_career_radar_workspace`, `resources/list`, `resources/read`, and `ui://career-radar/workspace-v1.html` with `text/html;profile=mcp-app`, restrictive CSP and owner authentication.
+- Bundle output is self-contained `dist/index.html` (461.06 kB; 132.92 kB gzip). No external fonts or asset requests are required.
+- The UI remains mock-only; no Master CV, vacancy, Supabase or Bridge data is loaded. No writes or production deployment.
+- M1 automated implementation gate passed. Real ChatGPT host compatibility and private preview UX acceptance remain pending; do not mark full product acceptance complete.
+- Production dashboard/Bridge, Supabase, Hugging Face, R2, credentials and verified recovery snapshots remain untouched.
+- This update changes only the runner AI handover; no runner code, workflows or deployments changed.
