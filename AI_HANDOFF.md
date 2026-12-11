@@ -6788,3 +6788,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Private candidate now includes a pagination regression ensuring selected vacancy lookup searches by `total_collected` across the existing 250-row pages; test step runs the full MCP Node suite on the exact private candidate branch.
 - Cloudflare Zero Trust issuer and dedicated One-time PIN provider are provisioned for the isolated MCP Access application. The provider is not yet attached to an app; exact-email Allow policy and Managed OAuth are pending Worker deployment and application audience generation.
 - The paired regression remains pending until the runner PR is opened. No merge or production deployment has occurred.
+
+
+## Paired PR opened — 2026-12-11
+
+- Runner regression PR #445 is open: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/445.
+- It targets private implementation PR #475 and selects exact private branch `feat/career-radar-mcp-20261211` using the `[career-radar-mcp]` PR-title marker.
+- Changed files are exactly the private regression workflow and this handover. Workflow must run the existing full private suite plus the MCP worker syntax/security tests. Check run status before any merge.
