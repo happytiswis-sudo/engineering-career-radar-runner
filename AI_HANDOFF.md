@@ -6746,3 +6746,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Validation routing correction: runner PR #441 title now carries `[validate-private-branch]`; this causes the existing regression workflow to select the same-named private candidate branch rather than attempting to checkout the public runner commit SHA. The first trigger ran before this marker was present and failed at checkout (`not our ref`), so it did not execute the private test suite and is not a code regression result. A new synchronize event is required after this handover commit; then verify the private source checkout SHA matches the candidate head and the full suite passes.
+
+
+## FERCHAU low-confidence specialist diagnostics — exact-head validation GREEN — 2026-12-11
+
+- Paired private implementation PR #471 candidate commit: `5ad3d593bd420023fde42b4f630159e83e032489`. This runner PR #441 handover commit is `b0f884d6085b9bd8097640e00e06113b0716aaca` before this synchronization update; runner PR changes only `AI_HANDOFF.md`.
+- Correct route marker `[validate-private-branch]` selected private branch `fix/hr-low-confidence-agent-diagnostics-20261211`; runner job asserted exact private candidate SHA. The initial earlier failed attempt was a checkout-routing failure before tests ran and is not a source-code regression result.
+- Latest full private regression: workflow #1075, run `48792722426`, job `full-private-suite`: 992 tests, 0 failures, 0 errors, 0 skips. Synthetic Phase 2 benchmark: 13 cases. HR Bridge OIDC/AES-GCM, Chromium dashboard, frontend/extension contracts, public retrieval, and extension packaging/cleanup passed.
+- Latest runner validation: workflow #1195, run `48792722156`, all required jobs passed. Public runner smoke workflow #1990, run `48792722088`, passed.
+- Cloudflare deploy workflow #705, run `48792722456`, passed its validation steps but explicitly skipped production Guardian gate, dashboard Worker deploy, Bridge deploy and post-deploy verification. The PR created a Cloudflare branch Preview; exact preview `631da078744c4a80b22bd330a401f49a` was removed after validation. Production dashboard remains on existing version `999252bb-7f9c-43fa-83d7-aabffd916676` at 100% traffic. No production deployment occurred.
+- The private fix preserves allowlisted specialist run diagnostics and safe confidence/coverage aggregates while retaining scoreless abstention and existing evidence requirements. Do not interpret synthetic tests as proof of the actual historical run #12 agent statuses.
+- Run #12 report `cd622743-ea36-4186-893b-e309388a7856` remains encrypted; score/confidence NULL. No plaintext was queried. Owner-authenticated dashboard read-back/decryption remains unverified. After merge, one new manual workflow_dispatch (not exposed by this connector) is required to produce and inspect a fresh report; then verify evidence IDs against sanitized CV evidence and owner-authorized decryption.
+- No production deployment, report dispatch/upload, Supabase mutation, R2 operation, secret rotation, publication or recovery-snapshot operation occurred. Preserve every verified recovery snapshot.
