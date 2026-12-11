@@ -1,3 +1,16 @@
+# M1 PREVIEW ACCESS VERIFICATION — FOLLOW-UP GUARDRAILS — 2026-12-11
+
+- Initial preview deployment run 48826820468: app tests/build/preview-only check/deployment all passed; final unauthenticated GET /healthz got Cloudflare HTTP 404, while prior check expected HTTP 302 to Access login. Deployed isolated preview Worker version 72e95c88-ca19-4f32-9b5f-fb2abd7f07e3.
+- Cloudflare read-only API confirmed dedicated Access application, exact owner email policy, matching hostname/audience, workers.dev enabled and preview URLs disabled; no Cloudflare configuration mutation made. Deployed Worker is preview-only and has ASSETS resource binding only; no production Bridge binding.
+- First fix PR #449 was closed unmerged after review showed its alternate 401/403 acceptance needed hardening and the PR triggered unrelated runner CI routes. In its dashboard deploy workflow run 48827868568, Guardian gate and all production deployment/post-deploy steps were explicitly skipped; no production deploy.
+- Runner smoke run 48827868491 passed. Runner validation run 48827868303 passed. Private regression runs 48827868303 and 48827868624 were still in progress at last poll; do not claim final regression result until checked.
+- Current isolated fixture-only branch: `test/m1-access-probe-ci`, commit `efb5dd095c643352813a7fa16486aa07b494ddb1`. It replaces live deployment check temporarily with deterministic shell fixtures for Access login redirect, challenge and denial responses and verifies raw 404/ordinary 200 fail. This branch is only to validate predicate logic, not merge or deploy.
+- Another exploratory branch `test/m1-access-probe-fixtures` contains unmerged changes; do not merge. First correction PR #449 is closed unmerged. Do not use it as approved implementation.
+- Next: run fixture tests in a narrowly scoped PR/workflow that cannot trigger dashboard production deployment; inspect shared CI routing before opening PR; no deployment job should be invoked. Then design an endpoint check that can prove actual Access protection; do not accept an arbitrary 401/403/404 as success.
+- Security boundary unchanged: M1 remains mock-only; no Master CV, vacancies, Supabase, GitHub CV token, Dashboard API key or production Bridge. Do not mutate Access/DNS/config unless required by evidence. No production deployment, no recovery snapshot edits/deletes/overwrites.
+
+---
+
 # WATCHDOG AGE CALCULATION HARDENING — 2026-12-09
 
 - Code review found that completed Guardian run age must be measured from workflow completion/update time, not its start time. The watchdog now uses `updated_at` for completed runs and `run_started_at` (fallback `created_at`) for queued/in-progress runs. This avoids prematurely dispatching a duplicate refresh after a long-running Guardian job.
