@@ -29,40 +29,78 @@ def decode_unverified_claims(jwt: str) -> dict[str, Any]:
     return claims if isinstance(claims, dict) else {}
 
 
+def _workflow_repository(value: Any) -> str | None:
+    """Extract only owner/repository from a GitHub workflow_ref claim."""
+    if not isinstance(value, str):
+        return None
+    marker = "/.github/workflows/"
+    prefix, separator, suffix = value.partition(marker)
+    if not separator or "@" not in suffix:
+        return None
+    parts = prefix.split("/")
+    if len(parts) != 2 or not all(parts):
+        return None
+    return prefix
+
+
+def _subject_repository(subject: Any) -> tuple[str | None, str | None, str]:
+    """Return internal parsed values plus a coarse shape; never log parsed values."""
+    if not isinstance(subject, str) or not subject:
+        return None, None, "missing_or_non_string"
+    if not subject.startswith("repo:"):
+        return None, None, "non_repository_subject"
+    repository, separator, suffix = subject[5:].partition(":")
+    if not separator:
+        return None, None, "malformed_repository_subject"
+    if suffix.startswith("ref:"):
+        ref = suffix[4:]
+        if repository.isdigit():
+            return repository, ref, "numeric_repository_ref"
+        if repository.count("/") == 1:
+            return repository, ref, "owner_repository_ref"
+        return repository, ref, "other_repository_component_ref"
+    if suffix == "pull_request":
+        return repository, None, "pull_request"
+    if suffix.startswith("environment:"):
+        return repository, None, "environment"
+    if suffix.startswith("workflow:"):
+        return repository, None, "workflow"
+    return repository, None, "repository_scoped_other"
+
+
 def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
     sub = claims.get("sub")
     repository = claims.get("repository")
     ref = claims.get("ref")
+    subject_repo, subject_ref, kind = _subject_repository(sub)
     is_string = isinstance(sub, str) and bool(sub)
-    subject_repo = subject_ref = None
-    kind = "missing_or_non_string"
-    if is_string:
-        if sub.startswith("repo:") and ":" in sub[5:]:
-            subject_repo, suffix = sub[5:].split(":", 1)
-            if suffix.startswith("ref:"):
-                subject_ref = suffix[4:]
-                if subject_repo.isdigit():
-                    kind = "repository_id_subject"
-                else:
-                    kind = "branch_or_tag_ref"
-            elif suffix == "pull_request":
-                kind = "pull_request"
-            elif suffix.startswith("environment:"):
-                kind = "environment"
-            elif suffix.startswith("workflow:"):
-                kind = "workflow"
-            else:
-                kind = "repository_scoped_other"
-        elif sub.startswith("repo_id:"):
-            kind = "repository_id_subject"
-        else:
-            kind = "non_repository_subject"
+    workflow_repository = _workflow_repository(claims.get("workflow_ref"))
+    job_workflow_repository = _workflow_repository(claims.get("job_workflow_ref"))
+
+    def exact(left: str | None, right: Any) -> bool:
+        return left is not None and isinstance(right, str) and left == right
+
+    def casefold(left: str | None, right: Any) -> bool:
+        return left is not None and isinstance(right, str) and left.casefold() == right.casefold()
+
     return {
         "subject_kind": kind,
         "subject_is_string": is_string,
-        "subject_repo_matches_repository_claim": bool(subject_repo is not None and subject_repo == repository),
-        "subject_ref_matches_ref_claim": bool(subject_ref is not None and subject_ref == ref),
-        "subject_repo_is_numeric": bool(subject_repo is not None and subject_repo.isdigit()),
+        "subject_repo_component_has_owner_repo_shape": bool(subject_repo is not None and subject_repo.count("/") == 1),
+        "subject_repo_component_is_numeric": bool(subject_repo is not None and subject_repo.isdigit()),
+        "subject_repo_component_contains_uppercase": bool(
+            subject_repo is not None and any(character.isupper() for character in subject_repo)
+        ),
+        "subject_repo_matches_repository_claim": exact(subject_repo, repository),
+        "subject_repo_matches_repository_claim_casefold": casefold(subject_repo, repository),
+        "subject_repo_matches_workflow_ref_repository": exact(subject_repo, workflow_repository),
+        "subject_repo_matches_workflow_ref_repository_casefold": casefold(subject_repo, workflow_repository),
+        "subject_repo_matches_job_workflow_ref_repository": exact(subject_repo, job_workflow_repository),
+        "subject_repo_matches_job_workflow_ref_repository_casefold": casefold(subject_repo, job_workflow_repository),
+        "workflow_ref_repository_present": workflow_repository is not None,
+        "job_workflow_ref_present": isinstance(claims.get("job_workflow_ref"), str) and bool(claims.get("job_workflow_ref")),
+        "job_workflow_ref_repository_present": job_workflow_repository is not None,
+        "subject_ref_matches_ref_claim": exact(subject_ref, ref),
         "subject_repo_matches_repository_id_claim": bool(
             subject_repo is not None and subject_repo.isdigit()
             and subject_repo == str(claims.get("repository_id") or "")
@@ -71,11 +109,14 @@ def classify_subject(claims: dict[str, Any]) -> dict[str, Any]:
             subject_repo is not None and subject_repo.isdigit()
             and subject_repo == str(claims.get("repository_owner_id") or "")
         ),
-        "subject_repo_matches_private_source_repository_claim": subject_repo == EXPECTED_PRIVATE_SOURCE_REPOSITORY,
-        "subject_repo_matches_private_source_repository_id": subject_repo == EXPECTED_PRIVATE_SOURCE_REPOSITORY_ID,
-        "repository_claim_matches_expected": repository == EXPECTED_REPOSITORY,
-        "ref_claim_matches_expected": ref == EXPECTED_REF,
-        "subject_matches_signed_repository_ref": bool(is_string and sub == f"repo:{repository}:ref:{ref}"),
+        "subject_repo_matches_private_source_repository_claim": exact(subject_repo, EXPECTED_PRIVATE_SOURCE_REPOSITORY),
+        "subject_repo_matches_private_source_repository_id": exact(subject_repo, EXPECTED_PRIVATE_SOURCE_REPOSITORY_ID),
+        "repository_claim_matches_expected": exact(EXPECTED_REPOSITORY, repository),
+        "ref_claim_matches_expected": exact(EXPECTED_REF, ref),
+        "subject_matches_signed_repository_ref": bool(
+            is_string and isinstance(repository, str) and isinstance(ref, str)
+            and sub == f"repo:{repository}:ref:{ref}"
+        ),
         "repository_id_claim_present": bool(claims.get("repository_id")),
         "repository_id_claim_matches_expected": str(claims.get("repository_id") or "") == EXPECTED_REPOSITORY_ID,
         "repository_owner_id_claim_matches_expected": str(claims.get("repository_owner_id") or "") == EXPECTED_REPOSITORY_OWNER_ID,
