@@ -7043,3 +7043,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Next paired regression should target the exact private M2 candidate branch, using this runner PR's branch name as the private ref alias if needed. Run the full private suite only after M2 workspace implementation is ready.
 - Preserve M1 manual ChatGPT host acceptance gate; M3 remains blocked until M2 code, full regression, Bridge contracts and host gate are accepted.
 - No production or preview deployment, no live-data activation, no Master CV access, no Supabase mutation, no Bridge production changes, no R2 operation, and no recovery snapshot mutation.
+
+
+## Final M2 UI-integrated candidate — paired full regression required — 2026-12-11
+
+- Private M2 backend syntax fix PR #485 and workspace integration PR #486 are merged only into `feat/m2-secure-data-integration-20261211`, not main. M2 umbrella PR #483 remains open/draft.
+- Workspace exact head `4e3ded6c069098014cf9716e92f16a559b702a76` passed Actions run #48842873701: workspace source/contract tests, React interaction tests, Worker syntax, MCP owner-auth/protocol, Vite build and self-contained bundle. The UI now calls only MCP server tools via the official Apps SDK after host connection, and includes history, pagination and vacancy detail.
+- The regression alias branch in the private repo, `docs/m2-validation-handover-20261211`, was synchronized to the UI-integrated M2 feature branch through PR #487, merge commit `74a5d93277454ae3fcdf48a2ee31c0f07448ab9d`. The alias is the exact candidate to test now.
+- Baseline full private regression #48841756175 passed before the workspace UI merge; it is not the final candidate acceptance.
+- Trigger and complete a new full private regression against the alias branch now. Require the full Python suite, private frontend/source tests, MCP security/protocol tests, genuine Chromium dashboard regression, extension contracts, private HR acceptance security/encryption tests, and all non-publishing safety gates to pass. Verify any deployment job skips actual Worker deployment and production changes.
+- Bridge source routes and live Supabase function signatures were verified read-only; no private records were queried. M2 pagination uses `total_shortlisted`, and the UI's original vacancy links accept only HTTP(S).
+- M1 actual ChatGPT host UX acceptance remains pending for the personal Go account. Do not start M3 or claim complete M2 acceptance until final paired regression and that host-specific gate are resolved or formally superseded.
+- No production/preview deployment, live-data activation, Master CV access, Supabase writes, Bridge production mutation, R2 operation or recovery snapshot modification.
