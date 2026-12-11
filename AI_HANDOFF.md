@@ -6791,3 +6791,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Correct only the candidate test syntax, validate `node --check` and run the test, then re-trigger the exact private candidate regression. Keep PR #444 branch/title convention `[validate-private-branch]` and private candidate branch `feat/application-prompt-master-cv-20261211` aligned.
 - Cloudflare PR preview generated for private candidate `184b5bbd04d809ecda142965c3c5382c63cb4351`; preview-only. Production dashboard version `999252bb-7f9c-43fa-83d7-aabffd916676` remains unchanged. Production release is separate.
 - Do not change production deployments, secrets, Supabase data, R2, HR reports or any recovery snapshot during this validation. Preserve all verified recovery snapshots.
+
+## Prompt regression retry status — 2026-12-11
+
+- Fixed the malformed prompt regression test separators in private candidate commit `176a3a3273f07f2852fb1ba569129772cc7f308b`; read-back verifies valid separate JavaScript assertion lines.
+- This runner handover is updated in `56e3f4e41bd5db833db2f174100bd55d1e089be7`; private handover update `11486200f3bd318ddb2f5d9d738d0522e3ce6c1a`.
+- Rerun of the previously failed full-private-suite job was accepted. New exact-candidate paired run `48806722406` is in progress; do not call it passed until final job conclusion and all later skipped checks have completed successfully.
+- Do not merge PR #474 or #444 until fresh exact-head regression and browser checks pass. Cloudflare branch preview only; production Worker deploy remains separate.
+- User authorized existing Cloudflare infrastructure for the MCP service, but no MCP endpoint or app is implemented or connected yet. Keep implementation isolated and owner-authenticated with server-side credentials.
+- No production deployments, secret changes, Supabase/R2/report writes or recovery-snapshot operations. Preserve every verified recovery snapshot.
