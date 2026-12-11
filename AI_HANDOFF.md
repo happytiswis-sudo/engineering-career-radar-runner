@@ -6766,3 +6766,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Paired validation trigger for private prompt candidate: runner PR title must include `[validate-private-branch]` and its head branch must match private candidate `feat/application-prompt-master-cv-20261211`. This causes the private scanner regression workflow to check out the exact private candidate branch, including its frontend prompt test. No deployment is authorized by this validation.
 
 - Initial exact-branch syntax validation caught an escaped newline accidentally inserted into the prompt metadata array. Corrected in private candidate commit e19dea36ab3f2a33e4a7759d97ba04b7ec5df97e; rerun the complete exact-branch regression after this correction.
+
+- Second syntax gate found a second literal escaped newline in the context array after the first correction. Corrected in private candidate commit df56435f541640fe6d779a5035208eafeed790d7. Both syntax defects are confined to generated source string separators; rerun syntax and full exact-branch suite before merge.
