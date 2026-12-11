@@ -1,3 +1,12 @@
+# M1 MANAGED OAUTH DCR HARDENING — 2026-12-11
+
+- After confirming the live Access OAuth discovery metadata, restricted Dynamic Client Registration redirect URIs to ChatGPT's documented callback patterns only: `https://chatgpt.com/connector/oauth/*` and `https://chatgpt.com/connector_platform_oauth_redirect`. Disabled arbitrary localhost and loopback redirect registration. This is on the dedicated preview Access app only; exact owner-email policy, dedicated One-time PIN IdP, Managed OAuth, 1h session and app hostname remain unchanged.
+- Post-change read-only API verification confirms the exact two allowed redirect patterns, only One-time PIN IdP, and preserved exact owner policy. Live protected-resource metadata still reports `protected=true` and the dedicated authorization server; live OAuth discovery still returns authorization/token/registration/revocation endpoints, refresh_token grant and PKCE S256.
+- The edge challenge was already live-verified after the IdP correction in run `48830281713`; the DCR redirect restriction does not alter the protected-resource endpoint or Worker. Re-run the manual live probe after PR #452 merges if needed.
+- ChatGPT Go personal plan is not documented as eligible for custom MCP server connections; eligible ChatGPT Business/Enterprise/Edu workspace required for the actual host test. Do not claim host acceptance or start M2 until user completes it.
+
+---
+
 # M1 PRIVATE REGRESSION + ACCESS EDGE VERIFIED — 2026-12-11
 
 - Full private regression completed successfully: runner validation run `48828395144` conclusion success. The full private suite job passed, including full Python suite, Phase 2 synthetic retrieval benchmark, frontend syntax/contracts, MCP security/protocol tests, dashboard assets, extension API/schema/discovery, Arbeitsagentur, private HR acceptance Worker security/encryption, genuine Chromium dashboard boot/interactions, public retrieval regression, and non-publishing extension packaging. Public runner smoke `48828394985` passed. The diagnostic-only failure at private checkout from earlier attempts is superseded; the corrected private baseline checkout and exact revision passed.
