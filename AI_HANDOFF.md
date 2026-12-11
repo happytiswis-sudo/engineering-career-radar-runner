@@ -6761,3 +6761,51 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The old drawer warning claiming prompts use placeholders when fewer than two local preview sections are loaded is replaced: it now explains that each copy action fetches the latest private Master CV after password verification. This keeps local preview state distinct from the authoritative GitHub source.
 - Added prompt regression assertions for full Master CV embedding, SHA provenance, all three prompt variants, and enhancement evidence classifications. Runner private-scanner workflow can validate this branch by using the PR title marker `[validate-private-branch]`, which selects the PR head ref.
 - No production Worker deployment, Supabase mutation, R2 write, HR report change, or recovery snapshot mutation/deletion is part of this candidate. Merge only after exact-branch regression and browser tests pass; keep deployment separate.
+
+
+# CAREER RADAR MCP SERVER — IMPLEMENTATION STARTED — 2026-12-11
+
+- Dedicated implementation branches created from current main: private `feat/career-radar-mcp-20261211`; runner `test/career-radar-mcp-20261211`. No main-branch changes.
+- User requirements: owner-only Cloudflare Access/OAuth identity restricted to `happytiswis@gmail.com`; fetch the complete latest `private/master_cv.md` on every MCP tool call; return GitHub blob SHA and UTC retrieval timestamp; retrieve one selected vacancy and its requirements from authenticated Career Radar data; never log/store CV content or publish it; Streamable HTTP MCP for ChatGPT custom app.
+- Architecture inspection: deployed `career-radar-bridge` is the authoritative private gateway and has a GitHub private-file reader, Supabase scan-results RPC (`career_radar_get_scan_jobs`), and dashboard-key service authentication. Existing dashboard-to-Bridge binding is present. The Bridge's current user authentication is a Master CV password, not Cloudflare Access identity; CORS/origin allowlisting is not authentication.
+- Cloudflare account inspection found no existing Access applications and no active zones returned by the account API. The Bridge is currently exposed on its workers.dev hostname. Before claiming owner-only Access protection, validate that Cloudflare Access MCP application type can protect the isolated workers.dev preview hostname or provision a supported custom hostname/identity-provider configuration. Do not weaken authentication or accept an unverified email header.
+- Private dashboard source currently intentionally blocks public vacancy/history reads; Bridge's `/supabase-jobs` route is gateway-key protected and reads the Career Radar Supabase RPC. The MCP must authenticate independently and use the existing private results contract, never public static assets.
+- No MCP source code, secrets, Access application, Worker deployment, production configuration, Supabase mutation, or recovery-snapshot operation has been changed at this checkpoint. The existing production Bridge remains untouched.
+- Next: inspect exact Supabase vacancy RPC contract and Access MCP application schema; implement a separate Worker project under a dedicated directory with strict JWT/owner checks, read-only GitHub/Supabase credentials, per-call no-store retrieval, JSON-RPC Streamable HTTP protocol, request/response size limits, redacted error handling, and tests; add runner CI route; update both handovers with exact commits/PRs and evidence. Deploy only an isolated preview after tests pass and all required secret/identity configuration is validated.
+
+
+## MCP regression integration milestone — 2026-12-11
+
+- Added a dedicated PR-title selector so a runner PR containing `[career-radar-mcp]` checks out the matching private candidate branch `feat/career-radar-mcp-20261211` rather than unrelated private main.
+- Added CI step `Run Career Radar MCP security and protocol tests` to execute `node --check cloudflare/mcp-server/worker.js` and `node --test cloudflare/mcp-server/tests/worker.test.js` against the exact checked-out private candidate.
+- Runner workflow commit: `083844bd9bd41209c96a1a252238f2fe5edc2026`; paired runner branch: `test/career-radar-mcp-20261211`.
+- Private candidate local tests passed 5/5 and JavaScript syntax check passed before CI wiring. Full paired regression has not yet run; it will be triggered by the runner PR.
+- No runner main changes, no deployment, and no production resources modified.
+
+
+## MCP validation scope update — 2026-12-11
+
+- Private candidate now includes a pagination regression ensuring selected vacancy lookup searches by `total_collected` across the existing 250-row pages; test step runs the full MCP Node suite on the exact private candidate branch.
+- Cloudflare Zero Trust issuer and dedicated One-time PIN provider are provisioned for the isolated MCP Access application. The provider is not yet attached to an app; exact-email Allow policy and Managed OAuth are pending Worker deployment and application audience generation.
+- The paired regression remains pending until the runner PR is opened. No merge or production deployment has occurred.
+
+
+## Paired PR opened — 2026-12-11
+
+- Runner regression PR #445 is open: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/445.
+- It targets private implementation PR #475 and selects exact private branch `feat/career-radar-mcp-20261211` using the `[career-radar-mcp]` PR-title marker.
+- Changed files are exactly the private regression workflow and this handover. Workflow must run the existing full private suite plus the MCP worker syntax/security tests. Check run status before any merge.
+
+
+## MCP Bridge-only vacancy path — 2026-12-11
+
+- Private MCP candidate now retrieves vacancy details only through the existing read-only Career Radar Bridge `/supabase-jobs` endpoint using a service binding and the Bridge gateway key. The new Worker no longer has a direct Supabase service-role dependency.
+- Exact-candidate tests were updated to assert the Bridge binding and `X-Dashboard-Key`; the regression suite continues to run against private branch `feat/career-radar-mcp-20261211`.
+- The new Worker still requires a dedicated read-only GitHub token and a copy of the existing Bridge gateway key as encrypted Worker secrets. No production deployment or Bridge source modification has occurred.
+
+
+## Current runner PR execution status — 2026-12-11
+
+- Runner PR #445 remains open. The private-scanner regression workflow has not yet surfaced a run for the PR merge commit, despite the changed paths matching the workflow trigger; investigate trigger visibility before merge.
+- The separate dashboard deploy workflow run `48810225654` completed and skipped its actual dashboard and Bridge deployment steps. Production remains unchanged.
+- Do not merge the private implementation PR until the exact candidate private regression and MCP Node tests pass. No production deployment is authorized by this runner PR.
