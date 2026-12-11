@@ -7071,3 +7071,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Test artifact `career-radar-chrome-extension`: 29,380 bytes; SHA-256 `5f46890e82b69f27e605c715afd180f12ee2ac53af7aeff1d88ea4f3e606a73f`. Artifact is validation-only, not a release.
 - PR #483 is still open/draft. Main repository has two newer handover-only commits; safe branch integration is underway. Any resulting candidate SHA must pass a fresh exact-head paired regression before merge.
 - M2 remains read-only; no Master CV/evidence intelligence or application writes. M3 remains blocked. No production deployment, live-data activation, Supabase/Bridge writes, R2 operations, credential changes or verified recovery snapshot mutations.
+
+
+## M2 reconciled candidate regression attempt 3 — 2026-12-12
+
+- Main repository PR #483 was reconciled with current main via two-parent merge commit `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`; compare confirms the M2 branch is now 15 commits ahead and 0 behind main, and PR #483 reports mergeable=true.
+- The earlier exact-head green run tested `3ea070d3afdb81dbf729cca546a306e5e034d02b`. Reconciliation changed the candidate SHA, so it cannot authorize merge of the new head.
+- Full private paired regression attempt 3 has been queued by rerunning job `150374862763` in runner workflow #48846493511. The private candidate ref resolver uses the same exact branch name; the job log must confirm it checks out `72fa0b7d9a8fea40f9cd60602438a1dd72f0c078`.
+- Do not merge runner trigger PR #459. Do not merge main PR #483 until attempt 3 is fully green and exact SHA is confirmed. No production/preview deployment or live-data activation.
+- M2 remains read-only; Master CV/evidence intelligence and application writes are excluded. M3 remains blocked. Preserve all verified recovery snapshots.
