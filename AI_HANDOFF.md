@@ -6781,3 +6781,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow commit: `083844bd9bd41209c96a1a252238f2fe5edc2026`; paired runner branch: `test/career-radar-mcp-20261211`.
 - Private candidate local tests passed 5/5 and JavaScript syntax check passed before CI wiring. Full paired regression has not yet run; it will be triggered by the runner PR.
 - No runner main changes, no deployment, and no production resources modified.
+
+
+## MCP validation scope update — 2026-12-11
+
+- Private candidate now includes a pagination regression ensuring selected vacancy lookup searches by `total_collected` across the existing 250-row pages; test step runs the full MCP Node suite on the exact private candidate branch.
+- Cloudflare Zero Trust issuer and dedicated One-time PIN provider are provisioned for the isolated MCP Access application. The provider is not yet attached to an app; exact-email Allow policy and Managed OAuth are pending Worker deployment and application audience generation.
+- The paired regression remains pending until the runner PR is opened. No merge or production deployment has occurred.
