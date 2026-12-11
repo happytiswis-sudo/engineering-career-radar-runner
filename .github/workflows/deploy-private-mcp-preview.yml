@@ -1,0 +1,124 @@
+name: Deploy private Career Radar MCP preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_preview_deploy:
+        description: Type DEPLOY_PRIVATE_PREVIEW to deploy only the isolated mock-only preview Worker
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: career-radar-private-mcp-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy-private-preview:
+    if: ${{ github.event.inputs.confirm_preview_deploy == 'DEPLOY_PRIVATE_PREVIEW' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout runner control repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Checkout private Career Radar source
+        uses: actions/checkout@v5
+        with:
+          repository: happytiswis-sudo/engineering-career-radar
+          ref: main
+          token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          clean: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install workspace dependencies
+        working-directory: private-source/cloudflare/mcp-server/workspace
+        run: npm install --no-audit --no-fund
+
+      - name: Run workspace contract and interaction tests
+        working-directory: private-source/cloudflare/mcp-server/workspace
+        run: |
+          npm test
+          npm run test:ui
+
+      - name: Run MCP Worker syntax and security regression
+        working-directory: private-source/cloudflare/mcp-server
+        run: |
+          node --check worker.js
+          npm test
+
+      - name: Build the self-contained workspace
+        working-directory: private-source/cloudflare/mcp-server/workspace
+        run: npm run build
+
+      - name: Enforce preview-only deployment boundary
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config=json.loads(Path("cloudflare/mcp-server/wrangler.jsonc").read_text(encoding="utf-8"))
+          worker=Path("cloudflare/mcp-server/worker.js").read_text(encoding="utf-8")
+          assert config.get("name") == "career-radar-mcp-preview", "Refusing non-preview Worker name"
+          assert config.get("vars",{}).get("PREVIEW_MODE") == "true", "Mock-only preview mode is mandatory"
+          assert config.get("preview_urls") is False, "Worker preview URLs must remain disabled"
+          assert "services" not in config, "Preview must not bind the production Bridge"
+          assert config.get("vars",{}).get("ACCESS_AUD"), "Dedicated Access audience is required"
+          assert "tool_disabled_in_preview" in worker, "Preview data-tool guard is missing"
+          assert "tools: toolsForEnvironment(env)" in worker, "Preview tool discovery guard is missing"
+          for key in ("GITHUB_READ_TOKEN","DASHBOARD_API_KEY","SUPABASE_SERVICE_ROLE_KEY"):
+              assert key not in config.get("vars",{}), f"Live-data binding {key} must not be configured"
+          html=Path("cloudflare/mcp-server/workspace/dist/index.html")
+          assert html.is_file() and html.stat().st_size > 0, "Built workspace asset is missing"
+          print("Preview-only deployment boundary verified.")
+          PY
+
+      - name: Require Cloudflare deployment credentials
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "${CLOUDFLARE_API_TOKEN:-}" || { echo "::error::Cloudflare API token is missing"; exit 1; }
+          test -n "${CLOUDFLARE_ACCOUNT_ID:-}" || { echo "::error::Cloudflare account ID is missing"; exit 1; }
+          echo "Cloudflare credentials are present; values are not printed."
+
+      - name: Deploy only career-radar-mcp-preview
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          workingDirectory: private-source/cloudflare/mcp-server
+          command: deploy --config wrangler.jsonc
+
+      - name: Verify unauthenticated preview requests are intercepted by Cloudflare Access
+        shell: bash
+        run: |
+          set -euo pipefail
+          headers="$RUNNER_TEMP/access-preview-headers.txt"
+          status="$(curl -sS --max-time 15 -D "$headers" -o /dev/null -w '%{http_code}' "https://career-radar-mcp-preview.happytiswis.workers.dev/healthz")"
+          if [[ "$status" != "302" ]] || ! grep -Eiq '^location: https://mute-cake-176d\.cloudflareaccess\.com/' "$headers"; then
+            echo "::error::Private preview is not redirecting unauthenticated requests to the dedicated Access login."
+            cat "$headers"
+            exit 1
+          fi
+          echo "Unauthenticated preview request is protected by Cloudflare Access."
+
+      - name: Remove private source checkout
+        if: always()
+        shell: bash
+        run: rm -rf private-source
