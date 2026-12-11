@@ -6970,3 +6970,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact PR head `2d22c137e551ddd540629069ca73ea5ce69f95cf` passed Actions run `48824878937`: source tests 6/6, React 4/4, Worker auth/resource/preview tests 11/11, syntax, TypeScript/Vite build and self-contained bundle.
 - Acceptance checklist is `docs/M1_PRIVATE_PREVIEW_ACCEPTANCE.md`. Actual ChatGPT host checks remain pending; M2 must remain blocked until evidence is recorded.
 - No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots changed.
+
+
+## M1 private ChatGPT preview isolation merged — 2026-12-11
+
+- Main project PR #477 merged as `a4f3f9e6ffaf8617fdab0deed1c272cc62bd69d9` after exact-head run `48824878937` passed: source 6/6, React 4/4, Worker auth/resource/preview 11/11, syntax, TypeScript/Vite build and self-contained bundle.
+- Cloudflare Access app `Career Radar MCP Private Preview` is created and verified for the dedicated `career-radar-mcp-preview.happytiswis.workers.dev` hostname, with Cloudflare-managed IdP and exact owner-email Allow policy.
+- Preview Worker configuration is mock-only, no Bridge binding, no data credentials and preview URLs disabled. Worker has not been deployed; no public preview endpoint is available.
+- Actual ChatGPT host acceptance remains pending. M2 live data stays blocked until all manual tests and evidence are complete.
+- No production dashboard/Bridge, Supabase, Hugging Face, R2, credentials or verified recovery snapshots were modified.
