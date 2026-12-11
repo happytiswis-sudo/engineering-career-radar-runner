@@ -6913,3 +6913,17 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Dependencies: M2/M3 read-only trust foundation before M4 writes; M5/M6 separately permissioned integrations; M7 uses verified evidence; M8 orchestrates only authorized tested capabilities; M9 first deployment.
 - Keep all work on `feat/chatgpt-career-radar-workspace-20261211`; do not experiment on `main`.
 - Production dashboard, Bridge, Supabase, Hugging Face, R2 and verified recovery snapshots remain protected.
+
+
+## M1 workspace foundation implementation — 2026-12-11
+
+- User explicitly authorized M1 implementation: React/TypeScript application, Career Radar visual identity/navigation, interactive workspace shell, MCP Apps communication bridge, fullscreen/responsive experience, independent tests before live-data integration.
+- Implemented isolated React 19 + TypeScript + Vite workspace under `cloudflare/mcp-server/workspace/` on `feat/chatgpt-career-radar-workspace-20261211`.
+- UI includes responsive dark Career Radar shell, navigation for Overview / Opportunities / Applications / Master CV / Career Coach, navigation filtering, standalone mock-data overview, mobile layout, reduced-motion support, accessible labels, fullscreen request and host connection state.
+- Added `src/hostBridge.ts` with parent-window message source validation, JSON-RPC request correlation/timeouts, `ui/initialize`, display-mode request and host notification handling. This is the first bridge foundation and still requires protocol-level integration verification against the selected ChatGPT MCP Apps host.
+- No live Bridge/Supabase/Master CV data is connected. No browser persistence of sensitive data. No writes, OAuth, Outlook, LinkedIn activity, credentials, or deployment.
+- Added isolated Node test suite in `workspace/tests/workspace.test.js` and GitHub Actions workflow `.github/workflows/m1-workspace.yml` to run tests and Vite production build on workspace PR changes.
+- Validation status at handover update: source and workflow committed; GitHub Actions execution/build result not yet observed. Do not report tests as passed until workflow is green.
+- M1 remains in progress: validate actual build, harden MCP Apps protocol compatibility, integrate built HTML as MCP resource/render tool with owner auth and CSP, then update tests and review PR #476. Production remains untouched.
+- Existing worker auth/data tools, production dashboard/Bridge, Supabase, Hugging Face, R2 and verified recovery snapshots remain protected.
+- PR #476 remains draft/unmerged; all implementation remains on the isolated feature branch.
