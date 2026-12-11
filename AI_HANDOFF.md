@@ -6606,3 +6606,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Latest exact-head workflow validation run `48682106321`: `validate` job SUCCESS; credential-presence SUCCESS; paired `full-private-suite` is still running. Public runner smoke run `48682106133` SUCCESS. Do not call the full regression green until the full-private-suite concludes.
 - GitHub repo/org subject customization settings are still not directly readable via the connected GitHub API surface. Do not claim the `use_default` or `include_claim_keys` setting was inspected. A fresh manual run on the merged diagnostic code is required to confirm the immutable classification.
 - Supabase read-only check confirms `career_radar_private.hr_acceptance_reports` currently has `report_count=0`. No encrypted row/read-back or FERCHAU assessment exists. No writes, production deployment, R2 operation, scanner run, secret change, or recovery-snapshot modification/deletion.
+
+
+# IMMUTABLE OIDC DIAGNOSTIC PR — FULL PRIVATE CORE SUITE PASSED, BROWSER/PACKAGING PENDING — 2026-12-11
+
+- Latest runner PR #430 head: `646e191edf55e14a43807133174098a06a30edb0`.
+- Exact-head validation run `48682106321`: runner `validate` job SUCCESS, credential-presence SUCCESS. Paired private suite has completed the full Python suite, synthetic Phase 2 benchmark, frontend syntax/contracts, public role-catalogue asset, extension manifest/API/discovery/schema tests, Arbeitsagentur tests, and private HR acceptance Worker OIDC/AES-256-GCM security/encryption regression — all SUCCESS.
+- The same full-private-suite job is still running genuine Chromium dashboard boot/interaction regression, then public retrieval-engine regression and extension package/upload. Do not declare the overall full regression complete until all required steps and cleanup finish successfully.
+- Public runner smoke run `48682106133` SUCCESS. No production deployment step was run.
+- Read-only Supabase query returned `career_radar_private.hr_acceptance_reports.report_count=0`. No encrypted report row, authenticated read-back or actual FERCHAU assessment exists yet.
+- Bridge authorization remains unchanged. The leading root cause is GitHub's immutable default subject format for repositories created after 2026-07-15; runner repository created 2026-11-12. The new parser recognizes the exact owner@owner-ID/repo@repo-ID format, but a fresh manual workflow_dispatch is still needed to confirm live booleans before the separate Bridge authorization PR is prepared.
+- No production deployment, secrets change, Supabase mutation, R2 operation, scanner run, or recovery-snapshot modification/deletion. Preserve all verified recovery snapshots.
