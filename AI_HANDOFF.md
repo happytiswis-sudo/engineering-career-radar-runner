@@ -1,3 +1,18 @@
+# M1 PRIVATE PREVIEW ACCESS CHECK — 2026-12-11
+
+- Initial preview workflow run 48826820468: workspace tests, MCP syntax/security regression, build, preview-only deployment boundary, Cloudflare credential checks, and deployment all succeeded. The deployed preview Worker version is `72e95c88-ca19-4f32-9b5f-fb2abd7f07e3`.
+- The only failed step was unauthenticated Access verification: GET `/healthz` returned Cloudflare HTTP 404; the original verifier expected exactly HTTP 302 plus a Location at the Access login origin.
+- Read-only Cloudflare inspection verified the Access app `Career Radar MCP Private Preview`, matching workers.dev hostname, expected audience, exact owner-email allow policy, 1h session, enabled Worker workers.dev endpoint, disabled preview URLs. No Cloudflare app, policy, DNS, Worker or secret mutation was made.
+- Deployed preview Worker has ASSETS only; no production Bridge service binding or live-data secrets. PREVIEW_MODE remains true.
+- Exploratory runner fix PR #449 was closed unmerged. It had triggered unrelated PR workflows; private scanner candidate checkout failed because runner commit `788a81c2d210cae31f725e726d0dfdb173fd6cae` is not a commit in the private Career Radar repo. No private test suite executed in that failed checkout. Public runner smoke passed; runner workflow YAML validation passed. Dashboard deploy PR workflow job completed with Guardian gate, dashboard deploy, Bridge deploy, and post-deploy verification explicitly skipped.
+- Current test-only PR #450 (`test: add private M1 Access predicate fixtures`) changes only `.github/workflows/deploy-private-mcp-preview.yml`, replacing the live Access probe temporarily with deterministic positive/negative shell fixtures. Head `efb5dd095c643352813a7fa16486aa07b494ddb1`. This is test-only and must not be merged as final deployment logic. Runner validation and runner smoke workflows were observed queued/running at the last check; inspect final results.
+- Separate exploratory branches `fix/m1-preview-access-check`, `test/m1-access-probe-fixtures`, and `test/m1-access-probe-ci` are not approved for deployment or merge. PR #449 remains closed unmerged.
+- The Access 404 root cause remains unresolved. Do not claim the live preview is protected until an unauthenticated external request is shown to be intercepted by the dedicated Access app. Do not treat arbitrary 401/403/404 as Access proof.
+- Next: verify PR #450 fixtures and routing checks only; then design an explicit edge-level Access verification without touching production or changing security policy. Do not dispatch the preview deployment workflow again until the Access probe is corrected.
+- M1 boundary: mock workspace only. Do not connect Master CV, vacancies, Supabase, CV GitHub token, Dashboard API key or production Bridge. No production deployment. Never edit/delete/overwrite verified recovery snapshots.
+
+---
+
 # WATCHDOG AGE CALCULATION HARDENING — 2026-12-09
 
 - Code review found that completed Guardian run age must be measured from workflow completion/update time, not its start time. The watchdog now uses `updated_at` for completed runs and `run_started_at` (fallback `created_at`) for queued/in-progress runs. This avoids prematurely dispatching a duplicate refresh after a long-running Guardian job.
