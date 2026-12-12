@@ -7177,3 +7177,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - M9 PR #495 remains preparatory security hardening and must not be represented as final M9 acceptance. Its paired runner full regression was still in progress at the last live check. M6 implementation must not wait for M9 preview activation, but no live Outlook route can be enabled until the immutable owner-auth hardening and token-store boundary are validated.
 - Programme sequencing: proceed M6, then expanded product M7 Application Studio, M8 Workflow Intelligence, and only then final M9 private preview/end-to-end acceptance. Historical M3 evidence, M4 scoring, M5 orchestration are legacy AI-engine sub-milestones; they do not satisfy expanded product M4 Applications Command Center or M5 People/Employer Intelligence. Audit expanded M4/M5 separately before marking them complete.
 - Preserve frontend freeze except milestone-specific approved UI changes; preserve Direct Match 70% threshold. Keep all validation synthetic/non-publishing, production deployment separate, and every verified recovery snapshot untouched.
+
+
+## M6 OAuth helper implementation — first contained slice — 2026-12-12
+
+- Added isolated pure OAuth helper module `cloudflare/mcp-server/outlook_oauth.js` and Node regression suite `cloudflare/mcp-server/tests/outlook_oauth.test.js` on the dedicated M6 branch.
+- Implemented cryptographic random state/nonce/PKCE verifier, S256 challenge, ten-minute transaction validation, exact HTTPS redirect URI validation, fixed Microsoft v2 authorization endpoint, and initial least-privilege scopes (`openid profile offline_access User.Read Mail.Read`).
+- Tests cover entropy separation, PKCE shape, exact redirect validation, wrong/replayed-state input rejection, expiry, malformed transaction rejection, authorization URL parameters, and absence of `Mail.Send` / client secret in the authorization URL.
+- This is a pure helper/test slice only. No OAuth start/callback/disconnect routes, transaction persistence, token exchange, Graph calls, encrypted token store, schema migration, secret, app registration or live mailbox access has been added. Do not enable it as a production OAuth flow yet.
+- Automated test result is pending the PR workflow; do not claim tests passed until the exact branch checks finish.
+- M6 branch now includes design document, handover synchronization, pure helpers and tests. Next implementation gate is a reviewed one-time transaction store and encrypted token-store contract before callback/token exchange or Graph reads are implemented.
