@@ -7192,3 +7192,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Workflow #48973542381/job #150629605595 passed exact candidate checkout/revision, isolated merge/diff checks, focused MCP security/protocol tests and Python module compilation. Full private Python suite still running; do not mark the overall regression successful or merge until all required steps/jobs complete successfully.
 - Earlier failed run #48973197908 used stale SHA `afe2ae67a9f8bdf3137882c4602ca2302e33cbf3`; logs identified the preview fixture missing `OWNER_SUB`. The fixture correction is present in the current candidate and the focused test now passes.
 - Deployment workflow #48973542383 explicitly skipped dashboard/Bridge deployments and post-deployment verification. No production changes, secret/config changes, scanner/report execution, R2 operations or recovery snapshot mutation. Production remains NO-GO.
+
+
+## M9 MCP hardening paired regression PASSED — 2026-12-12
+
+- Exact tested private source SHA: `e749ff19ede8cbac74e627ceaa0d5cc3ecfbc1cf` (PR #495 candidate before this handover-only update).
+- Workflow #48973542381/job #150629605595: success; 33/33 steps completed, 0 failures. Full private Python suite 992 passed / 0 failed / 0 errors / 0 skipped; focused MCP security/protocol, synthetic benchmark, frontend, extension, HR report Worker, Chromium and public retrieval tests passed.
+- Runner workflow validation #48973542375: success; validation and Cloro credential-presence passed; Cloro private candidate regression passed; conditional private-candidate-regression skipped by routing.
+- Dashboard deployment workflow #48973542383: dashboard Worker, Bridge and post-deployment verification steps explicitly skipped. No deployment occurred.
+- The earlier failure was against stale source SHA `afe2ae67a9f8bdf3137882c4602ca2302e33cbf3`; current exact candidate included fixture correction and passed.
+- No secrets, Access policy, rate-limit namespace, non-production Bridge, endpoints, scanner/report, production writes, R2 operations or recovery snapshots changed. Preview remains workspace-only. Production remains NO-GO.
