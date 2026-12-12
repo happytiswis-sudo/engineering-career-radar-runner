@@ -7454,3 +7454,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Final Cloudflare read-back: `MCP_LIMITER` namespace 1003 / 30 per 60 seconds; exact Worker Access destination and exact-owner Allow policy retained; workers.dev=false, Version URLs=false, no routes; account-wide `deny_unmatched_requests=false` unchanged.
 - Cloudflare secret metadata remains empty. No values have been written. Owner must run the local secure provisioner once; after that, re-read secret names only and rerun live checks. Do not request secrets in chat.
 - Both PRs remain open/draft/unmerged. Production, Supabase data/schema, public traffic, and recovery snapshots untouched.
+
+
+## Final Step 3 CI rerun — 2026-12-12
+
+- Main PR #507 latest head `eaff23475ae8b893b33590d615579df6aebdbbe4`, run #64 / `48992645081`: SUCCESS. PowerShell parser validation, Node contract tests, pinned Wrangler dry-run, and generated bundle verifier all passed. No deploy.
+- Runner PR #477 latest head `ed7a57e88d54376a9892c5489a1a2482f307d511`, run #1168 / `48992652734`: FAILED at the same pre-suite private checkout boundary. Private source remote reports `upload-pack: not our ref ed7a57e88d54376a9892c5489a1a2482f307d511`; follow-on missing-module and test-discovery failures are downstream. Runner PR remains documentation-only.
+- This does not block the isolated main Worker tests, but full runner regression remains unverified until private-ref mapping is corrected.
+- No secret values written; live Cloudflare secret-name list remains empty. Await owner-local secure provisioner run, then metadata-only secret verification and final live tests.
