@@ -7345,3 +7345,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Main workflow run `48988663252` on SHA `66ca25ca39e9598c45ec90a25516ac927893799c` reached 18/19 tests; only the stale-host negative assertion was over-broad and matched the new hostname's shared substring.
 - Main branch narrowed it to exact stale-host constant assignment. Fresh exact-head workflow will confirm. No Worker/secret/deployment/production/recovery changes.
+
+## M4-P2.7 validation correction follow-up — 2026-12-12
+
+- Main P2.7 workflow run `48989111247` on SHA `ed788823342d5fc93cdc771c9c1af8965c19d935` failed only the new identity assertion; 18 tests passed and Wrangler/bundle checks were skipped.
+- Main implementation branch has updated the legacy-host assertion through a Git tree/blob commit; exact-head CI remains pending confirmation.
+- No Worker version upload, secrets, deployment, production or recovery changes.
