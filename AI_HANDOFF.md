@@ -7184,3 +7184,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Namespace 1003 remains only a selected unique configuration identifier, not yet active or bound. Reconfirm its availability immediately before binding it to the staging Worker.
 - Required next manual action: in the Supabase Dashboard for `career-radar-m4-staging` (project ref `npkwdaugcymjjxatwaci`), open Project Settings → API Keys and use the secret/service-role key control to provision the staging-only credential. Do not paste the key into chat, GitHub, handovers, or logs. Use a secure secret-entry channel that writes it directly into Cloudflare Worker secret `SUPABASE_SERVICE_ROLE_KEY` for the dedicated staging Worker. If no secure direct-entry channel is available in this session, the user must perform that one secret entry in Cloudflare Dashboard. The key must never be exposed in source or client code.
 - M4-P2 remains incomplete; do not deploy until the staging credential, dedicated Worker configuration, required Access controls, rate-limit binding, and complete reviewed source configuration have all been verified.
+
+
+## M4-P2.1 standalone Applications Worker extraction — 2026-12-12
+
+- Dedicated source branch: `feat/m4-p2-standalone-applications-worker-20261212`, based on reviewed candidate `314754f89c011f91e90d478922dd19efde8ce190`.
+- New isolated source: `cloudflare/m4-staging/worker.mjs`; test suite: `cloudflare/m4-staging/worker.test.mjs`; test package manifest: `cloudflare/m4-staging/package.json`.
+- Extracted only GET `/mcp-internal/applications` and POST `/mcp-internal/applications/command` with exact source-contract dependencies: response helper, constant-time secret comparison, canonical payload hashing, status/UUID validators, and Supabase REST helper. Unrelated dashboard, extension, HR report, archive and R2 routes are excluded.
+- Preserved owner-sub equality, independent bridge-key auth, browser Origin rejection, fail-closed rate limiting before storage, fixed owner UUID filtering, bounded pagination/output, schema validation, idempotency hash, optimistic concurrency, and command RPC.
+- Added strict HTTPS Supabase project-host validation and a closed route/method allowlist. Tests use synthetic-only secrets and data.
+- No test execution result is claimed yet; CI/test run must pass before P2.1 can be marked complete. PR remains draft/unmerged.
+- No Cloudflare Worker/version/secret/binding/route/Access app was created or changed. No Supabase schema/data was changed. Production Workers, existing preview, and verified recovery snapshots remain untouched.
