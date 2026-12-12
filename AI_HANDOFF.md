@@ -7207,3 +7207,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Temporary workers.dev ingress is currently enabled for the test; previews remain disabled. Disable immediately after authenticated test or if sign-in cannot be completed. Do not leave enabled unattended.
 - After authentication, run only non-mutating Worker and staging Supabase probes, then disable workers.dev and reverify no previews/routes/domains and unchanged Access policy.
 - M4 NOT ACCEPTED until authenticated runtime, read-only staging Supabase checks, ingress disablement and final isolation verification are complete. No production or recovery snapshots touched.
+
+
+## M4-P2.8 temporary ingress closure — authentication not completed — 2026-12-12
+
+- Owner screenshot shows profile setup saved, but with explicit warning that sign-in to `cloudflareaccess.com` may not have completed. Profile inventory contains no signed-in Cloudflare site. Do not interpret this as successful Access authentication.
+- Authenticated owner runtime and staging Supabase read-only probes were NOT run.
+- Closed temporary test ingress immediately: workers.dev disabled. Cloudflare update succeeded; final GET confirms `enabled=false`, `previews_enabled=false`.
+- Final isolation read-back: routes empty, custom domains empty, exact staging Access app retained with exactly one owner-email Allow policy; Exclude/Require empty; session duration 1h.
+- Earlier unauthenticated request correctly redirected to Access login with auth_status NONE.
+- M4 NOT ACCEPTED pending authenticated Worker runtime and read-only staging Supabase integration verification. Keep ingress disabled until a valid Cloudflare Access login session is confirmed and a controlled retry is authorized/started.
+- No production, Supabase schema/data, secrets, or recovery snapshots touched.
