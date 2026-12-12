@@ -1,3 +1,43 @@
+# M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
+
+## Scope and safety
+- Dedicated source branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, created from `feat/m4-p2.8-controlled-staging-provisioning-20261212` (not main).
+- Source files added under `supabase/recovery/legacy-private/`; no existing migration, main, production or recovery snapshot was changed.
+- Exact historical scan_jobs SQL was re-queried from the legacy Supabase migration ledger (version `20261102142434`, name `career_radar_full_scan_jobs`) and preserved verbatim in the baseline.
+- scan_runs and source_metrics are explicitly labeled reconstructed from the live legacy catalog. unified_results_feed is explicitly labeled reconstructed from `pg_get_viewdef`; it remains a VIEW, not a table.
+- No Supabase project was modified; no migration was applied to legacy or M4 staging. No secrets read or changed. No deployment or merge.
+
+## Files added
+1. `supabase/recovery/legacy-private/README.md` — provenance, scope, ordering, security caveats.
+2. `supabase/recovery/legacy-private/baseline/00_legacy_scanner_core.sql` — schema + reconstructed scan_runs + exact scan_jobs source SQL + reconstructed source_metrics, catalog indexes, RLS, service_role grants and identity sequence grants.
+3. `supabase/recovery/legacy-private/baseline/01_unified_results_feed_reconstructed.sql` — reconstructed view definition, after the authoritative extension-storage migration creates extension_discoveries.
+4. `supabase/recovery/legacy-private/tests/bootstrap_contract.sql` — ephemeral PostgreSQL bootstrap, metadata/security assertions, FK cascade and uniqueness regression checks.
+5. `.github/workflows/m4-p2.9.3-schema-baseline.yml` — GitHub Actions job with an isolated PostgreSQL 17 service; it has no Supabase/Cloudflare credentials.
+
+## Schema coverage
+- scan_runs: 20 columns, bigint identity sequence, PK, unique run_id, all observed nonnegative checks including AI outcomes reconciliation check, RLS enabled, no policies, FORCE RLS false.
+- scan_jobs: 12 columns, bigint identity, PK, FK to scan_runs(run_id) ON DELETE CASCADE, unique(run_id,job_key), indexes run_id/company/title plus observed run/score/created_at index; RLS enabled, no policies.
+- source_metrics: 12 columns, bigint identity, FK to scan_runs(id) ON DELETE CASCADE, unique(scan_run_id,provider,engine), nullable engine preserved, nonnegative counters, numeric(12,3) credit fields; RLS enabled, no policies.
+- unified_results_feed: exact live view shape over scan_jobs UNION ALL extension_discoveries; SELECT granted only to service_role among application roles.
+- anon/authenticated schema access revoked; service_role schema USAGE and scanner table CRUD, plus sequence usage/select. No triggers were present in catalog.
+- Extension dependency is not re-authored: the existing migration `20261114150000_career_radar_chrome_extension_private_storage.sql` is included unmodified in test ordering and supplies extension_discoveries.
+
+## Test execution evidence
+- Local container has no psql, Docker or Podman, so no local PostgreSQL test was possible.
+- GitHub Actions disposable PostgreSQL 17 workflow run `49000316927` failed on first attempt due to duplicate explicit scan_runs unique-index creation (the UNIQUE column declaration already creates that index).
+- Removed the redundant explicit CREATE INDEX and pushed correction commit `dfd890dc2acae83ba3437d13a404ca848fed74e2`.
+- Corrected run `49000386181` is in progress at last check. Do not claim tests pass until this run completes successfully. Recheck its job logs before merge/PR readiness.
+- The first two older failed workflow runs predate the correction and are superseded by the corrected run.
+
+## Architectural boundary
+This is legacy scanner/history schema only. It is intentionally separate from the M4 application bridge. Do not apply it to `career-radar-m4-staging`; the M4 Worker only depends on the application tables/RPC documented in P2.9.2. The baseline is a recovery artifact, not an authorization to restore the legacy project.
+
+## Remaining blockers
+- Verify corrected GitHub Actions run `49000386181` reaches success; inspect job logs for SQL/bootstrap/regression outcomes.
+- Confirm exact privilege parity against source catalog if this baseline is ever prepared for restoration (particularly default privileges and schema owner details).
+- No PR has been merged and no deployment performed.
+
+---
 # M4-P2.9.2 — HISTORICAL PRIVATE SCHEMA RECOVERY — 2026-12-12
 
 ## Scope and safety
