@@ -7415,35 +7415,38 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 
 # M4-P2.9.4-E — cross-repository runner handover update — 2026-12-13
 
-## Private source candidate
+## Source candidate
 - Source repository: `happytiswis-sudo/engineering-career-radar`.
-- Source branch: `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
-- Source PR: #509, must remain OPEN, DRAFT and UNMERGED.
-- Latest source candidate at time of this handover update: `5dac37da54d361a6f88c7a6a270fed6464d295ca` (verify live PR head before relying on it).
+- Work branch: `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
+- PR #509 remains OPEN, DRAFT, UNMERGED.
+- Latest recorded source handover commit: `a06b37d7996cd147c578eecd254e376d48f63e62`; re-fetch live PR head before use.
 
-## Independent review and test design
-- Eight existing regressions cover pure assertion helper mutations.
-- The first added live DB injection tried uncommitted DDL in a transaction while launching the report CLI in a separate process. That could not work because another PostgreSQL connection cannot see the uncommitted catalog mutation. This variant must not be considered validation.
-- The replacement uses dedicated throwaway database `schema_recovery_failure_injection` on the local PostgreSQL 17 GitHub Actions service. It refuses non-loopback DSNs and refuses to reuse an existing DB. The test bootstraps fixtures, commits an index rename, invokes the parity report CLI, requires non-zero exit + the expected index mismatch, then terminates connections, drops the entire throwaway database in `finally`, and verifies it is absent.
-- After the isolated injection test, the workflow separately runs a clean catalog parity report against the original disposable CI DB. It must finish PASS/exit 0.
-- Manifest provenance pointers were checked and corrected: actual fixture paths are `fixtures/00_legacy_scanner_core.sql` and `fixtures/01_unified_results_feed_reconstructed.sql`; no separate legacy-private README exists on the P2.9.4 branch. The manifest references the actual root `AI_HANDOFF.md` provenance notes instead.
-- Exact historical source is only the `scan_jobs` DDL recovered from migration ledger version `20261102142434`. `scan_runs`, `source_metrics`, and `unified_results_feed` remain catalog/view reconstructions. Default ACL/source grantor/grantability, role memberships/inheritance, and historical sequence values/parameters remain unknown. Manifest acceptance remains `INCOMPLETE_NOT_APPROVED_FOR_LIVE_RESTORATION`.
+## Independent audit and provenance
+- Eight pre-existing helper mismatch regression tests are not sufficient to prove full CLI exit propagation.
+- Manifest provenance corrected: source handovers contain P2.9.2/P2.9.3 historical notes; actual reconstructed SQL fixtures live under `supabase/recovery/legacy-private/fixtures/`. The P2.9.4 branch does not contain a separate legacy-private README.
+- Exact historical SQL is only the recovered `scan_jobs` DDL from ledger migration `20261102142434`. Other scanner/view objects are explicit current catalog reconstructions.
+- Default ACLs, source-side grantor/grantability, role memberships/inheritance, historical sequence values/parameters and additional index/view properties remain unknown where authoritative evidence is absent. Do not imply empty/known values or authorize restoration.
 
-## CI status
-- Pre-correction PR run `49042786573` was in progress and does not validate the corrected disposable-database injection approach.
-- Exact corrected-head PR Actions run, live mutation test logs, cleanup confirmation, and final clean report remain REQUIRED before declaring E PASS.
-- Do not claim that a workflow run passed merely because the workflow is green; inspect the job steps and report artifact/log. Confirm the live injection test was executed (not skipped).
+## Failure-injection test design
+- A first version mutated catalog state inside an open transaction and ran the CLI in a separate connection. Invalid due to PostgreSQL MVCC; the subprocess cannot see uncommitted DDL. Do not count it.
+- Correct design creates a uniquely named per-workflow-run disposable DB `schema_recovery_failure_injection_<GITHUB_RUN_ID>` on the loopback PostgreSQL 17 GitHub Actions service. It refuses non-loopback DSNs and refuses an existing DB name.
+- It bootstraps fixtures, commits a deliberate index rename, runs the actual parity report CLI, expects a non-zero exit and index-name diagnostic, then terminates DB sessions, drops the injected DB in `finally`, and verifies it no longer exists.
+- The next workflow step runs a clean parity report against the original disposable CI database. It must exit 0/PASS.
+
+## Current CI state
+- Branch-push run #40 / `49042950917` on source candidate `8c18d2a8b9397331d321666a0f4f7bb06b801381` was observed in progress at PostgreSQL service initialization; the bootstrap, regression, failure-injection and clean-report steps had not started at the last log read.
+- Therefore P2.9.4-E is NOT YET CI-VERIFIED. Re-fetch exact branch head and Actions run/jobs/logs. Confirm helper tests and new live test executed (not skipped), non-zero failure was detected, injected database was dropped, clean report was PASS, and workflow conclusion is success before updating to complete.
 
 ## Deployment boundary
-- A Cloudflare bot comment on PR #509 reported a preview deployment for the dashboard Worker at an earlier PR head. The P2.9.4 workflow itself has no deployment job/action/secrets. No Cloudflare access or remediation is authorized by this task; the preview event is recorded as external integration behavior and requires a separate owner-approved action.
+- A Cloudflare bot comment on PR #509 reported an external dashboard Worker preview deployment on an earlier PR commit. P2.9.4 CI has no deployment action/secrets. No Cloudflare operation or remediation is authorized; treat the bot notice as external integration behavior needing separately approved owner action.
 
-## Mandatory restrictions
-- No Supabase or Cloudflare operations; no production/staging changes; no secrets; no deployment; no merge; no recovery snapshot operations.
+## Restrictions
+- No Supabase, Cloudflare, production, staging, secrets, deployments, merges or recovery snapshot operations.
 - Use direct GitHub connector only; never TinyFish for GitHub.
-- Keep PR #509 draft/unmerged, preserve recovery snapshots and unknown provenance as unknown.
+- Preserve PR #509 draft/unmerged and retain all unknown provenance explicitly.
 
-## Next runner-side action
-1. Read source `AI_HANDOFF.md` and current PR #509 head.
-2. Inspect the corrected exact-head workflow run, job logs and clean report. The current code uses a per-test throwaway database which must be reliably dropped.
-3. If any step fails, fix only the source feature branch with no hosted integrations. Rerun exact-head CI.
-4. Read this handover back after source handover updates; keep paired records synchronized.
+## Next runner step
+1. Inspect run #40 and the exact latest source branch head.
+2. If run is green, inspect all steps/logs/artifact; confirm the positive clean report and negative injected report.
+3. If run fails, fix only the source feature branch; no hosted integrations.
+4. Keep this handover synchronized after each meaningful milestone.
