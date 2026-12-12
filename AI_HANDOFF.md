@@ -1,3 +1,558 @@
+# M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
+
+## Implementation and isolation
+- Dedicated branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, from the dedicated M4 development branch (not main).
+- Draft PR #508 targets `feat/m4-p2.8-controlled-staging-provisioning-20261212`; unmerged.
+- Baseline artifacts under `supabase/recovery/legacy-private/`: README, scanner core SQL, reconstructed view SQL, disposable PostgreSQL test. Added GitHub Actions workflow.
+- Exact scan_jobs SQL was re-queried from legacy migration ledger version `20261102142434` / `career_radar_full_scan_jobs` and preserved verbatim.
+- scan_runs and source_metrics are labeled reconstructed from the legacy live catalog; unified_results_feed is labeled reconstructed from live pg_get_viewdef. This is not represented as original historical DDL.
+- Legacy scanner schema remains separate from the M4 application bridge. Never apply these files to M4 staging as part of M4 application setup.
+
+## Test history
+- CI uses ephemeral PostgreSQL 17 only. No Supabase or Cloudflare credentials.
+- Local test execution unavailable (no psql, Docker, or Podman installed).
+- CI identified and prompted fixes for: duplicate unique index, psql relative include path, and malformed PL/pgSQL dollar-quote delimiter.
+- Latest workflow runs for corrected commit `3080e14ff70cb4cd0d77b97509a6af6f48271c28`: `49000942379` and `49000938524`; both were in progress at last check. Re-fetch status and logs before claiming success.
+- Earlier CI failures are superseded by newer commits. Do not merge until a corrected run passes and full logs are inspected.
+
+## Security/scope
+- No Supabase project modified; no migration applied; no Cloudflare changes; no secrets read or changed; no deployment; no merge; no production changes; no recovery snapshot touched.
+- Reconstructed DDL preserves observed table columns, identities, constraints, indexes, RLS/no policies, grants, service-role-only access, view dependencies and no-trigger observation.
+- Any eventual live restoration requires separate explicit authorization and a catalog-parity review.
+
+---
+# M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
+
+## Implementation
+- Dedicated branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, created from dedicated M4 development branch, not main.
+- Draft PR: #508, base `feat/m4-p2.8-controlled-staging-provisioning-20261212`; not merged.
+- Files: README, core baseline SQL, reconstructed view SQL, disposable PostgreSQL contract test, GitHub Actions workflow.
+- Exact scan_jobs DDL preserved verbatim from legacy migration ledger version `20261102142434`, name `career_radar_full_scan_jobs`.
+- scan_runs and source_metrics DDL are reconstructed from live legacy catalog; unified_results_feed is reconstructed from live `pg_get_viewdef`. Provenance labels are explicit.
+- Baseline covers observed columns, identity sequences, constraints, indexes, RLS, no policies, grants and view dependencies. No triggers were found.
+- Legacy scanner/history schema is kept separate from M4 application bridge. Do not apply to M4 staging or legacy project as part of this task.
+
+## Safety
+- No Supabase projects modified; no migration applied; no Cloudflare changes; no secret reads/changes; no deploy; no merge; no production changes; no recovery snapshot changes.
+- CI provisions only ephemeral PostgreSQL 17. Local runtime had no psql/docker/podman.
+
+## CI findings
+- Initial CI attempts identified and corrected: duplicate explicit scan_runs unique index; wrong psql include path; malformed PL/pgSQL dollar-quote delimiter.
+- Latest corrected CI run: `49000784366`, commit `6f847ef979a95c84084227d38c2f7d9cb88966a5`, was still in progress at last check. Earlier failures are superseded by newer commits.
+- Do not claim the test passes until run `49000784366` completes successfully and its full job log is inspected. If it fails, fix on this branch and rerun.
+
+## PR
+- #508 is open and draft. Mergeability is false at PR creation; do not merge until corrected CI passes and full SQL/security review completes.
+- No independent maintainer review was requested or awaited.
+
+---
+# M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
+
+## Scope and safety
+- Dedicated source branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, created from `feat/m4-p2.8-controlled-staging-provisioning-20261212` (not main).
+- Source files added under `supabase/recovery/legacy-private/`; no existing migration, main, production or recovery snapshot was changed.
+- Exact historical scan_jobs SQL was re-queried from the legacy Supabase migration ledger (version `20261102142434`, name `career_radar_full_scan_jobs`) and preserved verbatim in the baseline.
+- scan_runs and source_metrics are explicitly labeled reconstructed from the live legacy catalog. unified_results_feed is explicitly labeled reconstructed from `pg_get_viewdef`; it remains a VIEW, not a table.
+- No Supabase project was modified; no migration was applied to legacy or M4 staging. No secrets read or changed. No deployment or merge.
+
+## Files added
+1. `supabase/recovery/legacy-private/README.md` — provenance, scope, ordering, security caveats.
+2. `supabase/recovery/legacy-private/baseline/00_legacy_scanner_core.sql` — schema + reconstructed scan_runs + exact scan_jobs source SQL + reconstructed source_metrics, catalog indexes, RLS, service_role grants and identity sequence grants.
+3. `supabase/recovery/legacy-private/baseline/01_unified_results_feed_reconstructed.sql` — reconstructed view definition, after the authoritative extension-storage migration creates extension_discoveries.
+4. `supabase/recovery/legacy-private/tests/bootstrap_contract.sql` — ephemeral PostgreSQL bootstrap, metadata/security assertions, FK cascade and uniqueness regression checks.
+5. `.github/workflows/m4-p2.9.3-schema-baseline.yml` — GitHub Actions job with an isolated PostgreSQL 17 service; it has no Supabase/Cloudflare credentials.
+
+## Schema coverage
+- scan_runs: 20 columns, bigint identity sequence, PK, unique run_id, all observed nonnegative checks including AI outcomes reconciliation check, RLS enabled, no policies, FORCE RLS false.
+- scan_jobs: 12 columns, bigint identity, PK, FK to scan_runs(run_id) ON DELETE CASCADE, unique(run_id,job_key), indexes run_id/company/title plus observed run/score/created_at index; RLS enabled, no policies.
+- source_metrics: 12 columns, bigint identity, FK to scan_runs(id) ON DELETE CASCADE, unique(scan_run_id,provider,engine), nullable engine preserved, nonnegative counters, numeric(12,3) credit fields; RLS enabled, no policies.
+- unified_results_feed: exact live view shape over scan_jobs UNION ALL extension_discoveries; SELECT granted only to service_role among application roles.
+- anon/authenticated schema access revoked; service_role schema USAGE and scanner table CRUD, plus sequence usage/select. No triggers were present in catalog.
+- Extension dependency is not re-authored: the existing migration `20261114150000_career_radar_chrome_extension_private_storage.sql` is included unmodified in test ordering and supplies extension_discoveries.
+
+## Test execution evidence
+- Local container has no psql, Docker or Podman, so no local PostgreSQL test was possible.
+- GitHub Actions disposable PostgreSQL 17 workflow run `49000316927` failed on first attempt due to duplicate explicit scan_runs unique-index creation (the UNIQUE column declaration already creates that index).
+- Removed the redundant explicit CREATE INDEX and pushed correction commit `dfd890dc2acae83ba3437d13a404ca848fed74e2`.
+- Corrected run `49000386181` is in progress at last check. Do not claim tests pass until this run completes successfully. Recheck its job logs before merge/PR readiness.
+- The first two older failed workflow runs predate the correction and are superseded by the corrected run.
+
+## Architectural boundary
+This is legacy scanner/history schema only. It is intentionally separate from the M4 application bridge. Do not apply it to `career-radar-m4-staging`; the M4 Worker only depends on the application tables/RPC documented in P2.9.2. The baseline is a recovery artifact, not an authorization to restore the legacy project.
+
+## Remaining blockers
+- Verify corrected GitHub Actions run `49000386181` reaches success; inspect job logs for SQL/bootstrap/regression outcomes.
+- Confirm exact privilege parity against source catalog if this baseline is ever prepared for restoration (particularly default privileges and schema owner details).
+- No PR has been merged and no deployment performed.
+
+---
+# M4-P2.9.2 — HISTORICAL PRIVATE SCHEMA RECOVERY — 2026-12-12
+
+## Scope and safety
+- Re-read both current AI handovers before investigation.
+- Read-only GitHub inspection: authoritative M4 branch, repository branch inventory, migration-path commit history, the historical backup branches, n8n workflow source, Supabase README, migration workflow and backup contract tests.
+- Read-only Supabase inspection of the original live legacy project `career-radar-n8n` (`plzjmyytuumxckbrrzlp`) and the dedicated staging project `career-radar-m4-staging` (`npkwdaugcymjjxatwaci`).
+- Read-only Cloudflare inventory of the R2 bucket. No object was fetched or modified.
+- No DDL/DML, migration apply, user/auth changes, secret reads, deployment, Git source change, production change, recovery snapshot change, or Cloudflare/Supabase resource mutation. Only these two AI handover documentation files are being updated as requested.
+
+## Recovery conclusion
+The original private scan store exists and is healthy in the legacy Supabase project. It is the authoritative live source for the actual schema shape. The current 41-file M4 migration branch is not a complete historical schema archive.
+
+Recovered:
+1. Exact original `scan_jobs` creation SQL from the legacy Supabase migration ledger, migration version `20261102142434`, name `career_radar_full_scan_jobs`.
+2. Actual live catalog definition (columns, types, defaults, identity sequences, constraints, indexes, RLS and grants) for `scan_runs`, `scan_jobs`, and `source_metrics`.
+3. Actual live `pg_get_viewdef` for `career_radar_private.unified_results_feed`, proving it is a VIEW, not a table.
+4. Dependency and privilege graph for all four relations.
+
+Not recovered as original source files:
+- No original `CREATE TABLE career_radar_private.scan_runs` statement exists in the legacy `supabase_migrations.schema_migrations` statements; query of all migration statements for CREATE TABLE + scan_runs returned only the scan_jobs migration.
+- No original `CREATE TABLE career_radar_private.source_metrics` statement exists in the legacy migration ledger or current 41-file GitHub migration tree.
+- No original `CREATE VIEW career_radar_private.unified_results_feed` statement exists in the legacy migration ledger or current 41-file GitHub migration tree.
+- Therefore the live catalog definitions below are authoritative descriptions of the currently deployed objects, but the original source SQL/provenance for scan_runs, source_metrics and the unified view remains untracked/unrecovered. Do not describe those reconstructed catalog shapes as their original migration files.
+
+## Provenance and GitHub history
+- Authoritative M4 branch: `feat/m4-p2.8-controlled-staging-provisioning-20261212`; tree SHA `ec258d5977fd0e306a3fa98201ed5ee39e7a0d1e`.
+- All 41 `supabase/migrations/*.sql` files from P2.9.1 were already inventoried. None contains a CREATE TABLE for scan_runs, scan_jobs, source_metrics or a CREATE VIEW for unified_results_feed. The 41-file tree is not the complete original database baseline.
+- GitHub path history inspected for `supabase/migrations/`, `supabase/README.md`, `integrations/n8n/career-radar-supabase-ingest.json`, and `publish_supabase_jobs.py`. The current Git history has application migrations and later RPC updates but does not contain the missing base DDL files.
+- Historical branches inspected: `backup/pre-opportunity-expansion-20261120`, `backup/add-encrypted-db-backup-r2-route`, `audit/scan-trigger-and-coverage-20261026`, and `docs/closeout-private-scan-47085470922-20261203`. The backup branches contain code/workflow snapshots and the current migration files, not a SQL schema dump or missing CREATE TABLE/VIEW files.
+- Legacy repository `supabase/README.md` (blob `d6bf28bb1af521864a4faaf663de3cfd7f4408ec`) explicitly identifies project `career-radar-n8n` and states scan history/job snapshots are private `career_radar_private` storage accessed through Cloudflare service-role bridge RPCs. It documents the access model, not table DDL.
+- The original n8n workflow `integrations/n8n/career-radar-supabase-ingest.json` (blob `49c0fe16df9adf8f05dd9c10171e55e3f3eb8bc6`) performs an INSERT/UPSERT into `career_radar_private.scan_runs`, confirming that scan_runs pre-existed the later scan_jobs migration. It is an ingest consumer, not the table creation source.
+- Legacy Supabase project is `ACTIVE_HEALTHY`, Postgres 17.11.0.011, created 2026-11-01. Dedicated M4 staging is separate and remains a clean project.
+
+## Original scan_jobs DDL — exact source recovered
+Legacy Supabase migration ledger row:
+- version: `20261102142434`
+- name: `career_radar_full_scan_jobs`
+- stored statements (authoritative source SQL):
+
+```sql
+create table if not exists career_radar_private.scan_jobs (
+  id bigint generated always as identity primary key,
+  run_id text not null references career_radar_private.scan_runs(run_id) on delete cascade,
+  job_key text not null,
+  source text,
+  company text,
+  title text,
+  location text,
+  posted_at timestamptz,
+  job_url text,
+  score numeric,
+  job_data jsonb not null,
+  created_at timestamptz not null default now(),
+  unique (run_id, job_key)
+);
+create index if not exists scan_jobs_run_id_idx on career_radar_private.scan_jobs(run_id);
+create index if not exists scan_jobs_company_idx on career_radar_private.scan_jobs(company);
+create index if not exists scan_jobs_title_idx on career_radar_private.scan_jobs(title);
+alter table career_radar_private.scan_jobs enable row level security;
+revoke all on career_radar_private.scan_jobs from anon, authenticated;
+grant all on career_radar_private.scan_jobs to service_role;
+```
+
+Additional live catalog index:
+- `scan_jobs_run_score_created_idx`: btree `(run_id, score DESC NULLS LAST, created_at DESC)`, added by a separate migration ledger entry `20261103225811 speed_scan_job_result_ordering` (also absent from the current 41-file Git migration directory).
+
+Live constraints:
+- PK `scan_jobs_pkey(id)`
+- FK `run_id -> scan_runs(run_id) ON DELETE CASCADE`
+- UNIQUE `(run_id, job_key)`
+
+Live indexes: PK, unique run/job key, run_id, company, title, and run/score/created_at (6 total).
+
+## Live scan_runs schema — catalog-recovered, original DDL missing
+Current legacy database relation: ordinary table, owner postgres, RLS enabled, FORCE RLS false, no policies, service_role CRUD and postgres owner privileges.
+
+Columns in physical order:
+1. `id bigint GENERATED ALWAYS AS IDENTITY NOT NULL` (sequence `career_radar_private.scan_runs_id_seq`)
+2. `run_id text NOT NULL`
+3. `commit_sha text NULL`
+4. `dashboard_url text NULL`
+5. `completed_at timestamptz NULL`
+6. `received_at timestamptz NOT NULL DEFAULT now()`
+7. `collected_jobs integer NOT NULL DEFAULT 0`
+8. `shortlisted_jobs integer NOT NULL DEFAULT 0`
+9. `catalog_tracks integer NOT NULL DEFAULT 0`
+10. `tracks_with_results integer NOT NULL DEFAULT 0`
+11. `western_germany_matches integer NOT NULL DEFAULT 0`
+12. `source_failures integer NOT NULL DEFAULT 0`
+13. `ai_queue integer NOT NULL DEFAULT 0`
+14. `ai_assessed_jobs integer NOT NULL DEFAULT 0`
+15. `ai_provider_attempts integer NOT NULL DEFAULT 0`
+16. `ai_valid_responses integer NOT NULL DEFAULT 0`
+17. `ai_valid_response_rate numeric(7,5) NULL`
+18. `mentor_status text NOT NULL DEFAULT 'unavailable'`
+19. `mentor_recommendations jsonb NOT NULL DEFAULT '[]'::jsonb`
+20. `safe_event jsonb NOT NULL DEFAULT '{}'::jsonb`
+
+Constraints:
+- PK `scan_runs_pkey(id)`
+- UNIQUE `scan_runs_run_id_key(run_id)`
+- Nonnegative checks on collected_jobs, shortlisted_jobs, catalog_tracks, tracks_with_results, western_germany_matches, source_failures, ai_queue, ai_assessed_jobs, ai_provider_attempts and ai_valid_responses.
+- `scan_runs_ai_assessment_outcomes_reconciled_check`: validates safe_event diagnostics AI outcome counts/reconciliation when that diagnostics object is present.
+
+Indexes: PK on id; unique index on run_id. No additional scan_runs indexes observed.
+
+Provenance finding: the legacy migration ledger contains RPCs that UPDATE/SELECT/INSERT scan_runs, but no CREATE TABLE scan_runs statement. The table existed before the first ledgered scan_jobs migration. Its exact original CREATE TABLE source is therefore missing from GitHub and the ledger, even though its current full column/constraint/index state is recovered from the live catalog.
+
+## Live source_metrics schema — catalog-recovered, original DDL missing
+Current legacy database relation: ordinary table, owner postgres, RLS enabled, FORCE RLS false, no policies, service_role CRUD and postgres owner privileges.
+
+Columns:
+1. `id bigint GENERATED ALWAYS AS IDENTITY NOT NULL` (sequence `career_radar_private.source_metrics_id_seq`)
+2. `scan_run_id bigint NOT NULL`
+3. `provider text NOT NULL`
+4. `engine text NULL`
+5. `queries_attempted integer NOT NULL DEFAULT 0`
+6. `successful_responses integer NOT NULL DEFAULT 0`
+7. `jobs_found integer NOT NULL DEFAULT 0`
+8. `failures integer NOT NULL DEFAULT 0`
+9. `credits_used numeric(12,3) NULL`
+10. `credits_remaining numeric(12,3) NULL`
+11. `details jsonb NOT NULL DEFAULT '{}'::jsonb`
+12. `created_at timestamptz NOT NULL DEFAULT now()`
+
+Constraints:
+- PK `source_metrics_pkey(id)`
+- FK `scan_run_id -> scan_runs(id) ON DELETE CASCADE` (note this uses the numeric scan_runs.id, unlike scan_jobs which references text run_id)
+- UNIQUE `(scan_run_id, provider, engine)`
+- Nonnegative checks on queries_attempted, successful_responses, jobs_found and failures.
+
+Indexes: PK on id; unique index on `(scan_run_id, provider, engine)`.
+The engine column is nullable; PostgreSQL's normal UNIQUE NULL behavior is part of the observed schema and must not be silently changed in a future baseline.
+
+Provenance finding: the legacy migration ledger contains the service-role upsert/finalization function that writes source_metrics (version `20261106131004` in the legacy project; current Git file `20261106130500_career_radar_source_metrics_and_finalize.sql`), but it does not contain a CREATE TABLE source_metrics statement. The base table is pre-existing/out-of-band.
+
+## unified_results_feed — actual VIEW definition recovered
+Relation type is VIEW (not a table), owner postgres, RLS false. `security_invoker=false` (default view owner security context). The current live definition from `pg_get_viewdef(..., true)` is:
+
+```sql
+SELECT
+  'scanner'::text AS origin,
+  sj.run_id,
+  sj.job_key AS record_key,
+  sj.source,
+  sj.company AS employer,
+  sj.title,
+  sj.location,
+  sj.posted_at,
+  sj.job_url AS source_url,
+  COALESCE(sj.job_data ->> 'application_url', sj.job_url) AS application_url,
+  sj.score,
+  sj.job_data,
+  sj.created_at
+FROM career_radar_private.scan_jobs sj
+UNION ALL
+SELECT
+  'extension'::text AS origin,
+  ed.run_id::text AS run_id,
+  ed.identity_hash AS record_key,
+  'arbeitsagentur'::text AS source,
+  ed.employer,
+  ed.title,
+  ed.location,
+  ed.posted_at,
+  ed.source_url,
+  COALESCE(ed.application_url, ed.source_url) AS application_url,
+  NULL::numeric AS score,
+  ed.job_data,
+  ed.first_seen_at AS created_at
+FROM career_radar_private.extension_discoveries ed;
+```
+
+View contract: 13 columns — origin, run_id, record_key, source, employer, title, location, posted_at, source_url, application_url, score, job_data, created_at.
+Dependencies: `career_radar_private.scan_jobs` and `career_radar_private.extension_discoveries` (the latter is created in the current migration chain by `20261114150000_career_radar_chrome_extension_private_storage.sql`). The view's original CREATE VIEW source statement is not present in the migration ledger or the current GitHub SQL tree; the live view definition is recovered.
+
+## Security / schema access observed in legacy database
+- Schema owner postgres; schema ACL: postgres CREATE+USAGE; service_role USAGE only.
+- anon and authenticated: no schema USAGE and no SELECT on any of these relations.
+- service_role: SELECT on scan_runs, scan_jobs, source_metrics and unified_results_feed; CRUD on scan_runs/source_metrics; ALL on scan_jobs (including privileges implied by GRANT ALL).
+- RLS enabled on scan_runs, scan_jobs and source_metrics; no policies; FORCE RLS false.
+- unified_results_feed is a view and has no RLS.
+- No triggers were found on scan_runs, scan_jobs or source_metrics.
+- This is consistent with the documented private bridge/service-role access model. Preserve this private-only boundary in any later staging package.
+
+## Backup and snapshot investigation
+- GitHub branch `backup/add-encrypted-db-backup-r2-route` includes `tests/test_r2_encrypted_backup_contract.py` (blob `cf2725bf61e26f6f7ff1d1edfdcd00a32a74defa`) and a Worker route contract for encrypted database backup envelopes: `career-radar-db-backup/v1`, `GPG-AES256`, `ciphertext_sha256`, and `ciphertext_bytes`. This is code/contract evidence, not a backup object or schema dump.
+- The backup route allows named `backups/pre-opportunity-expansion-...` keys. The GitHub backup branches inspected contain no SQL dump or schema snapshot file.
+- Cloudflare R2 inventory: account bucket list returned only `engineering-career-radar-archives` (created 2026-11-06). Read-only List Objects returned zero objects for the entire bucket and zero objects for prefix `backups/`. No database backup object was available to recover or decrypt. No object was downloaded, changed or deleted.
+- The R2 archive migration workflow `.github/workflows/migrate-archives-to-r2.yml` is specifically for immutable private history JSON archives from Hugging Face, not a Supabase schema dump. It uploads `history/run-*.json` / `history/legacy-*.json`, verifies object size and SHA-256, and preserves originals. Do not confuse those job-history archives with database backups.
+- No recovery snapshot was overwritten or deleted.
+
+## Current M4 Worker dependency comparison
+M4 Worker source SHA: `f20afc0cdbfbb83e594d3532c43c7e7ec586a539`; Wrangler SHA: `fa6f17fd04801c22b7be5ec7e650ee792e551e10`.
+- Dedicated Worker is `career-radar-m4-staging-bridge`; Wrangler pins `SUPABASE_URL` to the M4 staging project `npkwdaugcymjjxatwaci`.
+- GET `/mcp-internal/applications` reads `public.career_radar_applications`, then `public.career_radar_application_details`, `public.career_radar_application_status_history`, and `public.career_radar_application_notes`.
+- POST `/mcp-internal/applications/command` calls `public.career_radar_mcp_application_command`; migration 41 defines this RPC and `public.career_radar_application_commands`. The RPC also uses normalized application/status/note objects.
+- Worker status enum is interested, applied, interview, offer, rejected, withdrawn and must match `public.career_radar_application_statuses`.
+- None of the four recovered legacy scan relations (`scan_runs`, `scan_jobs`, `source_metrics`, `unified_results_feed`) is referenced by this M4 Worker. They are legacy scanner/history/extension dependencies, not M4 application bridge dependencies.
+- The general legacy `cloudflare/search-worker.js` has a different pinned Supabase hostname `plzjmyytuumxckbrrzlp.supabase.co` for extension services. Do not copy that legacy database URL into the dedicated M4 Worker.
+
+## Staging comparison and decision
+- M4 staging project remains `ACTIVE_HEALTHY`, but its migration inventory is empty and it has no public application tables, no `career_radar_private` schema, no scan tables, no view and no Auth users (P2.9.1 catalog evidence; staging remains read-only during P2.9.2).
+- Historical private schema is recovered in live catalog terms, but original source SQL for scan_runs, source_metrics and unified_results_feed is missing from GitHub and the migration ledger. Only scan_jobs has exact original DDL recovered from the legacy migration ledger.
+- Do NOT replay the 41 current migrations or import all four legacy objects automatically. The recovered objects belong to the legacy scanner/extension data plane; M4 Worker is application-only. Any decision to recreate them in staging must be an explicit scope decision, with a reproducible source-controlled baseline and a disposable-database bootstrap test first.
+- No remediation or migration plan was applied. No SQL files or other repository source files were created/modified. Both PRs remain open/draft/unmerged; only AI handover docs are updated for this milestone.
+
+---
+# M4-P2.9.1 COMPLETE MIGRATION MANIFEST — 2026-12-12
+
+## Scope, provenance and safety
+- Inspected all 41 SQL files under `supabase/migrations/` on authoritative branch `feat/m4-p2.8-controlled-staging-provisioning-20261212`, tree SHA `ec258d5977fd0e306a3fa98201ed5ee39e7a0d1e`.
+- Inspected the full M4 Worker source `cloudflare/m4-staging/worker.mjs` (blob `f20afc0cdbfbb83e594d3532c43c7e7ec586a539`), Wrangler config (blob `fa6f17fd04801c22b7be5ec7e650ee792e551e10`), Supabase README, all repository workflow paths, the archived-history workflow, and M4 SQL integration test + disposable fixture.
+- Re-read both handovers before this milestone.
+- Read-only only: no database DDL/DML, migration apply, secrets, Auth users, project settings, Cloudflare, deployments, PR merges, production, main, or recovery snapshots were changed. The only permitted writes for this milestone are these two AI handover documentation files on their existing dedicated branches.
+
+## Complete 41-file manifest
+Notation: T=created tables; F=created/replaced functions; Tr=triggers; I=indexes; RLS=RLS/policies; G=grants/revokes; D=data mutation/destructive behavior; Dep=important dependency. Every filename below was fetched from the branch and its blob SHA recorded.
+
+1. `20261101221950_career_radar_user_workspace_auth.sql` — SHA `a65855e271a27c82ba46b7ec887d27fa5ace0e50`. T: public applications, notification_preferences, notifications. F: `career_radar_touch_updated_at`. Tr: applications + preferences updated-at triggers. I: applications user/updated, notifications user/created. RLS enabled on all 3; 4 owner policies (applications, prefs, notification read, notification update), initially email-claim + auth.uid checks. G: authenticated CRUD on applications, select/insert/update prefs, select/update(read_at) notifications. Dep: Supabase `auth.users`; owner email claim.
+
+2. `20261102170000_career_radar_finalize_scan_run.sql` — SHA `8da7a25c84854dc54f792b92e401ce7d4d2775ad`. F: replaces finalize_scan_run (drops old 5-arg overload) and creates get_scan_history. G: revokes public/anon/authenticated and grants service_role. Dep: private `scan_runs`, `scan_jobs` (not created by this migration set).
+
+3. `20261102181634_career_radar_history_management.sql` — SHA `267849d5741c360ac3c3cd3f979dd5bfbaba6fb3`. F: get_scan_history, get_scan_jobs, delete_scan_jobs, delete_scan_run_jobs, delete_scan_runs. G: destructive functions service_role only. D: functions delete rows from private scan_jobs and scan_runs. Dep: private scan_runs + scan_jobs.
+
+4. `20261103120000_harden_n8n_trigger_function_search_paths.sql` — SHA `005895d3927ef8fd29cf79855d72ef2638ac6997`. Alters search_path on existing `public.increment_workflow_version()` and `public.prevent_deployment_key_delete()`. No create definitions in this migration set; hard external n8n-schema prerequisite on a fresh Supabase project.
+
+5. `20261104085000_career_radar_workspace_auth_check.sql` — SHA `3368ad073da5316b996c72a990fd37e23b6f8d6e`. F: `career_radar_workspace_authorized()`. G: execute to authenticated; public/anon revoked. Depends on JWT email/workspace allowlist semantics.
+
+6. `20261104140840_career_radar_normalized_applications.sql` — SHA `f09cf2306cc03a066812aedc99e5e5c6d65a4138`. T: public application_statuses, application_details, application_status_history, application_notes; alters applications. F: touch_application_child_updated_at, record_application_status, save_application. Tr: details, notes, application status-history. I: applications id/user unique; details score; status history user/time; notes user/time; applications user/status and follow-up partial index. RLS enabled on 4 new tables; owner policies for statuses/details/history/notes. G: service-role save RPC; authenticated/service_role table privileges. D: seeds 6 status rows with upsert; backfills detail snapshots and initial status history from existing application JSON. Dep: migration 1 tables, auth.users, status FK.
+
+7. `20261104141740_career_radar_application_fk_indexes.sql` — SHA `64b36243dfb8f0b50c78cdd2252cd15edbd61645`. I: status_history app/user, status_history from_status, notes app/user.
+
+8. `20261104142227_career_radar_application_status_fk_indexes.sql` — SHA `fd1d7bbb6a327345790918cd604cfdce7e0c791b`. I: applications current_status, status_history to_status.
+
+9. `20261105195100_career_radar_auth_uid_owner_policies.sql` — SHA `60dd7dfae64ccd342b4070518c92949c4fe79e94`. Re-enables RLS and replaces 5 application policies (applications, details, notes, history, statuses) with auth.uid()-based owner checks. No tables/functions.
+
+10. `20261105201500_career_radar_scan_diagnostics_jsonb.sql` — SHA `b7c5764b2aacca0264ca80d0674731e0a0cbf817`. Replaces finalize_scan_run with diagnostics JSONB signature; drops old overload; service_role-only execution. Dep: private scan_runs.
+
+11. `20261105214500_career_radar_private_service_role_grants.sql` — SHA `0369f7d8ba02f85328d20b65f04cc414f28a65f7`. G: USAGE on career_radar_private and CRUD on private scan_runs/source_metrics to service_role. Does not create schema or either table; migration-order blocker on a clean DB.
+
+12. `20261106130000_career_radar_source_telemetry.sql` — SHA `5f98752809b559b2dfeca0e4a60f906077baab77`. F: get_scan_diagnostics; service_role-only. Dep: private scan telemetry objects.
+
+13. `20261106130500_career_radar_source_metrics_and_finalize.sql` — SHA `bff3c059ab813895b16cc62167edb407d3dd6b7f`. F: upsert_source_metrics, replaces finalize_scan_run. G: service_role-only. D: deletes existing source_metrics for a run and reinserts aggregate rows; updates scan_runs. Dep: private scan_runs + source_metrics.
+
+14. `20261109145935_career_radar_retrieval_identity_registry.sql` — SHA `4dc4cde65e959ac1ca58e5648a551a178c8aeb04`. T: career_radar_private.retrieval_identity_registry. F: reconcile_retrieval_identity_hashes. RLS enabled, no browser policies; service_role table/RPC only. Dep: career_radar_private schema, which is not created until migration 17.
+
+15. `20261113160000_career_radar_verified_scan_telemetry.sql` — SHA `4e1ee25a99f434c8900a8c468da092f03536b25d`. F: replaces finalize_scan_run and get_scan_history; creates record_scan_telemetry. Service_role-only. Dep: private scan_runs/scan_jobs/source telemetry.
+
+16. `20261114130000_ai_assessment_terminal_outcomes.sql` — SHA `8a780916251d9d95fa6b1b1f2d7ed221b57a6e6c`. Alters private scan_runs with AI assessment reconciliation CHECK, first NOT VALID then VALIDATE. Dep: private scan_runs and safe_event JSONB.
+
+17. `20261114150000_career_radar_chrome_extension_private_storage.sql` — SHA `ad7fcc5c50770dafdfa5a1d42991646f9762c199`. Creates career_radar_private schema and 4 tables: extension_pairing_codes, extension_tokens, extension_runs, extension_discoveries. I: 3 extension run/discovery indexes. RLS enabled on all 4, no browser policies. G: service_role table/sequence privileges; also grants schema/table privileges to anon/authenticated (RLS remains enabled). Attempts grants on `career_radar_private.unified_results_feed`, whose definition is absent from the 41 migrations. Comment: intentionally isolated from n8n tables.
+
+18. `20261114150500_career_radar_extension_atomic_pairing.sql` — SHA `3e1e93ebd4917eca285c75f813f2ca2e2cac0d47`. F: private consume_extension_pairing_code (SECURITY INVOKER); public/anon/authenticated revoked, service_role execute only.
+
+19. `20261114151000_career_radar_extension_service_api_schema.sql` — SHA `452e63259f3c8085f5bd0b5bdbc761298266b2f7`. G: USAGE on career_radar_private to service_role.
+
+20. `20261114151500_career_radar_extension_private_permissions.sql` — SHA `54ce0fb698e5600245634db815187f08a3e91e42`. G: broad schema/table/sequence privileges granted to anon/authenticated and service_role. RLS on extension tables is enabled but no browser policies exist; review this privilege/RLS combination as a security gate.
+
+21. `20261114160000_career_radar_extension_public_service_rpcs.sql` — SHA `2def262ab161592b41cd0bfce510769fa1d49dfe`. F: extension_provision_pairing, extension_pair, extension_authenticate, extension_create_run, extension_revoke_token (SECURITY DEFINER). Explicitly revokes public/anon/authenticated and grants service_role only. Dep: extension private tables and consume pairing flow.
+
+22. `20261114180000_career_radar_extension_batch_ingestion_lifecycle.sql` — SHA `191f3dc3f1bf11d62dfaf36d84f4e150c04294f0`. F: extension_ingest_batch, extension_update_run, extension_get_runs (SECURITY DEFINER); service_role only. Dep: extension_runs/discoveries.
+
+23. `20261114211500_career_radar_extension_search_checkpoints.sql` — SHA `249ba6a19bdc654d92ec1e0bbe7eb24f7eabdd44`. Replaces extension_update_run checkpoint behavior; service_role only.
+
+24. `20261115090000_extension_pairing_private_delivery.sql` — SHA `64fbdaa35b5aac867f3315c1f1db285124cc9127`. T: private extension_pairing_delivery. I: expiry. RLS enabled, no policies; service_role select/insert/delete. F: extension_store_pairing_delivery. Dep: career_radar_private schema.
+
+25. `20261115104500_career_radar_extension_direct_token.sql` — SHA `cdba646d88e193087c3a09789df30abf687b4409`. F: extension_create_direct_token; service_role only.
+
+26. `20261115220000_career_radar_extension_results_management.sql` — SHA `fba7b152c68be6259ec467a5431acc77b400bcfe`. F: extension_admin_list_runs, extension_admin_list_discoveries, extension_admin_delete_runs (SECURITY DEFINER); service_role only. Delete RPC mutates extension run/discovery rows.
+
+27. `20261116120000_career_radar_extension_ai_assessment.sql` — SHA `1019dfc61fbaad60409d8e8e85cab495957888fa`. F: extension_claim_assessments, extension_complete_assessment, extension_fail_assessment (SECURITY DEFINER); service_role only.
+
+28. `20261116123000_career_radar_extension_stop_and_delete_runs.sql` — SHA `293fd424c09e06b2c405df87947af712e63a0475`. Replaces extension_admin_delete_runs behavior; service_role only.
+
+29. `20261116130000_career_radar_extension_detail_enrichment.sql` — SHA `537cdfb622dfb6e7cfdb1bbddd830127aba2d4a0`. F: extension_enrich_discovery; service_role only.
+
+30. `20261116131500_career_radar_extension_detail_scope.sql` — SHA `4c085f67a78cf2ac30d1c72fcca58425aa1a34c8`. Replaces extension_create_direct_token scope behavior; service_role only.
+
+31. `20261116143000_career_radar_extension_assessment_run_scope.sql` — SHA `25e02b76221cca22d01c4d35a458e2e07acb0616`. Replaces extension_claim_assessments with run-scoped signature; service_role only.
+
+32. `20261116190000_career_radar_storage_usage_snapshot.sql` — SHA `27b8f469f9796bb85de99c47cc8dda294ed02bf2`. F: storage_usage_snapshot; service_role only. Depends on storage usage source objects in the existing app environment; inspect body before replay.
+
+33. `20261123230000_career_radar_results_workbench.sql` — SHA `479f874badb8d3a0bb6654977f55d3c9aa1468dd`. T: private result_views, result_feedback. I: owner/updated and owner/run. RLS enabled, no policies; service_role table access. F: list/upsert/delete_result_view, list/upsert_result_feedback. Depends on scan_jobs and `career_radar_private.unified_results_feed` referenced by comments/queries, but no unified_results_feed definition appears in migration set.
+
+34. `20261124110000_career_radar_extension_discovery_filters.sql` — SHA `cba42286ae6216e5172d14ecb5c98371f4d7ffb2`. F: extension_admin_list_discoveries_v2; service_role only.
+
+35. `20261124120000_career_radar_scan_history_quality_status.sql` — SHA `0a5a513f24af7ac3fcfa7a68b5cdebc51541e675`. Replaces finalize_scan_run and get_scan_history quality/status logic. Dep: private scan_runs/scan_jobs.
+
+36. `20261124130000_career_radar_extension_detail_assessment_transition.sql` — SHA `c5ece59b00dc448a32122e7398feef01bd9418ec`. Replaces extension_enrich_discovery transition logic; service_role only.
+
+37. `20261124150000_career_radar_extension_full_detail_claim_guard.sql` — SHA `3ee228f6f396c43c3dd6c3ce86ece6303c20ded8`. Replaces extension_claim_assessments, extension_complete_assessment and extension_admin_list_discoveries_v2; service_role only.
+
+38. `20261207235900_verified_application_outcome_learning.sql` — SHA `c62243ef9fa47ef9195a0633326d2f5cc54ecfee`. T: private verified_application_outcomes; I: owner/verified and owner/concepts; RLS enabled, no policies; service_role only. Creates schema if missing. Explicit comment: source-only until separately reviewed and explicitly deployed. Depends on public applications and unique (id,user_id) key.
+
+39. `20261208090000_verified_application_outcome_rpc.sql` — SHA `bce911f97aea2ab5b600bbf0fbc3cbf68728e379`. F: record_verified_outcome, list_verified_outcomes. Explicit comment: apply only after matching Worker release reviewed and deployed through separate production release gate. Keep out of initial M4 staging package unless its own feature gate is approved.
+
+40. `20261210140000_hr_acceptance_reports_private.sql` — SHA `74212843e35cfc7f9e2126f79e9f13c5a4fd5af8`. T: private hr_acceptance_reports; I: created and expiry. RLS enabled, no policies; service_role only. F: purge_expired_hr_acceptance_reports, store_hr_acceptance_report, list_hr_acceptance_reports, get_hr_acceptance_report (SECURITY INVOKER per migration comments). Encrypted report bodies expected before reaching schema.
+
+41. `20261212130000_m4_application_command_ledger.sql` — SHA `494acd6253b38e3f0e2518ce6beba9c1ca65a365`. T: public career_radar_application_commands; I: user/time. RLS enabled, no browser policies; revoke all from public/anon/authenticated; service_role select/insert/update. F: career_radar_mcp_application_command (SECURITY DEFINER, fixed owner UUID, search_path pg_catalog/public; execute service_role only). Explicit comment: schema-only and intentionally not deployed by this change. Dep: auth.users, public applications, application_statuses, application_notes, unique applications(id,user_id), pgcrypto/gen_random_uuid.
+
+## Object inventory extracted across all 41 files
+
+### Tables created (18 total)
+- Public (8): `career_radar_applications`, `career_radar_notification_preferences`, `career_radar_notifications`, `career_radar_application_statuses`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`, `career_radar_application_commands`.
+- Private (10): `retrieval_identity_registry`, `extension_pairing_codes`, `extension_tokens`, `extension_runs`, `extension_discoveries`, `extension_pairing_delivery`, `result_views`, `result_feedback`, `verified_application_outcomes`, `hr_acceptance_reports`.
+- The migration set does NOT create the core private scan objects `scan_runs`, `scan_jobs`, `source_metrics`, or relation `unified_results_feed` (view/table type not established by migrations). Repository search and full SQL migration tree found no CREATE TABLE/VIEW definitions for these objects.
+
+### Function inventory (created/replaced)
+- Workspace/application: `career_radar_touch_updated_at`, `career_radar_workspace_authorized`, `career_radar_touch_application_child_updated_at`, `career_radar_record_application_status`, `career_radar_save_application`, `career_radar_mcp_application_command`.
+- Scan/history/telemetry: `career_radar_finalize_scan_run`, `career_radar_get_scan_history`, `career_radar_get_scan_jobs`, `career_radar_delete_scan_jobs`, `career_radar_delete_scan_run_jobs`, `career_radar_delete_scan_runs`, `career_radar_get_scan_diagnostics`, `career_radar_upsert_source_metrics`, `career_radar_reconcile_retrieval_identity_hashes`, `career_radar_record_scan_telemetry`.
+- Extension pairing/service: `consume_extension_pairing_code`, `career_radar_extension_provision_pairing`, `career_radar_extension_pair`, `career_radar_extension_authenticate`, `career_radar_extension_create_run`, `career_radar_extension_revoke_token`, `career_radar_extension_ingest_batch`, `career_radar_extension_update_run`, `career_radar_extension_get_runs`, `career_radar_extension_store_pairing_delivery`, `career_radar_extension_create_direct_token`.
+- Extension operations: `career_radar_extension_admin_list_runs`, `career_radar_extension_admin_list_discoveries`, `career_radar_extension_admin_delete_runs`, `career_radar_extension_claim_assessments`, `career_radar_extension_complete_assessment`, `career_radar_extension_fail_assessment`, `career_radar_extension_enrich_discovery`, `career_radar_extension_admin_list_discoveries_v2`.
+- Results workbench: `career_radar_list_result_views`, `career_radar_upsert_result_view`, `career_radar_delete_result_view`, `career_radar_list_result_feedback`, `career_radar_upsert_result_feedback`.
+- Other/deferred: `career_radar_storage_usage_snapshot`, `career_radar_record_verified_outcome`, `career_radar_list_verified_outcomes`, `career_radar_purge_expired_hr_acceptance_reports`, `career_radar_store_hr_acceptance_report`, `career_radar_list_hr_acceptance_reports`, `career_radar_get_hr_acceptance_report`.
+- Existing external functions altered but not created here: `public.increment_workflow_version()`, `public.prevent_deployment_key_delete()`.
+
+### Triggers
+- `career_radar_applications_touch_updated_at`
+- `career_radar_preferences_touch_updated_at`
+- `career_radar_application_details_touch_updated_at`
+- `career_radar_application_notes_touch_updated_at`
+- `career_radar_application_status_history_trigger`
+
+### Explicitly named indexes
+- Applications: `career_radar_applications_user_updated_idx`, `career_radar_applications_id_user_uidx`, `career_radar_applications_user_status_idx`, `career_radar_applications_user_followup_idx`, `career_radar_applications_current_status_idx`, `career_radar_applications_id_user_id_uidx`, `career_radar_application_commands_user_time_idx`.
+- Normalized child rows: `career_radar_app_details_user_score_idx`, `career_radar_app_status_user_time_idx`, `career_radar_app_notes_user_time_idx`, `career_radar_application_status_history_app_user_idx`, `career_radar_application_status_history_from_status_idx`, `career_radar_application_notes_app_user_idx`, `career_radar_application_status_history_to_status_idx`.
+- Extension: `extension_runs_owner_created_idx`, `extension_discoveries_owner_vacancy_idx`, `extension_discoveries_run_idx`, `extension_pairing_delivery_expiry_idx`.
+- Results/learning/HR: `career_radar_result_views_owner_updated_idx`, `career_radar_result_feedback_owner_run_idx`, `verified_application_outcomes_owner_verified_idx`, `verified_application_outcomes_owner_concepts_idx`, `hr_acceptance_reports_created_idx`, `hr_acceptance_reports_expiry_idx`.
+- Primary keys, UNIQUE constraints and implicit indexes are additional to this explicit CREATE INDEX inventory.
+
+### RLS and policy inventory
+- Public application tables with RLS and policies: applications, notification_preferences, notifications, application_statuses, application_details, application_status_history, application_notes. Migration 9 replaces 5 owner policies with auth.uid() ownership policies; notification policies from migration 1 still include email-claim checks. Status lookup policy permits authenticated SELECT.
+- Private tables with RLS enabled and no table policies in their migrations: retrieval_identity_registry, extension_pairing_codes, extension_tokens, extension_runs, extension_discoveries, extension_pairing_delivery, result_views, result_feedback, verified_application_outcomes, hr_acceptance_reports.
+- M4 command ledger: RLS enabled, no policies, browser roles revoked; service_role only.
+- No RLS is enabled/defined for the absent private scan tables in this migration set. Legacy README says those private scan tables were RLS-enabled without browser policies in the older `career-radar-n8n` project; that README is not a staging migration or bootstrap source.
+
+### Grant/revoke observations
+- Application schema grants authenticated owner access to public application rows; service_role is used for privileged save/RPC paths.
+- Scan/history/telemetry functions are generally revoked from public/anon/authenticated and granted to service_role.
+- Extension SECURITY DEFINER RPCs are generally explicitly revoked from browser roles and granted to service_role.
+- Extension private storage migration 17 and permissions migration 20 grant schema/table privileges to anon/authenticated while enabling RLS and defining no policies; this must be security-reviewed as a package, not assumed safe solely because RLS is enabled.
+- M4 ledger revokes browser-role table and function privileges and grants only service_role.
+- HR report functions are documented as SECURITY INVOKER; the HR table is RLS-enabled with no browser policies.
+
+## Dependencies, ordering and fresh-bootstrap proof
+
+### Hard missing prerequisites
+1. Migration 4 alters two n8n trigger functions that are not created anywhere in the 41 migration files. On the newly created staging Supabase project, read-only catalog checks confirm both functions are absent. A clean replay cannot pass this migration without the external n8n baseline.
+2. Migration 11 grants USAGE on `career_radar_private` and table privileges on `scan_runs` and `source_metrics`, but no earlier migration creates the schema or these tables. The first schema creation in the migration set is migration 17. Therefore ordered replay is blocked even if the external n8n prerequisite is separately satisfied.
+3. Migration 14 creates `career_radar_private.retrieval_identity_registry` before migration 17 creates the schema. It cannot succeed on a clean database unless the private schema is provisioned out-of-band.
+4. Scan RPCs in migrations 2, 3, 10, 12, 13, 15, 16, and 35 depend on `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics`, but those definitions are absent from all 41 SQL files.
+5. Migration 17 grants privileges on `career_radar_private.unified_results_feed`; no CREATE VIEW/TABLE definition exists in the 41 migrations. Results workbench migration 33 also depends on scan objects / unified results data.
+6. Migration 32 storage usage snapshot and the n8n integration migration require pre-existing app/platform objects; their complete fresh-install prerequisite set is not established by the 41-file set.
+7. `auth.users` is a Supabase-managed prerequisite, but no migration provisions the fixed M4 workspace owner. Current staging has zero auth users; the fixed owner UUID in Worker/M4 SQL must be provisioned and identity-mapped separately before owner-bound data or runtime tests.
+
+### Ordering dependencies
+- Applications base (1) -> normalized application schema/statuses (6) -> FK indexes (7,8) -> immutable owner policies (9).
+- Workspace auth check (5) relies on Supabase Auth/JWT identity.
+- Private schema and platform/scan baseline must exist before private grants, retrieval registry, scan telemetry, extension, results, HR or outcome features.
+- Extension storage (17) -> atomic pairing (18) -> service API grants (19/20) -> public service RPCs (21) -> batch lifecycle (22) -> search checkpoints (23); pairing delivery (24) and direct token (25) branch from extension storage.
+- Results workbench (33) depends on scan job/results source objects not defined here.
+- Verified outcomes table (38) depends on applications composite owner key and private schema; RPC (39) depends on table and matching Worker release gate.
+- HR report table/functions (40) are independent private feature, but depend on private schema and service_role.
+- M4 ledger (41) depends on applications base, normalized status/notes, composite (id,user_id) unique key, auth.users, service_role, and pgcrypto/gen_random_uuid.
+
+### Destructive/data-mutating SQL surface (not executed)
+- Idempotent DDL replacement: migration 1 drops/recreates two triggers; migration 2 drops an old function overload; migration 6 drops/recreates three triggers; migration 9 drops/recreates owner policies; migration 10 drops old finalize function overload.
+- Seed/backfill: migration 6 upserts six status rows and backfills application details and status history.
+- Data replacement: migration 13 deletes prior source_metrics for the target scan run before reinserting aggregates; it also updates scan_runs.
+- Upsert/update paths: migrations 6, 9, 13, 14, 23, 33, 34-37, 38-41 define RPCs or SQL that insert/update data; these are runtime effects, not executed by migration creation alone.
+- Explicit row-deletion RPCs: migrations 3 (scan jobs/runs), 26/28 (extension runs/discoveries), 40 (purge expired HR reports). These are function bodies; they do not delete rows merely by being created.
+- No DROP TABLE, DROP SCHEMA, or TRUNCATE TABLE statements were found in the 41 files. DROP FUNCTION/TRIGGER/POLICY statements are scoped to old overloads or idempotent replacement, not table destruction.
+
+## M4 Worker comparison
+- Worker source is dedicated `cloudflare/m4-staging/worker.mjs`; scope is GET `/mcp-internal/applications` and POST `/mcp-internal/applications/command`.
+- GET directly queries `public.career_radar_applications`; then `public.career_radar_application_details`, `public.career_radar_application_status_history`, and `public.career_radar_application_notes`.
+- Status list is hard-coded in Worker and must match `public.career_radar_application_statuses`: interested, applied, interview, offer, rejected, withdrawn.
+- POST calls RPC `public.career_radar_mcp_application_command`; migration 41 creates it and its ledger table `public.career_radar_application_commands`. RPC additionally updates applications/statuses or inserts notes.
+- Owner UUID is fixed in Worker and migration 41: `8c83077c-6e1a-4c5e-b15f-30e69617d997`. Supabase Auth owner record is absent in staging.
+- Worker requires secrets `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`, SUPABASE_URL, and `MCP_LIMITER`; secret values were not read. Wrangler config points to dedicated staging Supabase project and namespace 1003.
+- The M4 application dependency set is migrations 1, 6, 7, 8, 9 and 41 plus required Supabase Auth/roles/extensions. It is not safe to replay the entire historical 41-file chain to satisfy M4.
+
+## Workflow and repository evidence
+- The workflow tree contains 18 workflows. `.github/workflows/migrate-history-to-supabase.yml` is manual `workflow_dispatch` and runs `python migrate_history_to_supabase.py` to import verified archived jobs from Hugging Face; it is NOT a schema migration runner and does not execute `supabase db push`.
+- No schema migration deployment workflow is present in the inspected branch workflow tree.
+- `supabase/README.md` documents legacy project `career-radar-n8n` (`plzjmyytuumxckbrrzlp`), not the new staging project. It says private scan tables existed in that older environment and notifications were schema-only. It is contextual evidence of out-of-band schema provisioning, not authoritative DDL for staging. Do not copy its assumptions into staging.
+- Repo search for CREATE TABLE/VIEW definitions of scan_runs, scan_jobs, source_metrics and unified_results_feed returned no results; migration tree is complete (41 files), and the only other SQL files are disposable M4 command-ledger tests/fixture, not production migrations.
+
+## Live staging read-only verification (repeated after manifest inspection)
+- Project `career-radar-m4-staging`, ref `npkwdaugcymjjxatwaci`, region `eu-west-1`, Postgres 17.12, status `ACTIVE_HEALTHY`.
+- Migration inventory: `{"migrations":[]}`.
+- Catalog query: public base tables 0; auth.users rows 0; career_radar_private schema absent; applications, details, status history, notes, statuses and M4 command ledger absent; scan_runs, scan_jobs, source_metrics and unified_results_feed absent; both n8n trigger functions absent.
+- These facts establish that staging is a clean Supabase platform project with none of the Career Radar application schema.
+
+## Classification / decision
+- Historical 41-file migration chain: NOT SAFE / NOT PROVEN as an empty-database bootstrap. It contains external n8n dependencies, private scan schema/table dependencies omitted from migration history, out-of-order schema creation, missing unified_results_feed relation, and feature-gated migrations.
+- M4-only path: isolate a reviewed minimal migration set for application tables/statuses/RLS/indexes/ledger, but first resolve source migration semantics, owner auth identity, security grants, and independent test coverage. Do not run 41 files blindly.
+- Deferred: verified outcomes table (38) source-only; verified outcomes RPC (39) blocked on matching Worker release review; M4 ledger (41) schema-only and intentionally not deployed.
+- No staging remediation executed. No migration manifest artifact/file was created; manifest is recorded here in handovers. No production or recovery snapshot touched. Both PRs #507 and #477 remain open, draft and unmerged.
+- Next step: produce a reviewed M4-only migration package in a separate dedicated branch, with a disposable PostgreSQL clean-bootstrap validation, and separately recover the missing private scan baseline for any broader historical replay. Keep all database changes separately authorized and staging-only.
+
+---
+# M4-P2.9 READ-ONLY STAGING DATABASE INVESTIGATION — 2026-12-12
+
+## Scope and safety
+- Read-only investigation only. No Supabase DDL/DML, migration apply/repair, project setting, Auth user, secret, Cloudflare, deployment, merge, production or recovery-snapshot changes were made.
+- Target is only dedicated staging Supabase project `career-radar-m4-staging`, ref `npkwdaugcymjjxatwaci`, region `eu-west-1`, status `ACTIVE_HEALTHY`, created `2026-12-12T11:41:39Z`.
+
+## Live staging database evidence
+- Supabase migration inventory returned `{"migrations":[]}`.
+- Read-only catalog query: `public` has 0 base tables; `career_radar_private` schema is absent; Supabase-managed schemas only contain the platform tables.
+- Exact object checks all returned NULL: `public.career_radar_applications`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`, `career_radar_application_statuses`, `public.career_radar_application_commands`, and `supabase_migrations.schema_migrations`.
+- `auth.users` exists but contains 0 users. The M4 Worker hardcodes the workspace owner UUID `8c83077c-6e1a-4c5e-b15f-30e69617d997`; application tables reference `auth.users(id)`. Owner identity bootstrap is therefore a separate prerequisite before real application rows can be stored.
+- These findings confirm the staging database is a newly initialized Supabase platform database, not a migrated Career Radar application database.
+
+## Authoritative repository inspection
+- Inspected the primary repo on the dedicated M4-P2.8 branch `feat/m4-p2.8-controlled-staging-provisioning-20261212`; tree contains 41 SQL files under `supabase/migrations/`.
+- Key application migrations:
+  1. `20261101221950_career_radar_user_workspace_auth.sql`: base `public.career_radar_applications`, notification preferences and notifications, owner RLS, FK to `auth.users`.
+  2. `20261104140840_career_radar_normalized_applications.sql`: status lookup, application details, status history, notes, normalized columns, indexes, triggers and save RPC.
+  3. `20261105195100_career_radar_auth_uid_owner_policies.sql`: replaces email-claim-based table policies with `auth.uid()` ownership policies.
+  4. `20261212130000_m4_application_command_ledger.sql`: creates `public.career_radar_application_commands` and service-role-only `career_radar_mcp_application_command` RPC. Its header explicitly says schema-only and intentionally not deployed by this change.
+- Worker source `cloudflare/m4-staging/worker.mjs` reads `career_radar_applications`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`; command POST calls `career_radar_mcp_application_command`, which additionally depends on `career_radar_application_commands` and `career_radar_application_statuses`.
+- The M4 ledger migration depends on the normalized application tables and statuses. The minimum runtime dependency set is not merely the ledger file alone.
+- Two earlier migrations explicitly describe later review/deployment gates: `20261207235900_verified_application_outcome_learning.sql` says source-only until separately reviewed and explicitly deployed; `20261208090000_verified_application_outcome_rpc.sql` says apply only after the matching Worker release is reviewed and deployed. Do not indiscriminately push all 41 migrations.
+- A clean-bootstrap issue was identified in the historical migration chain: migrations dated 2026-11-02 through 2026-11-13 already reference `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics`; the first visible `CREATE SCHEMA career_radar_private` in the 41-file tree is `20261114150000_career_radar_chrome_extension_private_storage.sql`, which creates extension tables, not the earlier scan tables. The repository migration set therefore does not currently demonstrate a complete fresh-database bootstrap for all historical scan objects. Recover/verify the authoritative baseline for those objects before attempting a full-chain replay.
+- The workspace auth check migration hardcodes an email allowlist; the initial application migration also uses an email claim, while a later migration switches table policies to immutable `auth.uid()`. Confirm the intended staging Supabase Auth identity mapping separately from Cloudflare Access identity; do not infer that the Access login alone creates the required Supabase Auth user.
+
+## Why staging has no migrations — evidence-based finding
+- Dedicated staging project was created on 2026-12-12 and is blank; its database migration inventory and schema catalog confirm no application migration was applied.
+- P2.8 PR #507 changes only staging Worker/config/secret-provisioning/test/docs files; it does not change any SQL migration. Its comparison against P2.7 shows no `supabase/migrations/**` changes.
+- The repository's `.github/workflows/migrate-history-to-supabase.yml` is a manually dispatched archived-history data importer, not a schema migration deployment workflow. No schema migration deployment workflow exists in the inspected workflow tree. The `migrate-history-to-supabase` name must not be mistaken for `supabase db push`.
+- P2.8 handover explicitly records that no Supabase schema/data mutation occurred. Thus the evidence points to an intentional provisioning gap: the staging project was created and the Worker pointed at it, but no staging schema bootstrap/migration step was authorized or executed. No evidence indicates a Supabase database failure.
+
+## Staging-only remediation plan — NOT EXECUTED
+1. Freeze the current staging DB as the untouched baseline; keep production and recovery snapshots out of scope.
+2. Build a migration manifest from the authoritative branch with each SQL file classified: required M4 runtime dependency, shared platform/application prerequisite, source-only/deferred, production-coupled, or unresolved dependency. Do not blanket-apply all 41.
+3. Resolve the missing historical baseline for `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics` before claiming the 41-file chain can bootstrap an empty database. Obtain the exact authoritative DDL from a trusted source/backup or produce a reviewed staging bootstrap migration; do not guess table definitions.
+4. For the isolated M4 Applications Bridge, prepare a staging-specific, versioned bootstrap plan covering the base application table, normalized child/status tables, owner RLS/grants, and the M4 command ledger/RPC in dependency order. Preserve the source migration semantics and document any intentional staging-only differences.
+5. Confirm the immutable owner UUID / Supabase Auth user provisioning path. Ensure the required `auth.users` row exists before any owner-scoped application records; reconcile the workspace email allowlist versus Cloudflare Access identity. Do not create users or insert test data during this investigation.
+6. Review every migration for destructive statements, owner constants, external dependencies, SECURITY DEFINER/RLS/grants, backfills, and source-only gates. Validate on an isolated disposable staging branch/database first; do not use the production database as a test target.
+7. Only after separate explicit authorization, apply the approved staging migration set, verify migration history, catalog objects, RLS/policies/grants and functions, then run synthetic staging-only runtime tests. Keep worker traffic disabled and secrets unchanged until the schema is verified.
+8. Update both AI handovers with exact migration manifest, reviewed migration SHAs, staging-only test evidence and remaining blockers.
+
+## Current decision
+- Root cause: staging was never schema-bootstrapped; no schema migration workflow ran. The 41-file repository history is not yet proven safe as a clean bootstrap because earlier private scan objects lack a visible create migration, and some later migrations are explicitly deferred.
+- M4 staging database readiness remains BLOCKED. No remediation was executed. No production/recovery snapshot touched. PR #507 and #477 remain dedicated, open, draft and unmerged.
+- Continue on dedicated branches/PRs only; never alter main directly; no deploy/merge/production change.
+
+---
+
+# M4-P2.8 AUTHENTICATED STAGING RETRY — 2026-12-12
+
+- Owner manually completed Cloudflare Access OTP on the actual staging Worker host. A fresh TinyFish browser run against `GET /mcp-internal/applications?limit=1` stayed on the exact workers.dev URL with no Access redirect and reached the Worker. Exact response: `{"error":"Unauthorized MCP internal request"}`. This confirms the Access session/policy boundary, but does NOT pass Worker internal authorization. Browser UI did not expose an HTTP status code; do not assert one.
+- Cloudflare Access app `Career Radar M4 Staging Bridge` remains protected by the existing exact-owner-only Allow policy (one exact email include, no exclusions/requirements), 1h session, approved IdP. No policy changes.
+- Before this verification, live Worker subdomain settings were `enabled=true`, `previews_enabled=false`; this means workers.dev was already enabled at test start (not disabled). After the read-only smoke test, workers.dev was immediately disabled and read back as `enabled=false`, `previews_enabled=false`.
+- Post-test isolation read-back: Worker routes = 0; Worker custom domains = 0; staging Access application and exact-owner policy still present. No other Worker was modified.
+- Worker settings read-back: MCP_LIMITER is bound to namespace 1003 at 30 requests / 60 seconds; SUPABASE_URL points to the dedicated staging project. Secret metadata names include MCP_BRIDGE_KEY, MCP_OWNER_SUB and SUPABASE_SERVICE_ROLE_KEY; secret values were never read, printed, changed or injected during this retry.
+- Dedicated Supabase project `career-radar-m4-staging` (`npkwdaugcymjjxatwaci`) is ACTIVE_HEALTHY. Read-only inspection found no public application tables, no migrations, and 41 non-system base tables consisting only of Supabase-managed auth/storage/realtime/vault schemas. Therefore application storage schema/data acceptance is BLOCKED; do not assume the three `career_radar_*` tables exist in staging.
+- Worker source confirms internal application routes require both X-MCP-Owner-Sub matching MCP_OWNER_SUB and X-MCP-Bridge-Key matching MCP_BRIDGE_KEY, plus no Origin header and the rate-limit binding. The browser Access cookie is not a substitute for those service-to-service credentials. Do not expose or retrieve secret values to work around this.
+- M4 is NOT accepted. Remaining blockers: establish why staging Supabase has no app schema/migrations; confirm intended secret provisioning safely; run an authorized internal runtime test only through the approved secret-safe service path; then re-check read-only staging data.
+- Security closeout completed: workers.dev=false; preview URLs=false; routes=none; custom domains=none; exact-owner Access policy unchanged. Production untouched. Verified recovery snapshots untouched. No deploy, merge, or production traffic.
+- Continue only on dedicated M4 branches/PRs. Keep PRs draft/unmerged pending validation. Do not modify main directly, do not merge, and do not touch production or recovery snapshots.
+
+---
+
 # M4_FINAL_EXACT_HEAD_ACCEPTANCE_EVIDENCE — 2026-12-12
 
 - Final private candidate SHA: `314754f89c011f91e90d478922dd19efde8ce190`; both final paired full-suite jobs checked out and asserted this exact SHA. Private base and merge-base: `73a11e74b00331180031f95f5e962fba3bd4ab42`.
@@ -7366,3 +7921,109 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Secrets remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Namespace 1003 is an available candidate, not a live bound/reserved namespace.
 - Draft PRs remain open: main #506 and runner #476. No merge. P2.6 PRs #505 and #475 remain open/draft/unmerged.
 - No production mutation, Supabase mutation, Worker upload/version/deploy, secret write, or recovery snapshot operation. Production stays separate; preserve verified recovery snapshots. Next work must remain behind explicit version-creation and secret-injection gates.
+
+
+## M4-P2.8 controlled staging provisioning — safety gate status (2026-12-12)
+
+- User authorized staging-only Worker version creation and staging encrypted-secret provisioning. Production, public traffic activation, promotion, and verified recovery snapshots are excluded.
+- Live Cloudflare read-only recheck: target script/settings/subdomain endpoints return HTTP 404 / error 10007 (Worker absent). Dedicated Access app `68e77705-9214-4999-b3b0-67acee81a466` and its exact-owner policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` remain present and exact-owner only.
+- Access organization setting `deny_unmatched_requests=false`; this account-wide control is unchanged and must not be toggled for staging.
+- Cloudflare Workers Access documentation distinguishes hostname-only Access from Worker-level Access. P2.7 created hostname-only Access; the Worker-level Access attachment operation is not present in the inspected Cloudflare OpenAPI spec and docs direct configuration through the Workers dashboard.
+- Staging Wrangler configuration currently sets `workers_dev: true`. Uploading the Worker may make the workers.dev endpoint routable. No evidence proves that hostname Access will attach atomically before a new Worker becomes reachable. Therefore the Worker upload and secret writes are intentionally held pending a demonstrably non-public creation sequence / Worker-level Access protection.
+- Main P2.8 dedicated branch: `feat/m4-p2.8-controlled-staging-provisioning-20261212`. Runner P2.8 handover branch: `docs/m4-p2.8-controlled-staging-provisioning-20261212`. Main README now documents the gate; no runtime Worker config/source change yet.
+- No Worker version, encrypted secret, subdomain activation, route, production resource, Supabase mutation, PR merge or recovery-snapshot operation was performed. Namespace 1003 remains candidate, not reserved. Secret values and verified Access subject remain out of Git/chat/logs.
+- Next: establish Worker-level Access via supported Cloudflare dashboard/API mechanism, or adjust a dedicated staging config so workers.dev cannot be activated during upload and prove this behavior; then exact-head tests/dry-run, upload version, inject only staging secrets via secure one-at-a-time writes, verify secret metadata only and stop before deployment/traffic activation. Preserve all recovery snapshots.
+
+
+## M4-P2.8 step 1 — Worker-level Access establishment result (2026-12-12)
+
+- Step 1 is not independently executable while the target Worker resource is absent. Live GET of the Worker script, settings and subdomain each returned HTTP 404 / error 10007 (Worker does not exist).
+- Revalidated the existing hostname Access app: app `68e77705-9214-4999-b3b0-67acee81a466`, name `Career Radar M4 Staging Bridge`, exact domain `career-radar-m4-staging-bridge.happytiswis.workers.dev`, type `self_hosted`, session `1h`, allowed IdP `133aee76-9891-4b89-8932-cad662fb77a6`.
+- Revalidated its only policy: `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`, Allow, precedence 1, Include exact `happytiswis@gmail.com`, empty Exclude and Require. This is hostname-level protection and remains intact.
+- Access organization `deny_unmatched_requests=false`; account-wide setting was not changed.
+- Current Cloudflare Workers documentation says Worker-level Access for `workers.dev` / Preview URLs is enabled in the Cloudflare dashboard: Workers & Pages > select Worker > Settings > Domains & Routes > Enable Cloudflare Access; then Manage Cloudflare Access to customize policy. This UI action cannot be performed on a Worker that does not yet exist. The inspected account API exposes Access app/policy CRUD and Worker script APIs, but no per-Worker Access toggle endpoint.
+- Therefore step 1 cannot be completed before initial Worker resource creation. Do NOT upload the present config as-is: it still sets `workers_dev: true`. The safe sequence must be proven before version upload: create a Worker with public `workers_dev` exposure disabled and no routes, then establish Worker-level Access in the dashboard before any workers.dev endpoint is enabled. Confirm in current dashboard whether Access can be enabled while workers.dev is disabled; if not, obtain a documented atomic enable-and-protect path from Cloudflare support/docs before proceeding. Do not temporarily expose an unprotected hostname.
+- No Cloudflare writes were made in this step. No Worker, version, secret, route, subdomain or production resource was created/modified. No Supabase operation or recovery-snapshot operation occurred.
+- Main P2.8 branch and PR #507 remain dedicated/open/draft; runner P2.8 branch and PR #477 remain dedicated/open/draft. Both handovers and staging README were updated to record this sequencing constraint.
+
+
+## M4-P2.8 non-public bootstrap implementation — 2026-12-12
+
+- Updated staging-only `cloudflare/m4-staging/wrangler.jsonc` to `workers_dev: false` (previously true); retained `preview_urls: false`, no routes, no production bindings, staging Supabase URL and candidate limiter namespace 1003.
+- Updated config regression to require `workers_dev === false`. Updated staging README with the non-public bootstrap rule: keep workers.dev disabled until Worker-level Access is attached and independently verified.
+- Exact-head GitHub Actions run `48990396220` (run 49) on head `3f4decb605e34d895f19e5fc874f2159cfe1a9a3` completed SUCCESS. Isolated Worker tests passed; pinned Wrangler 4.36.0 dry-run passed; generated bundle/staging contract verifier passed. This workflow contains no Cloudflare credentials and did not provision/deploy.
+- Cloudflare Workers Access current documentation (2026-11-02) confirms a Worker-level Access application uses a `worker` destination with the Worker ID and protects all associated domains, including workers.dev and previews. It is created by POST /accounts/{account_id}/access/apps. The existing P2.7 hostname-only app is separate and remains unchanged.
+- Cloudflare Script Upload API multipart metadata schema was inspected. It has no `workers_dev` property; workers.dev routing is a separate subdomain setting/operation. However the API script upload creates an immediately deployed upload/version, and Cloudflare docs warn Version URLs remain enabled independently of workers.dev and preview URL toggles. Thus a first upload may create a version URL before a Worker-level Access app can be attached. No verified atomic non-public upload/Access-attach sequence is established. Do not upload yet; do not assume `workers_dev:false` alone blocks version URLs.
+- No Cloudflare write was performed in this continuation. Worker still absent; no version, Access worker-destination app, secret, route or subdomain change. Existing hostname Access app and exact owner policy remain intact. Account-wide `deny_unmatched_requests=false` unchanged. Namespace 1003 remains candidate. No Supabase mutation, production change, PR merge or recovery snapshot operation.
+- Required next resolution: establish a supported Cloudflare workflow/API that can create the Worker and attach Worker-level Access before any version URL is publicly reachable, or obtain Cloudflare confirmation that first upload with workers.dev/preview disabled has no publicly routable version URL. Keep all production and recovery boundaries unchanged.
+
+
+## M4-P2.8 step 2 — non-public Worker creation and Access binding (2026-12-12)
+
+- Cloudflare's current Version URLs documentation confirms that when no per-Worker Version URL setting exists, Version URLs follow the workers.dev route: disabled when workers.dev is disabled. Explicit `preview_urls: false` also disables Version URLs and aliases. URL format is `<version-prefix>-<worker-name>.<subdomain>.workers.dev`. Official docs: https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/
+- Cloudflare Access API supports a `worker` destination with immutable Worker ID/tag; documentation says this protects all requests routed to that Worker, including preview deployments. Official docs: https://developers.cloudflare.com/workers/configuration/cloudflare-access/
+- Created the dedicated Worker `career-radar-m4-staging-bridge` by API upload. Initial uploaded artifact was a fail-closed 404 bootstrap stub with no bindings/secrets. API confirmed per-Worker subdomain `enabled=false` and `previews_enabled=false`.
+- Worker immutable ID/tag: `0dafedfff01b4befa33d6498608cfef3`.
+- Only after the disabled route state was verified, updated the existing staging Access app `68e77705-9214-4999-b3b0-67acee81a466` to add a Worker destination for that immutable ID, retaining the existing public-host destination, identity provider and exact-owner policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`. Read-back confirmed the Worker destination and policy: Allow exact email `happytiswis@gmail.com`, no Exclude or Require rules, IdP `133aee76-9891-4b89-8932-cad662fb77a6`, 1h session.
+- After Worker-level Access was read-back verified, uploaded the actual staging `worker.mjs` runtime with only the non-secret `SUPABASE_URL` plain-text binding. Post-upload read-back again confirmed `workers_dev=false`, `previews_enabled=false`, Worker Access destination present, exact-owner policy intact.
+- No public endpoint was activated. No secret was written. `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY` remain unwritten. `MCP_LIMITER` binding remains pending because namespace 1003 is only a candidate and not yet reserved/verified.
+- Existing hostname Access app was extended in place; no duplicate Access app was created. Account-wide `deny_unmatched_requests=false` was not changed.
+- No production Worker, route, Supabase resource, deployment or recovery snapshot was modified. The staging Worker currently has no public route and remains unavailable to anonymous/public traffic.
+- Follow-up required: verify/reserve namespace 1003, bind rate limiter, then provision encrypted staging secrets only after protection is rechecked. Keep workers.dev and Version URLs disabled until a separately approved activation step.
+
+
+## M4-P2.8 Step 2 regression and final read-back — 2026-12-12
+
+- Main exact-head CI run #52, run ID `48991298135`, head `2aaf4cb9ef43b95fc5403f5e57ab4eb065a4f22d`: SUCCESS. Isolated Worker security/config tests, Wrangler 4.36.0 dry-run and generated bundle/staging-contract verification all passed. This is validation only, not a deployment.
+- Runner PR workflow run #1164, run ID `48991309916`, head `edd105f59d182d2eb8402fd81ef8c2462ec188c4`: FAILED in the private full-suite workflow before test execution. The private checkout attempted to fetch runner PR SHA `edd105f59d182d2eb8402fd81ef8c2462ec188c4` from the separate private source remote and received `upload-pack: not our ref`; subsequent missing-module / tests-directory errors are downstream of the failed checkout. No runner code was changed by this documentation-only PR. Do not classify this as an M4 Worker regression; investigate private checkout ref mapping separately.
+- Final live Cloudflare read-back: Worker script `career-radar-m4-staging-bridge`, immutable tag `0dafedfff01b4befa33d6498608cfef3`, latest version `41802177-2cb1-4265-8a68-aaed62ee17df`, two versions (fail-closed bootstrap then runtime).
+- Final per-Worker routing: `enabled=false`, `previews_enabled=false`; Worker routes array empty. Account workers.dev subdomain remains `happytiswis`. No public route or Version URL is active.
+- Final Access read-back: existing app `68e77705-9214-4999-b3b0-67acee81a466` contains the exact Worker destination and existing hostname destination. Policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` is Allow exact email `happytiswis@gmail.com`, no Exclude/Require, IdP `133aee76-9891-4b89-8932-cad662fb77a6`, session `1h`.
+- Account Access organization `deny_unmatched_requests=false` re-read unchanged. No secret material written; no rate-limit namespace binding yet. Production and recovery snapshots untouched.
+
+
+## M4-P2.8 Step 3 — limiter reserved; encrypted secret handoff prepared (2026-12-12)
+
+- Live inventory read every deployed Worker settings object. Only existing account rate-limit namespace IDs were 1001 and 1002 on `career-radar-bridge`; namespace 1003 was not bound anywhere. The staging Worker had no rate-limit binding before this step.
+- Uploaded a staging-only Worker version with `MCP_LIMITER` bound to namespace `1003`, limit 30 per 60 seconds, and the existing staging Supabase URL. Cloudflare read-back confirms `type=ratelimit`, `namespace_id=1003`, `simple.limit=30`, `simple.period=60`. Binding reserves the namespace for this Worker.
+- The first API attempt used numeric namespace_id and Cloudflare rejected it (HTTP 400, code 10021); no version was created by that failed attempt. Retried using the string form, matching Cloudflare's existing binding representation; upload succeeded and was verified.
+- Immediately before and after upload, rechecked the exact Worker Access destination, policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` (Allow exact email `happytiswis@gmail.com`, no Exclude/Require), allowed IdP `133aee76-9891-4b89-8932-cad662fb77a6`, and 1h session.
+- Per-Worker routing read-back remains `enabled=false`, `previews_enabled=false`; no Worker routes. Account-wide `deny_unmatched_requests=false` unchanged.
+- No encrypted secret values have been written yet. Live secret metadata inventory is empty. The three approved values are not present in ChatGPT context and must not be pasted into chat: the owner-sub must be captured locally with the existing JWT verifier, the staging Supabase service-role key must be entered through a hidden local prompt, and the bridge key must be generated locally.
+- Added `scripts/provision-staging-secrets.ps1`: validates the pinned Wrangler session against the exact Cloudflare account; refuses to overwrite existing target names; runs the local owner-sub JWT verifier; prompts for the staging service-role key as SecureString; generates a 256-bit random bridge key; sends each secret only via Wrangler stdin (never process arguments or output); and verifies secret names only. It stores the bridge key and owner-sub in Windows CurrentUser DPAPI-protected files for the MCP client. `scripts/show-staging-client-credentials.ps1` locally reveals these only when the owner explicitly runs it. Neither script commits or prints values during provisioning.
+- The owner must perform one local secure step to complete secret injection: run the provisioning script from the staging scripts directory in Windows PowerShell. Do not send the cookie, owner-sub, bridge key, or Supabase key to ChatGPT. After that, perform a live Cloudflare metadata-only secret-name read-back and final regression tests.
+- Updated isolated config tests to statically verify the secure provisioner safeguards. No production changes, Supabase data/schema mutations, public endpoint activation, PR merge, or recovery snapshot changes.
+
+
+## M4-P2.8 Step 3 secret provisioner hardening
+
+- Added local JWT claim validation for the Supabase key before any write: the decoded staging key must identify project ref `npkwdaugcymjjxatwaci` and role `service_role`. No key is transmitted to the assistant or logged.
+- Added exact Windows PowerShell invocation instructions for the owner-operated secret injection and DPAPI credential retrieval helper. The assistant cannot securely obtain the user's local Access cookie, owner subject, or Supabase key; do not request them in chat.
+- Secret metadata remains empty pending that local step. Do not claim secret injection is complete until Cloudflare metadata lists all three approved names.
+
+
+## M4-P2.8 Step 3 exact-head regression evidence — 2026-12-12
+
+- Main PR #507 head `3f2b2627488c2b83ff7feb809476396dd674eec6`, workflow run #63 / `48992548809`: SUCCESS. The new PowerShell provisioner and DPAPI helper parsed successfully under PowerShell on GitHub Actions; Node isolated Worker tests passed; pinned Wrangler 4.36.0 dry-run passed; generated bundle/staging-only contract verifier passed. No deploy occurred in CI.
+- Runner PR #477 head `b9841bf95fbd73c384804b0484ed41eef83ee52c`, workflow run #1167 / `48992429096`: FAILED before private tests could run. The private checkout tried to fetch runner PR commit `b9841bf95fbd73c384804b0484ed41eef83ee52c` from the separate private retrieval remote and Git returned `upload-pack: not our ref`. Later missing-module / tests-directory errors are downstream. This PR is documentation-only; no runner runtime changed. Do not treat this as a staging Worker regression.
+- Final Cloudflare read-back: `MCP_LIMITER` namespace 1003 / 30 per 60 seconds; exact Worker Access destination and exact-owner Allow policy retained; workers.dev=false, Version URLs=false, no routes; account-wide `deny_unmatched_requests=false` unchanged.
+- Cloudflare secret metadata remains empty. No values have been written. Owner must run the local secure provisioner once; after that, re-read secret names only and rerun live checks. Do not request secrets in chat.
+- Both PRs remain open/draft/unmerged. Production, Supabase data/schema, public traffic, and recovery snapshots untouched.
+
+
+## Final Step 3 CI rerun — 2026-12-12
+
+- Main PR #507 latest head `eaff23475ae8b893b33590d615579df6aebdbbe4`, run #64 / `48992645081`: SUCCESS. PowerShell parser validation, Node contract tests, pinned Wrangler dry-run, and generated bundle verifier all passed. No deploy.
+- Runner PR #477 latest head `ed7a57e88d54376a9892c5489a1a2482f307d511`, run #1168 / `48992652734`: FAILED at the same pre-suite private checkout boundary. Private source remote reports `upload-pack: not our ref ed7a57e88d54376a9892c5489a1a2482f307d511`; follow-on missing-module and test-discovery failures are downstream. Runner PR remains documentation-only.
+- This does not block the isolated main Worker tests, but full runner regression remains unverified until private-ref mapping is corrected.
+- No secret values written; live Cloudflare secret-name list remains empty. Await owner-local secure provisioner run, then metadata-only secret verification and final live tests.
+
+
+# M4-P2.8 SECURE DASHBOARD SECRET PATH AND PRIVATE-CHECKOUT ROOT CAUSE — 2026-12-12
+
+- Cloudflare official documentation confirms direct owner-operated secret entry without laptop setup: Workers & Pages -> staging Worker -> Settings -> Variables and Secrets -> Add -> select Secret -> enter exact name and value -> Deploy. Secret values are hidden in Dashboard/Wrangler after creation. The final Deploy activates a new Worker version, so it is a staging-only version activation and must be followed by a live isolation read-back. No deploy action was taken by ChatGPT.
+- Live staging Worker read-back: `career-radar-m4-staging-bridge`; limiter namespace 1003; `SUPABASE_URL` plain-text binding; workers.dev disabled; previews disabled; routes empty; exact-owner Access Allow policy, empty Exclude/Require, 1h session. Secret metadata is empty.
+- Runner PR #477 exact-head run #1170 / `48993810942` failed before tests. The job log proves `PRIVATE_REF` was empty and the PR title did not match a mapped candidate; fallback selected the runner PR head SHA `ceb7989ebbb6b9e54a2f528528df86666fa9cb15` and attempted to fetch that unrelated SHA from the private source repository. Git returned `upload-pack: not our ref`; subsequent missing-module/test-discovery diagnostics were downstream because private checkout never succeeded.
+- Correct paired source branch is `feat/m4-p2.8-controlled-staging-provisioning-20261212` in `happytiswis-sudo/engineering-career-radar`. A dedicated runner workflow fix must map a clear M4 staging trigger to this branch, resolve its current branch SHA, and assert checkout SHA equality before any tests. Do not map the runner SHA into the private source repo.
+- M4 remains NOT ACCEPTED. Three staging-only encrypted secrets are still absent: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`. Never paste values into ChatGPT, GitHub, PRs, or logs. Owner Dashboard entry is the secure no-laptop route.
+- No runner runtime code, production resources, Supabase schema/data, public traffic, or recovery snapshots changed. PR #477 remains open/draft/unmerged; M5 remains gated.
