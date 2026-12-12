@@ -7445,3 +7445,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added local JWT claim validation for the Supabase key before any write: the decoded staging key must identify project ref `npkwdaugcymjjxatwaci` and role `service_role`. No key is transmitted to the assistant or logged.
 - Added exact Windows PowerShell invocation instructions for the owner-operated secret injection and DPAPI credential retrieval helper. The assistant cannot securely obtain the user's local Access cookie, owner subject, or Supabase key; do not request them in chat.
 - Secret metadata remains empty pending that local step. Do not claim secret injection is complete until Cloudflare metadata lists all three approved names.
+
+
+## M4-P2.8 Step 3 exact-head regression evidence — 2026-12-12
+
+- Main PR #507 head `3f2b2627488c2b83ff7feb809476396dd674eec6`, workflow run #63 / `48992548809`: SUCCESS. The new PowerShell provisioner and DPAPI helper parsed successfully under PowerShell on GitHub Actions; Node isolated Worker tests passed; pinned Wrangler 4.36.0 dry-run passed; generated bundle/staging-only contract verifier passed. No deploy occurred in CI.
+- Runner PR #477 head `b9841bf95fbd73c384804b0484ed41eef83ee52c`, workflow run #1167 / `48992429096`: FAILED before private tests could run. The private checkout tried to fetch runner PR commit `b9841bf95fbd73c384804b0484ed41eef83ee52c` from the separate private retrieval remote and Git returned `upload-pack: not our ref`. Later missing-module / tests-directory errors are downstream. This PR is documentation-only; no runner runtime changed. Do not treat this as a staging Worker regression.
+- Final Cloudflare read-back: `MCP_LIMITER` namespace 1003 / 30 per 60 seconds; exact Worker Access destination and exact-owner Allow policy retained; workers.dev=false, Version URLs=false, no routes; account-wide `deny_unmatched_requests=false` unchanged.
+- Cloudflare secret metadata remains empty. No values have been written. Owner must run the local secure provisioner once; after that, re-read secret names only and rerun live checks. Do not request secrets in chat.
+- Both PRs remain open/draft/unmerged. Production, Supabase data/schema, public traffic, and recovery snapshots untouched.
