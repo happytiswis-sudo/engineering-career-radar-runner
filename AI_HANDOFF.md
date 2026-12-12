@@ -1,3 +1,211 @@
+# M4-P2.9.2 — HISTORICAL PRIVATE SCHEMA RECOVERY — 2026-12-12
+
+## Scope and safety
+- Re-read both current AI handovers before investigation.
+- Read-only GitHub inspection: authoritative M4 branch, repository branch inventory, migration-path commit history, the historical backup branches, n8n workflow source, Supabase README, migration workflow and backup contract tests.
+- Read-only Supabase inspection of the original live legacy project `career-radar-n8n` (`plzjmyytuumxckbrrzlp`) and the dedicated staging project `career-radar-m4-staging` (`npkwdaugcymjjxatwaci`).
+- Read-only Cloudflare inventory of the R2 bucket. No object was fetched or modified.
+- No DDL/DML, migration apply, user/auth changes, secret reads, deployment, Git source change, production change, recovery snapshot change, or Cloudflare/Supabase resource mutation. Only these two AI handover documentation files are being updated as requested.
+
+## Recovery conclusion
+The original private scan store exists and is healthy in the legacy Supabase project. It is the authoritative live source for the actual schema shape. The current 41-file M4 migration branch is not a complete historical schema archive.
+
+Recovered:
+1. Exact original `scan_jobs` creation SQL from the legacy Supabase migration ledger, migration version `20261102142434`, name `career_radar_full_scan_jobs`.
+2. Actual live catalog definition (columns, types, defaults, identity sequences, constraints, indexes, RLS and grants) for `scan_runs`, `scan_jobs`, and `source_metrics`.
+3. Actual live `pg_get_viewdef` for `career_radar_private.unified_results_feed`, proving it is a VIEW, not a table.
+4. Dependency and privilege graph for all four relations.
+
+Not recovered as original source files:
+- No original `CREATE TABLE career_radar_private.scan_runs` statement exists in the legacy `supabase_migrations.schema_migrations` statements; query of all migration statements for CREATE TABLE + scan_runs returned only the scan_jobs migration.
+- No original `CREATE TABLE career_radar_private.source_metrics` statement exists in the legacy migration ledger or current 41-file GitHub migration tree.
+- No original `CREATE VIEW career_radar_private.unified_results_feed` statement exists in the legacy migration ledger or current 41-file GitHub migration tree.
+- Therefore the live catalog definitions below are authoritative descriptions of the currently deployed objects, but the original source SQL/provenance for scan_runs, source_metrics and the unified view remains untracked/unrecovered. Do not describe those reconstructed catalog shapes as their original migration files.
+
+## Provenance and GitHub history
+- Authoritative M4 branch: `feat/m4-p2.8-controlled-staging-provisioning-20261212`; tree SHA `ec258d5977fd0e306a3fa98201ed5ee39e7a0d1e`.
+- All 41 `supabase/migrations/*.sql` files from P2.9.1 were already inventoried. None contains a CREATE TABLE for scan_runs, scan_jobs, source_metrics or a CREATE VIEW for unified_results_feed. The 41-file tree is not the complete original database baseline.
+- GitHub path history inspected for `supabase/migrations/`, `supabase/README.md`, `integrations/n8n/career-radar-supabase-ingest.json`, and `publish_supabase_jobs.py`. The current Git history has application migrations and later RPC updates but does not contain the missing base DDL files.
+- Historical branches inspected: `backup/pre-opportunity-expansion-20261120`, `backup/add-encrypted-db-backup-r2-route`, `audit/scan-trigger-and-coverage-20261026`, and `docs/closeout-private-scan-47085470922-20261203`. The backup branches contain code/workflow snapshots and the current migration files, not a SQL schema dump or missing CREATE TABLE/VIEW files.
+- Legacy repository `supabase/README.md` (blob `d6bf28bb1af521864a4faaf663de3cfd7f4408ec`) explicitly identifies project `career-radar-n8n` and states scan history/job snapshots are private `career_radar_private` storage accessed through Cloudflare service-role bridge RPCs. It documents the access model, not table DDL.
+- The original n8n workflow `integrations/n8n/career-radar-supabase-ingest.json` (blob `49c0fe16df9adf8f05dd9c10171e55e3f3eb8bc6`) performs an INSERT/UPSERT into `career_radar_private.scan_runs`, confirming that scan_runs pre-existed the later scan_jobs migration. It is an ingest consumer, not the table creation source.
+- Legacy Supabase project is `ACTIVE_HEALTHY`, Postgres 17.11.0.011, created 2026-11-01. Dedicated M4 staging is separate and remains a clean project.
+
+## Original scan_jobs DDL — exact source recovered
+Legacy Supabase migration ledger row:
+- version: `20261102142434`
+- name: `career_radar_full_scan_jobs`
+- stored statements (authoritative source SQL):
+
+```sql
+create table if not exists career_radar_private.scan_jobs (
+  id bigint generated always as identity primary key,
+  run_id text not null references career_radar_private.scan_runs(run_id) on delete cascade,
+  job_key text not null,
+  source text,
+  company text,
+  title text,
+  location text,
+  posted_at timestamptz,
+  job_url text,
+  score numeric,
+  job_data jsonb not null,
+  created_at timestamptz not null default now(),
+  unique (run_id, job_key)
+);
+create index if not exists scan_jobs_run_id_idx on career_radar_private.scan_jobs(run_id);
+create index if not exists scan_jobs_company_idx on career_radar_private.scan_jobs(company);
+create index if not exists scan_jobs_title_idx on career_radar_private.scan_jobs(title);
+alter table career_radar_private.scan_jobs enable row level security;
+revoke all on career_radar_private.scan_jobs from anon, authenticated;
+grant all on career_radar_private.scan_jobs to service_role;
+```
+
+Additional live catalog index:
+- `scan_jobs_run_score_created_idx`: btree `(run_id, score DESC NULLS LAST, created_at DESC)`, added by a separate migration ledger entry `20261103225811 speed_scan_job_result_ordering` (also absent from the current 41-file Git migration directory).
+
+Live constraints:
+- PK `scan_jobs_pkey(id)`
+- FK `run_id -> scan_runs(run_id) ON DELETE CASCADE`
+- UNIQUE `(run_id, job_key)`
+
+Live indexes: PK, unique run/job key, run_id, company, title, and run/score/created_at (6 total).
+
+## Live scan_runs schema — catalog-recovered, original DDL missing
+Current legacy database relation: ordinary table, owner postgres, RLS enabled, FORCE RLS false, no policies, service_role CRUD and postgres owner privileges.
+
+Columns in physical order:
+1. `id bigint GENERATED ALWAYS AS IDENTITY NOT NULL` (sequence `career_radar_private.scan_runs_id_seq`)
+2. `run_id text NOT NULL`
+3. `commit_sha text NULL`
+4. `dashboard_url text NULL`
+5. `completed_at timestamptz NULL`
+6. `received_at timestamptz NOT NULL DEFAULT now()`
+7. `collected_jobs integer NOT NULL DEFAULT 0`
+8. `shortlisted_jobs integer NOT NULL DEFAULT 0`
+9. `catalog_tracks integer NOT NULL DEFAULT 0`
+10. `tracks_with_results integer NOT NULL DEFAULT 0`
+11. `western_germany_matches integer NOT NULL DEFAULT 0`
+12. `source_failures integer NOT NULL DEFAULT 0`
+13. `ai_queue integer NOT NULL DEFAULT 0`
+14. `ai_assessed_jobs integer NOT NULL DEFAULT 0`
+15. `ai_provider_attempts integer NOT NULL DEFAULT 0`
+16. `ai_valid_responses integer NOT NULL DEFAULT 0`
+17. `ai_valid_response_rate numeric(7,5) NULL`
+18. `mentor_status text NOT NULL DEFAULT 'unavailable'`
+19. `mentor_recommendations jsonb NOT NULL DEFAULT '[]'::jsonb`
+20. `safe_event jsonb NOT NULL DEFAULT '{}'::jsonb`
+
+Constraints:
+- PK `scan_runs_pkey(id)`
+- UNIQUE `scan_runs_run_id_key(run_id)`
+- Nonnegative checks on collected_jobs, shortlisted_jobs, catalog_tracks, tracks_with_results, western_germany_matches, source_failures, ai_queue, ai_assessed_jobs, ai_provider_attempts and ai_valid_responses.
+- `scan_runs_ai_assessment_outcomes_reconciled_check`: validates safe_event diagnostics AI outcome counts/reconciliation when that diagnostics object is present.
+
+Indexes: PK on id; unique index on run_id. No additional scan_runs indexes observed.
+
+Provenance finding: the legacy migration ledger contains RPCs that UPDATE/SELECT/INSERT scan_runs, but no CREATE TABLE scan_runs statement. The table existed before the first ledgered scan_jobs migration. Its exact original CREATE TABLE source is therefore missing from GitHub and the ledger, even though its current full column/constraint/index state is recovered from the live catalog.
+
+## Live source_metrics schema — catalog-recovered, original DDL missing
+Current legacy database relation: ordinary table, owner postgres, RLS enabled, FORCE RLS false, no policies, service_role CRUD and postgres owner privileges.
+
+Columns:
+1. `id bigint GENERATED ALWAYS AS IDENTITY NOT NULL` (sequence `career_radar_private.source_metrics_id_seq`)
+2. `scan_run_id bigint NOT NULL`
+3. `provider text NOT NULL`
+4. `engine text NULL`
+5. `queries_attempted integer NOT NULL DEFAULT 0`
+6. `successful_responses integer NOT NULL DEFAULT 0`
+7. `jobs_found integer NOT NULL DEFAULT 0`
+8. `failures integer NOT NULL DEFAULT 0`
+9. `credits_used numeric(12,3) NULL`
+10. `credits_remaining numeric(12,3) NULL`
+11. `details jsonb NOT NULL DEFAULT '{}'::jsonb`
+12. `created_at timestamptz NOT NULL DEFAULT now()`
+
+Constraints:
+- PK `source_metrics_pkey(id)`
+- FK `scan_run_id -> scan_runs(id) ON DELETE CASCADE` (note this uses the numeric scan_runs.id, unlike scan_jobs which references text run_id)
+- UNIQUE `(scan_run_id, provider, engine)`
+- Nonnegative checks on queries_attempted, successful_responses, jobs_found and failures.
+
+Indexes: PK on id; unique index on `(scan_run_id, provider, engine)`.
+The engine column is nullable; PostgreSQL's normal UNIQUE NULL behavior is part of the observed schema and must not be silently changed in a future baseline.
+
+Provenance finding: the legacy migration ledger contains the service-role upsert/finalization function that writes source_metrics (version `20261106131004` in the legacy project; current Git file `20261106130500_career_radar_source_metrics_and_finalize.sql`), but it does not contain a CREATE TABLE source_metrics statement. The base table is pre-existing/out-of-band.
+
+## unified_results_feed — actual VIEW definition recovered
+Relation type is VIEW (not a table), owner postgres, RLS false. `security_invoker=false` (default view owner security context). The current live definition from `pg_get_viewdef(..., true)` is:
+
+```sql
+SELECT
+  'scanner'::text AS origin,
+  sj.run_id,
+  sj.job_key AS record_key,
+  sj.source,
+  sj.company AS employer,
+  sj.title,
+  sj.location,
+  sj.posted_at,
+  sj.job_url AS source_url,
+  COALESCE(sj.job_data ->> 'application_url', sj.job_url) AS application_url,
+  sj.score,
+  sj.job_data,
+  sj.created_at
+FROM career_radar_private.scan_jobs sj
+UNION ALL
+SELECT
+  'extension'::text AS origin,
+  ed.run_id::text AS run_id,
+  ed.identity_hash AS record_key,
+  'arbeitsagentur'::text AS source,
+  ed.employer,
+  ed.title,
+  ed.location,
+  ed.posted_at,
+  ed.source_url,
+  COALESCE(ed.application_url, ed.source_url) AS application_url,
+  NULL::numeric AS score,
+  ed.job_data,
+  ed.first_seen_at AS created_at
+FROM career_radar_private.extension_discoveries ed;
+```
+
+View contract: 13 columns — origin, run_id, record_key, source, employer, title, location, posted_at, source_url, application_url, score, job_data, created_at.
+Dependencies: `career_radar_private.scan_jobs` and `career_radar_private.extension_discoveries` (the latter is created in the current migration chain by `20261114150000_career_radar_chrome_extension_private_storage.sql`). The view's original CREATE VIEW source statement is not present in the migration ledger or the current GitHub SQL tree; the live view definition is recovered.
+
+## Security / schema access observed in legacy database
+- Schema owner postgres; schema ACL: postgres CREATE+USAGE; service_role USAGE only.
+- anon and authenticated: no schema USAGE and no SELECT on any of these relations.
+- service_role: SELECT on scan_runs, scan_jobs, source_metrics and unified_results_feed; CRUD on scan_runs/source_metrics; ALL on scan_jobs (including privileges implied by GRANT ALL).
+- RLS enabled on scan_runs, scan_jobs and source_metrics; no policies; FORCE RLS false.
+- unified_results_feed is a view and has no RLS.
+- No triggers were found on scan_runs, scan_jobs or source_metrics.
+- This is consistent with the documented private bridge/service-role access model. Preserve this private-only boundary in any later staging package.
+
+## Backup and snapshot investigation
+- GitHub branch `backup/add-encrypted-db-backup-r2-route` includes `tests/test_r2_encrypted_backup_contract.py` (blob `cf2725bf61e26f6f7ff1d1edfdcd00a32a74defa`) and a Worker route contract for encrypted database backup envelopes: `career-radar-db-backup/v1`, `GPG-AES256`, `ciphertext_sha256`, and `ciphertext_bytes`. This is code/contract evidence, not a backup object or schema dump.
+- The backup route allows named `backups/pre-opportunity-expansion-...` keys. The GitHub backup branches inspected contain no SQL dump or schema snapshot file.
+- Cloudflare R2 inventory: account bucket list returned only `engineering-career-radar-archives` (created 2026-11-06). Read-only List Objects returned zero objects for the entire bucket and zero objects for prefix `backups/`. No database backup object was available to recover or decrypt. No object was downloaded, changed or deleted.
+- The R2 archive migration workflow `.github/workflows/migrate-archives-to-r2.yml` is specifically for immutable private history JSON archives from Hugging Face, not a Supabase schema dump. It uploads `history/run-*.json` / `history/legacy-*.json`, verifies object size and SHA-256, and preserves originals. Do not confuse those job-history archives with database backups.
+- No recovery snapshot was overwritten or deleted.
+
+## Current M4 Worker dependency comparison
+M4 Worker source SHA: `f20afc0cdbfbb83e594d3532c43c7e7ec586a539`; Wrangler SHA: `fa6f17fd04801c22b7be5ec7e650ee792e551e10`.
+- Dedicated Worker is `career-radar-m4-staging-bridge`; Wrangler pins `SUPABASE_URL` to the M4 staging project `npkwdaugcymjjxatwaci`.
+- GET `/mcp-internal/applications` reads `public.career_radar_applications`, then `public.career_radar_application_details`, `public.career_radar_application_status_history`, and `public.career_radar_application_notes`.
+- POST `/mcp-internal/applications/command` calls `public.career_radar_mcp_application_command`; migration 41 defines this RPC and `public.career_radar_application_commands`. The RPC also uses normalized application/status/note objects.
+- Worker status enum is interested, applied, interview, offer, rejected, withdrawn and must match `public.career_radar_application_statuses`.
+- None of the four recovered legacy scan relations (`scan_runs`, `scan_jobs`, `source_metrics`, `unified_results_feed`) is referenced by this M4 Worker. They are legacy scanner/history/extension dependencies, not M4 application bridge dependencies.
+- The general legacy `cloudflare/search-worker.js` has a different pinned Supabase hostname `plzjmyytuumxckbrrzlp.supabase.co` for extension services. Do not copy that legacy database URL into the dedicated M4 Worker.
+
+## Staging comparison and decision
+- M4 staging project remains `ACTIVE_HEALTHY`, but its migration inventory is empty and it has no public application tables, no `career_radar_private` schema, no scan tables, no view and no Auth users (P2.9.1 catalog evidence; staging remains read-only during P2.9.2).
+- Historical private schema is recovered in live catalog terms, but original source SQL for scan_runs, source_metrics and unified_results_feed is missing from GitHub and the migration ledger. Only scan_jobs has exact original DDL recovered from the legacy migration ledger.
+- Do NOT replay the 41 current migrations or import all four legacy objects automatically. The recovered objects belong to the legacy scanner/extension data plane; M4 Worker is application-only. Any decision to recreate them in staging must be an explicit scope decision, with a reproducible source-controlled baseline and a disposable-database bootstrap test first.
+- No remediation or migration plan was applied. No SQL files or other repository source files were created/modified. Both PRs remain open/draft/unmerged; only AI handover docs are updated for this milestone.
+
+---
 # M4-P2.9.1 COMPLETE MIGRATION MANIFEST — 2026-12-12
 
 ## Scope, provenance and safety
