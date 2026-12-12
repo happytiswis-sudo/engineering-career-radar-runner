@@ -7171,3 +7171,6 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Candidate adds immutable Access subject pin, fail-closed rate limiting (503/429), live-tool guard requiring Bridge/key/subject/limiter, privacy-safe preview logs, corrected MCP README and new Node tests.
 - No Access subject or rate-limit namespace has been guessed/provisioned. No non-production Bridge binding or preview deployment exists yet. Preview remains workspace-only and production disconnected.
 - No deployments, secret/config mutation, scanner/report execution, production writes, R2 operation or recovery snapshot changes. Preserve verified snapshots; production remains NO-GO.
+
+
+- Regression efficiency update: runner workflow commit `ad5fd4d4c87f7e6f56906ab3f6840c81d74ae727` adds an early focused MCP security/protocol test immediately after exact candidate checkout/merge checks, before the long Python suite. The next runner PR synchronize event should validate this updated workflow against the exact M9 candidate.
