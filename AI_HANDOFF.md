@@ -7438,3 +7438,10 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added `scripts/provision-staging-secrets.ps1`: validates the pinned Wrangler session against the exact Cloudflare account; refuses to overwrite existing target names; runs the local owner-sub JWT verifier; prompts for the staging service-role key as SecureString; generates a 256-bit random bridge key; sends each secret only via Wrangler stdin (never process arguments or output); and verifies secret names only. It stores the bridge key and owner-sub in Windows CurrentUser DPAPI-protected files for the MCP client. `scripts/show-staging-client-credentials.ps1` locally reveals these only when the owner explicitly runs it. Neither script commits or prints values during provisioning.
 - The owner must perform one local secure step to complete secret injection: run the provisioning script from the staging scripts directory in Windows PowerShell. Do not send the cookie, owner-sub, bridge key, or Supabase key to ChatGPT. After that, perform a live Cloudflare metadata-only secret-name read-back and final regression tests.
 - Updated isolated config tests to statically verify the secure provisioner safeguards. No production changes, Supabase data/schema mutations, public endpoint activation, PR merge, or recovery snapshot changes.
+
+
+## M4-P2.8 Step 3 secret provisioner hardening
+
+- Added local JWT claim validation for the Supabase key before any write: the decoded staging key must identify project ref `npkwdaugcymjjxatwaci` and role `service_role`. No key is transmitted to the assistant or logged.
+- Added exact Windows PowerShell invocation instructions for the owner-operated secret injection and DPAPI credential retrieval helper. The assistant cannot securely obtain the user's local Access cookie, owner subject, or Supabase key; do not request them in chat.
+- Secret metadata remains empty pending that local step. Do not claim secret injection is complete until Cloudflare metadata lists all three approved names.
