@@ -7174,3 +7174,5 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 
 - Regression efficiency update: runner workflow commit `ad5fd4d4c87f7e6f56906ab3f6840c81d74ae727` adds an early focused MCP security/protocol test immediately after exact candidate checkout/merge checks, before the long Python suite. The next runner PR synchronize event should validate this updated workflow against the exact M9 candidate.
+
+- Regression attempt #1 surfaced a test-fixture defect: one multiline isolated-preview fixture did not set the newly mandatory `OWNER_SUB`. Added the missing synthetic fixture subject on private candidate commit `d5725dbfbeeef19a0838423d8f9c7ce2ec46e986`. No production config was changed. Re-run the exact candidate after the runner PR synchronize event; do not accept the earlier failed run.
