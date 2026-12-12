@@ -1,3 +1,13 @@
+# M4_PAIRED_REGRESSION_EVIDENCE_AND_FINAL_HEAD_CHECK — 2026-12-12
+
+- Paired full private scanner regression `48978469302` passed with overall conclusion `success`. It checked out and asserted exact private candidate SHA `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`; private base/merge-base SHA was `73a11e74b00331180031f95f5e962fba3bd4ab42`.
+- Required job `full-private-suite` and every required validation step passed: private Python suite, synthetic retrieval benchmark, frontend contracts, MCP security/protocol, dashboard assets, extension manifest/API/discovery/schema, private HR report security/encryption, genuine Chromium dashboard boot/interaction, public retrieval tests, extension package and artifact upload. Only the conditional failure-diagnostic step was skipped because the suite had no failure. No required test was skipped.
+- Workspace exact-head run `48978445218` also passed on SHA `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`, including the PostgreSQL 16 disposable M4 SQL integration job.
+- Main handover synchronization advanced the private branch to new documentation-only head `314754f89c011f91e90d478922dd19efde8ce190`. Trigger one final paired regression against this exact head now; the prior successful run is evidence for its parent SHA, not a substitute for exact-head validation.
+- No runner runtime or production deployment workflow changed. No deployment, migration execution, secret/binding provisioning or recovery snapshot operation.
+
+---
+
 # M4_CURRENT_CANDIDATE_PAIRED_REGRESSION — 2026-12-12
 
 - Private M4 candidate branch `feat/m4-applications-command-center-20261212` now includes the corrected command-ledger migration, disposable PostgreSQL 16 integration fixture/tests and all M4 workspace implementation. Latest implementation SHA before this handover trigger: `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`.
