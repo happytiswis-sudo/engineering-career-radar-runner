@@ -7286,3 +7286,66 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## Next step
 - P2.9.4-C: implement disposable-only catalog extraction/assertions that compare the manifest against a disposable PostgreSQL 17 instance. First complete missing source evidence through authoritative GitHub provenance where possible; unknown legacy ACL/default-privilege details must remain explicitly unknown until a sanctioned catalog source exists. Never connect to Supabase for this work.
 - Ensure P2.9.4-specific CI trigger is scoped to this branch and cannot deploy.
+
+
+---
+
+# M4-P2.9.4-C — DISPOSABLE POSTGRESQL 17 CATALOG PARITY — 2026-12-13
+
+## Preflight and scope
+- Read both repository AI handovers before work.
+- Work branch only: `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
+- No Supabase connection or database operations against any hosted project. No Cloudflare operations. No production/staging changes. No secrets. No recovery snapshot changes. No deployment.
+- The test environment is a GitHub Actions PostgreSQL 17 service container and is destroyed at job completion.
+
+## Implementation
+- Added branch/PR-scoped workflow: `.github/workflows/m4-p2.9.4-catalog-parity.yml`.
+- Workflow triggers:
+  - push only on `feat/m4-p2.9.4-catalog-parity-audit-20261213`;
+  - pull_request targeting `feat/m4-p2.8-controlled-staging-provisioning-20261212`, with job-level head-branch equality guard for the P2.9.4 branch.
+- Workflow permissions are read-only contents. No deploy job/action, Cloudflare action, Supabase action, secrets or live credentials.
+- PostgreSQL 17 disposable service; bootstraps role names locally, runs the fixture DDL and extension migration dependency, then extracts/asserts catalog state.
+- Added `tests/catalog_parity.py` (psycopg 3) and `tests/bootstrap_disposable.sql`.
+- Added provenance-pinned test fixtures:
+  - `fixtures/00_legacy_scanner_core.sql`, exact source blob `1d156483af5f21b34231785a6a0630ae49db4476`;
+  - `fixtures/01_unified_results_feed_reconstructed.sql`, exact source blob `fa63d24193c9b071b824c28e9f809dbc107f2bf1`.
+- Fixtures are test-only inputs in an ephemeral DB. They do not create a migration or authorize a live restore.
+
+## Catalog coverage
+- Table columns: order, names, PostgreSQL types, nullability, defaults and identity marker.
+- Constraints: kind/count, validation state, FK ON DELETE CASCADE, deferrability metadata captured in report.
+- Indexes: count, expected named indexes, selected key/order/null-order details and composite unique keys.
+- RLS: enabled/forced state and policies.
+- Effective schema/table privileges for service_role, anon and authenticated; explicit ACL catalog rows captured.
+- Identity sequences: resolved sequence, internal ownership dependency, parameters and effective service_role USAGE/SELECT.
+- Default ACL catalog rows captured but not asserted against source because original default-privilege evidence is unavailable.
+- View: owner, reloptions/security_invoker guard, definition, ordered columns/types, service_role SELECT and dependency set.
+- User triggers captured and checked against the known no-trigger observation.
+- Unknown source-side grantor/grantee/grantability, role membership inheritance, default ACL, and historical sequence values remain explicitly UNKNOWN; no empty/default values are fabricated.
+
+## CI and report
+- Draft PR #509: `feat/m4-p2.9.4-catalog-parity-audit-20261213` -> `feat/m4-p2.8-controlled-staging-provisioning-20261212`.
+- Latest branch/PR head: `8b57fcd892482ea760b21e53e5404a3dc06d6094`.
+- Latest PR workflow run: `49041832386`, workflow `M4-P2.9.4 disposable catalog parity`, conclusion SUCCESS.
+- All job steps succeeded: PostgreSQL service initialization, checkout, Python setup, client/driver install, disposable bootstrap, catalog extraction/assertions, artifact upload, container cleanup.
+- Artifact `m4-p2.9.4-disposable-catalog-report` reviewed. Report status PASS, 8 assertion groups:
+  - scan_runs: 20 columns, 2 indexes, RLS on, FORCE RLS off;
+  - scan_jobs: 12 columns, 6 indexes, RLS on, FORCE RLS off;
+  - source_metrics: 12 columns, 2 indexes, RLS on, FORCE RLS off;
+  - unified_results_feed: 13 expected view columns and dependencies on scan_jobs and extension_discoveries (PostgreSQL also reports the view's self rewrite dependency).
+  - no user triggers.
+  - default privileges explicitly marked `UNKNOWN_SOURCE_EVIDENCE_NOT_ASSERTED`.
+- Earlier successful CI run `49041726982` also passed before the final index/view metadata assertions. Final authority is run `49041832386` at head `8b57fcd...`.
+- PR #509 remains OPEN, DRAFT, UNMERGED. No merge or deployment.
+
+## Branch diff
+- Compared against P2.8 base `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`: 14 commits ahead, 0 behind, same merge base, 6 added files, zero deletions.
+- No existing file or recovery snapshot was overwritten/deleted.
+
+## Interpretation / limits
+- PASS means the disposable PostgreSQL fixture and the manifest's currently known facts agree for the asserted catalog properties.
+- It is NOT independent proof that the original live legacy database has exact parity: source-side unknowns remain unknown, and reconstructed objects remain reconstructed.
+- Status remains `INCOMPLETE_NOT_APPROVED_FOR_LIVE_RESTORATION`. No hosted database was queried or changed.
+
+## Next step
+- P2.9.4-D: independent review of manifest coverage and CI assertions, strengthen any missing exact constraint/index/ACL checks only where source evidence exists, and run broader disposable regression tests. Keep PR #509 draft/unmerged until that review is complete. No production/staging or Cloudflare activity.
