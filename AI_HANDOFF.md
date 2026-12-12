@@ -7153,3 +7153,52 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+## M9 MCP hardening exact-candidate regression request — 2026-12-12
+
+- Main repository candidate PR #495: https://github.com/happytiswis-sudo/engineering-career-radar/pull/495
+- Exact candidate branch: `fix/m9-mcp-preview-hardening-20261212`; current expected candidate head after initial implementation: `da3efff717400de40d3f6a6598d780e714b6d521`.
+- Runner PR tagged `[m9-mcp-hardening]` routes private-scanner-regression to this exact branch; its MCP security/protocol step runs `node --check cloudflare/mcp-server/worker.js` and `node --test cloudflare/mcp-server/tests/worker.test.js`.
+- Candidate changes: immutable Access `sub` pin, fail-closed Cloudflare rate-limit guard, no live tools absent Bridge/key/limiter/subject, privacy-safe preview logs, corrected MCP capability README, new tests.
+- Preview remains workspace-only; no deployment, secrets, Bridge binding, endpoint invocation, production scanner/report, production data write or R2 operation.
+
+
+## M9 MCP hardening implementation and regression — 2026-12-12
+
+- Main source PR #495: https://github.com/happytiswis-sudo/engineering-career-radar/pull/495; candidate branch `fix/m9-mcp-preview-hardening-20261212` (branch head is updated with its AI handover).
+- Runner validation PR #466: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/466; workflow #48972941662; job #150627719240. Exact-ref checkout, merge and diff checks passed. Full suite was in progress at last check; do not record a pass until final conclusion and MCP test step are success.
+- Candidate adds immutable Access subject pin, fail-closed rate limiting (503/429), live-tool guard requiring Bridge/key/subject/limiter, privacy-safe preview logs, corrected MCP README and new Node tests.
+- No Access subject or rate-limit namespace has been guessed/provisioned. No non-production Bridge binding or preview deployment exists yet. Preview remains workspace-only and production disconnected.
+- No deployments, secret/config mutation, scanner/report execution, production writes, R2 operation or recovery snapshot changes. Preserve verified snapshots; production remains NO-GO.
+
+
+- Regression efficiency update: runner workflow commit `ad5fd4d4c87f7e6f56906ab3f6840c81d74ae727` adds an early focused MCP security/protocol test immediately after exact candidate checkout/merge checks, before the long Python suite. The next runner PR synchronize event should validate this updated workflow against the exact M9 candidate.
+
+- Regression attempt #1 surfaced a test-fixture defect: one multiline isolated-preview fixture did not set the newly mandatory `OWNER_SUB`. Added the missing synthetic fixture subject on private candidate commit `d5725dbfbeeef19a0838423d8f9c7ce2ec46e986`. No production config was changed. Re-run the exact candidate after the runner PR synchronize event; do not accept the earlier failed run.
+
+
+## M9 MCP regression status — 2026-12-12 12:18 UTC
+
+- Exact source candidate `fix/m9-mcp-preview-hardening-20261212` SHA `d5725dbfbeeef19a0838423d8f9c7ce2ec46e986`; source PR #495 draft/open.
+- Runner PR #466 head `895dfe7b07332bc7148a670bce1dad122b769969`; workflow #48973197908, job #150628526311.
+- Exact candidate checkout, revision assertion, isolated merge and diff checks passed. Focused MCP hardening regression failed; diagnostic step still running. The first preview-fixture omission was corrected on candidate before this run, so the new failure must be diagnosed from completed job logs before further code changes.
+- Do not merge or accept. No deployment, secret/Access policy/rate-limit namespace/Bridge binding changes, endpoint calls, scanner/report execution, production writes, R2 operations or recovery snapshot mutations. Production remains NO-GO.
+
+
+## M9 MCP focused regression correction — 2026-12-12
+
+- Current exact private source candidate: `fix/m9-mcp-preview-hardening-20261212`, SHA `e749ff19ede8cbac74e627ceaa0d5cc3ecfbc1cf`, source PR #495.
+- Workflow #48973542381/job #150629605595 passed exact candidate checkout/revision, isolated merge/diff checks, focused MCP security/protocol tests and Python module compilation. Full private Python suite still running; do not mark the overall regression successful or merge until all required steps/jobs complete successfully.
+- Earlier failed run #48973197908 used stale SHA `afe2ae67a9f8bdf3137882c4602ca2302e33cbf3`; logs identified the preview fixture missing `OWNER_SUB`. The fixture correction is present in the current candidate and the focused test now passes.
+- Deployment workflow #48973542383 explicitly skipped dashboard/Bridge deployments and post-deployment verification. No production changes, secret/config changes, scanner/report execution, R2 operations or recovery snapshot mutation. Production remains NO-GO.
+
+
+## M9 MCP hardening paired regression PASSED — 2026-12-12
+
+- Exact tested private source SHA: `e749ff19ede8cbac74e627ceaa0d5cc3ecfbc1cf` (PR #495 candidate before this handover-only update).
+- Workflow #48973542381/job #150629605595: success; 33/33 steps completed, 0 failures. Full private Python suite 992 passed / 0 failed / 0 errors / 0 skipped; focused MCP security/protocol, synthetic benchmark, frontend, extension, HR report Worker, Chromium and public retrieval tests passed.
+- Runner workflow validation #48973542375: success; validation and Cloro credential-presence passed; Cloro private candidate regression passed; conditional private-candidate-regression skipped by routing.
+- Dashboard deployment workflow #48973542383: dashboard Worker, Bridge and post-deployment verification steps explicitly skipped. No deployment occurred.
+- The earlier failure was against stale source SHA `afe2ae67a9f8bdf3137882c4602ca2302e33cbf3`; current exact candidate included fixture correction and passed.
+- No secrets, Access policy, rate-limit namespace, non-production Bridge, endpoints, scanner/report, production writes, R2 operations or recovery snapshots changed. Preview remains workspace-only. Production remains NO-GO.
