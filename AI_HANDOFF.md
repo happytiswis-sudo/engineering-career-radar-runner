@@ -7205,3 +7205,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner handover PR #471 remains open/draft/unmerged and documentation-only.
 - This validates unit/contract behavior with synthetic fixtures only; it is not a live Cloudflare, Supabase integration, Access-policy or deployment acceptance test.
 - No Cloudflare resource/version/secret/binding/route/Access application was created or modified; no Supabase data/schema was changed; no production or recovery snapshot was touched.
+
+
+## M4-P2.1 staging-project pin and final regression — 2026-12-12
+
+- Hardened storage endpoint validation to accept only the exact staging project hostname `npkwdaugcymjjxatwaci.supabase.co`; another otherwise-valid Supabase project is rejected before any network request.
+- Added a negative test for a different Supabase project hostname.
+- Latest workflow run `48984639618`, job `isolated-worker-tests`, completed successfully: 12 tests passed, 0 failed, 0 skipped on Node 22.
+- This is isolated unit/contract validation with synthetic fixtures. It does not prove live Supabase credentials, live Cloudflare Access, deployed rate limiting, or staging deployment.
+- Main PR #500 and runner handover PR #471 remain open/draft/unmerged. The main PR head includes the project-host pin and the final 12-test result is recorded here.
+- No Cloudflare Worker/version/secret/binding/route/Access application was created or modified. No Supabase schema/data changed. Production, existing preview and verified recovery snapshots remain untouched.
