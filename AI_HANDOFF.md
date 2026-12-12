@@ -7366,3 +7366,109 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Secrets remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Namespace 1003 is an available candidate, not a live bound/reserved namespace.
 - Draft PRs remain open: main #506 and runner #476. No merge. P2.6 PRs #505 and #475 remain open/draft/unmerged.
 - No production mutation, Supabase mutation, Worker upload/version/deploy, secret write, or recovery snapshot operation. Production stays separate; preserve verified recovery snapshots. Next work must remain behind explicit version-creation and secret-injection gates.
+
+
+## M4-P2.8 controlled staging provisioning — safety gate status (2026-12-12)
+
+- User authorized staging-only Worker version creation and staging encrypted-secret provisioning. Production, public traffic activation, promotion, and verified recovery snapshots are excluded.
+- Live Cloudflare read-only recheck: target script/settings/subdomain endpoints return HTTP 404 / error 10007 (Worker absent). Dedicated Access app `68e77705-9214-4999-b3b0-67acee81a466` and its exact-owner policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` remain present and exact-owner only.
+- Access organization setting `deny_unmatched_requests=false`; this account-wide control is unchanged and must not be toggled for staging.
+- Cloudflare Workers Access documentation distinguishes hostname-only Access from Worker-level Access. P2.7 created hostname-only Access; the Worker-level Access attachment operation is not present in the inspected Cloudflare OpenAPI spec and docs direct configuration through the Workers dashboard.
+- Staging Wrangler configuration currently sets `workers_dev: true`. Uploading the Worker may make the workers.dev endpoint routable. No evidence proves that hostname Access will attach atomically before a new Worker becomes reachable. Therefore the Worker upload and secret writes are intentionally held pending a demonstrably non-public creation sequence / Worker-level Access protection.
+- Main P2.8 dedicated branch: `feat/m4-p2.8-controlled-staging-provisioning-20261212`. Runner P2.8 handover branch: `docs/m4-p2.8-controlled-staging-provisioning-20261212`. Main README now documents the gate; no runtime Worker config/source change yet.
+- No Worker version, encrypted secret, subdomain activation, route, production resource, Supabase mutation, PR merge or recovery-snapshot operation was performed. Namespace 1003 remains candidate, not reserved. Secret values and verified Access subject remain out of Git/chat/logs.
+- Next: establish Worker-level Access via supported Cloudflare dashboard/API mechanism, or adjust a dedicated staging config so workers.dev cannot be activated during upload and prove this behavior; then exact-head tests/dry-run, upload version, inject only staging secrets via secure one-at-a-time writes, verify secret metadata only and stop before deployment/traffic activation. Preserve all recovery snapshots.
+
+
+## M4-P2.8 step 1 — Worker-level Access establishment result (2026-12-12)
+
+- Step 1 is not independently executable while the target Worker resource is absent. Live GET of the Worker script, settings and subdomain each returned HTTP 404 / error 10007 (Worker does not exist).
+- Revalidated the existing hostname Access app: app `68e77705-9214-4999-b3b0-67acee81a466`, name `Career Radar M4 Staging Bridge`, exact domain `career-radar-m4-staging-bridge.happytiswis.workers.dev`, type `self_hosted`, session `1h`, allowed IdP `133aee76-9891-4b89-8932-cad662fb77a6`.
+- Revalidated its only policy: `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`, Allow, precedence 1, Include exact `happytiswis@gmail.com`, empty Exclude and Require. This is hostname-level protection and remains intact.
+- Access organization `deny_unmatched_requests=false`; account-wide setting was not changed.
+- Current Cloudflare Workers documentation says Worker-level Access for `workers.dev` / Preview URLs is enabled in the Cloudflare dashboard: Workers & Pages > select Worker > Settings > Domains & Routes > Enable Cloudflare Access; then Manage Cloudflare Access to customize policy. This UI action cannot be performed on a Worker that does not yet exist. The inspected account API exposes Access app/policy CRUD and Worker script APIs, but no per-Worker Access toggle endpoint.
+- Therefore step 1 cannot be completed before initial Worker resource creation. Do NOT upload the present config as-is: it still sets `workers_dev: true`. The safe sequence must be proven before version upload: create a Worker with public `workers_dev` exposure disabled and no routes, then establish Worker-level Access in the dashboard before any workers.dev endpoint is enabled. Confirm in current dashboard whether Access can be enabled while workers.dev is disabled; if not, obtain a documented atomic enable-and-protect path from Cloudflare support/docs before proceeding. Do not temporarily expose an unprotected hostname.
+- No Cloudflare writes were made in this step. No Worker, version, secret, route, subdomain or production resource was created/modified. No Supabase operation or recovery-snapshot operation occurred.
+- Main P2.8 branch and PR #507 remain dedicated/open/draft; runner P2.8 branch and PR #477 remain dedicated/open/draft. Both handovers and staging README were updated to record this sequencing constraint.
+
+
+## M4-P2.8 non-public bootstrap implementation — 2026-12-12
+
+- Updated staging-only `cloudflare/m4-staging/wrangler.jsonc` to `workers_dev: false` (previously true); retained `preview_urls: false`, no routes, no production bindings, staging Supabase URL and candidate limiter namespace 1003.
+- Updated config regression to require `workers_dev === false`. Updated staging README with the non-public bootstrap rule: keep workers.dev disabled until Worker-level Access is attached and independently verified.
+- Exact-head GitHub Actions run `48990396220` (run 49) on head `3f4decb605e34d895f19e5fc874f2159cfe1a9a3` completed SUCCESS. Isolated Worker tests passed; pinned Wrangler 4.36.0 dry-run passed; generated bundle/staging contract verifier passed. This workflow contains no Cloudflare credentials and did not provision/deploy.
+- Cloudflare Workers Access current documentation (2026-11-02) confirms a Worker-level Access application uses a `worker` destination with the Worker ID and protects all associated domains, including workers.dev and previews. It is created by POST /accounts/{account_id}/access/apps. The existing P2.7 hostname-only app is separate and remains unchanged.
+- Cloudflare Script Upload API multipart metadata schema was inspected. It has no `workers_dev` property; workers.dev routing is a separate subdomain setting/operation. However the API script upload creates an immediately deployed upload/version, and Cloudflare docs warn Version URLs remain enabled independently of workers.dev and preview URL toggles. Thus a first upload may create a version URL before a Worker-level Access app can be attached. No verified atomic non-public upload/Access-attach sequence is established. Do not upload yet; do not assume `workers_dev:false` alone blocks version URLs.
+- No Cloudflare write was performed in this continuation. Worker still absent; no version, Access worker-destination app, secret, route or subdomain change. Existing hostname Access app and exact owner policy remain intact. Account-wide `deny_unmatched_requests=false` unchanged. Namespace 1003 remains candidate. No Supabase mutation, production change, PR merge or recovery snapshot operation.
+- Required next resolution: establish a supported Cloudflare workflow/API that can create the Worker and attach Worker-level Access before any version URL is publicly reachable, or obtain Cloudflare confirmation that first upload with workers.dev/preview disabled has no publicly routable version URL. Keep all production and recovery boundaries unchanged.
+
+
+## M4-P2.8 step 2 — non-public Worker creation and Access binding (2026-12-12)
+
+- Cloudflare's current Version URLs documentation confirms that when no per-Worker Version URL setting exists, Version URLs follow the workers.dev route: disabled when workers.dev is disabled. Explicit `preview_urls: false` also disables Version URLs and aliases. URL format is `<version-prefix>-<worker-name>.<subdomain>.workers.dev`. Official docs: https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/
+- Cloudflare Access API supports a `worker` destination with immutable Worker ID/tag; documentation says this protects all requests routed to that Worker, including preview deployments. Official docs: https://developers.cloudflare.com/workers/configuration/cloudflare-access/
+- Created the dedicated Worker `career-radar-m4-staging-bridge` by API upload. Initial uploaded artifact was a fail-closed 404 bootstrap stub with no bindings/secrets. API confirmed per-Worker subdomain `enabled=false` and `previews_enabled=false`.
+- Worker immutable ID/tag: `0dafedfff01b4befa33d6498608cfef3`.
+- Only after the disabled route state was verified, updated the existing staging Access app `68e77705-9214-4999-b3b0-67acee81a466` to add a Worker destination for that immutable ID, retaining the existing public-host destination, identity provider and exact-owner policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`. Read-back confirmed the Worker destination and policy: Allow exact email `happytiswis@gmail.com`, no Exclude or Require rules, IdP `133aee76-9891-4b89-8932-cad662fb77a6`, 1h session.
+- After Worker-level Access was read-back verified, uploaded the actual staging `worker.mjs` runtime with only the non-secret `SUPABASE_URL` plain-text binding. Post-upload read-back again confirmed `workers_dev=false`, `previews_enabled=false`, Worker Access destination present, exact-owner policy intact.
+- No public endpoint was activated. No secret was written. `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY` remain unwritten. `MCP_LIMITER` binding remains pending because namespace 1003 is only a candidate and not yet reserved/verified.
+- Existing hostname Access app was extended in place; no duplicate Access app was created. Account-wide `deny_unmatched_requests=false` was not changed.
+- No production Worker, route, Supabase resource, deployment or recovery snapshot was modified. The staging Worker currently has no public route and remains unavailable to anonymous/public traffic.
+- Follow-up required: verify/reserve namespace 1003, bind rate limiter, then provision encrypted staging secrets only after protection is rechecked. Keep workers.dev and Version URLs disabled until a separately approved activation step.
+
+
+## M4-P2.8 Step 2 regression and final read-back — 2026-12-12
+
+- Main exact-head CI run #52, run ID `48991298135`, head `2aaf4cb9ef43b95fc5403f5e57ab4eb065a4f22d`: SUCCESS. Isolated Worker security/config tests, Wrangler 4.36.0 dry-run and generated bundle/staging-contract verification all passed. This is validation only, not a deployment.
+- Runner PR workflow run #1164, run ID `48991309916`, head `edd105f59d182d2eb8402fd81ef8c2462ec188c4`: FAILED in the private full-suite workflow before test execution. The private checkout attempted to fetch runner PR SHA `edd105f59d182d2eb8402fd81ef8c2462ec188c4` from the separate private source remote and received `upload-pack: not our ref`; subsequent missing-module / tests-directory errors are downstream of the failed checkout. No runner code was changed by this documentation-only PR. Do not classify this as an M4 Worker regression; investigate private checkout ref mapping separately.
+- Final live Cloudflare read-back: Worker script `career-radar-m4-staging-bridge`, immutable tag `0dafedfff01b4befa33d6498608cfef3`, latest version `41802177-2cb1-4265-8a68-aaed62ee17df`, two versions (fail-closed bootstrap then runtime).
+- Final per-Worker routing: `enabled=false`, `previews_enabled=false`; Worker routes array empty. Account workers.dev subdomain remains `happytiswis`. No public route or Version URL is active.
+- Final Access read-back: existing app `68e77705-9214-4999-b3b0-67acee81a466` contains the exact Worker destination and existing hostname destination. Policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` is Allow exact email `happytiswis@gmail.com`, no Exclude/Require, IdP `133aee76-9891-4b89-8932-cad662fb77a6`, session `1h`.
+- Account Access organization `deny_unmatched_requests=false` re-read unchanged. No secret material written; no rate-limit namespace binding yet. Production and recovery snapshots untouched.
+
+
+## M4-P2.8 Step 3 — limiter reserved; encrypted secret handoff prepared (2026-12-12)
+
+- Live inventory read every deployed Worker settings object. Only existing account rate-limit namespace IDs were 1001 and 1002 on `career-radar-bridge`; namespace 1003 was not bound anywhere. The staging Worker had no rate-limit binding before this step.
+- Uploaded a staging-only Worker version with `MCP_LIMITER` bound to namespace `1003`, limit 30 per 60 seconds, and the existing staging Supabase URL. Cloudflare read-back confirms `type=ratelimit`, `namespace_id=1003`, `simple.limit=30`, `simple.period=60`. Binding reserves the namespace for this Worker.
+- The first API attempt used numeric namespace_id and Cloudflare rejected it (HTTP 400, code 10021); no version was created by that failed attempt. Retried using the string form, matching Cloudflare's existing binding representation; upload succeeded and was verified.
+- Immediately before and after upload, rechecked the exact Worker Access destination, policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` (Allow exact email `happytiswis@gmail.com`, no Exclude/Require), allowed IdP `133aee76-9891-4b89-8932-cad662fb77a6`, and 1h session.
+- Per-Worker routing read-back remains `enabled=false`, `previews_enabled=false`; no Worker routes. Account-wide `deny_unmatched_requests=false` unchanged.
+- No encrypted secret values have been written yet. Live secret metadata inventory is empty. The three approved values are not present in ChatGPT context and must not be pasted into chat: the owner-sub must be captured locally with the existing JWT verifier, the staging Supabase service-role key must be entered through a hidden local prompt, and the bridge key must be generated locally.
+- Added `scripts/provision-staging-secrets.ps1`: validates the pinned Wrangler session against the exact Cloudflare account; refuses to overwrite existing target names; runs the local owner-sub JWT verifier; prompts for the staging service-role key as SecureString; generates a 256-bit random bridge key; sends each secret only via Wrangler stdin (never process arguments or output); and verifies secret names only. It stores the bridge key and owner-sub in Windows CurrentUser DPAPI-protected files for the MCP client. `scripts/show-staging-client-credentials.ps1` locally reveals these only when the owner explicitly runs it. Neither script commits or prints values during provisioning.
+- The owner must perform one local secure step to complete secret injection: run the provisioning script from the staging scripts directory in Windows PowerShell. Do not send the cookie, owner-sub, bridge key, or Supabase key to ChatGPT. After that, perform a live Cloudflare metadata-only secret-name read-back and final regression tests.
+- Updated isolated config tests to statically verify the secure provisioner safeguards. No production changes, Supabase data/schema mutations, public endpoint activation, PR merge, or recovery snapshot changes.
+
+
+## M4-P2.8 Step 3 secret provisioner hardening
+
+- Added local JWT claim validation for the Supabase key before any write: the decoded staging key must identify project ref `npkwdaugcymjjxatwaci` and role `service_role`. No key is transmitted to the assistant or logged.
+- Added exact Windows PowerShell invocation instructions for the owner-operated secret injection and DPAPI credential retrieval helper. The assistant cannot securely obtain the user's local Access cookie, owner subject, or Supabase key; do not request them in chat.
+- Secret metadata remains empty pending that local step. Do not claim secret injection is complete until Cloudflare metadata lists all three approved names.
+
+
+## M4-P2.8 Step 3 exact-head regression evidence — 2026-12-12
+
+- Main PR #507 head `3f2b2627488c2b83ff7feb809476396dd674eec6`, workflow run #63 / `48992548809`: SUCCESS. The new PowerShell provisioner and DPAPI helper parsed successfully under PowerShell on GitHub Actions; Node isolated Worker tests passed; pinned Wrangler 4.36.0 dry-run passed; generated bundle/staging-only contract verifier passed. No deploy occurred in CI.
+- Runner PR #477 head `b9841bf95fbd73c384804b0484ed41eef83ee52c`, workflow run #1167 / `48992429096`: FAILED before private tests could run. The private checkout tried to fetch runner PR commit `b9841bf95fbd73c384804b0484ed41eef83ee52c` from the separate private retrieval remote and Git returned `upload-pack: not our ref`. Later missing-module / tests-directory errors are downstream. This PR is documentation-only; no runner runtime changed. Do not treat this as a staging Worker regression.
+- Final Cloudflare read-back: `MCP_LIMITER` namespace 1003 / 30 per 60 seconds; exact Worker Access destination and exact-owner Allow policy retained; workers.dev=false, Version URLs=false, no routes; account-wide `deny_unmatched_requests=false` unchanged.
+- Cloudflare secret metadata remains empty. No values have been written. Owner must run the local secure provisioner once; after that, re-read secret names only and rerun live checks. Do not request secrets in chat.
+- Both PRs remain open/draft/unmerged. Production, Supabase data/schema, public traffic, and recovery snapshots untouched.
+
+
+## Final Step 3 CI rerun — 2026-12-12
+
+- Main PR #507 latest head `eaff23475ae8b893b33590d615579df6aebdbbe4`, run #64 / `48992645081`: SUCCESS. PowerShell parser validation, Node contract tests, pinned Wrangler dry-run, and generated bundle verifier all passed. No deploy.
+- Runner PR #477 latest head `ed7a57e88d54376a9892c5489a1a2482f307d511`, run #1168 / `48992652734`: FAILED at the same pre-suite private checkout boundary. Private source remote reports `upload-pack: not our ref ed7a57e88d54376a9892c5489a1a2482f307d511`; follow-on missing-module and test-discovery failures are downstream. Runner PR remains documentation-only.
+- This does not block the isolated main Worker tests, but full runner regression remains unverified until private-ref mapping is corrected.
+- No secret values written; live Cloudflare secret-name list remains empty. Await owner-local secure provisioner run, then metadata-only secret verification and final live tests.
+
+
+# M4-P2.8 SECURE DASHBOARD SECRET PATH AND PRIVATE-CHECKOUT ROOT CAUSE — 2026-12-12
+
+- Cloudflare official documentation confirms direct owner-operated secret entry without laptop setup: Workers & Pages -> staging Worker -> Settings -> Variables and Secrets -> Add -> select Secret -> enter exact name and value -> Deploy. Secret values are hidden in Dashboard/Wrangler after creation. The final Deploy activates a new Worker version, so it is a staging-only version activation and must be followed by a live isolation read-back. No deploy action was taken by ChatGPT.
+- Live staging Worker read-back: `career-radar-m4-staging-bridge`; limiter namespace 1003; `SUPABASE_URL` plain-text binding; workers.dev disabled; previews disabled; routes empty; exact-owner Access Allow policy, empty Exclude/Require, 1h session. Secret metadata is empty.
+- Runner PR #477 exact-head run #1170 / `48993810942` failed before tests. The job log proves `PRIVATE_REF` was empty and the PR title did not match a mapped candidate; fallback selected the runner PR head SHA `ceb7989ebbb6b9e54a2f528528df86666fa9cb15` and attempted to fetch that unrelated SHA from the private source repository. Git returned `upload-pack: not our ref`; subsequent missing-module/test-discovery diagnostics were downstream because private checkout never succeeded.
+- Correct paired source branch is `feat/m4-p2.8-controlled-staging-provisioning-20261212` in `happytiswis-sudo/engineering-career-radar`. A dedicated runner workflow fix must map a clear M4 staging trigger to this branch, resolve its current branch SHA, and assert checkout SHA equality before any tests. Do not map the runner SHA into the private source repo.
+- M4 remains NOT ACCEPTED. Three staging-only encrypted secrets are still absent: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`. Never paste values into ChatGPT, GitHub, PRs, or logs. Owner Dashboard entry is the secure no-laptop route.
+- No runner runtime code, production resources, Supabase schema/data, public traffic, or recovery snapshots changed. PR #477 remains open/draft/unmerged; M5 remains gated.
