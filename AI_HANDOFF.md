@@ -1,3 +1,198 @@
+# M4-P2.9.1 COMPLETE MIGRATION MANIFEST — 2026-12-12
+
+## Scope, provenance and safety
+- Inspected all 41 SQL files under `supabase/migrations/` on authoritative branch `feat/m4-p2.8-controlled-staging-provisioning-20261212`, tree SHA `ec258d5977fd0e306a3fa98201ed5ee39e7a0d1e`.
+- Inspected the full M4 Worker source `cloudflare/m4-staging/worker.mjs` (blob `f20afc0cdbfbb83e594d3532c43c7e7ec586a539`), Wrangler config (blob `fa6f17fd04801c22b7be5ec7e650ee792e551e10`), Supabase README, all repository workflow paths, the archived-history workflow, and M4 SQL integration test + disposable fixture.
+- Re-read both handovers before this milestone.
+- Read-only only: no database DDL/DML, migration apply, secrets, Auth users, project settings, Cloudflare, deployments, PR merges, production, main, or recovery snapshots were changed. The only permitted writes for this milestone are these two AI handover documentation files on their existing dedicated branches.
+
+## Complete 41-file manifest
+Notation: T=created tables; F=created/replaced functions; Tr=triggers; I=indexes; RLS=RLS/policies; G=grants/revokes; D=data mutation/destructive behavior; Dep=important dependency. Every filename below was fetched from the branch and its blob SHA recorded.
+
+1. `20261101221950_career_radar_user_workspace_auth.sql` — SHA `a65855e271a27c82ba46b7ec887d27fa5ace0e50`. T: public applications, notification_preferences, notifications. F: `career_radar_touch_updated_at`. Tr: applications + preferences updated-at triggers. I: applications user/updated, notifications user/created. RLS enabled on all 3; 4 owner policies (applications, prefs, notification read, notification update), initially email-claim + auth.uid checks. G: authenticated CRUD on applications, select/insert/update prefs, select/update(read_at) notifications. Dep: Supabase `auth.users`; owner email claim.
+
+2. `20261102170000_career_radar_finalize_scan_run.sql` — SHA `8da7a25c84854dc54f792b92e401ce7d4d2775ad`. F: replaces finalize_scan_run (drops old 5-arg overload) and creates get_scan_history. G: revokes public/anon/authenticated and grants service_role. Dep: private `scan_runs`, `scan_jobs` (not created by this migration set).
+
+3. `20261102181634_career_radar_history_management.sql` — SHA `267849d5741c360ac3c3cd3f979dd5bfbaba6fb3`. F: get_scan_history, get_scan_jobs, delete_scan_jobs, delete_scan_run_jobs, delete_scan_runs. G: destructive functions service_role only. D: functions delete rows from private scan_jobs and scan_runs. Dep: private scan_runs + scan_jobs.
+
+4. `20261103120000_harden_n8n_trigger_function_search_paths.sql` — SHA `005895d3927ef8fd29cf79855d72ef2638ac6997`. Alters search_path on existing `public.increment_workflow_version()` and `public.prevent_deployment_key_delete()`. No create definitions in this migration set; hard external n8n-schema prerequisite on a fresh Supabase project.
+
+5. `20261104085000_career_radar_workspace_auth_check.sql` — SHA `3368ad073da5316b996c72a990fd37e23b6f8d6e`. F: `career_radar_workspace_authorized()`. G: execute to authenticated; public/anon revoked. Depends on JWT email/workspace allowlist semantics.
+
+6. `20261104140840_career_radar_normalized_applications.sql` — SHA `f09cf2306cc03a066812aedc99e5e5c6d65a4138`. T: public application_statuses, application_details, application_status_history, application_notes; alters applications. F: touch_application_child_updated_at, record_application_status, save_application. Tr: details, notes, application status-history. I: applications id/user unique; details score; status history user/time; notes user/time; applications user/status and follow-up partial index. RLS enabled on 4 new tables; owner policies for statuses/details/history/notes. G: service-role save RPC; authenticated/service_role table privileges. D: seeds 6 status rows with upsert; backfills detail snapshots and initial status history from existing application JSON. Dep: migration 1 tables, auth.users, status FK.
+
+7. `20261104141740_career_radar_application_fk_indexes.sql` — SHA `64b36243dfb8f0b50c78cdd2252cd15edbd61645`. I: status_history app/user, status_history from_status, notes app/user.
+
+8. `20261104142227_career_radar_application_status_fk_indexes.sql` — SHA `fd1d7bbb6a327345790918cd604cfdce7e0c791b`. I: applications current_status, status_history to_status.
+
+9. `20261105195100_career_radar_auth_uid_owner_policies.sql` — SHA `60dd7dfae64ccd342b4070518c92949c4fe79e94`. Re-enables RLS and replaces 5 application policies (applications, details, notes, history, statuses) with auth.uid()-based owner checks. No tables/functions.
+
+10. `20261105201500_career_radar_scan_diagnostics_jsonb.sql` — SHA `b7c5764b2aacca0264ca80d0674731e0a0cbf817`. Replaces finalize_scan_run with diagnostics JSONB signature; drops old overload; service_role-only execution. Dep: private scan_runs.
+
+11. `20261105214500_career_radar_private_service_role_grants.sql` — SHA `0369f7d8ba02f85328d20b65f04cc414f28a65f7`. G: USAGE on career_radar_private and CRUD on private scan_runs/source_metrics to service_role. Does not create schema or either table; migration-order blocker on a clean DB.
+
+12. `20261106130000_career_radar_source_telemetry.sql` — SHA `5f98752809b559b2dfeca0e4a60f906077baab77`. F: get_scan_diagnostics; service_role-only. Dep: private scan telemetry objects.
+
+13. `20261106130500_career_radar_source_metrics_and_finalize.sql` — SHA `bff3c059ab813895b16cc62167edb407d3dd6b7f`. F: upsert_source_metrics, replaces finalize_scan_run. G: service_role-only. D: deletes existing source_metrics for a run and reinserts aggregate rows; updates scan_runs. Dep: private scan_runs + source_metrics.
+
+14. `20261109145935_career_radar_retrieval_identity_registry.sql` — SHA `4dc4cde65e959ac1ca58e5648a551a178c8aeb04`. T: career_radar_private.retrieval_identity_registry. F: reconcile_retrieval_identity_hashes. RLS enabled, no browser policies; service_role table/RPC only. Dep: career_radar_private schema, which is not created until migration 17.
+
+15. `20261113160000_career_radar_verified_scan_telemetry.sql` — SHA `4e1ee25a99f434c8900a8c468da092f03536b25d`. F: replaces finalize_scan_run and get_scan_history; creates record_scan_telemetry. Service_role-only. Dep: private scan_runs/scan_jobs/source telemetry.
+
+16. `20261114130000_ai_assessment_terminal_outcomes.sql` — SHA `8a780916251d9d95fa6b1b1f2d7ed221b57a6e6c`. Alters private scan_runs with AI assessment reconciliation CHECK, first NOT VALID then VALIDATE. Dep: private scan_runs and safe_event JSONB.
+
+17. `20261114150000_career_radar_chrome_extension_private_storage.sql` — SHA `ad7fcc5c50770dafdfa5a1d42991646f9762c199`. Creates career_radar_private schema and 4 tables: extension_pairing_codes, extension_tokens, extension_runs, extension_discoveries. I: 3 extension run/discovery indexes. RLS enabled on all 4, no browser policies. G: service_role table/sequence privileges; also grants schema/table privileges to anon/authenticated (RLS remains enabled). Attempts grants on `career_radar_private.unified_results_feed`, whose definition is absent from the 41 migrations. Comment: intentionally isolated from n8n tables.
+
+18. `20261114150500_career_radar_extension_atomic_pairing.sql` — SHA `3e1e93ebd4917eca285c75f813f2ca2e2cac0d47`. F: private consume_extension_pairing_code (SECURITY INVOKER); public/anon/authenticated revoked, service_role execute only.
+
+19. `20261114151000_career_radar_extension_service_api_schema.sql` — SHA `452e63259f3c8085f5bd0b5bdbc761298266b2f7`. G: USAGE on career_radar_private to service_role.
+
+20. `20261114151500_career_radar_extension_private_permissions.sql` — SHA `54ce0fb698e5600245634db815187f08a3e91e42`. G: broad schema/table/sequence privileges granted to anon/authenticated and service_role. RLS on extension tables is enabled but no browser policies exist; review this privilege/RLS combination as a security gate.
+
+21. `20261114160000_career_radar_extension_public_service_rpcs.sql` — SHA `2def262ab161592b41cd0bfce510769fa1d49dfe`. F: extension_provision_pairing, extension_pair, extension_authenticate, extension_create_run, extension_revoke_token (SECURITY DEFINER). Explicitly revokes public/anon/authenticated and grants service_role only. Dep: extension private tables and consume pairing flow.
+
+22. `20261114180000_career_radar_extension_batch_ingestion_lifecycle.sql` — SHA `191f3dc3f1bf11d62dfaf36d84f4e150c04294f0`. F: extension_ingest_batch, extension_update_run, extension_get_runs (SECURITY DEFINER); service_role only. Dep: extension_runs/discoveries.
+
+23. `20261114211500_career_radar_extension_search_checkpoints.sql` — SHA `249ba6a19bdc654d92ec1e0bbe7eb24f7eabdd44`. Replaces extension_update_run checkpoint behavior; service_role only.
+
+24. `20261115090000_extension_pairing_private_delivery.sql` — SHA `64fbdaa35b5aac867f3315c1f1db285124cc9127`. T: private extension_pairing_delivery. I: expiry. RLS enabled, no policies; service_role select/insert/delete. F: extension_store_pairing_delivery. Dep: career_radar_private schema.
+
+25. `20261115104500_career_radar_extension_direct_token.sql` — SHA `cdba646d88e193087c3a09789df30abf687b4409`. F: extension_create_direct_token; service_role only.
+
+26. `20261115220000_career_radar_extension_results_management.sql` — SHA `fba7b152c68be6259ec467a5431acc77b400bcfe`. F: extension_admin_list_runs, extension_admin_list_discoveries, extension_admin_delete_runs (SECURITY DEFINER); service_role only. Delete RPC mutates extension run/discovery rows.
+
+27. `20261116120000_career_radar_extension_ai_assessment.sql` — SHA `1019dfc61fbaad60409d8e8e85cab495957888fa`. F: extension_claim_assessments, extension_complete_assessment, extension_fail_assessment (SECURITY DEFINER); service_role only.
+
+28. `20261116123000_career_radar_extension_stop_and_delete_runs.sql` — SHA `293fd424c09e06b2c405df87947af712e63a0475`. Replaces extension_admin_delete_runs behavior; service_role only.
+
+29. `20261116130000_career_radar_extension_detail_enrichment.sql` — SHA `537cdfb622dfb6e7cfdb1bbddd830127aba2d4a0`. F: extension_enrich_discovery; service_role only.
+
+30. `20261116131500_career_radar_extension_detail_scope.sql` — SHA `4c085f67a78cf2ac30d1c72fcca58425aa1a34c8`. Replaces extension_create_direct_token scope behavior; service_role only.
+
+31. `20261116143000_career_radar_extension_assessment_run_scope.sql` — SHA `25e02b76221cca22d01c4d35a458e2e07acb0616`. Replaces extension_claim_assessments with run-scoped signature; service_role only.
+
+32. `20261116190000_career_radar_storage_usage_snapshot.sql` — SHA `27b8f469f9796bb85de99c47cc8dda294ed02bf2`. F: storage_usage_snapshot; service_role only. Depends on storage usage source objects in the existing app environment; inspect body before replay.
+
+33. `20261123230000_career_radar_results_workbench.sql` — SHA `479f874badb8d3a0bb6654977f55d3c9aa1468dd`. T: private result_views, result_feedback. I: owner/updated and owner/run. RLS enabled, no policies; service_role table access. F: list/upsert/delete_result_view, list/upsert_result_feedback. Depends on scan_jobs and `career_radar_private.unified_results_feed` referenced by comments/queries, but no unified_results_feed definition appears in migration set.
+
+34. `20261124110000_career_radar_extension_discovery_filters.sql` — SHA `cba42286ae6216e5172d14ecb5c98371f4d7ffb2`. F: extension_admin_list_discoveries_v2; service_role only.
+
+35. `20261124120000_career_radar_scan_history_quality_status.sql` — SHA `0a5a513f24af7ac3fcfa7a68b5cdebc51541e675`. Replaces finalize_scan_run and get_scan_history quality/status logic. Dep: private scan_runs/scan_jobs.
+
+36. `20261124130000_career_radar_extension_detail_assessment_transition.sql` — SHA `c5ece59b00dc448a32122e7398feef01bd9418ec`. Replaces extension_enrich_discovery transition logic; service_role only.
+
+37. `20261124150000_career_radar_extension_full_detail_claim_guard.sql` — SHA `3ee228f6f396c43c3dd6c3ce86ece6303c20ded8`. Replaces extension_claim_assessments, extension_complete_assessment and extension_admin_list_discoveries_v2; service_role only.
+
+38. `20261207235900_verified_application_outcome_learning.sql` — SHA `c62243ef9fa47ef9195a0633326d2f5cc54ecfee`. T: private verified_application_outcomes; I: owner/verified and owner/concepts; RLS enabled, no policies; service_role only. Creates schema if missing. Explicit comment: source-only until separately reviewed and explicitly deployed. Depends on public applications and unique (id,user_id) key.
+
+39. `20261208090000_verified_application_outcome_rpc.sql` — SHA `bce911f97aea2ab5b600bbf0fbc3cbf68728e379`. F: record_verified_outcome, list_verified_outcomes. Explicit comment: apply only after matching Worker release reviewed and deployed through separate production release gate. Keep out of initial M4 staging package unless its own feature gate is approved.
+
+40. `20261210140000_hr_acceptance_reports_private.sql` — SHA `74212843e35cfc7f9e2126f79e9f13c5a4fd5af8`. T: private hr_acceptance_reports; I: created and expiry. RLS enabled, no policies; service_role only. F: purge_expired_hr_acceptance_reports, store_hr_acceptance_report, list_hr_acceptance_reports, get_hr_acceptance_report (SECURITY INVOKER per migration comments). Encrypted report bodies expected before reaching schema.
+
+41. `20261212130000_m4_application_command_ledger.sql` — SHA `494acd6253b38e3f0e2518ce6beba9c1ca65a365`. T: public career_radar_application_commands; I: user/time. RLS enabled, no browser policies; revoke all from public/anon/authenticated; service_role select/insert/update. F: career_radar_mcp_application_command (SECURITY DEFINER, fixed owner UUID, search_path pg_catalog/public; execute service_role only). Explicit comment: schema-only and intentionally not deployed by this change. Dep: auth.users, public applications, application_statuses, application_notes, unique applications(id,user_id), pgcrypto/gen_random_uuid.
+
+## Object inventory extracted across all 41 files
+
+### Tables created (18 total)
+- Public (8): `career_radar_applications`, `career_radar_notification_preferences`, `career_radar_notifications`, `career_radar_application_statuses`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`, `career_radar_application_commands`.
+- Private (10): `retrieval_identity_registry`, `extension_pairing_codes`, `extension_tokens`, `extension_runs`, `extension_discoveries`, `extension_pairing_delivery`, `result_views`, `result_feedback`, `verified_application_outcomes`, `hr_acceptance_reports`.
+- The migration set does NOT create the core private scan objects `scan_runs`, `scan_jobs`, `source_metrics`, or relation `unified_results_feed` (view/table type not established by migrations). Repository search and full SQL migration tree found no CREATE TABLE/VIEW definitions for these objects.
+
+### Function inventory (created/replaced)
+- Workspace/application: `career_radar_touch_updated_at`, `career_radar_workspace_authorized`, `career_radar_touch_application_child_updated_at`, `career_radar_record_application_status`, `career_radar_save_application`, `career_radar_mcp_application_command`.
+- Scan/history/telemetry: `career_radar_finalize_scan_run`, `career_radar_get_scan_history`, `career_radar_get_scan_jobs`, `career_radar_delete_scan_jobs`, `career_radar_delete_scan_run_jobs`, `career_radar_delete_scan_runs`, `career_radar_get_scan_diagnostics`, `career_radar_upsert_source_metrics`, `career_radar_reconcile_retrieval_identity_hashes`, `career_radar_record_scan_telemetry`.
+- Extension pairing/service: `consume_extension_pairing_code`, `career_radar_extension_provision_pairing`, `career_radar_extension_pair`, `career_radar_extension_authenticate`, `career_radar_extension_create_run`, `career_radar_extension_revoke_token`, `career_radar_extension_ingest_batch`, `career_radar_extension_update_run`, `career_radar_extension_get_runs`, `career_radar_extension_store_pairing_delivery`, `career_radar_extension_create_direct_token`.
+- Extension operations: `career_radar_extension_admin_list_runs`, `career_radar_extension_admin_list_discoveries`, `career_radar_extension_admin_delete_runs`, `career_radar_extension_claim_assessments`, `career_radar_extension_complete_assessment`, `career_radar_extension_fail_assessment`, `career_radar_extension_enrich_discovery`, `career_radar_extension_admin_list_discoveries_v2`.
+- Results workbench: `career_radar_list_result_views`, `career_radar_upsert_result_view`, `career_radar_delete_result_view`, `career_radar_list_result_feedback`, `career_radar_upsert_result_feedback`.
+- Other/deferred: `career_radar_storage_usage_snapshot`, `career_radar_record_verified_outcome`, `career_radar_list_verified_outcomes`, `career_radar_purge_expired_hr_acceptance_reports`, `career_radar_store_hr_acceptance_report`, `career_radar_list_hr_acceptance_reports`, `career_radar_get_hr_acceptance_report`.
+- Existing external functions altered but not created here: `public.increment_workflow_version()`, `public.prevent_deployment_key_delete()`.
+
+### Triggers
+- `career_radar_applications_touch_updated_at`
+- `career_radar_preferences_touch_updated_at`
+- `career_radar_application_details_touch_updated_at`
+- `career_radar_application_notes_touch_updated_at`
+- `career_radar_application_status_history_trigger`
+
+### Explicitly named indexes
+- Applications: `career_radar_applications_user_updated_idx`, `career_radar_applications_id_user_uidx`, `career_radar_applications_user_status_idx`, `career_radar_applications_user_followup_idx`, `career_radar_applications_current_status_idx`, `career_radar_applications_id_user_id_uidx`, `career_radar_application_commands_user_time_idx`.
+- Normalized child rows: `career_radar_app_details_user_score_idx`, `career_radar_app_status_user_time_idx`, `career_radar_app_notes_user_time_idx`, `career_radar_application_status_history_app_user_idx`, `career_radar_application_status_history_from_status_idx`, `career_radar_application_notes_app_user_idx`, `career_radar_application_status_history_to_status_idx`.
+- Extension: `extension_runs_owner_created_idx`, `extension_discoveries_owner_vacancy_idx`, `extension_discoveries_run_idx`, `extension_pairing_delivery_expiry_idx`.
+- Results/learning/HR: `career_radar_result_views_owner_updated_idx`, `career_radar_result_feedback_owner_run_idx`, `verified_application_outcomes_owner_verified_idx`, `verified_application_outcomes_owner_concepts_idx`, `hr_acceptance_reports_created_idx`, `hr_acceptance_reports_expiry_idx`.
+- Primary keys, UNIQUE constraints and implicit indexes are additional to this explicit CREATE INDEX inventory.
+
+### RLS and policy inventory
+- Public application tables with RLS and policies: applications, notification_preferences, notifications, application_statuses, application_details, application_status_history, application_notes. Migration 9 replaces 5 owner policies with auth.uid() ownership policies; notification policies from migration 1 still include email-claim checks. Status lookup policy permits authenticated SELECT.
+- Private tables with RLS enabled and no table policies in their migrations: retrieval_identity_registry, extension_pairing_codes, extension_tokens, extension_runs, extension_discoveries, extension_pairing_delivery, result_views, result_feedback, verified_application_outcomes, hr_acceptance_reports.
+- M4 command ledger: RLS enabled, no policies, browser roles revoked; service_role only.
+- No RLS is enabled/defined for the absent private scan tables in this migration set. Legacy README says those private scan tables were RLS-enabled without browser policies in the older `career-radar-n8n` project; that README is not a staging migration or bootstrap source.
+
+### Grant/revoke observations
+- Application schema grants authenticated owner access to public application rows; service_role is used for privileged save/RPC paths.
+- Scan/history/telemetry functions are generally revoked from public/anon/authenticated and granted to service_role.
+- Extension SECURITY DEFINER RPCs are generally explicitly revoked from browser roles and granted to service_role.
+- Extension private storage migration 17 and permissions migration 20 grant schema/table privileges to anon/authenticated while enabling RLS and defining no policies; this must be security-reviewed as a package, not assumed safe solely because RLS is enabled.
+- M4 ledger revokes browser-role table and function privileges and grants only service_role.
+- HR report functions are documented as SECURITY INVOKER; the HR table is RLS-enabled with no browser policies.
+
+## Dependencies, ordering and fresh-bootstrap proof
+
+### Hard missing prerequisites
+1. Migration 4 alters two n8n trigger functions that are not created anywhere in the 41 migration files. On the newly created staging Supabase project, read-only catalog checks confirm both functions are absent. A clean replay cannot pass this migration without the external n8n baseline.
+2. Migration 11 grants USAGE on `career_radar_private` and table privileges on `scan_runs` and `source_metrics`, but no earlier migration creates the schema or these tables. The first schema creation in the migration set is migration 17. Therefore ordered replay is blocked even if the external n8n prerequisite is separately satisfied.
+3. Migration 14 creates `career_radar_private.retrieval_identity_registry` before migration 17 creates the schema. It cannot succeed on a clean database unless the private schema is provisioned out-of-band.
+4. Scan RPCs in migrations 2, 3, 10, 12, 13, 15, 16, and 35 depend on `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics`, but those definitions are absent from all 41 SQL files.
+5. Migration 17 grants privileges on `career_radar_private.unified_results_feed`; no CREATE VIEW/TABLE definition exists in the 41 migrations. Results workbench migration 33 also depends on scan objects / unified results data.
+6. Migration 32 storage usage snapshot and the n8n integration migration require pre-existing app/platform objects; their complete fresh-install prerequisite set is not established by the 41-file set.
+7. `auth.users` is a Supabase-managed prerequisite, but no migration provisions the fixed M4 workspace owner. Current staging has zero auth users; the fixed owner UUID in Worker/M4 SQL must be provisioned and identity-mapped separately before owner-bound data or runtime tests.
+
+### Ordering dependencies
+- Applications base (1) -> normalized application schema/statuses (6) -> FK indexes (7,8) -> immutable owner policies (9).
+- Workspace auth check (5) relies on Supabase Auth/JWT identity.
+- Private schema and platform/scan baseline must exist before private grants, retrieval registry, scan telemetry, extension, results, HR or outcome features.
+- Extension storage (17) -> atomic pairing (18) -> service API grants (19/20) -> public service RPCs (21) -> batch lifecycle (22) -> search checkpoints (23); pairing delivery (24) and direct token (25) branch from extension storage.
+- Results workbench (33) depends on scan job/results source objects not defined here.
+- Verified outcomes table (38) depends on applications composite owner key and private schema; RPC (39) depends on table and matching Worker release gate.
+- HR report table/functions (40) are independent private feature, but depend on private schema and service_role.
+- M4 ledger (41) depends on applications base, normalized status/notes, composite (id,user_id) unique key, auth.users, service_role, and pgcrypto/gen_random_uuid.
+
+### Destructive/data-mutating SQL surface (not executed)
+- Idempotent DDL replacement: migration 1 drops/recreates two triggers; migration 2 drops an old function overload; migration 6 drops/recreates three triggers; migration 9 drops/recreates owner policies; migration 10 drops old finalize function overload.
+- Seed/backfill: migration 6 upserts six status rows and backfills application details and status history.
+- Data replacement: migration 13 deletes prior source_metrics for the target scan run before reinserting aggregates; it also updates scan_runs.
+- Upsert/update paths: migrations 6, 9, 13, 14, 23, 33, 34-37, 38-41 define RPCs or SQL that insert/update data; these are runtime effects, not executed by migration creation alone.
+- Explicit row-deletion RPCs: migrations 3 (scan jobs/runs), 26/28 (extension runs/discoveries), 40 (purge expired HR reports). These are function bodies; they do not delete rows merely by being created.
+- No DROP TABLE, DROP SCHEMA, or TRUNCATE TABLE statements were found in the 41 files. DROP FUNCTION/TRIGGER/POLICY statements are scoped to old overloads or idempotent replacement, not table destruction.
+
+## M4 Worker comparison
+- Worker source is dedicated `cloudflare/m4-staging/worker.mjs`; scope is GET `/mcp-internal/applications` and POST `/mcp-internal/applications/command`.
+- GET directly queries `public.career_radar_applications`; then `public.career_radar_application_details`, `public.career_radar_application_status_history`, and `public.career_radar_application_notes`.
+- Status list is hard-coded in Worker and must match `public.career_radar_application_statuses`: interested, applied, interview, offer, rejected, withdrawn.
+- POST calls RPC `public.career_radar_mcp_application_command`; migration 41 creates it and its ledger table `public.career_radar_application_commands`. RPC additionally updates applications/statuses or inserts notes.
+- Owner UUID is fixed in Worker and migration 41: `8c83077c-6e1a-4c5e-b15f-30e69617d997`. Supabase Auth owner record is absent in staging.
+- Worker requires secrets `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`, SUPABASE_URL, and `MCP_LIMITER`; secret values were not read. Wrangler config points to dedicated staging Supabase project and namespace 1003.
+- The M4 application dependency set is migrations 1, 6, 7, 8, 9 and 41 plus required Supabase Auth/roles/extensions. It is not safe to replay the entire historical 41-file chain to satisfy M4.
+
+## Workflow and repository evidence
+- The workflow tree contains 18 workflows. `.github/workflows/migrate-history-to-supabase.yml` is manual `workflow_dispatch` and runs `python migrate_history_to_supabase.py` to import verified archived jobs from Hugging Face; it is NOT a schema migration runner and does not execute `supabase db push`.
+- No schema migration deployment workflow is present in the inspected branch workflow tree.
+- `supabase/README.md` documents legacy project `career-radar-n8n` (`plzjmyytuumxckbrrzlp`), not the new staging project. It says private scan tables existed in that older environment and notifications were schema-only. It is contextual evidence of out-of-band schema provisioning, not authoritative DDL for staging. Do not copy its assumptions into staging.
+- Repo search for CREATE TABLE/VIEW definitions of scan_runs, scan_jobs, source_metrics and unified_results_feed returned no results; migration tree is complete (41 files), and the only other SQL files are disposable M4 command-ledger tests/fixture, not production migrations.
+
+## Live staging read-only verification (repeated after manifest inspection)
+- Project `career-radar-m4-staging`, ref `npkwdaugcymjjxatwaci`, region `eu-west-1`, Postgres 17.12, status `ACTIVE_HEALTHY`.
+- Migration inventory: `{"migrations":[]}`.
+- Catalog query: public base tables 0; auth.users rows 0; career_radar_private schema absent; applications, details, status history, notes, statuses and M4 command ledger absent; scan_runs, scan_jobs, source_metrics and unified_results_feed absent; both n8n trigger functions absent.
+- These facts establish that staging is a clean Supabase platform project with none of the Career Radar application schema.
+
+## Classification / decision
+- Historical 41-file migration chain: NOT SAFE / NOT PROVEN as an empty-database bootstrap. It contains external n8n dependencies, private scan schema/table dependencies omitted from migration history, out-of-order schema creation, missing unified_results_feed relation, and feature-gated migrations.
+- M4-only path: isolate a reviewed minimal migration set for application tables/statuses/RLS/indexes/ledger, but first resolve source migration semantics, owner auth identity, security grants, and independent test coverage. Do not run 41 files blindly.
+- Deferred: verified outcomes table (38) source-only; verified outcomes RPC (39) blocked on matching Worker release review; M4 ledger (41) schema-only and intentionally not deployed.
+- No staging remediation executed. No migration manifest artifact/file was created; manifest is recorded here in handovers. No production or recovery snapshot touched. Both PRs #507 and #477 remain open, draft and unmerged.
+- Next step: produce a reviewed M4-only migration package in a separate dedicated branch, with a disposable PostgreSQL clean-bootstrap validation, and separately recover the missing private scan baseline for any broader historical replay. Keep all database changes separately authorized and staging-only.
+
+---
 # M4-P2.9 READ-ONLY STAGING DATABASE INVESTIGATION — 2026-12-12
 
 ## Scope and safety
