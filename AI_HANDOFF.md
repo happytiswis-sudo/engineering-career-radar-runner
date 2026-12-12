@@ -7187,3 +7187,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This is a pure helper/test slice only. No OAuth start/callback/disconnect routes, transaction persistence, token exchange, Graph calls, encrypted token store, schema migration, secret, app registration or live mailbox access has been added. Do not enable it as a production OAuth flow yet.
 - Automated test result is pending the PR workflow; do not claim tests passed until the exact branch checks finish.
 - M6 branch now includes design document, handover synchronization, pure helpers and tests. Next implementation gate is a reviewed one-time transaction store and encrypted token-store contract before callback/token exchange or Graph reads are implemented.
+
+
+## M6 first CI failure diagnosis and contained correction — 2026-12-12
+
+- Exact M6 branch workflow #48975045489 / job #150634457227 ran the new OAuth helper tests. Workspace source/contracts and React interaction tests passed; Worker syntax passed; the MCP Worker protocol/auth suite failed because one new test expected the Microsoft authorize URL without its final `/authorize` path segment. This was a test assertion error, not an OAuth implementation or Worker regression.
+- Corrected only `cloudflare/mcp-server/tests/outlook_oauth.test.js` to compare against the fixed full `OUTLOOK_AUTHORITY` constant. Correction commit: `34ba87dab67665876852db34633ae84bc5c937de`. Exact-head CI rerun is pending; no pass is claimed yet.
+- The M9 paired full private regression on runner PR #466 has now completed successfully on runner head `0e8f0b3ee1575d596ff6fcc15bce9d32d54d049c` and source candidate `ca5d38bad06668884531946a291b310ef7045fd4`; this is preparatory M9 security validation only. Defer M9 PR merge/final acceptance until expanded product M4–M8 are completed and the final programme acceptance is run.
+- M6 remains in implementation; no OAuth routes, transaction store, token exchange, Graph requests, token persistence, live credentials, mailbox access, draft/send operations, database migrations or deployments exist.
