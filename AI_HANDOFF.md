@@ -7320,3 +7320,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Rate-limit namespace `1003` remains available based on current active Worker bindings, but it is not formally reserved until the staging version binds it. Configured target remains 30 requests / 60 seconds, approximate and location-local.
 - Updated staging-only README, exact-owner subject helper, bundle verifier and config contract tests on dedicated implementation branch `feat/m4-p2.7-staging-provisioning-20261212`. Runner handover synchronized on `docs/m4-p2.7-staging-provisioning-20261212`. Exact-head Wrangler dry-run CI is still required after these corrections; P2.5's earlier dry-run is evidence only for its prior SHA.
 - No upload, version creation, deployment, secret write, Supabase mutation, production change, recovery snapshot change, or merge. Preserve all verified recovery snapshots. Stop before any operation capable of creating a Worker version.
+
+## M4-P2.7 exact-head staging regression setup — 2026-12-12
+
+- Main repository staging preparation branch now reconciles its runbook, local-only owner-sub helper and bundle verifier to the live Cloudflare workers.dev hostname `career-radar-m4-staging-bridge.happytiswis.workers.dev` and exact-owner email `happytiswis@gmail.com`. The actual JWT subject stays out of Git/chat/logs.
+- Regression tests assert the exact host and owner invariants, absence of stale values, plus existing staging-only Worker contract. Bundle verifier checks Access runbook/helper values independently of the JavaScript bundle, then checks Worker markers and rejects production hosts/local secret files.
+- Main CI workflow is test-only plus pinned Wrangler 4.36.0 `deploy --dry-run` and verifier. No Worker version upload, secret operation or deploy command is included.
+- This runner handover mirrors the M4-P2.7 Cloudflare staging provisioning boundary; no runner production runtime changes. Main feature branch: `feat/m4-p2.7-staging-provisioning-20261212`; runner handover branch: `docs/m4-p2.7-staging-provisioning-20261212`.
+- No Worker script upload/version, secret write, deployment, merge, Supabase modification, production change or recovery-snapshot operation occurred. Do not proceed beyond the no-version boundary.
