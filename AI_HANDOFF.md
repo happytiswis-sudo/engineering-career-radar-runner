@@ -7199,3 +7199,48 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - GitHub branch metadata subsequently showed the new branch at `68219fd080797eb7e442ed57eeee663e78f401a2`.
 - GitHub Contents API then returned 404 for file reads using the new branch ref. No implementation files were written; no speculative SQL or tests were committed. Next agent must re-read branch metadata/tree and use Git Trees/Blobs API via direct GitHub connection to inspect exact base tree, rather than using main as a substitute.
 - Current outcome: P2.9.4 branch initialized correctly, audit findings recorded, implementation not yet committed. Do not claim parity tests added or passed.
+
+
+---
+
+# M4-P2.9.4-A — EXACT GIT TREE RECOVERY — 2026-12-13
+
+## Handover preflight
+- Read the current private repository `AI_HANDOFF.md` on main (blob `f24cbcf7de69bdab28a0a2895f2c155e0b810d45`) and runner repository `AI_HANDOFF.md` on main (blob `cad409cecb1527ba69b3062851498ae136539d5f`) before work.
+- Respected the release boundary: no production/staging/legacy Supabase access, no Cloudflare access/deploy/config/secret change, no recovery snapshot read/write/delete, no merge, no deployment.
+- User prohibits opening or reading terms pages; none were accessed.
+
+## Exact P2.9.4 branch and tree
+- P2.9.4 branch: `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
+- Branch HEAD verified via GitHub Branches API: `68219fd080797eb7e442ed57eeee663e78f401a2`.
+- HEAD commit tree: `725e9f4e24606dc7e08d89c56b9928af5f46eb2c`.
+- Parent of HEAD: `7ad12d02ac1af87c115f27ca0bcba6a3536520f5`.
+- Git Trees API recursive response: `truncated=false`, exactly 443 entries.
+- Contents API on the branch works via direct GitHub REST `contents?ref=...`; earlier wrapper `fetch_file` 404 was a wrapper/ref-resolution issue, not missing source files.
+- P2.9.4 branch remains unchanged at HEAD `68219fd...`; no code commits or file writes made.
+
+## Base branch movement discovered
+- The P2.8 branch currently resolves to `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`, tree `c03508b85adbf7d3a8a9bda87c79b3063076e33a`.
+- P2.9.4 is intentionally pinned at the earlier P2.8 baseline commit `68219fd...`, whose tree is `725e9f4...`. P2.8 branch advanced after that point. Before implementation writes, decide whether to rebase/update P2.9.4 to the current P2.8 tip; do not silently move it.
+- P2.8 base tree includes `supabase/README.md` blob `d6bf28bb1af521864a4faaf663de3cfd7f4408ec` and 41 SQL migration files (including `20261114150000_career_radar_chrome_extension_private_storage.sql`, blob `ad7fcc5c50770dafdfa5a1d42991646f9762c199`). No `supabase/recovery/legacy-private/` files exist in this P2.8 tree.
+- Relevant workflow files in P2.8 tree: `.github/workflows/m4-staging-worker-tests.yml` (blob `c3c08f821d699aea5664063a319964d398c61e3d`) and `.github/workflows/deploy-cloudflare-dashboard.yml` (blob `046a983324a21ca10f67c11d7313b25af91e4845`). The latter is explicitly retired, manual-dispatch only, with job `if: false`; it does not deploy. Do not inspect Cloudflare itself.
+
+## Exact P2.9.3 source tree recovered
+- PR #508 remains OPEN and DRAFT; head `3080e14ff70cb4cd0d77b97509a6af6f48271c28`.
+- P2.9.3 head tree: `95da878403044f1b1a4f4eee36b9ddae7cd973a5`, recursive tree response `truncated=false`, 452 entries.
+- Comparing P2.8 baseline `68219fd...` to PR head `3080e14...`: status DIVERGED, ahead_by=12, behind_by=1. Compare reports exactly five added files (300 total additions, no deletions):
+  1. `.github/workflows/m4-p2.9.3-schema-baseline.yml` — blob `5c1da33bbfd57405d09218f0289dbbd0c54b5c3e`, 1,434 bytes.
+  2. `supabase/recovery/legacy-private/README.md` — blob `70ab4e3b1c38bcb083d16a19bcd06c0f5a4225b3`, 2,684 bytes.
+  3. `supabase/recovery/legacy-private/baseline/00_legacy_scanner_core.sql` — blob `1d156483af5f21b34231785a6a0630ae49db4476`, 7,460 bytes.
+  4. `supabase/recovery/legacy-private/baseline/01_unified_results_feed_reconstructed.sql` — blob `fa63d24193c9b071b824c28e9f809dbc107f2bf1`, 1,377 bytes.
+  5. `supabase/recovery/legacy-private/tests/bootstrap_contract.sql` — blob `60c335fd2915a5a42d1a7e4a7e5c9221a1b7af2b`, 4,550 bytes.
+- All five blob contents were fetched directly by SHA and reviewed. Their exact provenance and test behavior are recorded in the PR branch files. The baseline is reconstructed, not original historical DDL, except the embedded `scan_jobs` CREATE TABLE statement recovered from migration ledger version `20261102142434`.
+- Extension dependency: reuse migration `20261114150000_career_radar_chrome_extension_private_storage.sql` unchanged. It creates four extension relations and the extension view. The reconstructed `unified_results_feed` SQL replaces the view with the recovered current catalog definition after migration ordering.
+- P2.9.3 workflow runs disposable PostgreSQL 17, but its push trigger names only `feat/m4-p2.9.3-private-schema-baseline-20261212`; it will not run on pushes to P2.9.4 unless deliberately updated or a P2.9.4-specific workflow is added. PR path trigger includes recovery files/workflow/authoritative migration.
+- Existing P2.8 deployment workflow in this private repo is retired (`workflow_dispatch`, job `if:false`). The Cloudflare preview bot report on PR #508 is therefore not explained by this retired workflow. Do not infer source or production impact; do not access Cloudflare or trigger deployment.
+
+## P2.9.4-A result
+- Exact tree recovery is COMPLETE: both target trees, object counts, branch SHAs, relevant file paths, blob SHAs and SQL/workflow contents have been retrieved.
+- No source changes, tests, CI runs, deployments, merges or database operations were performed in P2.9.4-A.
+- P2.9.4-A is a Git metadata/source inspection step; no regression test was applicable or executed.
+- Next gate before P2.9.4-B: resolve P2.8 branch movement (current tip `b6d0801f...` vs P2.9.4 pinned base `68219fd...`) and decide whether to update P2.9.4 branch. Then build a manifest only from authoritative, clearly attributed catalog evidence. Do not treat reconstructed definitions as historical source.
