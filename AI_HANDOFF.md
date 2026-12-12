@@ -7162,3 +7162,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR tagged `[m9-mcp-hardening]` routes private-scanner-regression to this exact branch; its MCP security/protocol step runs `node --check cloudflare/mcp-server/worker.js` and `node --test cloudflare/mcp-server/tests/worker.test.js`.
 - Candidate changes: immutable Access `sub` pin, fail-closed Cloudflare rate-limit guard, no live tools absent Bridge/key/limiter/subject, privacy-safe preview logs, corrected MCP capability README, new tests.
 - Preview remains workspace-only; no deployment, secrets, Bridge binding, endpoint invocation, production scanner/report, production data write or R2 operation.
+
+
+## M9 MCP hardening implementation and regression — 2026-12-12
+
+- Main source PR #495: https://github.com/happytiswis-sudo/engineering-career-radar/pull/495; candidate branch `fix/m9-mcp-preview-hardening-20261212` (branch head is updated with its AI handover).
+- Runner validation PR #466: https://github.com/happytiswis-sudo/engineering-career-radar-runner/pull/466; workflow #48972941662; job #150627719240. Exact-ref checkout, merge and diff checks passed. Full suite was in progress at last check; do not record a pass until final conclusion and MCP test step are success.
+- Candidate adds immutable Access subject pin, fail-closed rate limiting (503/429), live-tool guard requiring Bridge/key/subject/limiter, privacy-safe preview logs, corrected MCP README and new Node tests.
+- No Access subject or rate-limit namespace has been guessed/provisioned. No non-production Bridge binding or preview deployment exists yet. Preview remains workspace-only and production disconnected.
+- No deployments, secret/config mutation, scanner/report execution, production writes, R2 operation or recovery snapshot changes. Preserve verified snapshots; production remains NO-GO.
