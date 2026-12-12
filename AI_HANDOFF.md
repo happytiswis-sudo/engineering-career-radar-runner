@@ -7184,3 +7184,34 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Namespace 1003 remains only a selected unique configuration identifier, not yet active or bound. Reconfirm its availability immediately before binding it to the staging Worker.
 - Required next manual action: in the Supabase Dashboard for `career-radar-m4-staging` (project ref `npkwdaugcymjjxatwaci`), open Project Settings → API Keys and use the secret/service-role key control to provision the staging-only credential. Do not paste the key into chat, GitHub, handovers, or logs. Use a secure secret-entry channel that writes it directly into Cloudflare Worker secret `SUPABASE_SERVICE_ROLE_KEY` for the dedicated staging Worker. If no secure direct-entry channel is available in this session, the user must perform that one secret entry in Cloudflare Dashboard. The key must never be exposed in source or client code.
 - M4-P2 remains incomplete; do not deploy until the staging credential, dedicated Worker configuration, required Access controls, rate-limit binding, and complete reviewed source configuration have all been verified.
+
+
+## M4-P2.1 standalone Applications Worker extraction — 2026-12-12
+
+- Dedicated source branch: `feat/m4-p2-standalone-applications-worker-20261212`, based on reviewed candidate `314754f89c011f91e90d478922dd19efde8ce190`.
+- New isolated source: `cloudflare/m4-staging/worker.mjs`; test suite: `cloudflare/m4-staging/worker.test.mjs`; test package manifest: `cloudflare/m4-staging/package.json`.
+- Extracted only GET `/mcp-internal/applications` and POST `/mcp-internal/applications/command` with exact source-contract dependencies: response helper, constant-time secret comparison, canonical payload hashing, status/UUID validators, and Supabase REST helper. Unrelated dashboard, extension, HR report, archive and R2 routes are excluded.
+- Preserved owner-sub equality, independent bridge-key auth, browser Origin rejection, fail-closed rate limiting before storage, fixed owner UUID filtering, bounded pagination/output, schema validation, idempotency hash, optimistic concurrency, and command RPC.
+- Added strict HTTPS Supabase project-host validation and a closed route/method allowlist. Tests use synthetic-only secrets and data.
+- No test execution result is claimed yet; CI/test run must pass before P2.1 can be marked complete. PR remains draft/unmerged.
+- No Cloudflare Worker/version/secret/binding/route/Access app was created or changed. No Supabase schema/data was changed. Production Workers, existing preview, and verified recovery snapshots remain untouched.
+
+
+## M4-P2.1 isolated Worker regression result — 2026-12-12
+
+- GitHub Actions workflow run `48984530450`, job `isolated-worker-tests`, completed successfully on Node `v22.23.5`.
+- Test output: 11 tests, 11 passed, 0 failed, 0 skipped. Covered authorization configuration, immutable owner identity, bridge key, Origin rejection, missing/throwing limiter, rate-limit ordering, missing service-role secret, HTTPS Supabase host restriction, route/method allowlist, owner-scoped list query, and idempotent command RPC contract.
+- PR #500 remains open/draft/unmerged. Source PR diff is limited to the new test workflow, AI handover, package manifest, isolated Worker source and tests; compare base is M4 implementation branch at candidate SHA `314754f89c011f91e90d478922dd19efde8ce190`.
+- Runner handover PR #471 remains open/draft/unmerged and documentation-only.
+- This validates unit/contract behavior with synthetic fixtures only; it is not a live Cloudflare, Supabase integration, Access-policy or deployment acceptance test.
+- No Cloudflare resource/version/secret/binding/route/Access application was created or modified; no Supabase data/schema was changed; no production or recovery snapshot was touched.
+
+
+## M4-P2.1 staging-project pin and final regression — 2026-12-12
+
+- Hardened storage endpoint validation to accept only the exact staging project hostname `npkwdaugcymjjxatwaci.supabase.co`; another otherwise-valid Supabase project is rejected before any network request.
+- Added a negative test for a different Supabase project hostname.
+- Latest workflow run `48984639618`, job `isolated-worker-tests`, completed successfully: 12 tests passed, 0 failed, 0 skipped on Node 22.
+- This is isolated unit/contract validation with synthetic fixtures. It does not prove live Supabase credentials, live Cloudflare Access, deployed rate limiting, or staging deployment.
+- Main PR #500 and runner handover PR #471 remain open/draft/unmerged. The main PR head includes the project-host pin and the final 12-test result is recorded here.
+- No Cloudflare Worker/version/secret/binding/route/Access application was created or modified. No Supabase schema/data changed. Production, existing preview and verified recovery snapshots remain untouched.
