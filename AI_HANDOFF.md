@@ -7340,3 +7340,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Main staging workflow run `48988574789` on SHA `c37f241d0b8e6a2b9e7a5ad6ff182ab3031b857b` again had 18/19 tests. The failed test expected a regex form of the hostname; verifier actually uses a string constant. Wrangler dry-run and bundle verification did not run.
 - Main branch corrected the test to compare exact string constants. Treat the forthcoming exact-head run as authoritative; this was test assertion mismatch, no Worker or runtime regression.
 - No Worker upload/version, secrets, deployment, production or recovery snapshot changes.
+
+## M4-P2.7 regression attempt 3 — stale-host negative assertion narrowed — 2026-12-12
+
+- Main workflow run `48988663252` on SHA `66ca25ca39e9598c45ec90a25516ac927893799c` reached 18/19 tests; only the stale-host negative assertion was over-broad and matched the new hostname's shared substring.
+- Main branch narrowed it to exact stale-host constant assignment. Fresh exact-head workflow will confirm. No Worker/secret/deployment/production/recovery changes.
