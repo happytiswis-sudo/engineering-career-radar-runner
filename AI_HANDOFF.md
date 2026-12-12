@@ -7184,3 +7184,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #466 head `895dfe7b07332bc7148a670bce1dad122b769969`; workflow #48973197908, job #150628526311.
 - Exact candidate checkout, revision assertion, isolated merge and diff checks passed. Focused MCP hardening regression failed; diagnostic step still running. The first preview-fixture omission was corrected on candidate before this run, so the new failure must be diagnosed from completed job logs before further code changes.
 - Do not merge or accept. No deployment, secret/Access policy/rate-limit namespace/Bridge binding changes, endpoint calls, scanner/report execution, production writes, R2 operations or recovery snapshot mutations. Production remains NO-GO.
+
+
+## M9 MCP focused regression correction — 2026-12-12
+
+- Current exact private source candidate: `fix/m9-mcp-preview-hardening-20261212`, SHA `e749ff19ede8cbac74e627ceaa0d5cc3ecfbc1cf`, source PR #495.
+- Workflow #48973542381/job #150629605595 passed exact candidate checkout/revision, isolated merge/diff checks, focused MCP security/protocol tests and Python module compilation. Full private Python suite still running; do not mark the overall regression successful or merge until all required steps/jobs complete successfully.
+- Earlier failed run #48973197908 used stale SHA `afe2ae67a9f8bdf3137882c4602ca2302e33cbf3`; logs identified the preview fixture missing `OWNER_SUB`. The fixture correction is present in the current candidate and the focused test now passes.
+- Deployment workflow #48973542383 explicitly skipped dashboard/Bridge deployments and post-deployment verification. No production changes, secret/config changes, scanner/report execution, R2 operations or recovery snapshot mutation. Production remains NO-GO.
