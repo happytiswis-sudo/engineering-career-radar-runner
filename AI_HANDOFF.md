@@ -7195,3 +7195,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Added strict HTTPS Supabase project-host validation and a closed route/method allowlist. Tests use synthetic-only secrets and data.
 - No test execution result is claimed yet; CI/test run must pass before P2.1 can be marked complete. PR remains draft/unmerged.
 - No Cloudflare Worker/version/secret/binding/route/Access app was created or changed. No Supabase schema/data was changed. Production Workers, existing preview, and verified recovery snapshots remain untouched.
+
+
+## M4-P2.1 isolated Worker regression result — 2026-12-12
+
+- GitHub Actions workflow run `48984530450`, job `isolated-worker-tests`, completed successfully on Node `v22.23.5`.
+- Test output: 11 tests, 11 passed, 0 failed, 0 skipped. Covered authorization configuration, immutable owner identity, bridge key, Origin rejection, missing/throwing limiter, rate-limit ordering, missing service-role secret, HTTPS Supabase host restriction, route/method allowlist, owner-scoped list query, and idempotent command RPC contract.
+- PR #500 remains open/draft/unmerged. Source PR diff is limited to the new test workflow, AI handover, package manifest, isolated Worker source and tests; compare base is M4 implementation branch at candidate SHA `314754f89c011f91e90d478922dd19efde8ce190`.
+- Runner handover PR #471 remains open/draft/unmerged and documentation-only.
+- This validates unit/contract behavior with synthetic fixtures only; it is not a live Cloudflare, Supabase integration, Access-policy or deployment acceptance test.
+- No Cloudflare resource/version/secret/binding/route/Access application was created or modified; no Supabase data/schema was changed; no production or recovery snapshot was touched.
