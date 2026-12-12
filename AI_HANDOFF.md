@@ -1,5 +1,28 @@
 # M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
 
+## Implementation and isolation
+- Dedicated branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, from the dedicated M4 development branch (not main).
+- Draft PR #508 targets `feat/m4-p2.8-controlled-staging-provisioning-20261212`; unmerged.
+- Baseline artifacts under `supabase/recovery/legacy-private/`: README, scanner core SQL, reconstructed view SQL, disposable PostgreSQL test. Added GitHub Actions workflow.
+- Exact scan_jobs SQL was re-queried from legacy migration ledger version `20261102142434` / `career_radar_full_scan_jobs` and preserved verbatim.
+- scan_runs and source_metrics are labeled reconstructed from the legacy live catalog; unified_results_feed is labeled reconstructed from live pg_get_viewdef. This is not represented as original historical DDL.
+- Legacy scanner schema remains separate from the M4 application bridge. Never apply these files to M4 staging as part of M4 application setup.
+
+## Test history
+- CI uses ephemeral PostgreSQL 17 only. No Supabase or Cloudflare credentials.
+- Local test execution unavailable (no psql, Docker, or Podman installed).
+- CI identified and prompted fixes for: duplicate unique index, psql relative include path, and malformed PL/pgSQL dollar-quote delimiter.
+- Latest workflow runs for corrected commit `3080e14ff70cb4cd0d77b97509a6af6f48271c28`: `49000942379` and `49000938524`; both were in progress at last check. Re-fetch status and logs before claiming success.
+- Earlier CI failures are superseded by newer commits. Do not merge until a corrected run passes and full logs are inspected.
+
+## Security/scope
+- No Supabase project modified; no migration applied; no Cloudflare changes; no secrets read or changed; no deployment; no merge; no production changes; no recovery snapshot touched.
+- Reconstructed DDL preserves observed table columns, identities, constraints, indexes, RLS/no policies, grants, service-role-only access, view dependencies and no-trigger observation.
+- Any eventual live restoration requires separate explicit authorization and a catalog-parity review.
+
+---
+# M4-P2.9.3 — RECONSTRUCTED LEGACY PRIVATE SCHEMA BASELINE — 2026-12-12
+
 ## Implementation
 - Dedicated branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`, created from dedicated M4 development branch, not main.
 - Draft PR: #508, base `feat/m4-p2.8-controlled-staging-provisioning-20261212`; not merged.
