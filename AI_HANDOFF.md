@@ -1,3 +1,52 @@
+# M4-P2.9 READ-ONLY STAGING DATABASE INVESTIGATION — 2026-12-12
+
+## Scope and safety
+- Read-only investigation only. No Supabase DDL/DML, migration apply/repair, project setting, Auth user, secret, Cloudflare, deployment, merge, production or recovery-snapshot changes were made.
+- Target is only dedicated staging Supabase project `career-radar-m4-staging`, ref `npkwdaugcymjjxatwaci`, region `eu-west-1`, status `ACTIVE_HEALTHY`, created `2026-12-12T11:41:39Z`.
+
+## Live staging database evidence
+- Supabase migration inventory returned `{"migrations":[]}`.
+- Read-only catalog query: `public` has 0 base tables; `career_radar_private` schema is absent; Supabase-managed schemas only contain the platform tables.
+- Exact object checks all returned NULL: `public.career_radar_applications`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`, `career_radar_application_statuses`, `public.career_radar_application_commands`, and `supabase_migrations.schema_migrations`.
+- `auth.users` exists but contains 0 users. The M4 Worker hardcodes the workspace owner UUID `8c83077c-6e1a-4c5e-b15f-30e69617d997`; application tables reference `auth.users(id)`. Owner identity bootstrap is therefore a separate prerequisite before real application rows can be stored.
+- These findings confirm the staging database is a newly initialized Supabase platform database, not a migrated Career Radar application database.
+
+## Authoritative repository inspection
+- Inspected the primary repo on the dedicated M4-P2.8 branch `feat/m4-p2.8-controlled-staging-provisioning-20261212`; tree contains 41 SQL files under `supabase/migrations/`.
+- Key application migrations:
+  1. `20261101221950_career_radar_user_workspace_auth.sql`: base `public.career_radar_applications`, notification preferences and notifications, owner RLS, FK to `auth.users`.
+  2. `20261104140840_career_radar_normalized_applications.sql`: status lookup, application details, status history, notes, normalized columns, indexes, triggers and save RPC.
+  3. `20261105195100_career_radar_auth_uid_owner_policies.sql`: replaces email-claim-based table policies with `auth.uid()` ownership policies.
+  4. `20261212130000_m4_application_command_ledger.sql`: creates `public.career_radar_application_commands` and service-role-only `career_radar_mcp_application_command` RPC. Its header explicitly says schema-only and intentionally not deployed by this change.
+- Worker source `cloudflare/m4-staging/worker.mjs` reads `career_radar_applications`, `career_radar_application_details`, `career_radar_application_status_history`, `career_radar_application_notes`; command POST calls `career_radar_mcp_application_command`, which additionally depends on `career_radar_application_commands` and `career_radar_application_statuses`.
+- The M4 ledger migration depends on the normalized application tables and statuses. The minimum runtime dependency set is not merely the ledger file alone.
+- Two earlier migrations explicitly describe later review/deployment gates: `20261207235900_verified_application_outcome_learning.sql` says source-only until separately reviewed and explicitly deployed; `20261208090000_verified_application_outcome_rpc.sql` says apply only after the matching Worker release is reviewed and deployed. Do not indiscriminately push all 41 migrations.
+- A clean-bootstrap issue was identified in the historical migration chain: migrations dated 2026-11-02 through 2026-11-13 already reference `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics`; the first visible `CREATE SCHEMA career_radar_private` in the 41-file tree is `20261114150000_career_radar_chrome_extension_private_storage.sql`, which creates extension tables, not the earlier scan tables. The repository migration set therefore does not currently demonstrate a complete fresh-database bootstrap for all historical scan objects. Recover/verify the authoritative baseline for those objects before attempting a full-chain replay.
+- The workspace auth check migration hardcodes an email allowlist; the initial application migration also uses an email claim, while a later migration switches table policies to immutable `auth.uid()`. Confirm the intended staging Supabase Auth identity mapping separately from Cloudflare Access identity; do not infer that the Access login alone creates the required Supabase Auth user.
+
+## Why staging has no migrations — evidence-based finding
+- Dedicated staging project was created on 2026-12-12 and is blank; its database migration inventory and schema catalog confirm no application migration was applied.
+- P2.8 PR #507 changes only staging Worker/config/secret-provisioning/test/docs files; it does not change any SQL migration. Its comparison against P2.7 shows no `supabase/migrations/**` changes.
+- The repository's `.github/workflows/migrate-history-to-supabase.yml` is a manually dispatched archived-history data importer, not a schema migration deployment workflow. No schema migration deployment workflow exists in the inspected workflow tree. The `migrate-history-to-supabase` name must not be mistaken for `supabase db push`.
+- P2.8 handover explicitly records that no Supabase schema/data mutation occurred. Thus the evidence points to an intentional provisioning gap: the staging project was created and the Worker pointed at it, but no staging schema bootstrap/migration step was authorized or executed. No evidence indicates a Supabase database failure.
+
+## Staging-only remediation plan — NOT EXECUTED
+1. Freeze the current staging DB as the untouched baseline; keep production and recovery snapshots out of scope.
+2. Build a migration manifest from the authoritative branch with each SQL file classified: required M4 runtime dependency, shared platform/application prerequisite, source-only/deferred, production-coupled, or unresolved dependency. Do not blanket-apply all 41.
+3. Resolve the missing historical baseline for `career_radar_private.scan_runs`, `scan_jobs`, and `source_metrics` before claiming the 41-file chain can bootstrap an empty database. Obtain the exact authoritative DDL from a trusted source/backup or produce a reviewed staging bootstrap migration; do not guess table definitions.
+4. For the isolated M4 Applications Bridge, prepare a staging-specific, versioned bootstrap plan covering the base application table, normalized child/status tables, owner RLS/grants, and the M4 command ledger/RPC in dependency order. Preserve the source migration semantics and document any intentional staging-only differences.
+5. Confirm the immutable owner UUID / Supabase Auth user provisioning path. Ensure the required `auth.users` row exists before any owner-scoped application records; reconcile the workspace email allowlist versus Cloudflare Access identity. Do not create users or insert test data during this investigation.
+6. Review every migration for destructive statements, owner constants, external dependencies, SECURITY DEFINER/RLS/grants, backfills, and source-only gates. Validate on an isolated disposable staging branch/database first; do not use the production database as a test target.
+7. Only after separate explicit authorization, apply the approved staging migration set, verify migration history, catalog objects, RLS/policies/grants and functions, then run synthetic staging-only runtime tests. Keep worker traffic disabled and secrets unchanged until the schema is verified.
+8. Update both AI handovers with exact migration manifest, reviewed migration SHAs, staging-only test evidence and remaining blockers.
+
+## Current decision
+- Root cause: staging was never schema-bootstrapped; no schema migration workflow ran. The 41-file repository history is not yet proven safe as a clean bootstrap because earlier private scan objects lack a visible create migration, and some later migrations are explicitly deferred.
+- M4 staging database readiness remains BLOCKED. No remediation was executed. No production/recovery snapshot touched. PR #507 and #477 remain dedicated, open, draft and unmerged.
+- Continue on dedicated branches/PRs only; never alter main directly; no deploy/merge/production change.
+
+---
+
 # M4-P2.8 AUTHENTICATED STAGING RETRY — 2026-12-12
 
 - Owner manually completed Cloudflare Access OTP on the actual staging Worker host. A fresh TinyFish browser run against `GET /mcp-internal/applications?limit=1` stayed on the exact workers.dev URL with no Access redirect and reached the Worker. Exact response: `{"error":"Unauthorized MCP internal request"}`. This confirms the Access session/policy boundary, but does NOT pass Worker internal authorization. Browser UI did not expose an HTTP status code; do not assert one.
