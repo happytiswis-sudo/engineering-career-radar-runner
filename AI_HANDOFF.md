@@ -7158,7 +7158,7 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 ## HR scanner production-readiness assessment — synchronized handover — 2026-12-12
 
 - User authorized a separate production-readiness assessment only; production activation and report delivery remain unauthorized.
-- Main repository assessment: https://github.com/happytiswis-sudo/engineering-career-radar/pull/494 (draft), branch `docs/production-readiness-assessment-20261212`, document `docs/PRODUCTION_READINESS_ASSESSMENT.md`.
+- Main repository assessment: PR #494 (draft) — https://github.com/happytiswis-sudo/engineering-career-radar/pull/494, branch `docs/production-readiness-assessment-20261212`, document `docs/PRODUCTION_READINESS_ASSESSMENT.md`.
 - Initial review is documentation-only and based on merged handovers, PR descriptions and exact-candidate CI evidence. It is not a penetration test, live configuration audit, legal review or operational recovery exercise.
 - Exact controlled regression baseline remains candidate `5fe40c5c78cb83e1b75b118d86ca95d3687852a2`, workflow #48905429131, job #150406998851, success; 992 tests, 0 failures/errors/skips. The adapter is test-only; this does not prove production readiness.
 - Production decision is NO-GO until authorization and tenant isolation, CV/report privacy and retention, report approval/recipient controls, storage/logging, operational failure recovery, rollback and security-review evidence are closed.
