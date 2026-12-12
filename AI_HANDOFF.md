@@ -7153,3 +7153,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+## M9 MCP hardening exact-candidate regression request — 2026-12-12
+
+- Main repository candidate PR #495: https://github.com/happytiswis-sudo/engineering-career-radar/pull/495
+- Exact candidate branch: `fix/m9-mcp-preview-hardening-20261212`; current expected candidate head after initial implementation: `da3efff717400de40d3f6a6598d780e714b6d521`.
+- Runner PR tagged `[m9-mcp-hardening]` routes private-scanner-regression to this exact branch; its MCP security/protocol step runs `node --check cloudflare/mcp-server/worker.js` and `node --test cloudflare/mcp-server/tests/worker.test.js`.
+- Candidate changes: immutable Access `sub` pin, fail-closed Cloudflare rate-limit guard, no live tools absent Bridge/key/limiter/subject, privacy-safe preview logs, corrected MCP capability README, new tests.
+- Preview remains workspace-only; no deployment, secrets, Bridge binding, endpoint invocation, production scanner/report, production data write or R2 operation.
