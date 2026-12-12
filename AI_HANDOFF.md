@@ -1,3 +1,71 @@
+# M4_FINAL_EXACT_HEAD_ACCEPTANCE_EVIDENCE — 2026-12-12
+
+- Final private candidate SHA: `314754f89c011f91e90d478922dd19efde8ce190`; both final paired full-suite jobs checked out and asserted this exact SHA. Private base and merge-base: `73a11e74b00331180031f95f5e962fba3bd4ab42`.
+- Final paired scanner regression run `48978946088`: overall `success`; required job `full-private-suite` succeeded. All required steps succeeded, including private Python suite, synthetic retrieval benchmark, frontend syntax/contracts, MCP security/protocol, dashboard asset regression, extension manifest/API/discovery/schema, private HR report security/encryption, Chromium dashboard boot/interaction, public retrieval-engine tests, extension packaging and artifact upload. Only conditional failure diagnostics were skipped because no failures occurred.
+- Paired workflow-control validation run `48978946078`: overall `success`; `validate`, `cloro-credential-presence`, and `cloro-private-candidate-regression / full-private-suite` all succeeded. The alternate `private-candidate-regression` job was conditionally skipped because the Cloro regression path was selected; this is not a skipped required test. The Cloro full suite also checked out exact private SHA `314754f89c011f91e90d478922dd19efde8ce190` and completed all required steps successfully.
+- Public runner smoke run `48978946091` passed.
+- Public-runner Cloudflare deployment workflow `48978946063` completed with success but every production gate/action was skipped: fresh R2 Guardian requirement, dashboard Worker/assets deployment, search Bridge deployment and deployed-health verification. No production deployment occurred.
+- Exact-head private workspace run `48978925472` passed on `314754f89c011f91e90d478922dd19efde8ce190`; both `workspace` and `m4-sql-contract` jobs passed, including the ephemeral PostgreSQL 16 migration/command integration suite.
+- No production secrets or bindings were provisioned, no Supabase migration was applied, no live application data was mutated, and no verified recovery snapshot was touched. M4 still requires isolated non-production preview provisioning and manual ChatGPT host UX acceptance before merge/acceptance. Keep M4 PRs open and draft until those gates pass.
+
+---
+
+# M4_PAIRED_REGRESSION_EVIDENCE_AND_FINAL_HEAD_CHECK — 2026-12-12
+
+- Paired full private scanner regression `48978469302` passed with overall conclusion `success`. It checked out and asserted exact private candidate SHA `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`; private base/merge-base SHA was `73a11e74b00331180031f95f5e962fba3bd4ab42`.
+- Required job `full-private-suite` and every required validation step passed: private Python suite, synthetic retrieval benchmark, frontend contracts, MCP security/protocol, dashboard assets, extension manifest/API/discovery/schema, private HR report security/encryption, genuine Chromium dashboard boot/interaction, public retrieval tests, extension package and artifact upload. Only the conditional failure-diagnostic step was skipped because the suite had no failure. No required test was skipped.
+- Workspace exact-head run `48978445218` also passed on SHA `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`, including the PostgreSQL 16 disposable M4 SQL integration job.
+- Main handover synchronization advanced the private branch to new documentation-only head `314754f89c011f91e90d478922dd19efde8ce190`. Trigger one final paired regression against this exact head now; the prior successful run is evidence for its parent SHA, not a substitute for exact-head validation.
+- No runner runtime or production deployment workflow changed. No deployment, migration execution, secret/binding provisioning or recovery snapshot operation.
+
+---
+
+# M4_CURRENT_CANDIDATE_PAIRED_REGRESSION — 2026-12-12
+
+- Private M4 candidate branch `feat/m4-applications-command-center-20261212` now includes the corrected command-ledger migration, disposable PostgreSQL 16 integration fixture/tests and all M4 workspace implementation. Latest implementation SHA before this handover trigger: `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`.
+- Exact-head workspace CI run `48978332863` passed on source SHA `f2042d9a3edbafb7459d1ca886fb07d3a2894dc6`. Both jobs passed with all steps successful: `workspace` and `m4-sql-contract`. SQL integration validates the migration and commands against an ephemeral PostgreSQL database only.
+- This runner handover update intentionally retriggers paired private scanner regression through PR #468. The workflow must resolve the current private branch head, and the run's logs must prove the exact checked-out private SHA equals the branch head after this handover update. Do not substitute prior successful run `48977468460`: it validated an older candidate.
+- Record the new paired run ID, exact candidate SHA, runner head SHA, all required job names/conclusions, all steps, and overall conclusion. No required job/step may be skipped or bypassed.
+- No runner runtime/deployment workflow change, production deployment, Supabase migration deployment, secret/binding provisioning or recovery snapshot operation. M4 remains pending paired regression and isolated preview/host UX acceptance.
+
+---
+
+# M4_LATEST_EXACT_HEAD_REGRESSION_REQUIRED — 2026-12-12
+
+- Latest private workspace validation passed on exact implementation SHA `dee7991c84f8e5c00a0884d9609e27bf13365ad3`, Actions run `48977357664`. All 11 validation steps passed, including React interactions, MCP Worker protocol/auth, Bridge + migration contracts, build and bundle verification.
+- Previous paired private scanner regression run `48976966993` completed successfully against private candidate SHA `73ec6bdc55e04e2e3429de1875d1d8a1c1f56e09`; its complete required jobs passed. That candidate predates subsequent Bridge-side limiter, response-size guard and Kanban UI changes. Do not reuse it as final acceptance for the latest head.
+- This handover commit deliberately retriggers the existing full private regression through PR #468. Confirm the new run's exact checked-out private SHA, full job list and final success; optional diagnostic step may be skipped only if no failure requires diagnosis. The private repo branch is selected by the PR title marker `[validate-private-branch]`.
+- No runner runtime or deployment workflow change, production deployment, migration execution, secret provisioning or recovery-snapshot operation.
+
+---
+
+# M4_PAIRED_REGRESSION_TRIGGER — 2026-12-12
+
+- Runner PR #468 title is now `test: M4 Applications Command Center candidate [validate-private-branch]`. Its workflow routing selects the private repository branch with the same name, `feat/m4-applications-command-center-20261212`, for the full private regression. The runner PR itself remains documentation-only and changes only `AI_HANDOFF.md`.
+- Private workspace validation run `48976837514` passed on exact implementation SHA `2608d2646a7c25e330e5e3a8ef55f835de70633f`, including React tests, MCP worker tests, Bridge/migration contract checks and build. Full paired private scanner regression is still pending; capture the exact checked-out private SHA, complete job list, no skipped required steps, and final workflow conclusion before acceptance.
+- Do not deploy or merge from this runner PR. No runner runtime/workflow code, production deployment, production secret, Supabase migration or recovery snapshot is changed by this documentation synchronization.
+- M4 still requires isolated service-binding/secret/rate-limiter provisioning and manual ChatGPT host UX acceptance before it can be considered complete.
+
+---
+
+# M4_IMPLEMENTATION_PROGRESS — 2026-12-12
+
+- Product M4 implementation is now active on dedicated branch `feat/m4-applications-command-center-20261212`; paired PRs remain open and unmerged: private #497 and runner #468.
+- Implemented on the private branch:
+  - A separate service-only `/mcp-internal/applications` Bridge boundary; it requires the independent `MCP_BRIDGE_KEY` and exact `MCP_OWNER_SUB`, rejects browser-origin requests, derives the fixed owner UUID server-side, and never asks for or bypasses the Master CV editor password.
+  - Bounded owner-scoped application reads and strict command payload validation.
+  - New schema-only migration `supabase/migrations/20261212130000_m4_application_command_ledger.sql`: unique owner/idempotency ledger, same-payload replay, conflicting-key rejection, status/priority/follow-up/note commands, expected-version concurrency check, audit outcomes without note bodies, and service-role-only RPC grants.
+  - MCP Access JWT validation now returns verified claims and requires exact `OWNER_SUB`; application commands pass only the verified subject and independent bridge key. Live MCP requests fail closed if `MCP_LIMITER` is missing/unavailable.
+  - New MCP tools: list applications, change status, update priority, update follow-up, add note. Mutations require `confirmed: true`, UUID idempotency keys and the version currently displayed.
+  - React Applications pipeline/detail UI with status filter, counts, notes/history, follow-up and priority controls, review-before-save confirmation and conflict handling.
+  - Added MCP worker and React interaction tests.
+- Current private branch head: `c9bf9bb1c44d3fb4602f7d052de7c39de6e1acf5`. The workspace validation workflow was triggered on an earlier intermediate head; the latest exact-head run must finish before any test claim. Regression is not yet accepted.
+- No migration was deployed, no `MCP_BRIDGE_KEY` or owner-sub binding was provisioned, no production Worker or preview deployment occurred, and no live application data was changed. The existing preview remains isolated; no live Bridge binding was added to its config.
+- Remaining M4 work: verify bridge internal route authorization with dedicated tests; add/verify an isolated non-production service-binding configuration and rate-limiter binding without pointing preview at production; fix all CI failures on the exact final head; synchronize both handovers again; review PR diffs; keep merge and manual ChatGPT host acceptance separate from production deployment.
+- Product sequencing remains M0–M4, then M5, M6, M7, M8 and final M9. M6 Outlook remains parked until M4 and M5 are accepted. Existing M9 hardening is preparatory only.
+
+---
+
 # M1 HANDOVER FINAL PR STATUS CORRECTION — 2026-12-11
 
 - Runner PR #452 (manual live Access edge probe) and PR #453 (Managed OAuth deployment verifier) are merged.
@@ -7153,3 +7221,17 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+## Expanded product M4 active — Applications Command Center audit/design — 2026-12-12
+
+- Canonical sequential programme: M0 architecture/governance; M1 workspace; M2 secure data integration; M3 Master CV/evidence intelligence; M4 Applications Command Center; M5 People/employer intelligence; M6 Outlook/communication; M7 Application Studio/career coach; M8 workflow intelligence; M9 final private preview/hardening/acceptance.
+- Distinguish legacy AI-engine milestones M3 evidence intelligence, M4 readiness scoring and M5 specialist orchestration (all implemented/validated) from expanded product milestones M4 Applications Command Center and M5 People/employer intelligence (not yet accepted). Do not skip product M4/M5.
+- M6 work on `feat/m6-outlook-communication-20261212` (PR #496 / runner #467) is parked as draft, preserved but not to be merged or continued until product M4 and M5 are complete. The pure OAuth helper CI failure was a test assertion mismatch and has a correction on that parked branch; it is not current active milestone work.
+- M9 hardening PR #495 / runner #466 has passed its paired exact-candidate full private regression (run #48974543744, job #150632777089, 33/33 steps successful) but is preparatory only. Defer M9 merge/final acceptance until product M4–M8 are complete and integrated final acceptance is run.
+- Active M4 paired branches: `feat/m4-applications-command-center-20261212`. Design/audit document: `docs/M4_APPLICATIONS_COMMAND_CENTER_DESIGN.md`, commit `2c92b300b51878f55bac0fdf344fe34023c81706`.
+- Audit found normalized Supabase application tables/status history/notes, owner RLS and existing dashboard Bridge endpoints already exist. The ChatGPT MCP workspace still has an Applications placeholder and its MCP tool catalogue is read-only. Existing dashboard write routes require the Master CV editor password; do not bypass this or pass the password into the MCP workspace.
+- M4 security requirement: dedicated internal MCP-to-Bridge route with separate `MCP_BRIDGE_KEY` and configured immutable `MCP_OWNER_SUB`, owner identity derived only from verified Cloudflare Access JWT, fixed route allowlist, private idempotency/audit ledger, optimistic concurrency for status changes, and explicit UI confirmation for every mutation. No generic patch, delete, automatic mutation or direct browser-to-Supabase access.
+- This is design/audit only. No Supabase migration, RLS change, secret, OAuth/Graph integration, application write, Cloudflare config change, production deployment or recovery snapshot mutation occurred.
+- Next M4 implementation: build the dedicated Bridge authorization adapter and test contract first, then idempotency/audit RPCs and MCP tools, then workspace board/confirmation UI. Keep all tests synthetic and exact-head regression mandatory.
+- Preserve Direct Match 70% threshold, avoid changes to public dashboard UI, keep production deployment separate, and preserve every verified recovery snapshot.
