@@ -7186,3 +7186,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - These are static/isolated CI tests, not a live authenticated Worker request. Runtime authentication remains untested because workers.dev, previews and all routes/custom domains are intentionally disabled. Do not enable an ingress without explicit owner authorization.
 - M4 remains NOT ACCEPTED pending safe private ingress authorization, authenticated runtime smoke tests, and a fresh paired full-private regression against the latest candidate SHA.
 - No production deployment, public ingress activation, Supabase schema/data mutation, secret-value read, or recovery snapshot mutation.
+
+
+## M4-P2.8 latest Worker CI rerun — 2026-12-12
+
+- Latest main-repo validation `48995700085`, job `150700244253`, completed successfully on merge checkout `6a688cd` containing handover commit `95e579962679f24f4a5e10265abe1906dd22f3cf`.
+- Worker security/configuration: 20/20 passed, zero failures. Secret-provisioner syntax passed. Wrangler `4.36.0` deploy dry-run passed and bundle verifier confirmed staging hostname/owner identity/runbook, required contract markers, and no forbidden production hosts or local secret files.
+- No deployment occurred. Authenticated live Worker runtime remains untested because all ingress stays disabled; do not enable any ingress without explicit owner authorization.
+- Latest private paired regression against the newest candidate handover remains to be verified. M4 remains NOT ACCEPTED.
+- No production deployment, public ingress activation, Supabase mutation, secret-value read, or recovery snapshot mutation.
