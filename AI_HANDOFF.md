@@ -7351,3 +7351,8 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Main P2.7 workflow run `48989111247` on SHA `ed788823342d5fc93cdc771c9c1af8965c19d935` failed only the new identity assertion; 18 tests passed and Wrangler/bundle checks were skipped.
 - Main implementation branch has updated the legacy-host assertion through a Git tree/blob commit; exact-head CI remains pending confirmation.
 - No Worker version upload, secrets, deployment, production or recovery changes.
+
+## M4-P2.7 regression root cause corrected — 2026-12-12
+
+- Main verifier regression failure was caused by the verifier itself embedding the legacy owner-email string in a negative assertion. That literal was found by the test. It is now constructed at runtime, leaving the old email absent from the source while validating the new owner constant.
+- Fresh exact-head workflow is required. No Worker upload/version, secret write, deployment, production or recovery snapshot change.
