@@ -7287,3 +7287,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - The suite contains 12 standalone Worker security/command contract tests and 6 staging config/source/helper tests. Config tests assert the dedicated Worker/account, exact staging Supabase URL, namespace 1003 at 30/60s, no secret values or production bindings, and source/runtime environment-variable contract. These are synthetic tests, not live Cloudflare/Supabase integration checks.
 - Owner subject is now verified locally and cryptographically; the actual subject remains intentionally excluded from this handover, Git, CI and logs. It has not been installed as a Worker secret.
 - No deployment or Wrangler dry-run deployment was invoked. No Worker, Access app/policy, encrypted secret, binding, route, Supabase data/schema, production resource or recovery snapshot was changed. Cloudflare staging provisioning and live rate-limit validation remain outstanding; keep them behind a separate explicit provisioning/deployment gate.
+
+
+## M4-P2.5 genuine Wrangler dry-run — passed, no deployment — 2026-12-12
+
+- Main repository implemented P2.5 on dedicated branch feat/m4-p2.5-wrangler-dry-run-20261212 from the P2.3 staging-config candidate. Exact tested candidate SHA: 38391832255e6290328fcdec47af14c476a52102.
+- Pinned Wrangler 4.36.0 ran the real CLI command `npx --yes wrangler@4.36.0 deploy --dry-run --outdir .wrangler-dry-run --config wrangler.jsonc`. Output: Wrangler 4.36.0; total bundle upload 13.48 KiB (gzip 4.09 KiB); `--dry-run: exiting now.` No Cloudflare API credentials were available to CI.
+- Added bundle verifier script. It confirms the generated Worker JS contains the immutable owner UUID, exact staging Supabase host, bridge/owner/limiter binding identifiers, internal read/command routes and Origin enforcement; rejects known production Worker host strings and local environment/private-key files. It passed with 1 JS bundle and 3 output files.
+- Exact CI run 48987390922, attempt 1, job 150673909000, conclusion success; exact checkout SHA 38391832255e6290328fcdec47af14c476a52102. Node 22; 18 tests passed, 0 failed, 0 skipped. All test, dry-run, bundle verifier, and cleanup steps succeeded.
+- This is local CI build/config validation only, not live Cloudflare provisioning or runtime rate-limit validation. It did not reserve namespace 1003, create Access, write encrypted secrets, contact Supabase, or deploy. No Cloudflare credentials/secrets were available to the job.
+- No deployment, secret write, Access or Worker resource mutation, Supabase data/schema mutation, production change, merge, or recovery snapshot change occurred. Staging Worker remains undeployed; keep provisioning and deployment behind separate explicit gates.
