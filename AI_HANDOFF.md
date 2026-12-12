@@ -7153,3 +7153,22 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+## HR scanner production-readiness assessment — synchronized handover — 2026-12-12
+
+- User authorized a separate production-readiness assessment only; production activation and report delivery remain unauthorized.
+- Main repository assessment: PR #494 (draft) — https://github.com/happytiswis-sudo/engineering-career-radar/pull/494, branch `docs/production-readiness-assessment-20261212`, document `docs/PRODUCTION_READINESS_ASSESSMENT.md`.
+- Initial review is documentation-only and based on merged handovers, PR descriptions and exact-candidate CI evidence. It is not a penetration test, live configuration audit, legal review or operational recovery exercise.
+- Exact controlled regression baseline remains candidate `5fe40c5c78cb83e1b75b118d86ca95d3687852a2`, workflow #48905429131, job #150406998851, success; 992 tests, 0 failures/errors/skips. The adapter is test-only; this does not prove production readiness.
+- Production decision is NO-GO until authorization and tenant isolation, CV/report privacy and retention, report approval/recipient controls, storage/logging, operational failure recovery, rollback and security-review evidence are closed.
+- No production scanner, report generation/delivery, provider/model calls, production writes, secret/IAM/config changes, deployments, R2 operations or recovery snapshot mutations/deletions. Preserve all verified recovery snapshots.
+
+
+## Read-only production readiness source audit — synchronized — 2026-12-12
+
+- Main repo source audit document: `docs/PRODUCTION_READINESS_SOURCE_AUDIT_2026-12-12.md`, commit `063bb23c8fe55ac4020d4cffd439dec34be72fa6`, in draft PR #494.
+- Confirmed positive controls: Supabase owner RLS, private HR report schema/service-role RPCs, AES-256-GCM report payload, pinned GitHub OIDC workflow identity, owner-password report reads, separate manual scanner/report workflows and live Bridge general/strict rate limits.
+- M9 blockers: MCP preview is intentionally workspace-only with PREVIEW_MODE=true and no Bridge service binding; README claims a non-existent get_master_cv tool; Access JWT lacks immutable-sub pin; MCP preview observability disabled; no MCP rate limiter before live tools. HR report hardening blockers include narrow PII checks, demand-driven expiry purge, no named human actor/environment approval in OIDC, and undocumented encryption-key rotation/versioning.
+- M6–M9 roadmap remains M6 Outlook/communication assistant, M7 Application Studio/career coach, M8 workflow intelligence/integrations, M9 private preview/hardening/manual ChatGPT acceptance (preview only). Production deployment and report delivery remain separate approvals.
+- Audit was read-only: no endpoints, live CV, secret values, production rows, logs/traces, workflow dispatch, deployment, R2 operations or recovery snapshot mutation. Preserve verified recovery snapshots. Production remains NO-GO.
