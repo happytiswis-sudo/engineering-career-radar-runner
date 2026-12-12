@@ -1,3 +1,15 @@
+# M4_FINAL_EXACT_HEAD_ACCEPTANCE_EVIDENCE — 2026-12-12
+
+- Final private candidate SHA: `314754f89c011f91e90d478922dd19efde8ce190`; both final paired full-suite jobs checked out and asserted this exact SHA. Private base and merge-base: `73a11e74b00331180031f95f5e962fba3bd4ab42`.
+- Final paired scanner regression run `48978946088`: overall `success`; required job `full-private-suite` succeeded. All required steps succeeded, including private Python suite, synthetic retrieval benchmark, frontend syntax/contracts, MCP security/protocol, dashboard asset regression, extension manifest/API/discovery/schema, private HR report security/encryption, Chromium dashboard boot/interaction, public retrieval-engine tests, extension packaging and artifact upload. Only conditional failure diagnostics were skipped because no failures occurred.
+- Paired workflow-control validation run `48978946078`: overall `success`; `validate`, `cloro-credential-presence`, and `cloro-private-candidate-regression / full-private-suite` all succeeded. The alternate `private-candidate-regression` job was conditionally skipped because the Cloro regression path was selected; this is not a skipped required test. The Cloro full suite also checked out exact private SHA `314754f89c011f91e90d478922dd19efde8ce190` and completed all required steps successfully.
+- Public runner smoke run `48978946091` passed.
+- Public-runner Cloudflare deployment workflow `48978946063` completed with success but every production gate/action was skipped: fresh R2 Guardian requirement, dashboard Worker/assets deployment, search Bridge deployment and deployed-health verification. No production deployment occurred.
+- Exact-head private workspace run `48978925472` passed on `314754f89c011f91e90d478922dd19efde8ce190`; both `workspace` and `m4-sql-contract` jobs passed, including the ephemeral PostgreSQL 16 migration/command integration suite.
+- No production secrets or bindings were provisioned, no Supabase migration was applied, no live application data was mutated, and no verified recovery snapshot was touched. M4 still requires isolated non-production preview provisioning and manual ChatGPT host UX acceptance before merge/acceptance. Keep M4 PRs open and draft until those gates pass.
+
+---
+
 # M4_PAIRED_REGRESSION_EVIDENCE_AND_FINAL_HEAD_CHECK — 2026-12-12
 
 - Paired full private scanner regression `48978469302` passed with overall conclusion `success`. It checked out and asserted exact private candidate SHA `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`; private base/merge-base SHA was `73a11e74b00331180031f95f5e962fba3bd4ab42`.
