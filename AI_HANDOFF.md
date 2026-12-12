@@ -1,3 +1,13 @@
+# M4_CURRENT_CANDIDATE_PAIRED_REGRESSION — 2026-12-12
+
+- Private M4 candidate branch `feat/m4-applications-command-center-20261212` now includes the corrected command-ledger migration, disposable PostgreSQL 16 integration fixture/tests and all M4 workspace implementation. Latest implementation SHA before this handover trigger: `95b157e241d3f9936d3ac7a83780e2cd4d3569f2`.
+- Exact-head workspace CI run `48978332863` passed on source SHA `f2042d9a3edbafb7459d1ca886fb07d3a2894dc6`. Both jobs passed with all steps successful: `workspace` and `m4-sql-contract`. SQL integration validates the migration and commands against an ephemeral PostgreSQL database only.
+- This runner handover update intentionally retriggers paired private scanner regression through PR #468. The workflow must resolve the current private branch head, and the run's logs must prove the exact checked-out private SHA equals the branch head after this handover update. Do not substitute prior successful run `48977468460`: it validated an older candidate.
+- Record the new paired run ID, exact candidate SHA, runner head SHA, all required job names/conclusions, all steps, and overall conclusion. No required job/step may be skipped or bypassed.
+- No runner runtime/deployment workflow change, production deployment, Supabase migration deployment, secret/binding provisioning or recovery snapshot operation. M4 remains pending paired regression and isolated preview/host UX acceptance.
+
+---
+
 # M4_LATEST_EXACT_HEAD_REGRESSION_REQUIRED — 2026-12-12
 
 - Latest private workspace validation passed on exact implementation SHA `dee7991c84f8e5c00a0884d9609e27bf13365ad3`, Actions run `48977357664`. All 11 validation steps passed, including React interactions, MCP Worker protocol/auth, Bridge + migration contracts, build and bundle verification.
