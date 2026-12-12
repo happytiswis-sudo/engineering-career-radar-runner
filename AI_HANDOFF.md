@@ -7218,3 +7218,14 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Earlier unauthenticated request correctly redirected to Access login with auth_status NONE.
 - M4 NOT ACCEPTED pending authenticated Worker runtime and read-only staging Supabase integration verification. Keep ingress disabled until a valid Cloudflare Access login session is confirmed and a controlled retry is authorized/started.
 - No production, Supabase schema/data, secrets, or recovery snapshots touched.
+
+
+## M4-P2.8 authenticated retry — fresh profile waiting for owner sign-in — 2026-12-12
+
+- Preflight verified workers.dev=false, previews=false, routes/domains empty.
+- Revalidated exact Access hostname and single exact-owner Allow policy (`happytiswis@gmail.com` only; no Exclude/Require; 1h session).
+- Secret inventory by name/type only: encrypted `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`; staging `SUPABASE_URL` points to project `npkwdaugcymjjxatwaci`; `MCP_LIMITER` present. Values never read.
+- Enabled only workers.dev on the dedicated staging Worker; read-back enabled=true, previews=false. No routes/domains added.
+- Created fresh browser context targeted at actual staging app URL, not Access team domain. Owner sign-in and save are pending; profile inventory currently reports no signed-in sites. Do not run authenticated tests until Cloudflare login is independently confirmed.
+- After confirmation, run authenticated owner runtime and read-only staging Supabase probes only; then immediately disable workers.dev and verify previews/routes/domains and unchanged exact-owner Access policy. If sign-in is not completed promptly, close ingress.
+- No production, live Supabase data/schema, secret values or recovery snapshots touched. M4 remains NOT ACCEPTED.
