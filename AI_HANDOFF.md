@@ -1,3 +1,12 @@
+# M4_PAIRED_REGRESSION_TRIGGER — 2026-12-12
+
+- Runner PR #468 title is now `test: M4 Applications Command Center candidate [validate-private-branch]`. Its workflow routing selects the private repository branch with the same name, `feat/m4-applications-command-center-20261212`, for the full private regression. The runner PR itself remains documentation-only and changes only `AI_HANDOFF.md`.
+- Private workspace validation run `48976837514` passed on exact implementation SHA `2608d2646a7c25e330e5e3a8ef55f835de70633f`, including React tests, MCP worker tests, Bridge/migration contract checks and build. Full paired private scanner regression is still pending; capture the exact checked-out private SHA, complete job list, no skipped required steps, and final workflow conclusion before acceptance.
+- Do not deploy or merge from this runner PR. No runner runtime/workflow code, production deployment, production secret, Supabase migration or recovery snapshot is changed by this documentation synchronization.
+- M4 still requires isolated service-binding/secret/rate-limiter provisioning and manual ChatGPT host UX acceptance before it can be considered complete.
+
+---
+
 # M4_IMPLEMENTATION_PROGRESS — 2026-12-12
 
 - Product M4 implementation is now active on dedicated branch `feat/m4-applications-command-center-20261212`; paired PRs remain open and unmerged: private #497 and runner #468.
