@@ -7356,3 +7356,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 - Main verifier regression failure was caused by the verifier itself embedding the legacy owner-email string in a negative assertion. That literal was found by the test. It is now constructed at runtime, leaving the old email absent from the source while validating the new owner constant.
 - Fresh exact-head workflow is required. No Worker upload/version, secret write, deployment, production or recovery snapshot change.
+
+## M4-P2.7 exact-head regression PASS — 2026-12-12
+
+- Passing run: [GitHub Actions run 48989309961](https://github.com/happytiswis-sudo/engineering-career-radar/actions/runs/48989309961), pull_request event, head SHA `0e489722e655a473cd6a1b51052337d28c43d58b`. Conclusion `success`.
+- All workflow steps passed: setup, checkout, Node 22 setup, isolated Worker security/config tests, pinned Wrangler 4.36.0 `deploy --dry-run`, and generated-bundle staging-contract verification. The test suite passed all 19 tests. Dry-run logged `--dry-run: exiting now.`; verifier reported 1 JavaScript bundle and 3 output files, exact staging hostname/owner/runbook, required runtime markers, no production hosts or local secret files.
+- CI contains no Cloudflare credentials and did not upload a Worker or create a version. The passing SHA is the checked-out revision for this run; later handover-only commits are separate and do not change staging worker artifacts.
+- Cloudflare GET existence check remains 404/error 10007 for `career-radar-m4-staging-bridge`. No Worker script/version exists. Access app/policy remain provisioned as earlier in this handover.
+- Secrets remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Namespace 1003 is an available candidate, not a live bound/reserved namespace.
+- Draft PRs remain open: main #506 and runner #476. No merge. P2.6 PRs #505 and #475 remain open/draft/unmerged.
+- No production mutation, Supabase mutation, Worker upload/version/deploy, secret write, or recovery snapshot operation. Production stays separate; preserve verified recovery snapshots. Next work must remain behind explicit version-creation and secret-injection gates.
