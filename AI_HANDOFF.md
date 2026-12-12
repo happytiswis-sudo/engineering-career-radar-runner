@@ -1,3 +1,18 @@
+# M4-P2.8 AUTHENTICATED STAGING RETRY — 2026-12-12
+
+- Owner manually completed Cloudflare Access OTP on the actual staging Worker host. A fresh TinyFish browser run against `GET /mcp-internal/applications?limit=1` stayed on the exact workers.dev URL with no Access redirect and reached the Worker. Exact response: `{"error":"Unauthorized MCP internal request"}`. This confirms the Access session/policy boundary, but does NOT pass Worker internal authorization. Browser UI did not expose an HTTP status code; do not assert one.
+- Cloudflare Access app `Career Radar M4 Staging Bridge` remains protected by the existing exact-owner-only Allow policy (one exact email include, no exclusions/requirements), 1h session, approved IdP. No policy changes.
+- Before this verification, live Worker subdomain settings were `enabled=true`, `previews_enabled=false`; this means workers.dev was already enabled at test start (not disabled). After the read-only smoke test, workers.dev was immediately disabled and read back as `enabled=false`, `previews_enabled=false`.
+- Post-test isolation read-back: Worker routes = 0; Worker custom domains = 0; staging Access application and exact-owner policy still present. No other Worker was modified.
+- Worker settings read-back: MCP_LIMITER is bound to namespace 1003 at 30 requests / 60 seconds; SUPABASE_URL points to the dedicated staging project. Secret metadata names include MCP_BRIDGE_KEY, MCP_OWNER_SUB and SUPABASE_SERVICE_ROLE_KEY; secret values were never read, printed, changed or injected during this retry.
+- Dedicated Supabase project `career-radar-m4-staging` (`npkwdaugcymjjxatwaci`) is ACTIVE_HEALTHY. Read-only inspection found no public application tables, no migrations, and 41 non-system base tables consisting only of Supabase-managed auth/storage/realtime/vault schemas. Therefore application storage schema/data acceptance is BLOCKED; do not assume the three `career_radar_*` tables exist in staging.
+- Worker source confirms internal application routes require both X-MCP-Owner-Sub matching MCP_OWNER_SUB and X-MCP-Bridge-Key matching MCP_BRIDGE_KEY, plus no Origin header and the rate-limit binding. The browser Access cookie is not a substitute for those service-to-service credentials. Do not expose or retrieve secret values to work around this.
+- M4 is NOT accepted. Remaining blockers: establish why staging Supabase has no app schema/migrations; confirm intended secret provisioning safely; run an authorized internal runtime test only through the approved secret-safe service path; then re-check read-only staging data.
+- Security closeout completed: workers.dev=false; preview URLs=false; routes=none; custom domains=none; exact-owner Access policy unchanged. Production untouched. Verified recovery snapshots untouched. No deploy, merge, or production traffic.
+- Continue only on dedicated M4 branches/PRs. Keep PRs draft/unmerged pending validation. Do not modify main directly, do not merge, and do not touch production or recovery snapshots.
+
+---
+
 # M4_FINAL_EXACT_HEAD_ACCEPTANCE_EVIDENCE — 2026-12-12
 
 - Final private candidate SHA: `314754f89c011f91e90d478922dd19efde8ce190`; both final paired full-suite jobs checked out and asserted this exact SHA. Private base and merge-base: `73a11e74b00331180031f95f5e962fba3bd4ab42`.
