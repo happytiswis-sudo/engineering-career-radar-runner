@@ -7366,3 +7366,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Secrets remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Namespace 1003 is an available candidate, not a live bound/reserved namespace.
 - Draft PRs remain open: main #506 and runner #476. No merge. P2.6 PRs #505 and #475 remain open/draft/unmerged.
 - No production mutation, Supabase mutation, Worker upload/version/deploy, secret write, or recovery snapshot operation. Production stays separate; preserve verified recovery snapshots. Next work must remain behind explicit version-creation and secret-injection gates.
+
+
+## M4-P2.8 controlled staging provisioning — safety gate status (2026-12-12)
+
+- User authorized staging-only Worker version creation and staging encrypted-secret provisioning. Production, public traffic activation, promotion, and verified recovery snapshots are excluded.
+- Live Cloudflare read-only recheck: target script/settings/subdomain endpoints return HTTP 404 / error 10007 (Worker absent). Dedicated Access app `68e77705-9214-4999-b3b0-67acee81a466` and its exact-owner policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` remain present and exact-owner only.
+- Access organization setting `deny_unmatched_requests=false`; this account-wide control is unchanged and must not be toggled for staging.
+- Cloudflare Workers Access documentation distinguishes hostname-only Access from Worker-level Access. P2.7 created hostname-only Access; the Worker-level Access attachment operation is not present in the inspected Cloudflare OpenAPI spec and docs direct configuration through the Workers dashboard.
+- Staging Wrangler configuration currently sets `workers_dev: true`. Uploading the Worker may make the workers.dev endpoint routable. No evidence proves that hostname Access will attach atomically before a new Worker becomes reachable. Therefore the Worker upload and secret writes are intentionally held pending a demonstrably non-public creation sequence / Worker-level Access protection.
+- Main P2.8 dedicated branch: `feat/m4-p2.8-controlled-staging-provisioning-20261212`. Runner P2.8 handover branch: `docs/m4-p2.8-controlled-staging-provisioning-20261212`. Main README now documents the gate; no runtime Worker config/source change yet.
+- No Worker version, encrypted secret, subdomain activation, route, production resource, Supabase mutation, PR merge or recovery-snapshot operation was performed. Namespace 1003 remains candidate, not reserved. Secret values and verified Access subject remain out of Git/chat/logs.
+- Next: establish Worker-level Access via supported Cloudflare dashboard/API mechanism, or adjust a dedicated staging config so workers.dev cannot be activated during upload and prove this behavior; then exact-head tests/dry-run, upload version, inject only staging secrets via secure one-at-a-time writes, verify secret metadata only and stop before deployment/traffic activation. Preserve all recovery snapshots.
