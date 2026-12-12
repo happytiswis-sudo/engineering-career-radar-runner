@@ -7190,3 +7190,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This status correction must be kept synchronized in both private and runner `AI_HANDOFF.md`.
 - Latest pre-audit handover commits read: private `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`; runner `363ab4a714e335129f7c6e9a35a59d7d4d6e5653`.
 - This audit has been source-level only. No live catalog re-query was performed and no catalog-parity pass is claimed.
+
+
+## P2.9.4 branch bootstrap correction — 2026-12-13
+- Created dedicated branch `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
+- The create-branch response resolved the new ref at P2.9.3 handover commit `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`, not the intended P2.8 base. This was detected before any code writes.
+- Corrected the new branch ref using a force-with-lease update: expected old SHA `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`; new SHA exactly `68219fd080797eb7e442ed57eeee663e78f401a2`, the dedicated M4 P2.8 commit. Main remains untouched.
+- GitHub branch metadata subsequently showed the new branch at `68219fd080797eb7e442ed57eeee663e78f401a2`.
+- GitHub Contents API then returned 404 for file reads using the new branch ref. No implementation files were written; no speculative SQL or tests were committed. Next agent must re-read branch metadata/tree and use Git Trees/Blobs API via direct GitHub connection to inspect exact base tree, rather than using main as a substitute.
+- Current outcome: P2.9.4 branch initialized correctly, audit findings recorded, implementation not yet committed. Do not claim parity tests added or passed.
