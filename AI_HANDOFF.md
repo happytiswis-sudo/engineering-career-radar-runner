@@ -7297,3 +7297,72 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Exact CI run 48987390922, attempt 1, job 150673909000, conclusion success; exact checkout SHA 38391832255e6290328fcdec47af14c476a52102. Node 22; 18 tests passed, 0 failed, 0 skipped. All test, dry-run, bundle verifier, and cleanup steps succeeded.
 - This is local CI build/config validation only, not live Cloudflare provisioning or runtime rate-limit validation. It did not reserve namespace 1003, create Access, write encrypted secrets, contact Supabase, or deploy. No Cloudflare credentials/secrets were available to the job.
 - No deployment, secret write, Access or Worker resource mutation, Supabase data/schema mutation, production change, merge, or recovery snapshot change occurred. Staging Worker remains undeployed; keep provisioning and deployment behind separate explicit gates.
+
+## M4-P2.7 controlled staging provisioning — Access provisioned; Worker stopped before version creation — 2026-12-12
+
+- Dedicated Cloudflare Access application created on the independently verified account workers.dev subdomain. App name `Career Radar M4 Staging Bridge`, app ID `68e77705-9214-4999-b3b0-67acee81a466`, exact domain `career-radar-m4-staging-bridge.happytiswis.workers.dev`, type `self_hosted`, session `1h`, allowed IdP only `Career Radar MCP Owner OTP` (provider ID `133aee76-9891-4b89-8932-cad662fb77a6`). Its own policy ID `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`: Allow, Include exact email `happytiswis@gmail.com`, Exclude empty, Require empty, precedence 1. GET re-read confirmed app and policy. Existing `Career Radar MCP Private Preview` app (ID `e3e1e1f9-482a-4a04-840d-4b6d68687ce4`) and provider were not modified.
+- Important reconciliation: API subdomain GET returned `happytiswis`. P2.5's existing README refers to stale `happytis` hostname and in portions of docs the stale owner email `happytis@gmail.com`. Live P2.6 account inventory and approved exact owner email are `happytiswis`. Do not upload a Worker bundle until all staging configuration, runbook, owner-sub helper expectations and bundle assertions are reconciled with this account evidence and a new dry-run CI passes.
+- Dedicated Worker `career-radar-m4-staging-bridge` remains absent. Safe API analysis shows Worker upload `PUT /workers/scripts/{script_name}` creates a Worker version; it was not called. GET script details for target remains the safe existence check. A Worker resource/config and namespace binding cannot be created in Cloudflare without uploading a Worker version.
+- Encrypted secrets were NOT created or sent. The three staging-only secret names remain `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`; individual secret PUT creates a version and bulk secret PATCH also creates a version, so both were withheld. No secret values (including verified subject, bridge secret or Supabase key) were read, transmitted, or logged. `SUPABASE_URL` remains non-secret config.
+- Cloudflare rate-limit namespace `1003` was previously unused by the four active Worker deployments and remains an available candidate; it is not reserved until a Worker version carries the binding. Setting it requires Worker upload, so no reservation claim is made.
+- P2.5 config was reviewed: dedicated Worker name/account, `workers_dev=true`, `preview_urls=false`, observability disabled, staging Supabase project, limiter 1003 at 30/60s, no production routes/service bindings. The config bundle source itself has no production route/service bindings. The runbook hostname/email and any baked-in identity assumptions need reconciliation, then exact-head dry-run validation.
+- Dedicated implementation branch: `feat/m4-p2.7-staging-provisioning-20261212`; runner handover branch: `docs/m4-p2.7-staging-provisioning-20261212`. Branches exist; P2.6 PRs #505/#475 remain draft/open/unmerged. No P2.7 PR created yet.
+- No Worker upload, version creation, deployment, secret write, Supabase change, production resource change, recovery snapshot mutation/deletion, or PR merge. Stop before any operation capable of creating a Worker version. Frontend freeze and production release gates remain unchanged.
+
+## M4-P2.7 controlled staging provisioning — Access app/policy created; Worker version gate held — 2026-12-12
+
+- Created and GET-verified the dedicated Access app `Career Radar M4 Staging Bridge`, ID `68e77705-9214-4999-b3b0-67acee81a466`, domain `career-radar-m4-staging-bridge.happytiswis.workers.dev`, type `self_hosted`, session `1h`, allowed identity provider only `Career Radar MCP Owner OTP` (ID `133aee76-9891-4b89-8932-cad662fb77a6`).
+- Created and GET-verified its separate policy ID `ad2966df-d728-4cd8-a9f1-aad99bec7ab9`: Allow; Include exact email `happytiswis@gmail.com`; Exclude empty; Require empty; precedence 1. No wildcard, bypass, group, or additional identity rule.
+- Existing preview Access app `Career Radar MCP Private Preview` (ID `e3e1e1f9-482a-4a04-840d-4b6d68687ce4`) and existing OTP IdP were not edited. Re-read inventory confirms the separate staging app and policy are present.
+- Account workers.dev subdomain independently re-read via Cloudflare API as `happytiswis`. This corrected stale hostname/email references in the staging-only README, local subject helper and dry-run verifier. The staging config itself did not hardcode a hostname or owner email; Worker immutable owner UUID and staging Supabase project are unchanged. A regression test now asserts the verified host and owner markers.
+- Dedicated Worker script and settings GET both return 404 / error 10007: the Worker remains absent. OpenAPI inspection confirms `PUT /workers/scripts/{script_name}` uploads a Worker and creates a version; `PUT /secrets` and `PATCH /secrets-bulk` also create versions. None were called. No Worker resource/version is provisioned yet.
+- Encrypted values remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, and staging `SUPABASE_SERVICE_ROLE_KEY`. No secret values were read, transmitted, logged or committed. `SUPABASE_URL` remains a non-secret staging var.
+- Rate-limit namespace `1003` remains available based on current active Worker bindings, but it is not formally reserved until the staging version binds it. Configured target remains 30 requests / 60 seconds, approximate and location-local.
+- Updated staging-only README, exact-owner subject helper, bundle verifier and config contract tests on dedicated implementation branch `feat/m4-p2.7-staging-provisioning-20261212`. Runner handover synchronized on `docs/m4-p2.7-staging-provisioning-20261212`. Exact-head Wrangler dry-run CI is still required after these corrections; P2.5's earlier dry-run is evidence only for its prior SHA.
+- No upload, version creation, deployment, secret write, Supabase mutation, production change, recovery snapshot change, or merge. Preserve all verified recovery snapshots. Stop before any operation capable of creating a Worker version.
+
+## M4-P2.7 exact-head staging regression setup — 2026-12-12
+
+- Main repository staging preparation branch now reconciles its runbook, local-only owner-sub helper and bundle verifier to the live Cloudflare workers.dev hostname `career-radar-m4-staging-bridge.happytiswis.workers.dev` and exact-owner email `happytiswis@gmail.com`. The actual JWT subject stays out of Git/chat/logs.
+- Regression tests assert the exact host and owner invariants, absence of stale values, plus existing staging-only Worker contract. Bundle verifier checks Access runbook/helper values independently of the JavaScript bundle, then checks Worker markers and rejects production hosts/local secret files.
+- Main CI workflow is test-only plus pinned Wrangler 4.36.0 `deploy --dry-run` and verifier. No Worker version upload, secret operation or deploy command is included.
+- This runner handover mirrors the M4-P2.7 Cloudflare staging provisioning boundary; no runner production runtime changes. Main feature branch: `feat/m4-p2.7-staging-provisioning-20261212`; runner handover branch: `docs/m4-p2.7-staging-provisioning-20261212`.
+- No Worker script upload/version, secret write, deployment, merge, Supabase modification, production change or recovery-snapshot operation occurred. Do not proceed beyond the no-version boundary.
+
+## M4-P2.7 regression attempt 1 — assertion failure corrected — 2026-12-12
+
+- Main PR #506 staging workflow run `48988512797` executed against exact head SHA `13b774c7a603a0628837ad974ff68d6130ddf9e8`: 18/19 tests passed. One new test failed because it expected the email as a literal substring of a verifier regex. The prior Worker security/command tests passed. The workflow skipped Wrangler dry-run and bundle verification after the failed test step.
+- Main branch has corrected the test to assert the actual literal owner identity constant. A new exact-head run is required. No Cloudflare resource/version was changed; no production/recovery impact.
+- Worker version creation remains prohibited in this phase.
+
+## M4-P2.7 regression attempt 2 — second assertion expectation corrected — 2026-12-12
+
+- Main staging workflow run `48988574789` on SHA `c37f241d0b8e6a2b9e7a5ad6ff182ab3031b857b` again had 18/19 tests. The failed test expected a regex form of the hostname; verifier actually uses a string constant. Wrangler dry-run and bundle verification did not run.
+- Main branch corrected the test to compare exact string constants. Treat the forthcoming exact-head run as authoritative; this was test assertion mismatch, no Worker or runtime regression.
+- No Worker upload/version, secrets, deployment, production or recovery snapshot changes.
+
+## M4-P2.7 regression attempt 3 — stale-host negative assertion narrowed — 2026-12-12
+
+- Main workflow run `48988663252` on SHA `66ca25ca39e9598c45ec90a25516ac927893799c` reached 18/19 tests; only the stale-host negative assertion was over-broad and matched the new hostname's shared substring.
+- Main branch narrowed it to exact stale-host constant assignment. Fresh exact-head workflow will confirm. No Worker/secret/deployment/production/recovery changes.
+
+## M4-P2.7 validation correction follow-up — 2026-12-12
+
+- Main P2.7 workflow run `48989111247` on SHA `ed788823342d5fc93cdc771c9c1af8965c19d935` failed only the new identity assertion; 18 tests passed and Wrangler/bundle checks were skipped.
+- Main implementation branch has updated the legacy-host assertion through a Git tree/blob commit; exact-head CI remains pending confirmation.
+- No Worker version upload, secrets, deployment, production or recovery changes.
+
+## M4-P2.7 regression root cause corrected — 2026-12-12
+
+- Main verifier regression failure was caused by the verifier itself embedding the legacy owner-email string in a negative assertion. That literal was found by the test. It is now constructed at runtime, leaving the old email absent from the source while validating the new owner constant.
+- Fresh exact-head workflow is required. No Worker upload/version, secret write, deployment, production or recovery snapshot change.
+
+## M4-P2.7 exact-head regression PASS — 2026-12-12
+
+- Passing run: [GitHub Actions run 48989309961](https://github.com/happytiswis-sudo/engineering-career-radar/actions/runs/48989309961), pull_request event, head SHA `0e489722e655a473cd6a1b51052337d28c43d58b`. Conclusion `success`.
+- All workflow steps passed: setup, checkout, Node 22 setup, isolated Worker security/config tests, pinned Wrangler 4.36.0 `deploy --dry-run`, and generated-bundle staging-contract verification. The test suite passed all 19 tests. Dry-run logged `--dry-run: exiting now.`; verifier reported 1 JavaScript bundle and 3 output files, exact staging hostname/owner/runbook, required runtime markers, no production hosts or local secret files.
+- CI contains no Cloudflare credentials and did not upload a Worker or create a version. The passing SHA is the checked-out revision for this run; later handover-only commits are separate and do not change staging worker artifacts.
+- Cloudflare GET existence check remains 404/error 10007 for `career-radar-m4-staging-bridge`. No Worker script/version exists. Access app/policy remain provisioned as earlier in this handover.
+- Secrets remain unwritten: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Namespace 1003 is an available candidate, not a live bound/reserved namespace.
+- Draft PRs remain open: main #506 and runner #476. No merge. P2.6 PRs #505 and #475 remain open/draft/unmerged.
+- No production mutation, Supabase mutation, Worker upload/version/deploy, secret write, or recovery snapshot operation. Production stays separate; preserve verified recovery snapshots. Next work must remain behind explicit version-creation and secret-injection gates.
