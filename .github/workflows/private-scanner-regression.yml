@@ -359,6 +359,15 @@ jobs:
           echo "Reconciled candidate and current main are whitespace-clean." >> "$GITHUB_STEP_SUMMARY"
           echo "- Tested private HEAD: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Run focused MCP hardening regression before full suite
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd private-source
+          node --check cloudflare/mcp-server/worker.js
+          node --test cloudflare/mcp-server/tests/worker.test.js
+
       - name: Diagnose focused TinyFish test failures (sanitized)
         if: always() && steps.private-refs.outcome == 'success'
         shell: bash
