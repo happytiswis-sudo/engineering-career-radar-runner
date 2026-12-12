@@ -7278,3 +7278,12 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - This supersedes the earlier P2.3 note that the subject remained uncollected. Owner identity is verified. The failed helper invocation was a local working-directory/path issue; it does not invalidate the successful manual cryptographic verification.
 - No JWT or secret value was sent to ChatGPT, stored in Git, or written to Cloudflare. No Worker, Access app/policy, secret, binding, route, Supabase data/schema, production resource, or recovery snapshot was changed. No deployment occurred.
 - Next validation remains staging-only: validate Wrangler configuration against the standalone Worker and synthetic tests. Do not create the Access app, write encrypted Worker secrets, deploy, or touch production/recovery snapshots in this validation phase.
+
+
+## M4-P2.4 staging config regression — passed, no deployment — 2026-12-12
+
+- Both AI handovers were synchronized after owner identity verification. Main repository candidate commit: ff00f97234169c01227beb9f6e732f514c768115. This runner handover candidate: cb288f7366d4baaed972d33ce13667bf18250844.
+- Main staging Worker workflow run 48987034008, attempt 1, job 150672778572, completed success. It checked out merge SHA e7d09a55a5970c4d8e128fd642c7327b5a52ff73 (main candidate ff00f97234169c01227beb9f6e732f514c768115 plus exact P2.1 base 656226480f721a9e47683552f959b6a9a17b1823). **18 tests passed, 0 failed, 0 skipped** on Node 22.
+- The suite contains 12 standalone Worker security/command contract tests and 6 staging config/source/helper tests. Config tests assert the dedicated Worker/account, exact staging Supabase URL, namespace 1003 at 30/60s, no secret values or production bindings, and source/runtime environment-variable contract. These are synthetic tests, not live Cloudflare/Supabase integration checks.
+- Owner subject is now verified locally and cryptographically; the actual subject remains intentionally excluded from this handover, Git, CI and logs. It has not been installed as a Worker secret.
+- No deployment or Wrangler dry-run deployment was invoked. No Worker, Access app/policy, encrypted secret, binding, route, Supabase data/schema, production resource or recovery snapshot was changed. Cloudflare staging provisioning and live rate-limit validation remain outstanding; keep them behind a separate explicit provisioning/deployment gate.
