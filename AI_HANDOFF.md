@@ -7195,3 +7195,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No deployment occurred. Authenticated live Worker runtime remains untested because all ingress stays disabled; do not enable any ingress without explicit owner authorization.
 - Latest private paired regression against the newest candidate handover remains to be verified. M4 remains NOT ACCEPTED.
 - No production deployment, public ingress activation, Supabase mutation, secret-value read, or recovery snapshot mutation.
+
+
+## M4-P2.8 temporary Access-protected ingress test — 2026-12-12
+
+- Owner explicitly authorized temporary `workers.dev` enablement ONLY for the dedicated staging Worker, preserving the exact-owner Access policy.
+- Preflight read-back verified the Worker subdomain and preview URLs were disabled; Access hostname exactly matches `career-radar-m4-staging-bridge.happytiswis.workers.dev`; exactly one Allow policy includes only `happytiswis@gmail.com`, Exclude/Require empty, 1h session; custom domains list empty.
+- Enabled only the Worker subdomain with `previews_enabled=false`; GET read-back confirmed enabled=true and previews=false.
+- Unauthenticated browser request redirected to Cloudflare Access login at `mute-cake-176d.cloudflareaccess.com`, auth_status NONE; Worker application did not respond. This verifies unauthenticated Access interception.
+- Authenticated owner runtime test pending: Cloudflare is not connected in the available browser profile. A sign-in setup session was created; owner must complete Cloudflare Access login and save the browser profile before owner-authenticated tests. No credentials or OTP requested in chat.
+- Temporary workers.dev ingress is currently enabled for the test; previews remain disabled. Disable immediately after authenticated test or if sign-in cannot be completed. Do not leave enabled unattended.
+- After authentication, run only non-mutating Worker and staging Supabase probes, then disable workers.dev and reverify no previews/routes/domains and unchanged Access policy.
+- M4 NOT ACCEPTED until authenticated runtime, read-only staging Supabase checks, ingress disablement and final isolation verification are complete. No production or recovery snapshots touched.
