@@ -1,3 +1,12 @@
+# M4_LATEST_EXACT_HEAD_REGRESSION_REQUIRED — 2026-12-12
+
+- Latest private workspace validation passed on exact implementation SHA `dee7991c84f8e5c00a0884d9609e27bf13365ad3`, Actions run `48977357664`. All 11 validation steps passed, including React interactions, MCP Worker protocol/auth, Bridge + migration contracts, build and bundle verification.
+- Previous paired private scanner regression run `48976966993` completed successfully against private candidate SHA `73ec6bdc55e04e2e3429de1875d1d8a1c1f56e09`; its complete required jobs passed. That candidate predates subsequent Bridge-side limiter, response-size guard and Kanban UI changes. Do not reuse it as final acceptance for the latest head.
+- This handover commit deliberately retriggers the existing full private regression through PR #468. Confirm the new run's exact checked-out private SHA, full job list and final success; optional diagnostic step may be skipped only if no failure requires diagnosis. The private repo branch is selected by the PR title marker `[validate-private-branch]`.
+- No runner runtime or deployment workflow change, production deployment, migration execution, secret provisioning or recovery-snapshot operation.
+
+---
+
 # M4_PAIRED_REGRESSION_TRIGGER — 2026-12-12
 
 - Runner PR #468 title is now `test: M4 Applications Command Center candidate [validate-private-branch]`. Its workflow routing selects the private repository branch with the same name, `feat/m4-applications-command-center-20261212`, for the full private regression. The runner PR itself remains documentation-only and changes only `AI_HANDOFF.md`.
