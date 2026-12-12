@@ -7176,3 +7176,11 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Regression efficiency update: runner workflow commit `ad5fd4d4c87f7e6f56906ab3f6840c81d74ae727` adds an early focused MCP security/protocol test immediately after exact candidate checkout/merge checks, before the long Python suite. The next runner PR synchronize event should validate this updated workflow against the exact M9 candidate.
 
 - Regression attempt #1 surfaced a test-fixture defect: one multiline isolated-preview fixture did not set the newly mandatory `OWNER_SUB`. Added the missing synthetic fixture subject on private candidate commit `d5725dbfbeeef19a0838423d8f9c7ce2ec46e986`. No production config was changed. Re-run the exact candidate after the runner PR synchronize event; do not accept the earlier failed run.
+
+
+## M9 MCP regression status — 2026-12-12 12:18 UTC
+
+- Exact source candidate `fix/m9-mcp-preview-hardening-20261212` SHA `d5725dbfbeeef19a0838423d8f9c7ce2ec46e986`; source PR #495 draft/open.
+- Runner PR #466 head `895dfe7b07332bc7148a670bce1dad122b769969`; workflow #48973197908, job #150628526311.
+- Exact candidate checkout, revision assertion, isolated merge and diff checks passed. Focused MCP hardening regression failed; diagnostic step still running. The first preview-fixture omission was corrected on candidate before this run, so the new failure must be diagnosed from completed job logs before further code changes.
+- Do not merge or accept. No deployment, secret/Access policy/rate-limit namespace/Bridge binding changes, endpoint calls, scanner/report execution, production writes, R2 operations or recovery snapshot mutations. Production remains NO-GO.
