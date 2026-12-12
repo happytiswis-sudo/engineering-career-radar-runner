@@ -7164,3 +7164,15 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Cloudflare Dashboard encrypted Secret entry is supported without laptop setup: Workers & Pages -> staging Worker -> Settings -> Variables and Secrets -> Add -> Type=Secret -> owner enters values -> Deploy. Secret values are hidden after creation. Deploy activates a new staging Worker version, so recheck isolation after owner entry.
 - Three secrets remain absent: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Never place values in ChatGPT, GitHub, PRs or logs. M4 is not accepted until owner entry and authenticated staging smoke tests pass.
 - No runner runtime or production deployment code, Supabase schema/data, public traffic or recovery snapshots changed. M5 remains gated on formal M4 acceptance.
+
+
+## M4-P2.8 owner secret provisioning, isolation recheck and test gate — 2026-12-12
+
+- Owner reports adding `MCP_OWNER_SUB` in the Cloudflare Dashboard and deploying the dedicated staging Worker.
+- Cloudflare read-only secret inventory confirms encrypted secret names only: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`. Values were not read or exposed.
+- Re-read confirms staging `SUPABASE_URL`, `MCP_LIMITER` namespace `1003` (30/60s), Access exact-owner email Allow policy with empty Exclude/Require lists and 1h session.
+- Isolation preserved: workers.dev disabled, preview URLs disabled, no route/custom domain or incoming service binding. Access app hostname remains configured but is not an active request path while the Worker subdomain is disabled.
+- Runner paired private regression `48994330028`, job `150695158405`, completed success on exact private candidate SHA `710d815131d35071977e27c61b296ebfdd5ed8e4`; required private suite and downstream regression/package steps passed. Conditional sanitized failure diagnostics skipped because no failure required diagnosis. This is evidence only for the logged SHA; a new exact-head run is required after the paired handover updates.
+- Runner workflow validation `48994330134`: validation, credential-presence and paired full-private-suite jobs passed; conditional duplicate candidate job skipped by routing.
+- Live authenticated staging Worker requests have NOT been tested: all ingress remains disabled by design (workers.dev=false, previews=false, no routes/custom domains). Do not enable ingress or create a route without explicit owner authorization. An Access policy read-back is not a runtime authentication test.
+- M4 remains NOT ACCEPTED until a safe, explicitly authorized private ingress is available for authenticated runtime smoke tests and the latest private candidate passes paired exact-head regression. Keep production and recovery snapshots untouched.
