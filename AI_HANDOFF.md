@@ -7415,3 +7415,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Existing hostname Access app was extended in place; no duplicate Access app was created. Account-wide `deny_unmatched_requests=false` was not changed.
 - No production Worker, route, Supabase resource, deployment or recovery snapshot was modified. The staging Worker currently has no public route and remains unavailable to anonymous/public traffic.
 - Follow-up required: verify/reserve namespace 1003, bind rate limiter, then provision encrypted staging secrets only after protection is rechecked. Keep workers.dev and Version URLs disabled until a separately approved activation step.
+
+
+## M4-P2.8 Step 2 regression and final read-back — 2026-12-12
+
+- Main exact-head CI run #52, run ID `48991298135`, head `2aaf4cb9ef43b95fc5403f5e57ab4eb065a4f22d`: SUCCESS. Isolated Worker security/config tests, Wrangler 4.36.0 dry-run and generated bundle/staging-contract verification all passed. This is validation only, not a deployment.
+- Runner PR workflow run #1164, run ID `48991309916`, head `edd105f59d182d2eb8402fd81ef8c2462ec188c4`: FAILED in the private full-suite workflow before test execution. The private checkout attempted to fetch runner PR SHA `edd105f59d182d2eb8402fd81ef8c2462ec188c4` from the separate private source remote and received `upload-pack: not our ref`; subsequent missing-module / tests-directory errors are downstream of the failed checkout. No runner code was changed by this documentation-only PR. Do not classify this as an M4 Worker regression; investigate private checkout ref mapping separately.
+- Final live Cloudflare read-back: Worker script `career-radar-m4-staging-bridge`, immutable tag `0dafedfff01b4befa33d6498608cfef3`, latest version `41802177-2cb1-4265-8a68-aaed62ee17df`, two versions (fail-closed bootstrap then runtime).
+- Final per-Worker routing: `enabled=false`, `previews_enabled=false`; Worker routes array empty. Account workers.dev subdomain remains `happytiswis`. No public route or Version URL is active.
+- Final Access read-back: existing app `68e77705-9214-4999-b3b0-67acee81a466` contains the exact Worker destination and existing hostname destination. Policy `ad2966df-d728-4cd8-a9f1-aad99bec7ab9` is Allow exact email `happytiswis@gmail.com`, no Exclude/Require, IdP `133aee76-9891-4b89-8932-cad662fb77a6`, session `1h`.
+- Account Access organization `deny_unmatched_requests=false` re-read unchanged. No secret material written; no rate-limit namespace binding yet. Production and recovery snapshots untouched.
