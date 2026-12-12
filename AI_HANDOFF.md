@@ -7244,3 +7244,45 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - No source changes, tests, CI runs, deployments, merges or database operations were performed in P2.9.4-A.
 - P2.9.4-A is a Git metadata/source inspection step; no regression test was applicable or executed.
 - Next gate before P2.9.4-B: resolve P2.8 branch movement (current tip `b6d0801f...` vs P2.9.4 pinned base `68219fd...`) and decide whether to update P2.9.4 branch. Then build a manifest only from authoritative, clearly attributed catalog evidence. Do not treat reconstructed definitions as historical source.
+
+
+---
+
+# M4-P2.9.4-B — P2.8 FAST-FORWARD REVIEW AND CATALOG MANIFEST — 2026-12-13
+
+## Handover preflight and safety
+- Read both current `AI_HANDOFF.md` files before work.
+- No production, M4 staging or legacy Supabase operations. No Cloudflare API/UI/config/secrets/deployment operations. No recovery snapshot read/write/overwrite/delete. No terms pages accessed.
+- All source work is confined to `feat/m4-p2.9.4-catalog-parity-audit-20261213`; main was not modified by this milestone except the required AI handover documentation commits in each repository.
+
+## Intervening P2.8 commit review
+- P2.9.4 prior head / expected lease: `68219fd080797eb7e442ed57eeee663e78f401a2`.
+- P2.8 tip before update: `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`.
+- GitHub compare: status `ahead`, ahead_by=2, behind_by=0; merge base exactly `68219fd...`.
+- Intervening commits, in order:
+  1. `6057e1ecd8e2fba83c583852bec111b00c9a2732`, message `docs: update M4-P2.9.3 baseline and CI status`, parent `68219fd...`.
+  2. `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`, message `docs: record latest M4-P2.9.3 validation status`, parent `6057e1...`.
+- Exact compare diff shows only `AI_HANDOFF.md` modified: 48 additions, zero deletions. No SQL, application code, CI workflow, deployment config, or recovery snapshot files changed.
+- Safe fast-forward performed with non-forced update and expected old SHA `68219fd...`; result success. P2.9.4 branch advanced to P2.8 tip `b6d0801...` before adding the manifest. No force update/rebase used.
+
+## Catalog manifest committed
+- Added `supabase/recovery/legacy-private/catalog_manifest.json`.
+- Manifest commit: `ef011b8e04efbb26bc4632026da82fc62478c5c5`.
+- Manifest blob: `00a87a30cd553aabb5d59dfed8d1a4f767411726`.
+- Manifest size: 15,136 bytes; JSON parsed successfully after read-back.
+- Contains provenance and separate object descriptions for `scan_runs`, `scan_jobs`, `source_metrics`, and `unified_results_feed`; records observed columns, constraints, indexes, RLS/policy state, schema/object privileges, sequences, and view dependencies to the extent supported by earlier catalog evidence.
+- Explicitly distinguishes exact original `scan_jobs` migration SQL (ledger version `20261102142434`) from reconstructed `scan_runs`, `source_metrics`, and `unified_results_feed` definitions.
+- Extension migration `20261114150000_career_radar_chrome_extension_private_storage.sql` is listed as an authoritative unchanged dependency, not silently merged into the scanner-only object inventory.
+- Thirteen parity gaps are explicitly enumerated. Unknown default ACL, complete ACL rows, ownership/dependency details, exact index catalog flags, view options, function metadata, role inheritance, and extension ACL parity are NOT asserted as empty or known.
+- Acceptance field is `INCOMPLETE_NOT_APPROVED_FOR_LIVE_RESTORATION`. This is a test manifest only, not a migration or live restore instruction.
+
+## Verification
+- P2.9.4 branch after manifest: `ef011b8e04efbb26bc4632026da82fc62478c5c5`.
+- Tree: `e9a61cf2cf809e7c24e365e2e608697ce6106514`, 446 entries, not truncated.
+- Read-back confirmed the manifest blob SHA and valid JSON with four expected relation keys and 13 explicit gaps.
+- No regression test or database catalog comparison was run in P2.9.4-B. This milestone performed Git ancestry/diff verification and manifest structural validation only.
+- No CI workflow was triggered, no merge and no deployment.
+
+## Next step
+- P2.9.4-C: implement disposable-only catalog extraction/assertions that compare the manifest against a disposable PostgreSQL 17 instance. First complete missing source evidence through authoritative GitHub provenance where possible; unknown legacy ACL/default-privilege details must remain explicitly unknown until a sanctioned catalog source exists. Never connect to Supabase for this work.
+- Ensure P2.9.4-specific CI trigger is scoped to this branch and cannot deploy.
