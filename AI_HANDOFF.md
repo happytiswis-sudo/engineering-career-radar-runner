@@ -7328,3 +7328,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Main CI workflow is test-only plus pinned Wrangler 4.36.0 `deploy --dry-run` and verifier. No Worker version upload, secret operation or deploy command is included.
 - This runner handover mirrors the M4-P2.7 Cloudflare staging provisioning boundary; no runner production runtime changes. Main feature branch: `feat/m4-p2.7-staging-provisioning-20261212`; runner handover branch: `docs/m4-p2.7-staging-provisioning-20261212`.
 - No Worker script upload/version, secret write, deployment, merge, Supabase modification, production change or recovery-snapshot operation occurred. Do not proceed beyond the no-version boundary.
+
+## M4-P2.7 regression attempt 1 — assertion failure corrected — 2026-12-12
+
+- Main PR #506 staging workflow run `48988512797` executed against exact head SHA `13b774c7a603a0628837ad974ff68d6130ddf9e8`: 18/19 tests passed. One new test failed because it expected the email as a literal substring of a verifier regex. The prior Worker security/command tests passed. The workflow skipped Wrangler dry-run and bundle verification after the failed test step.
+- Main branch has corrected the test to assert the actual literal owner identity constant. A new exact-head run is required. No Cloudflare resource/version was changed; no production/recovery impact.
+- Worker version creation remains prohibited in this phase.
