@@ -7176,3 +7176,13 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner workflow validation `48994330134`: validation, credential-presence and paired full-private-suite jobs passed; conditional duplicate candidate job skipped by routing.
 - Live authenticated staging Worker requests have NOT been tested: all ingress remains disabled by design (workers.dev=false, previews=false, no routes/custom domains). Do not enable ingress or create a route without explicit owner authorization. An Access policy read-back is not a runtime authentication test.
 - M4 remains NOT ACCEPTED until a safe, explicitly authorized private ingress is available for authenticated runtime smoke tests and the latest private candidate passes paired exact-head regression. Keep production and recovery snapshots untouched.
+
+
+## M4-P2.8 isolated Worker CI validation — 2026-12-12
+
+- Main repo run `48995568096`, job `150699814602`, completed successfully on merge checkout `bae63a6`, containing private candidate commit `5928efae3500c28d405bdb2c8bcc7af82a8f4316`.
+- Isolated Worker security/configuration tests: 20/20 passed. PowerShell secret-provisioner syntax validation passed.
+- Pinned Wrangler `4.36.0` deploy dry-run passed without deployment. Bundle verifier passed: exact staging hostname/owner identity/runbook and Worker contract markers present; no forbidden production hosts or local secret files.
+- These are static/isolated CI tests, not a live authenticated Worker request. Runtime authentication remains untested because workers.dev, previews and all routes/custom domains are intentionally disabled. Do not enable an ingress without explicit owner authorization.
+- M4 remains NOT ACCEPTED pending safe private ingress authorization, authenticated runtime smoke tests, and a fresh paired full-private regression against the latest candidate SHA.
+- No production deployment, public ingress activation, Supabase schema/data mutation, secret-value read, or recovery snapshot mutation.
