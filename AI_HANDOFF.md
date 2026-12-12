@@ -7153,3 +7153,40 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+---
+
+# M4-P2.9.4 — CATALOG PARITY AUDIT / STAGING READINESS — 2026-12-13
+
+## Current source-of-truth audit
+- Private repo: `happytiswis-sudo/engineering-career-radar`.
+- P2.9.3 draft PR #508 remains OPEN, DRAFT, UNMERGED.
+- Head branch: `feat/m4-p2.9.3-private-schema-baseline-20261212`.
+- Head commit: `3080e14ff70cb4cd0d77b97509a6af6f48271c28`.
+- Base: `feat/m4-p2.8-controlled-staging-provisioning-20261212` at `68219fd080797eb7e442ed57eeee663e78f401a2`.
+- Corrected disposable PostgreSQL 17 workflow run `49000942379` is COMPLETED / SUCCESS. Job `disposable-postgres` and all steps, including bootstrap/assertions, completed successfully. This supersedes the stale handover statement that the run was still in progress.
+- No PR reviews or inline review threads were present at audit time.
+- P2.9.3 assertions cover selected counts, RLS/no policies, selected privileges, view existence, identity sequences, uniqueness and FK cascade. They do NOT constitute complete catalog-parity proof.
+- The authoritative extension migration `20261114150000_career_radar_chrome_extension_private_storage.sql` creates four extension tables, RLS and service_role grants, and defines a unified view. The recovered view file is a live-catalog reconstruction. Audit scanner-object parity separately from extension-object parity and combined schema ACL effects.
+
+## P2.9.4 required acceptance work
+- Compare source-catalog evidence against disposable target for every object: schemas, owners, table columns (ordinal, type, typmod, nullability, default, identity/generated), constraints/validation/deferrability, indexes (definition, predicate, included columns, sort/null ordering), FK actions, RLS enabled/forced state, policies, triggers, view definition/options/dependencies, sequence properties/ownership, ACLs, schema privileges, and default privileges.
+- Explicitly inspect effective privilege matrix for PUBLIC, anon, authenticated, service_role and object owner, including inherited/default privileges and sequence access.
+- Verify security-definer/invoker settings, search_path-sensitive objects, ownership and extension view semantics where applicable.
+- Add deterministic, machine-readable source-catalog manifest (only if provenance is clear) and disposable test assertions that compare every field. Do not invent or infer missing source catalog values.
+- Add negative tests for anon/authenticated/PUBLIC access and positive service_role tests including sequences; test owner behavior and default privileges explicitly.
+- Review idempotence only where intended; avoid masking unexpected existing objects with CREATE IF NOT EXISTS.
+- Do not combine legacy scanner restoration with M4 application schema. Staging application bootstrap must be a separately scoped, additive change that excludes all legacy scanner/history tables.
+- Do not apply SQL to any Supabase project. Do not touch production, staging, legacy database, Cloudflare settings/secrets or recovery snapshots. No deployment or merge during this audit stage.
+
+## Cloudflare safety finding
+- GitHub PR #508 discussion contains a Cloudflare Workers bot report that a preview deployment for Worker `career-radar-dashboard` was marked Deployed on commit `3080e14ff70cb4cd0d77b97509a6af6f48271c28`, timestamp 2026-12-12T17:01:20.962Z, with a workers.dev preview URL.
+- Therefore the prior blanket claim "no deployment" is not verified. This appears to be an automated PR preview, not evidence of a production deployment. No Cloudflare state was changed or inspected in this audit.
+- Before any next PR push, inspect the CI/deployment workflow configuration and disable preview deployment for this schema-only PR via a dedicated safe change, or use workflow paths/conditions proven not to publish. Do not use a Cloudflare deployment to validate this work.
+- The user specifically prohibits page terms; do not inspect or open terms pages.
+
+## Handover consistency
+- This status correction must be kept synchronized in both private and runner `AI_HANDOFF.md`.
+- Latest pre-audit handover commits read: private `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`; runner `363ab4a714e335129f7c6e9a35a59d7d4d6e5653`.
+- This audit has been source-level only. No live catalog re-query was performed and no catalog-parity pass is claimed.
