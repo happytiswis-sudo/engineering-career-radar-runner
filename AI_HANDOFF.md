@@ -7349,3 +7349,63 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 
 ## Next step
 - P2.9.4-D: independent review of manifest coverage and CI assertions, strengthen any missing exact constraint/index/ACL checks only where source evidence exists, and run broader disposable regression tests. Keep PR #509 draft/unmerged until that review is complete. No production/staging or Cloudflare activity.
+
+
+---
+
+# M4-P2.9.4-D — INDEPENDENT CATALOG ASSERTION REVIEW — 2026-12-13
+
+## Preflight and protected scope
+- Read both AI handovers before work.
+- Feature work remained exclusively on `feat/m4-p2.9.4-catalog-parity-audit-20261213`.
+- PR #509 remains OPEN, DRAFT, UNMERGED.
+- No Supabase connection or hosted database operation; no Cloudflare operation; no production/staging change; no secrets; no deployment; no recovery snapshot operation.
+
+## Independent review findings and corrections
+The P2.9.4-C checker was useful but under-asserted several catalog properties:
+1. It did not compare the schema owner.
+2. PUBLIC effective privileges were not checked for schema, tables, sequences and view.
+3. Constraint checks used minimum type counts instead of exact expected names/types/definitions.
+4. Index checks did not reliably assert all index names, access methods, validity/readiness, key order and btree DESC/NULLS flags.
+5. It did not assert exact identity sequence names or sequence owner.
+6. View dependency comparison allowed unexpected extra dependencies.
+7. The workflow piped Python output through `tee`, and the first P2.9.4-D attempt showed that a failed parity report could be hidden behind a successful pipeline step. The first D artifact therefore reported FAIL despite the workflow run being green. This was treated as a CI defect, not a passing test.
+
+## Changes implemented
+- Manifest upgraded to version 1.1 and milestone P2.9.4-D.
+- Added evidence-qualified exact expectations:
+  - `scan_jobs`: recovered historical migration constraints, plus catalog-observed secondary index.
+  - `scan_runs`, `source_metrics`: reconstructed current catalog expectations, explicitly not represented as original historical DDL.
+  - `unified_results_feed`: reconstructed view metadata/dependencies.
+- Added exact constraint name/type set checks and exact definitions where recorded.
+- Added full index inventory checks: exact names, uniqueness, primary marker, access method, validity/readiness, ordered keys, DESC/NULLS FIRST/LAST behavior, and predicates.
+- Added schema owner and effective ACL assertions, including PUBLIC.
+- Added effective table/view/sequence privilege assertions for service_role, anon, authenticated and PUBLIC.
+- Added exact identity sequence name and owner assertions. Sequence parameters are captured for audit but not asserted as historical truth because source-side parameter evidence is unknown.
+- Added exact view column order/types, owner, security_invoker, and dependency set (excluding PostgreSQL's self rewrite dependency).
+- Kept source default privileges and role memberships explicitly UNKNOWN and unasserted; disposable catalog rows are captured only as test-environment observations.
+- Added eight mutation regression tests covering changed/missing constraints, index key/null ordering, unexpected indexes, PUBLIC grants, schema-owner mismatch, extra view dependencies and default-expression cast normalization.
+- Fixed workflow to write report directly to the artifact file so Python's nonzero exit code fails CI. No pipe can mask assertion failure.
+
+## Final validation
+- Final branch head: `0fa616d21a8a998a9d05215ec7bb1f69f4f8128c`.
+- Final PR run: `49042350916`, completed SUCCESS.
+- Dedicated-branch push run: `49042346878`, completed SUCCESS.
+- All workflow steps passed: PostgreSQL 17 service initialization, setup, eight mutation regression tests, disposable-only bootstrap, catalog extraction/assertions, report artifact upload and container cleanup.
+- Job log explicitly reports `Ran 8 tests`, `OK`, then `CATALOG PARITY ASSERTIONS: PASS (6 assertion groups)`.
+- Reviewed final report artifact `m4-p2.9.4-disposable-catalog-report`: status PASS, no failures. Confirmed ordered score index keys `run_id`, `score DESC NULLS LAST`, `created_at DESC`; exact view dependencies are `career_radar_private.scan_jobs` and `career_radar_private.extension_discoveries`.
+- Default privileges status remains `UNKNOWN_SOURCE_EVIDENCE_NOT_ASSERTED`.
+- CI run #49042212808 on earlier D head had a misleading green conclusion while its artifact showed FAIL; workflow failure propagation was corrected and the final runs above supersede it.
+
+## PR and diff integrity
+- PR #509 remains draft/unmerged; no merge action.
+- Compared with P2.8 base `b6d0801f8dcef293f63a54a1caf8d756fc0eaaed`: 22 commits ahead, 0 behind, 7 files added, zero deletions.
+- No existing files were modified or deleted by this branch relative to its base; no recovery snapshots were touched.
+
+## Interpretation and remaining limits
+- PASS validates the disposable fixtures against evidence-qualified manifest assertions, not live production/staging or the original hosted legacy catalog.
+- Source-side default ACL rows, grantor/grantability, role memberships/inheritance and historical sequence values/parameters remain unknown. Do not infer emptiness or invent expected values.
+- Status remains `INCOMPLETE_NOT_APPROVED_FOR_LIVE_RESTORATION`. No authorization for any live restoration or staging bootstrap is implied.
+
+## Next step
+- P2.9.4-E: independent PR review of the final manifest, tests, fixture provenance and workflow guardrails; optionally add isolated failure-injection CI proving the workflow fails on deliberate catalog drift, then revert only the test mutation in the disposable DB. Keep PR #509 draft/unmerged until explicitly authorized. No hosted database, Cloudflare, deployment or recovery snapshot work.
