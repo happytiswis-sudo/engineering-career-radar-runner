@@ -147,6 +147,9 @@ jobs:
             candidate="fix/stage3-provider-correction-current-main-20261125"
           elif [[ "$EVENT_NAME" == "pull_request" && "$PR_TITLE" == *"[stage3-provider-correction]"* ]]; then
             candidate="fix/stage3-provider-correction-current-main-20261125"
+          elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[m4-p2.8-staging]"* ]]; then
+            # The runner PR is only the trigger; validate the paired private M4 source branch, never the runner SHA.
+            candidate="feat/m4-p2.8-controlled-staging-provisioning-20261212"
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[validate-private-branch]"* ]]; then
             candidate="$PR_HEAD_REF"
           elif [[ "$EVENT_NAME" == "pull_request" && "${PR_TITLE:-}" == *"[application-workflow-feature]"* ]]; then

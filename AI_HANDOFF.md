@@ -7153,3 +7153,79 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Runner PR #463 merged as `a09ddddf6bb40c111caf22b8a094226069933812`. Its four PR workflows completed successfully. Cloudflare PR workflow #48905429111 reported success while explicitly skipping dashboard Worker deployment, Bridge deployment and post-deployment verification. The post-merge runner push deployment workflow #48905993958 was skipped; runner smoke #48905993859 passed. No production deployment occurred.
 - Release boundary remains unchanged: no production scanner invocation, HR report generation or delivery, live data activation, provider/model call, Supabase/Bridge write, public publication, Cloudflare/Hugging Face deployment, R2 operation, credential change, or recovery snapshot mutation/deletion. Frontend freeze and Direct Match 70% threshold remain unchanged. Preserve all verified recovery snapshots.
 - Next gate is separate and requires its own explicit authorization: production scanner integration/activation and HR report generation/delivery. This non-publishing acceptance validation does not satisfy or trigger either release gate.
+
+
+# M4-P2.8 PRIVATE CANDIDATE MAPPING FIX AND REGRESSION STATUS — 2026-12-12
+
+- Reviewed PR #478 adds only an explicit three-line title-marker mapping in `.github/workflows/private-scanner-regression.yml`: PR title marker `[m4-p2.8-staging]` resolves to the paired private source branch `feat/m4-p2.8-controlled-staging-provisioning-20261212`. The runner PR SHA is never used as the private source SHA for this marker.
+- Root cause of run #1170 / `48993810942`: `PRIVATE_REF` was empty and the PR title had no mapping; the fallback selected the runner repo PR head SHA, which does not exist in the private source repo. Git returned `upload-pack: not our ref`; downstream import errors were consequences of failed checkout.
+- Run #1172 / `48994115042` using PR #478 completed private candidate checkout, exact-ref assertion, workspace-only merge of private base, integration diff check and Python compilation successfully. At this handover snapshot, the full private Python suite was still running; do not call the run passed until the workflow reaches a terminal success and all required remaining steps complete.
+- Main paired candidate source branch was `feat/m4-p2.8-controlled-staging-provisioning-20261212`, exact head `710d815131d35071977e27c61b296ebfdd5ed8e4` at run #1172 dispatch. A subsequent main handover-only commit advances the branch; a fresh exact-head paired run is required.
+- Cloudflare Dashboard encrypted Secret entry is supported without laptop setup: Workers & Pages -> staging Worker -> Settings -> Variables and Secrets -> Add -> Type=Secret -> owner enters values -> Deploy. Secret values are hidden after creation. Deploy activates a new staging Worker version, so recheck isolation after owner entry.
+- Three secrets remain absent: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, staging `SUPABASE_SERVICE_ROLE_KEY`. Never place values in ChatGPT, GitHub, PRs or logs. M4 is not accepted until owner entry and authenticated staging smoke tests pass.
+- No runner runtime or production deployment code, Supabase schema/data, public traffic or recovery snapshots changed. M5 remains gated on formal M4 acceptance.
+
+
+## M4-P2.8 owner secret provisioning, isolation recheck and test gate — 2026-12-12
+
+- Owner reports adding `MCP_OWNER_SUB` in the Cloudflare Dashboard and deploying the dedicated staging Worker.
+- Cloudflare read-only secret inventory confirms encrypted secret names only: `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`. Values were not read or exposed.
+- Re-read confirms staging `SUPABASE_URL`, `MCP_LIMITER` namespace `1003` (30/60s), Access exact-owner email Allow policy with empty Exclude/Require lists and 1h session.
+- Isolation preserved: workers.dev disabled, preview URLs disabled, no route/custom domain or incoming service binding. Access app hostname remains configured but is not an active request path while the Worker subdomain is disabled.
+- Runner paired private regression `48994330028`, job `150695158405`, completed success on exact private candidate SHA `710d815131d35071977e27c61b296ebfdd5ed8e4`; required private suite and downstream regression/package steps passed. Conditional sanitized failure diagnostics skipped because no failure required diagnosis. This is evidence only for the logged SHA; a new exact-head run is required after the paired handover updates.
+- Runner workflow validation `48994330134`: validation, credential-presence and paired full-private-suite jobs passed; conditional duplicate candidate job skipped by routing.
+- Live authenticated staging Worker requests have NOT been tested: all ingress remains disabled by design (workers.dev=false, previews=false, no routes/custom domains). Do not enable ingress or create a route without explicit owner authorization. An Access policy read-back is not a runtime authentication test.
+- M4 remains NOT ACCEPTED until a safe, explicitly authorized private ingress is available for authenticated runtime smoke tests and the latest private candidate passes paired exact-head regression. Keep production and recovery snapshots untouched.
+
+
+## M4-P2.8 isolated Worker CI validation — 2026-12-12
+
+- Main repo run `48995568096`, job `150699814602`, completed successfully on merge checkout `bae63a6`, containing private candidate commit `5928efae3500c28d405bdb2c8bcc7af82a8f4316`.
+- Isolated Worker security/configuration tests: 20/20 passed. PowerShell secret-provisioner syntax validation passed.
+- Pinned Wrangler `4.36.0` deploy dry-run passed without deployment. Bundle verifier passed: exact staging hostname/owner identity/runbook and Worker contract markers present; no forbidden production hosts or local secret files.
+- These are static/isolated CI tests, not a live authenticated Worker request. Runtime authentication remains untested because workers.dev, previews and all routes/custom domains are intentionally disabled. Do not enable an ingress without explicit owner authorization.
+- M4 remains NOT ACCEPTED pending safe private ingress authorization, authenticated runtime smoke tests, and a fresh paired full-private regression against the latest candidate SHA.
+- No production deployment, public ingress activation, Supabase schema/data mutation, secret-value read, or recovery snapshot mutation.
+
+
+## M4-P2.8 latest Worker CI rerun — 2026-12-12
+
+- Latest main-repo validation `48995700085`, job `150700244253`, completed successfully on merge checkout `6a688cd` containing handover commit `95e579962679f24f4a5e10265abe1906dd22f3cf`.
+- Worker security/configuration: 20/20 passed, zero failures. Secret-provisioner syntax passed. Wrangler `4.36.0` deploy dry-run passed and bundle verifier confirmed staging hostname/owner identity/runbook, required contract markers, and no forbidden production hosts or local secret files.
+- No deployment occurred. Authenticated live Worker runtime remains untested because all ingress stays disabled; do not enable any ingress without explicit owner authorization.
+- Latest private paired regression against the newest candidate handover remains to be verified. M4 remains NOT ACCEPTED.
+- No production deployment, public ingress activation, Supabase mutation, secret-value read, or recovery snapshot mutation.
+
+
+## M4-P2.8 temporary Access-protected ingress test — 2026-12-12
+
+- Owner explicitly authorized temporary `workers.dev` enablement ONLY for the dedicated staging Worker, preserving the exact-owner Access policy.
+- Preflight read-back verified the Worker subdomain and preview URLs were disabled; Access hostname exactly matches `career-radar-m4-staging-bridge.happytiswis.workers.dev`; exactly one Allow policy includes only `happytiswis@gmail.com`, Exclude/Require empty, 1h session; custom domains list empty.
+- Enabled only the Worker subdomain with `previews_enabled=false`; GET read-back confirmed enabled=true and previews=false.
+- Unauthenticated browser request redirected to Cloudflare Access login at `mute-cake-176d.cloudflareaccess.com`, auth_status NONE; Worker application did not respond. This verifies unauthenticated Access interception.
+- Authenticated owner runtime test pending: Cloudflare is not connected in the available browser profile. A sign-in setup session was created; owner must complete Cloudflare Access login and save the browser profile before owner-authenticated tests. No credentials or OTP requested in chat.
+- Temporary workers.dev ingress is currently enabled for the test; previews remain disabled. Disable immediately after authenticated test or if sign-in cannot be completed. Do not leave enabled unattended.
+- After authentication, run only non-mutating Worker and staging Supabase probes, then disable workers.dev and reverify no previews/routes/domains and unchanged Access policy.
+- M4 NOT ACCEPTED until authenticated runtime, read-only staging Supabase checks, ingress disablement and final isolation verification are complete. No production or recovery snapshots touched.
+
+
+## M4-P2.8 temporary ingress closure — authentication not completed — 2026-12-12
+
+- Owner screenshot shows profile setup saved, but with explicit warning that sign-in to `cloudflareaccess.com` may not have completed. Profile inventory contains no signed-in Cloudflare site. Do not interpret this as successful Access authentication.
+- Authenticated owner runtime and staging Supabase read-only probes were NOT run.
+- Closed temporary test ingress immediately: workers.dev disabled. Cloudflare update succeeded; final GET confirms `enabled=false`, `previews_enabled=false`.
+- Final isolation read-back: routes empty, custom domains empty, exact staging Access app retained with exactly one owner-email Allow policy; Exclude/Require empty; session duration 1h.
+- Earlier unauthenticated request correctly redirected to Access login with auth_status NONE.
+- M4 NOT ACCEPTED pending authenticated Worker runtime and read-only staging Supabase integration verification. Keep ingress disabled until a valid Cloudflare Access login session is confirmed and a controlled retry is authorized/started.
+- No production, Supabase schema/data, secrets, or recovery snapshots touched.
+
+
+## M4-P2.8 authenticated retry — fresh profile waiting for owner sign-in — 2026-12-12
+
+- Preflight verified workers.dev=false, previews=false, routes/domains empty.
+- Revalidated exact Access hostname and single exact-owner Allow policy (`happytiswis@gmail.com` only; no Exclude/Require; 1h session).
+- Secret inventory by name/type only: encrypted `MCP_BRIDGE_KEY`, `MCP_OWNER_SUB`, `SUPABASE_SERVICE_ROLE_KEY`; staging `SUPABASE_URL` points to project `npkwdaugcymjjxatwaci`; `MCP_LIMITER` present. Values never read.
+- Enabled only workers.dev on the dedicated staging Worker; read-back enabled=true, previews=false. No routes/domains added.
+- Created fresh browser context targeted at actual staging app URL, not Access team domain. Owner sign-in and save are pending; profile inventory currently reports no signed-in sites. Do not run authenticated tests until Cloudflare login is independently confirmed.
+- After confirmation, run authenticated owner runtime and read-only staging Supabase probes only; then immediately disable workers.dev and verify previews/routes/domains and unchanged exact-owner Access policy. If sign-in is not completed promptly, close ingress.
+- No production, live Supabase data/schema, secret values or recovery snapshots touched. M4 remains NOT ACCEPTED.
