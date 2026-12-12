@@ -1,3 +1,21 @@
+# M4_IMPLEMENTATION_PROGRESS — 2026-12-12
+
+- Product M4 implementation is now active on dedicated branch `feat/m4-applications-command-center-20261212`; paired PRs remain open and unmerged: private #497 and runner #468.
+- Implemented on the private branch:
+  - A separate service-only `/mcp-internal/applications` Bridge boundary; it requires the independent `MCP_BRIDGE_KEY` and exact `MCP_OWNER_SUB`, rejects browser-origin requests, derives the fixed owner UUID server-side, and never asks for or bypasses the Master CV editor password.
+  - Bounded owner-scoped application reads and strict command payload validation.
+  - New schema-only migration `supabase/migrations/20261212130000_m4_application_command_ledger.sql`: unique owner/idempotency ledger, same-payload replay, conflicting-key rejection, status/priority/follow-up/note commands, expected-version concurrency check, audit outcomes without note bodies, and service-role-only RPC grants.
+  - MCP Access JWT validation now returns verified claims and requires exact `OWNER_SUB`; application commands pass only the verified subject and independent bridge key. Live MCP requests fail closed if `MCP_LIMITER` is missing/unavailable.
+  - New MCP tools: list applications, change status, update priority, update follow-up, add note. Mutations require `confirmed: true`, UUID idempotency keys and the version currently displayed.
+  - React Applications pipeline/detail UI with status filter, counts, notes/history, follow-up and priority controls, review-before-save confirmation and conflict handling.
+  - Added MCP worker and React interaction tests.
+- Current private branch head: `c9bf9bb1c44d3fb4602f7d052de7c39de6e1acf5`. The workspace validation workflow was triggered on an earlier intermediate head; the latest exact-head run must finish before any test claim. Regression is not yet accepted.
+- No migration was deployed, no `MCP_BRIDGE_KEY` or owner-sub binding was provisioned, no production Worker or preview deployment occurred, and no live application data was changed. The existing preview remains isolated; no live Bridge binding was added to its config.
+- Remaining M4 work: verify bridge internal route authorization with dedicated tests; add/verify an isolated non-production service-binding configuration and rate-limiter binding without pointing preview at production; fix all CI failures on the exact final head; synchronize both handovers again; review PR diffs; keep merge and manual ChatGPT host acceptance separate from production deployment.
+- Product sequencing remains M0–M4, then M5, M6, M7, M8 and final M9. M6 Outlook remains parked until M4 and M5 are accepted. Existing M9 hardening is preparatory only.
+
+---
+
 # M1 HANDOVER FINAL PR STATUS CORRECTION — 2026-12-11
 
 - Runner PR #452 (manual live Access edge probe) and PR #453 (Managed OAuth deployment verifier) are merged.
