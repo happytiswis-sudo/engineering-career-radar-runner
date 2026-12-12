@@ -7334,3 +7334,9 @@ Whenever workflow ownership, secrets/variables, deployment state, data contracts
 - Main PR #506 staging workflow run `48988512797` executed against exact head SHA `13b774c7a603a0628837ad974ff68d6130ddf9e8`: 18/19 tests passed. One new test failed because it expected the email as a literal substring of a verifier regex. The prior Worker security/command tests passed. The workflow skipped Wrangler dry-run and bundle verification after the failed test step.
 - Main branch has corrected the test to assert the actual literal owner identity constant. A new exact-head run is required. No Cloudflare resource/version was changed; no production/recovery impact.
 - Worker version creation remains prohibited in this phase.
+
+## M4-P2.7 regression attempt 2 — second assertion expectation corrected — 2026-12-12
+
+- Main staging workflow run `48988574789` on SHA `c37f241d0b8e6a2b9e7a5ad6ff182ab3031b857b` again had 18/19 tests. The failed test expected a regex form of the hostname; verifier actually uses a string constant. Wrangler dry-run and bundle verification did not run.
+- Main branch corrected the test to compare exact string constants. Treat the forthcoming exact-head run as authoritative; this was test assertion mismatch, no Worker or runtime regression.
+- No Worker upload/version, secrets, deployment, production or recovery snapshot changes.
