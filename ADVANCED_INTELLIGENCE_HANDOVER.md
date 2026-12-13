@@ -164,3 +164,18 @@
 - Final Cloudflare read-back still shows `previews_enabled=false`; preview inventory remains zero (0 total), and PR #525 has zero comments/no Cloudflare preview notice at the time of this check. No new preview is visible in the checked evidence.
 - The earlier note that PR run `49096741794` was in progress is superseded by this completed SUCCESS result.
 - No merge, deployment, production/staging change, preview recreation/deletion, or recovery snapshot change. **M3 remains NOT ACCEPTED.**
+
+
+---
+
+## M3 all-phases isolated acceptance handover — 2026-12-13
+
+- Paired source repository: `happytiswis-sudo/engineering-career-radar`, PR #531, source branch `feat/m3-all-phases-isolated-acceptance-20261213`, final tested executable SHA `d93374a393f02ba4e6bec1addf0489d8b55a2937`. Source PR #531 is OPEN/DRAFT/UNMERGED.
+- This runner repository contains the synthetic-only M3 source fixture at `fixtures/m3/synthetic_master_cv.md`, exact commit `56f9aad08ab38aacb3a5ff329f1179a9fd41c691`, branch `test/m3-acceptance-synthetic-source-20261213`. Runner PR #484 is OPEN/DRAFT/UNMERGED. The fixture contains invented aerospace-engineering experience and an `.invalid` email only; it is not derived from a real CV.
+- The source M3 Worker is hard-pinned to this repository, the exact fixture path and the immutable commit SHA. Do not change the fixture contents or move the pin without updating the source PR and tests together.
+- Exact-head source regression passed at `d93374a393f02ba4e6bec1addf0489d8b55a2937`: M3 workflow #49117943046 SUCCESS (Python/runtime/adapter/engine/Bridge/Worker plus disposable PostgreSQL 17 owner/replay concurrency); M1 Workspace Validation #49117944819 SUCCESS (React workspace, MCP protocol/owner-auth, build and bundle).
+- Paired source AI_HANDOFF blob after synchronization: `56633eeb2e103a0a4fb8e47364400e56477abe9a`. This runner handover is documentation-only and does not change the fixture branch or source implementation.
+- Cloudflare acceptance Access application was created separately with one-hour owner-only policy, but no Worker is attached. No M3 Bridge Worker, Python runtime, Supabase acceptance project, migration, secret provisioning, or live deployment has been completed.
+- Supabase returned one organization named `Data` and a $0 quote for a new empty project. The project was not created because the owner must explicitly select the organization. Ask whether to create `career-radar-m3-acceptance-db` in `Data`, region `eu-central-1`.
+- Remaining acceptance gates: isolated DB creation/migration; isolated MCP/Bridge/Python runtime deployment; secret provisioning without reading values or checking presence; real owner/non-owner Access authentication; pinned synthetic source retrieval; live owner-scoped Bridge and shared atomic replay; authenticated application-to-engine E2E; raw/transformed privacy canaries; manual ChatGPT host UX acceptance.
+- No secret values or secret-presence checks, real/private CV content, production, existing staging, production Bridge/database, or verified recovery snapshots accessed or changed. No deployment or live migration occurred. Preserve all verified recovery snapshots. **M3 remains NOT ACCEPTED.**
