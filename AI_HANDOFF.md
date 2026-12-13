@@ -7508,3 +7508,25 @@ No verified runtime service binding or credential contract for this adapter exis
 - No runner private-suite workflow was triggered for this task because that workflow reads encrypted Cloro credential-presence secrets and private checkout credentials, which are outside the user's authorization. No secret presence/value was queried.
 - M3 remains NOT ACCEPTED until the separately reviewed owner-authenticated server-side CV-source/assessment adapter exists and passes its own privacy, provenance, adversarial, abstention and exact-head tests.
 - No Supabase, Cloudflare, production, staging, secrets, deployment, external data access, scanner invocation, report generation, publication, R2, or recovery snapshot operation. Preserve every verified recovery snapshot.
+
+
+## M3 workspace PR #514 final exact-head validation — 2026-12-13
+
+This section supersedes the earlier draft-PR references (#511, #512 and #513) in the M3 audit note above.
+
+- Controlling source PR: #514, `https://github.com/happytiswis-sudo/engineering-career-radar/pull/514`, open/draft/unmerged.
+- Branch: `feat/m3-cv-evidence-workspace-reviewed-20261213`.
+- Exact tested code head: `1b8e4dc7005421203f3117fb874872a328b1f582`; base main: `9f9de950496ad87a51cfb2388329929fd5ab52f8`.
+- Exact-head M1 Workspace Validation run #49044573885, job #150858735070, completed SUCCESS. Every workflow step passed:
+  - workspace source/contract tests: 6/6;
+  - interactive React tests: 8/8, including connected-host no-tool-call, accessible status and no local/session storage read/write checks;
+  - MCP Worker syntax check;
+  - MCP Worker protocol and owner-auth security regression: 14/14;
+  - TypeScript/Vite build;
+  - self-contained MCP Apps bundle validation.
+- The prior accessibility-name failure was fixed before this final exact-head run. The final status announcement has an explicit accessible name.
+- Source PRs #511, #512 and #513 are closed as superseded, not merged. PR #514 remains the only active M3 workspace implementation PR.
+- The existing Python M3 backend was not changed. Prior private scanner regression #48905429131 recorded 992 tests, 0 failures/errors/skips, including five controlled scanner acceptance methods. It is backend-only evidence, not M3 workspace acceptance.
+- No private runner regression was triggered because its workflow accesses encrypted Cloro credential-presence secrets and private checkout credentials; the user's no-secrets instruction prohibits that. No secret presence/value was queried.
+- **M3 remains NOT ACCEPTED.** The secure owner-authenticated server-side CV-source/assessment adapter is still missing. The UI remains fail-closed and does not fetch or expose the Master CV.
+- No Supabase, Cloudflare, production, staging, secrets, deployment, external data access, production scanner, report generation, publication, R2, or recovery snapshot operation. Preserve every verified recovery snapshot.
