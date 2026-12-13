@@ -7525,7 +7525,7 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 
 # M3 RESIDUAL SECURITY REVIEW — BRIDGE OWNER SCOPE + SHARED ATOMIC REPLAY — 2026-12-13
 
-- Re-read both canonical handovers before work. Source AI handover updated in documentation commit `82a02ecb7e108ed285b1503aab5f83d6c24a769f`; source handover blob after update: `25e75979c4fe231fcf5c2e5fbcfa81d30d6e9fa3`.
+- Re-read both canonical handovers before work. Source AI handover updated in documentation commit `82a02ecb7e108ed285b1503aab5f83d6c24a769f`; source handover blob after update: `902aace278a464d6d2992561428ee53dce65d606`.
 - Source-level Bridge finding: generic GET `/supabase-jobs` relied on gateway `X-Dashboard-Key`, bypassed the Master CV password guard as a read-only request, and called SECURITY DEFINER `career_radar_get_scan_jobs(text, integer)` without owner input or owner predicate. The defining migration did not revoke PUBLIC/anon/authenticated EXECUTE; later inspected migrations did not add the ACL. Scan runs lacked owner_id. Treat direct RPC exposure as potential critical until effective deployed ACLs are checked.
 - Dedicated source branch `fix/m3-owner-bridge-and-shared-replay-20261213`; draft PR #519 OPEN/DRAFT/UNMERGED, base exact PR #518 head `8c3b56a7fefec025fe8d6fd1b596a13a65c838b6`; final head `63e0af9007080c669b4b1bbdeefce1de91181413`. PR #516, #517, #518 unchanged and remain OPEN/DRAFT/UNMERGED.
 - Migration adds a fixed single-workspace owner_id to scan_runs, backfills existing data, adds default/check/index, revokes the old SECURITY DEFINER scan reader from PUBLIC/anon/authenticated and grants service_role only. New service_role-only `career_radar_m3_get_vacancy(owner_id,run_id,vacancy_id)` checks exact owner/run/job key and returns one selected vacancy.
@@ -7536,4 +7536,4 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Single-owner assumption remains explicit: all existing scan runs are backfilled to one configured workspace UUID. This is not multi-tenant ownership. A future multi-owner architecture must assign owner_id at authenticated run creation.
 - No real Supabase database was queried or migrated. Migration and all new HMAC/runtime settings remain unprovisioned. No Cloudflare account, secrets, private Master CV, production, staging, runtime hosting or deployment accessed. No actual Bridge/Python live E2E call. Prior automated preview report on #517 remains a separate deployment-control issue.
 - Preserve all verified recovery snapshots. No code changed on main. M3 remains **NOT ACCEPTED**; PR #519 stays draft/unmerged; keep #516–#518 draft/unmerged.
-- This runner handover pairs with source AI handover blob `25e75979c4fe231fcf5c2e5fbcfa81d30d6e9fa3`.
+- This runner handover pairs with source AI handover blob `902aace278a464d6d2992561428ee53dce65d606`.
