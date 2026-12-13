@@ -154,3 +154,13 @@
 - After PR creation, Cloudflare config read-back still showed `previews_enabled=false`. Cloudflare preview inventory endpoint returned zero entries (0 total); GitHub PR #525 had no comments, including no Cloudflare bot preview notice, at the time checked. This is evidence that no new preview was visible in the checked inventory/comments; it is not proof of all Cloudflare-side asynchronous events or existing preview resource availability.
 - No merge, deploy, production/staging change, production migration, Supabase access, secrets, recovery snapshot changes, preview deletion, or preview recreation. Existing preview-resource availability remains unverified.
 - **M3 remains NOT ACCEPTED.** PR #525 is draft and unmerged; independent review and remaining M3 acceptance evidence are still required.
+
+
+## M3-P4 PR #525 validation follow-up — 2026-12-13
+
+- Follow-up read-back after the initial PR creation check: PR-triggered GitHub Actions run `49096741794` completed / SUCCESS. Its `workspace` job passed all listed steps: workspace source/contract tests, interactive React workspace tests, MCP Worker syntax, MCP protocol/owner-auth regression, React build, and self-contained MCP Apps bundle verification.
+- The exact-head push regression run `49094227420` also remains completed / SUCCESS at `61625798277648e1354f8b47d0aa5001ee5eaab7`.
+- Final PR #525 read-back: OPEN, DRAFT, UNMERGED; exact head `61625798277648e1354f8b47d0aa5001ee5eaab7`; exact base `8e2eadc58fa1bea8f6fa72db374f8b49e8da734b`.
+- Final Cloudflare read-back still shows `previews_enabled=false`; preview inventory remains zero (0 total), and PR #525 has zero comments/no Cloudflare preview notice at the time of this check. No new preview is visible in the checked evidence.
+- The earlier note that PR run `49096741794` was in progress is superseded by this completed SUCCESS result.
+- No merge, deployment, production/staging change, preview recreation/deletion, or recovery snapshot change. **M3 remains NOT ACCEPTED.**
