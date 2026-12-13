@@ -129,6 +129,14 @@
 - Identified the Cloudflare Workers Builds configuration linked to GitHub repository `happytiswis-sudo/engineering-career-radar` (repo ID `1433030579`), Worker `career-radar-dashboard`, script tag `d1f1933042a44bbdaf618f48ca5f1d80`.
 - Changed only the Worker build configuration field `previews_enabled` from true to false using the Cloudflare Workers Builds configuration API. Immediate read-back confirmed `previews_enabled=false` and the exact linked GitHub repository.
 - Read-back confirmed production build settings were unchanged: production build command, `npx --yes wrangler deploy --config wrangler.jsonc` deploy command, root directory, path includes/excludes. No production build/deploy setting was modified.
-- Existing preview records were left intact; no preview deletion, manual build, deploy, production release, staging action, Worker code change, or deployment was initiated. The setting disables future automatic previews for this Worker/repository integration; existing preview resources are not claimed to have been deleted or made unavailable.
+- No preview DELETE endpoint or cleanup operation was called. Post-change preview inventory behavior is documented in the clarification below; existing preview availability is unverified.
 - P4 branch, exact tested SHA and green CI remain unchanged. No PR opened, no merge, no main code change, no secrets or Supabase access, and no recovery snapshot changed.
 - **M3 remains NOT ACCEPTED.** Next permitted action is to open the P4 draft PR only after confirming this preview-disabled setting remains in force; do not treat the setting change as M3 acceptance or production approval.
+
+
+## M3-P4 preview inventory read-back clarification — 2026-12-13
+
+- Correction to the preceding preview-suppression note: before the change, the Cloudflare preview list contained 509 entries and included P4 branch `fix/m3-p4-bridge-vacancy-replay-acceptance-20261213` (preview ID `17e060421ee043ec8a7c90bf89aef0b7`).
+- After setting `previews_enabled=false`, the preview-list API returned zero entries, and direct GET of that prior P4 preview ID returned HTTP 404 / no preview associated with that ID.
+- No preview DELETE endpoint or cleanup operation was called. The observed API behavior does not establish whether Cloudflare automatically removed those preview records or merely hides them while global previews are disabled. **Do not claim that existing preview resources remain available or that they were deleted.** Their post-change availability is unverified.
+- No preview was recreated, no URL was opened, and no build/deploy was triggered. The global `previews_enabled=false` setting remains verified. Production settings remain unchanged. If an existing preview is needed later, investigate availability separately and obtain explicit authorization before any recreation/deployment.
