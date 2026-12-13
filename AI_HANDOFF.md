@@ -7503,3 +7503,19 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - No secrets or secret presence were inspected or provisioned. No private CV was fetched. No real Access session, Supabase, Cloudflare account, production, staging, deployment, runtime binding or recovery snapshot was accessed/changed. Code expects runtime config but current preview remains disconnected. Preserve all verified recovery snapshots.
 - M3 remains NOT ACCEPTED until approved runtime provisioning and independently validated end-to-end runtime checks.
 - Source AI_HANDOFF final read-back blob: bdc682ed4b9fe2c5165ecc06ae7f8022fdb6177f. Both handovers were read back after synchronization.
+
+
+---
+
+# M3 INDEPENDENT SECURITY REVIEW — PR #517 / FOLLOW-UP PR #518 — 2026-12-13
+
+- Re-read both canonical handovers before review. Source handover received the independent review addendum in documentation commit `3cee9c1c17134759fc058967f751fcba07463954`; source handover blob SHA after update: `6834f701880fead58fd8b24630b75f00627f44fa`.
+- Requested review target: source PR #517 exact head `df3da4c85abb70352540e81da12aa575c2e16c07`. PR #517 remains OPEN/DRAFT/UNMERGED; PR #516 is untouched.
+- Follow-up branch: `fix/m3-runtime-security-hardening-20261213`; source PR #518 OPEN/DRAFT/UNMERGED, base exact #517 head above; tested head `8c3b56a7fefec025fe8d6fd1b596a13a65c838b6`, six changed files.
+- Added strict GitHub Contents response size bounds, base64 validation and decoded Git blob SHA-1 verification; exact `M3_ENGINE_HOST` allowlist, default-port-only policy and redirect rejection; signed vacancy run/key binding and Python validation; canonical UUID request IDs; fail-closed replay-cache saturation without evicting unexpired IDs; strict WSGI media type/content-length checks.
+- Initial workflow #49047645808 failed due to a missing `_REPLAY_IDS` test import; fixed by commit `8c3b56a7fefec025fe8d6fd1b596a13a65c838b6`.
+- Final exact-head workflow push #49047684183 SUCCESS and PR workflow #49047686035 SUCCESS; Python compilation, 17 adapter tests, 13 runtime tests, MCP Worker tests, Worker syntax passed.
+- Residual blockers: replay cache remains process-local and must not be used across multiple runtime processes/instances until shared atomic replay storage is implemented and validated. Bridge owner-scope must be verified at its actual source boundary; run/key consistency binding is not, by itself, proof of Bridge row-level authorization. Output redaction cannot guarantee absence of paraphrased/transformed CV-derived personal information. No real identity, private source, Bridge or Python runtime call occurred.
+- GitHub bot discussion for #517 reported a preview deployment on the reviewed head. No preview was opened, Cloudflare account accessed, or deployment action taken. This conflicts with earlier no-deployment statements and must be treated as externally reported automated preview deployment; separate authorization required for any deployment control investigation.
+- Keep PRs #516, #517, #518 draft/open/unmerged. M3 remains NOT ACCEPTED. No secrets or their presence, Supabase, Cloudflare, production, staging, runtime hosting, deployments or recovery snapshots accessed or changed. Preserve all recovery snapshots.
+- This runner note pairs with source AI handover blob `6834f701880fead58fd8b24630b75f00627f44fa`.
