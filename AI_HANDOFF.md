@@ -7616,3 +7616,25 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - No PR was merged or retargeted. No code was changed. No secrets or secret presence, private CV, Supabase, Cloudflare, runtime host, production, staging, deployment or recovery snapshot was accessed. Preserve all verified recovery snapshots.
 - M3 remains **NOT ACCEPTED**. Synthetic CI does not prove real Access owner/non-owner behavior, private source freshness/provenance, live database migration/effective ACL, live Bridge owner-scoped vacancy, deployed shared atomic replay, private Python runtime/network isolation, full authenticated privacy/failure E2E, or owner UX acceptance. The externally reported PR #517 preview deployment discrepancy also remains unresolved; no deployment inventory was inspected.
 - Next gate: obtain explicit replacement scope for designated isolated non-production Access/Worker/Bridge/database/runtime resources. Begin with synthetic fixtures and read-only validation; require separate explicit authorization before any real Master CV processing. Production remains a separate approval.
+
+---
+
+# M3 ISOLATED ACCEPTANCE PREFLIGHT — PAIRED RUNNER HANDOVER — 2026-12-13
+
+- Owner authorized read-only preflight for isolated non-production M3 acceptance using synthetic fixtures first. Owner prohibited secret values or secret-presence access, private CV data, production, staging, deployments and all mutation until the exact plan and required approvals are presented.
+- Preflight remained within GitHub source/docs/PR metadata. No Cloudflare account/Access dashboard, Supabase account/database, runtime host, deployment inventory, secret manager, private CV, production, staging or recovery snapshot was accessed. No code or runtime resource changed.
+- Source AI_HANDOFF was updated and read back at blob `434c835cf71cc600a883c929e6f94e6a1d165850`; this runner handover points to that exact source blob. Avoid a circular reverse pointer.
+
+## Repository-verified resource map (not live inventory)
+- **Access:** Existing preview app is recorded for `career-radar-mcp-preview.happytiswis.workers.dev` with an exact-owner policy. Its Access resource ID/name is not in source. Do not reuse: preview is mock-only/disconnected (`PREVIEW_MODE=true`) and has an unresolved historical preview-deployment discrepancy. New Access app label proposed only: `career-radar-m3-acceptance-access`; not created and no ID/hostname known.
+- **MCP Worker:** `cloudflare/mcp-server/wrangler.jsonc` declares `career-radar-mcp-preview`, `workers_dev=true`, `preview_urls=false`, `PREVIEW_MODE=true`, and no Bridge binding. It is not an M3 acceptance target. New isolated Worker label proposed only: `career-radar-m3-acceptance`; not created.
+- **Bridge:** Dashboard config binds `BRIDGE` to `career-radar-bridge`, which the workspace architecture explicitly protects as production. M3 source implements `/m3/vacancy` and `/m3/replay/claim`, but there is no evidence those routes are deployed. New isolated Bridge label proposed only: `career-radar-m3-acceptance-bridge`; not created. Never bind acceptance Worker to production Bridge.
+- **Database:** migration `supabase/migrations/20261213120000_m3_owner_scope_and_atomic_replay.sql` alters `career_radar_private.scan_runs`, creates `career_radar_private.m3_request_replays`, and defines service-role-only vacancy/replay RPCs. Disposable PostgreSQL 17 CI passed; no live DB migration. Existing production Supabase project is excluded; no isolated project ref/host is in repository. New empty PostgreSQL 17/Supabase target label proposed only: `career-radar-m3-acceptance-db`; not created.
+- **Python runtime:** `Dockerfile.m3-runtime` builds `m3_runtime_service.application`, `POST /m3/assess`, liveness `GET /healthz`, port 8080. `M3_ENGINE_URL`/`M3_ENGINE_HOST` are config names only; no concrete host or service ID is recorded. New private HTTPS runtime label proposed only: `career-radar-m3-acceptance-engine`; not created.
+
+## Readiness and next approval
+- No existing end-to-end isolated M3 acceptance environment can be positively identified from repository evidence. The current preview and production services are expressly excluded; staging is excluded.
+- M3 code candidate remains #530 SHA `b16eabd5f2424680609c04d711986e395dc90aa7`, exact-head CI run `49110592194` passed synthetic runtime-contract and disposable PostgreSQL 17 owner/replay jobs. No live acceptance is established.
+- PR stack remains open/draft/unmerged: #516→#517→#518→#519→#520; #525→#526→#528→#530; #529 documentation sibling; runner #483. No merge/deployment occurred.
+- Before mutation, owner must approve exact isolated resource IDs/hostnames, account/project boundary, allowed operations, synthetic fixture scope, rollback/disposal plan, migration approval and trust-material provisioning method. Never inspect secret values or presence. Actual Master CV processing requires separate explicit authorization. Production release is separate.
+- Preserve all verified recovery snapshots.
