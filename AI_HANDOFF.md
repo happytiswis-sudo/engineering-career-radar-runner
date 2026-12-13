@@ -7551,3 +7551,13 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+
+## M3 Worker end-to-end privacy regression companion — 2026-12-13
+
+- Companion to source branch `test/m3-master-cv-worker-e2e-privacy-20261213`, exact tested head `631c6bc06e0c5d57fe349eba812e28b5c6e7fd18`, and source AI handover update.
+- Synthetic/mock-only regression proves identifier-only model args, per-request private-source retrieval, owner-bound mocked vacancy lookup, synthetic runtime call, bounded evidence findings and SHA/retrieval timestamp provenance. Raw CV text, email, base64 bytes and token are asserted absent from the model-visible result; success path emits no CV-bearing logs.
+- Exact-head workflow `49097653357` SUCCESS: Python compile, adapter boundary, runtime/engine synthetic smoke, Bridge owner/replay tests, 50/50 MCP Worker tests, Worker syntax and PostgreSQL 17 owner/replay concurrency.
+- No live private CV, secrets, Cloudflare/Supabase accounts, hosted runtime, production/staging, deployment or recovery snapshot was accessed or changed.
+- PR #525 remains OPEN / DRAFT / UNMERGED. M3 remains **NOT ACCEPTED** pending independently validated live runtime provisioning/authentication and complete M3 acceptance evidence.
+- Companion source AI handover update: `docs/m3-worker-e2e-handover-20261213` in `happytiswis-sudo/engineering-career-radar`.
