@@ -7551,3 +7551,55 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+ 
+---
+ 
+# M3-P2 BRIDGE ADVERSARIAL TEST COMPLETION — 2026-12-13
+ 
+- Read runner canonical AI handover before work, blob `b5d3ce7c3cfe50b106343d9a3cc26a92b6d4aba0`. Paired source branch `test/m3-p2-bridge-adversarial-20261213` is stacked directly on PR #520 exact reviewed SHA `662ea4a9309fb7dd3d4bdffd1e99100bda2c7fb8`. Source draft PR #522 targets PR #520 branch and is not merged.
+- Added actual Worker route adversarial cases for auth-before-body-consumption, malformed signed header syntax, raw Content-Length handling, invalid UTF-8/empty/null/array request bodies, wrong methods/path, malformed and empty RPC results, invalid UTF-8, null/array result, absent body and exact 300,000-byte success boundary.
+- Closed vacancy data provenance gap: SQL RPC projects a fixed allowlist of vacancy fields instead of returning the entire JSONB `job_data` object. Disposable PostgreSQL test fixtures now contain synthetic private/debug keys and assert they do not escape. No hosted database was accessed.
+- Workflow push/PR branch filters updated to include P2 branch and PR #520 base. Exact-head CI pending at handover update time.
+- Preserve verified recovery snapshots. No live secrets, Supabase, Cloudflare account, production, staging, hosted endpoint, deployment, merge or recovery snapshot operations. M3 remains **NOT ACCEPTED**.
+- Source handover is synchronized on source P2 branch; final source commit/blob, exact CI runs and final read-back identifiers to be appended after validation.
+
+ 
+## P2 exact-head CI correction — 2026-12-13
+ 
+- Initial run #49087084672: PostgreSQL 17 disposable job PASS; Node suite 44/47 due to test harness defects. WHATWG stream pull callback fires eagerly without a reader, so tests now spy on getReader() itself. The Content-Length harness now carries a valid HMAC and all signed request headers, and preserves the declared header independently of the standard Request constructor.
+- Corrected tests commit `0ef54e42e0de60c1108fc091bd93a83325225947`. CI workflow includes AI_HANDOFF.md in path filters to test the final synchronized handover commit as well.
+- Source P2 branch final-head candidate `6157d32f0ce172be837ece1b9bc183cab3a11939`; exact-head regression pending. SQL field allowlist and PostgreSQL private/debug omission checks are implemented. Keep PR #522 draft/unmerged, preserve recovery snapshots, no deployments or live account access, M3 NOT ACCEPTED.
+
+ 
+## P2 exact-head regression results — 2026-12-13
+ 
+- Final validated source PR #522 head at this synchronization point: `bc9389c1b32d20954fdf3d759798532ab96315b1` (source branch `test/m3-p2-bridge-adversarial-20261213`, based on PR #520 exact reviewed head).
+- Exact-head M3 workflow run #49087380693 SUCCESS: `private-runtime-contract` and `postgres-owner-replay` both succeeded. Node test suite: 47/47; Python runtime: 14/14; Bridge/SQL static contract: 7/7; disposable PostgreSQL 17 owner/ACL/replay and vacancy private-field projection tests: 4/4.
+- Exact-head M1 Workspace Validation run #49087380749 SUCCESS: workspace source/contract 6/6, interactive React tests, MCP Worker syntax/protocol/owner-auth tests, build and self-contained bundle verification all passed.
+- Initial failed run #49087084672 is retained as a harness-debug run (44/47 Node); corrected final exact-head run above supersedes it. Initial PostgreSQL job passed even in that failed run.
+- No live Supabase/Cloudflare accounts, secrets, production, staging, hosted endpoint or deployment was used. PostgreSQL was disposable CI only; Worker fetches mocked. PR #522 stays draft/open/unmerged, PR #520 unchanged. Preserve all recovery snapshots. M3 NOT ACCEPTED.
+- Source handover blob at synchronization: `60bf006d64a9f3e5e80a212b814b50dc2d55ff88`. Source exact head `bc9389c1b32d20954fdf3d759798532ab96315b1`.
+
+ 
+## Final source handover synchronization — 2026-12-13
+ 
+- Source PR #522 final branch head after paired source handover updates: `7023dd2f9c63225df10c808e2d76929cf6055f14`. Source AI_HANDOFF.md final blob: `ba5c9d8b1e077815d49c73814f7523d351f9a9c0`.
+- Exact-head M3 regression run #49087553899 SUCCESS at preceding code-identical source head; final handover-only commit run #49087640691 is queued at time of this update. The source handover records this pending run and will be read back after completion.
+- Runner PR #481 remains OPEN/DRAFT/UNMERGED; source PR #522 remains OPEN/DRAFT/UNMERGED; source PR #520 unchanged. M3 NOT ACCEPTED. Preserve recovery snapshots. No secrets, Supabase, Cloudflare account, production/staging, deployment, merge or hosted runtime access.
+
+ 
+## Final P2 run and source read-back — 2026-12-13
+ 
+- Source PR #522 head `7023dd2f9c63225df10c808e2d76929cf6055f14` completed exact-head M3 workflow run #49087640691 SUCCESS. Both private-runtime-contract and postgres-owner-replay jobs passed. This is the final synchronized source handover commit and includes the 47/47 Node, 14/14 Python runtime, 7/7 Bridge/SQL contract and 4/4 disposable PostgreSQL 17 regression results.
+- Source AI_HANDOFF.md final blob at this synchronization: `ba5c9d8b1e077815d49c73814f7523d351f9a9c0`. Source handover read-back verified. Source PR #522 remains OPEN/DRAFT/UNMERGED, based exactly on PR #520 reviewed head. PR #520 remains unchanged.
+- Runner PR #481 remains OPEN/DRAFT/UNMERGED. No merges, deployments, live secrets, Supabase, Cloudflare account, production, staging or hosted runtime access. PostgreSQL was disposable CI; Bridge network calls were local mocks. Preserve every recovery snapshot. M3 remains **NOT ACCEPTED**.
+
+ 
+## P2 preview deployment incident — 2026-12-13
+ 
+- GitHub PR #522's Cloudflare integration automatically built and deployed a PR preview for source commit `c8505bf525adb6a480598f96d5eca68e9a5d1f4c`. The bot comment `7668945919` initially showed Building and then updated to Deployed with a preview URL. This was an automatic GitHub integration side effect; no Cloudflare account or endpoint was accessed and no manual deployment action was taken.
+- This violates the requested no-deployment boundary despite the preview being non-production. PR #522 was immediately closed unmerged to prevent further PR-triggered preview builds. Its dedicated branch and exact-head CI evidence remain available. Do not reopen #522 or push further commits to this branch until preview automation has been disabled by an authorized owner.
+- No production deployment is indicated by this bot event. No attempt was made to inspect, access, roll back or delete the preview because Cloudflare account/endpoint access was explicitly prohibited.
+- Exact-head M3 run #49087776930 SUCCESS at source head `c8505bf525adb6a480598f96d5eca68e9a5d1f4c`; M3 jobs private-runtime-contract and postgres-owner-replay both PASS. Earlier code-identical head run #49087640691 also passed. M1 run #49087380749 passed on code-identical source head.
+- PR #522 CLOSED/UNMERGED; PR #520 remains OPEN/DRAFT/UNMERGED. Runner handover PR #481 remains OPEN/DRAFT/UNMERGED. M3 remains **NOT ACCEPTED**. Preserve all verified recovery snapshots.
