@@ -7594,3 +7594,12 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Source PR #522 head `7023dd2f9c63225df10c808e2d76929cf6055f14` completed exact-head M3 workflow run #49087640691 SUCCESS. Both private-runtime-contract and postgres-owner-replay jobs passed. This is the final synchronized source handover commit and includes the 47/47 Node, 14/14 Python runtime, 7/7 Bridge/SQL contract and 4/4 disposable PostgreSQL 17 regression results.
 - Source AI_HANDOFF.md final blob at this synchronization: `ba5c9d8b1e077815d49c73814f7523d351f9a9c0`. Source handover read-back verified. Source PR #522 remains OPEN/DRAFT/UNMERGED, based exactly on PR #520 reviewed head. PR #520 remains unchanged.
 - Runner PR #481 remains OPEN/DRAFT/UNMERGED. No merges, deployments, live secrets, Supabase, Cloudflare account, production, staging or hosted runtime access. PostgreSQL was disposable CI; Bridge network calls were local mocks. Preserve every recovery snapshot. M3 remains **NOT ACCEPTED**.
+
+ 
+## P2 preview deployment incident — 2026-12-13
+ 
+- GitHub PR #522's Cloudflare integration automatically built and deployed a PR preview for source commit `c8505bf525adb6a480598f96d5eca68e9a5d1f4c`. The bot comment `7668945919` initially showed Building and then updated to Deployed with a preview URL. This was an automatic GitHub integration side effect; no Cloudflare account or endpoint was accessed and no manual deployment action was taken.
+- This violates the requested no-deployment boundary despite the preview being non-production. PR #522 was immediately closed unmerged to prevent further PR-triggered preview builds. Its dedicated branch and exact-head CI evidence remain available. Do not reopen #522 or push further commits to this branch until preview automation has been disabled by an authorized owner.
+- No production deployment is indicated by this bot event. No attempt was made to inspect, access, roll back or delete the preview because Cloudflare account/endpoint access was explicitly prohibited.
+- Exact-head M3 run #49087776930 SUCCESS at source head `c8505bf525adb6a480598f96d5eca68e9a5d1f4c`; M3 jobs private-runtime-contract and postgres-owner-replay both PASS. Earlier code-identical head run #49087640691 also passed. M1 run #49087380749 passed on code-identical source head.
+- PR #522 CLOSED/UNMERGED; PR #520 remains OPEN/DRAFT/UNMERGED. Runner handover PR #481 remains OPEN/DRAFT/UNMERGED. M3 remains **NOT ACCEPTED**. Preserve all verified recovery snapshots.
