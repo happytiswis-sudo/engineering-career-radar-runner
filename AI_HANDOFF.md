@@ -7526,3 +7526,7 @@ Planning start: 2026-12-14. Dates are engineering targets, not promises that byp
 - This is a repository/CI/paired-handover audit as of 2026-12-13, not a live production or staging audit. No hosted Cloudflare/Supabase resources, secret metadata, user mailbox, or production data were queried for this roadmap review.
 - A PR marked merged and a CI run marked successful are reported only for the exact scope documented in that PR. They do not establish production deployment or user acceptance.
 - Where no milestone-specific PR or acceptance evidence was found, status is NOT STARTED or PARTIAL rather than assumed complete.
+
+
+## 2026-12-13 status reconciliation / supersession
+This audit supersedes older historical handover statements that M2 could not begin until M1 ChatGPT host acceptance: M2 was subsequently implemented, regression-tested and merged in PR #483. M1 workspace implementation is complete; its actual ChatGPT host UX checklist remains an outstanding cross-milestone acceptance item tracked under M9. Do not reopen M2 solely because the M1 host checklist remains pending. The current M0–M9 status table and deadline baseline above are the controlling roadmap snapshot as of this date.
