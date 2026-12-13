@@ -193,3 +193,19 @@
 - No secret values or secret-presence checks, private CV data, database contents, production resources, staging contents, or verified recovery snapshots were accessed or changed. Preserve all recovery snapshots. **M3 remains NOT ACCEPTED.**
 
 - Paired source handover updated on PR #531 branch; source AI_HANDOFF blob after this checkpoint update: `8605fc6266bdb6353b82fef3df7558fec8454d73`.
+
+
+## Follow-up: clean M3 acceptance schema and isolation review — 2026-12-13
+
+- Added `supabase/migrations/20261213110000_m3_acceptance_schema_baseline.sql`: a minimal, empty, M3-only schema with private `scan_runs` and `scan_jobs` tables; no legacy Career Radar tables, records, or application migrations are imported. Public/anon/authenticated receive no table access.
+- Updated `20261213120000_m3_owner_scope_and_atomic_replay.sql` so revocation/grant of the legacy `career_radar_get_scan_jobs` RPC is conditional. This allows a clean empty M3 schema where that legacy function does not exist.
+- Updated PostgreSQL 17 test setup to apply the actual new baseline migration before applying the two M3 migrations and then insert synthetic fixture rows. This tests the intended clean-schema sequence rather than only manually-created test tables.
+- Source provider now requires a GitHub read token, pins repository/path and the exact fixture commit `56f9aad08ab38aacb3a5ff329f1179a9fd41c691` (not merely any 40-hex SHA), and rejects missing token or altered revision before network access.
+- M3 Bridge now refuses both known existing production and staging project refs before making any network request. It must use the new, distinct acceptance project ref when provisioned.
+- Added tests for clean M3 schema migration, unpinned source rejection, missing token rejection, and both existing-project ref denials.
+- Integration documentation updated accordingly. At this checkpoint the exact branch head is `769be5b02ec84fd4e08195f7a711adb5fdf36fb6`; M3 runtime CI #49118610636 is in progress against this exact SHA. Do not claim it passed until all jobs finish successfully. M1 Workspace Validation is also running on the immediately preceding code SHA `5fe9cf0457e32841545d1aadbf9b639d25c87b1d`; it does not yet validate the later documentation-only head.
+- Independent source review of final PR #530 head `b16eabd5f2424680609c04d711986e395dc90aa7`: code changes address the four recorded review findings (withheld engine-controlled vacancy metadata; reject >20 dimensions; 85s engine timeout below 90s Gunicorn timeout; cancel bounded response bodies on malformed/oversize lengths). GitHub PR #530 has no formal review or inline review-comment records, so this is a source-level review, not external maintainer approval.
+- The Supabase $0 project creation attempt was rejected at the two-active-free-project organization limit. No project created, no migration applied. No existing project paused or upgraded. A list-project metadata response incidentally returned names only; no project contents/details/logs/keys/secrets were queried. Do not access either existing project.
+- Remaining live gates: obtain owner-approved Supabase capacity resolution; create new project; apply only the new M3 baseline + two M3 migrations; seed synthetic fixtures; deploy isolated Worker/Bridge/Python runtime; provision trust material without reading values/presence; bind Access app; validate owner/non-owner auth, source, Bridge, deployed shared replay, full authenticated assessment, raw/transformed privacy canaries and ChatGPT host UX. M3 remains NOT ACCEPTED.
+
+- Paired source AI_HANDOFF blob after this follow-up: `45017f1e21fec290e0ebff033c7d158f46925f89`.
