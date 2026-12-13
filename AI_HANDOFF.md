@@ -7587,3 +7587,10 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Source PR #522 final branch head after paired source handover updates: `7023dd2f9c63225df10c808e2d76929cf6055f14`. Source AI_HANDOFF.md final blob: `ba5c9d8b1e077815d49c73814f7523d351f9a9c0`.
 - Exact-head M3 regression run #49087553899 SUCCESS at preceding code-identical source head; final handover-only commit run #49087640691 is queued at time of this update. The source handover records this pending run and will be read back after completion.
 - Runner PR #481 remains OPEN/DRAFT/UNMERGED; source PR #522 remains OPEN/DRAFT/UNMERGED; source PR #520 unchanged. M3 NOT ACCEPTED. Preserve recovery snapshots. No secrets, Supabase, Cloudflare account, production/staging, deployment, merge or hosted runtime access.
+
+ 
+## Final P2 run and source read-back — 2026-12-13
+ 
+- Source PR #522 head `7023dd2f9c63225df10c808e2d76929cf6055f14` completed exact-head M3 workflow run #49087640691 SUCCESS. Both private-runtime-contract and postgres-owner-replay jobs passed. This is the final synchronized source handover commit and includes the 47/47 Node, 14/14 Python runtime, 7/7 Bridge/SQL contract and 4/4 disposable PostgreSQL 17 regression results.
+- Source AI_HANDOFF.md final blob at this synchronization: `ba5c9d8b1e077815d49c73814f7523d351f9a9c0`. Source handover read-back verified. Source PR #522 remains OPEN/DRAFT/UNMERGED, based exactly on PR #520 reviewed head. PR #520 remains unchanged.
+- Runner PR #481 remains OPEN/DRAFT/UNMERGED. No merges, deployments, live secrets, Supabase, Cloudflare account, production, staging or hosted runtime access. PostgreSQL was disposable CI; Bridge network calls were local mocks. Preserve every recovery snapshot. M3 remains **NOT ACCEPTED**.
