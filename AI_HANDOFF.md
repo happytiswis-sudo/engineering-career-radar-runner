@@ -7570,3 +7570,13 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Initial run #49087084672: PostgreSQL 17 disposable job PASS; Node suite 44/47 due to test harness defects. WHATWG stream pull callback fires eagerly without a reader, so tests now spy on getReader() itself. The Content-Length harness now carries a valid HMAC and all signed request headers, and preserves the declared header independently of the standard Request constructor.
 - Corrected tests commit `0ef54e42e0de60c1108fc091bd93a83325225947`. CI workflow includes AI_HANDOFF.md in path filters to test the final synchronized handover commit as well.
 - Source P2 branch final-head candidate `6157d32f0ce172be837ece1b9bc183cab3a11939`; exact-head regression pending. SQL field allowlist and PostgreSQL private/debug omission checks are implemented. Keep PR #522 draft/unmerged, preserve recovery snapshots, no deployments or live account access, M3 NOT ACCEPTED.
+
+ 
+## P2 exact-head regression results — 2026-12-13
+ 
+- Final validated source PR #522 head at this synchronization point: `bc9389c1b32d20954fdf3d759798532ab96315b1` (source branch `test/m3-p2-bridge-adversarial-20261213`, based on PR #520 exact reviewed head).
+- Exact-head M3 workflow run #49087380693 SUCCESS: `private-runtime-contract` and `postgres-owner-replay` both succeeded. Node test suite: 47/47; Python runtime: 14/14; Bridge/SQL static contract: 7/7; disposable PostgreSQL 17 owner/ACL/replay and vacancy private-field projection tests: 4/4.
+- Exact-head M1 Workspace Validation run #49087380749 SUCCESS: workspace source/contract 6/6, interactive React tests, MCP Worker syntax/protocol/owner-auth tests, build and self-contained bundle verification all passed.
+- Initial failed run #49087084672 is retained as a harness-debug run (44/47 Node); corrected final exact-head run above supersedes it. Initial PostgreSQL job passed even in that failed run.
+- No live Supabase/Cloudflare accounts, secrets, production, staging, hosted endpoint or deployment was used. PostgreSQL was disposable CI only; Worker fetches mocked. PR #522 stays draft/open/unmerged, PR #520 unchanged. Preserve all recovery snapshots. M3 NOT ACCEPTED.
+- Source handover blob at synchronization: `60bf006d64a9f3e5e80a212b814b50dc2d55ff88`. Source exact head `bc9389c1b32d20954fdf3d759798532ab96315b1`.
