@@ -7551,3 +7551,16 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+
+---
+
+# M3 / M4 SHARED SUPABASE COEXISTENCE AUDIT — 2026-12-13
+
+- Paired repository-only audit: source branch `happytiswis-sudo/engineering-career-radar:audit/m3-m4-coexistence-20261213`, document `docs/M3_M4_SHARED_SUPABASE_COEXISTENCE_AUDIT.md`, commit `df922f819f2b57f63afe34034dae63f42558519b`.
+- Reviewed source PR #530 and #531, their M3 migrations/Bridge/runtime changes, M4 PR #509 catalog manifest and fixtures, and synthetic CI run metadata. Source PR #530/#531 remain open, draft and unmerged. #530 exact tested head `b16eabd5f2424680609c04d711986e395dc90aa7` run #49110592194 SUCCESS; #531 executable SHA `5f27999e74d42fe4286d8d4985fe4a49ddb81a85` runs #49118867496 and #49118872617 SUCCESS. No live acceptance or M3/M4 coexistence test is proven.
+- **Do not apply current #531 migrations to M4 staging.** They target `career_radar_private.scan_runs/scan_jobs`, backfill and constrain M4 `scan_runs.owner_id`, and change ACLs on M4 `public.career_radar_get_scan_jobs(text, integer)`. The M3 Bridge uses the project-wide service_role credential; renaming it `M3_SUPABASE_SERVICE_ROLE_KEY` does not restrict it. M3 routes are also added to shared `cloudflare/search-worker.js`, creating M4 Bridge deployment coupling.
+- M4 catalog provenance is incomplete: only `scan_jobs` DDL is exact historical SQL; scan_runs/source_metrics/view are reconstructions. Do not use the disposable catalog fixture as live restoration instructions.
+- Proposed future design: schema `career_radar_m3_acceptance`, M3-local tables and schema-qualified functions only; no change to M4 `career_radar_private`, public RPCs, M4 data, ACLs or Workers. Use a dedicated restricted M3 DB identity with no broad-role membership/BYPASSRLS; never use service_role. Split M3 Bridge/Python runtime from M4 Bridge. Keep all data synthetic. See source audit document for exact migration sequence and required tests.
+- Required next step is synthetic PostgreSQL 17 coexistence regression that proves M4 catalog/ACL/data unchanged and cross-schema access denied. No live staging preflight, SQL, credential provisioning, deployment, merge or recovery snapshot action authorized/performed.
+- No Supabase account/project, secrets/presence, private CV, Cloudflare account, runtime host, production, staging content, deployment or recovery snapshot accessed or changed. M3 remains **NOT ACCEPTED**.
