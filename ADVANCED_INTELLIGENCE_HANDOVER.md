@@ -120,3 +120,15 @@
 - Existing PR #524 is a draft, but Cloudflare bot comment #7669405315 confirms preview deployment status `Deployed` for its commit. Draft status therefore does not suppress previews. Runner deployment workflow is separate and gates actual Cloudflare deployment steps to non-PR events; it cannot suppress the external Cloudflare Git integration preview on source PRs.
 - GitHub rulesets and branch-protection configuration could not be read (403 responses); no assumptions are made about inaccessible settings. No Cloudflare account/dashboard/API, preview URL, secrets, database, production/staging, or deployment endpoint accessed.
 - **Conclusion: no safe repo-level preview suppression is evidenced. Do not open a P4 PR.** Wait for user authorization for a Cloudflare-side configuration change or another explicitly approved path. No PR, code, branch, snapshot, merge or deployment changed in this investigation. **M3 remains NOT ACCEPTED.**
+
+
+## M3-P4 Cloudflare preview auto-builds disabled — 2026-12-13
+
+- User explicitly authorized disabling automatic Cloudflare preview deployments for the entire `engineering-career-radar` GitHub repository, not only M3-P4.
+- Inspected both latest AI handovers before the change. Verified P4 candidate commit `61625798277648e1354f8b47d0aa5001ee5eaab7` and exact push Actions run `49094227420` completed SUCCESS.
+- Identified the Cloudflare Workers Builds configuration linked to GitHub repository `happytiswis-sudo/engineering-career-radar` (repo ID `1433030579`), Worker `career-radar-dashboard`, script tag `d1f1933042a44bbdaf618f48ca5f1d80`.
+- Changed only the Worker build configuration field `previews_enabled` from true to false using the Cloudflare Workers Builds configuration API. Immediate read-back confirmed `previews_enabled=false` and the exact linked GitHub repository.
+- Read-back confirmed production build settings were unchanged: production build command, `npx --yes wrangler deploy --config wrangler.jsonc` deploy command, root directory, path includes/excludes. No production build/deploy setting was modified.
+- Existing preview records were left intact; no preview deletion, manual build, deploy, production release, staging action, Worker code change, or deployment was initiated. The setting disables future automatic previews for this Worker/repository integration; existing preview resources are not claimed to have been deleted or made unavailable.
+- P4 branch, exact tested SHA and green CI remain unchanged. No PR opened, no merge, no main code change, no secrets or Supabase access, and no recovery snapshot changed.
+- **M3 remains NOT ACCEPTED.** Next permitted action is to open the P4 draft PR only after confirming this preview-disabled setting remains in force; do not treat the setting change as M3 acceptance or production approval.
