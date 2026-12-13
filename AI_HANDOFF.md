@@ -7479,7 +7479,7 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 
 # M3 CLEAN ADAPTER PR HISTORY REMEDIATION — 2026-12-13
 
-- Re-read both canonical handovers first. Source handover prior blob: `01894ed5e57c32d882542dacbd5130d9b9ad81bb`.
+- Re-read both canonical handovers first. Source handover final read-back blob: `c6c33f3ffbd196585aa166192fe5b3c8dd82a9a3`.
 - PR #514 remains OPEN/DRAFT/UNMERGED on main, five files (+183/-1), unchanged. PR #515 remains OPEN/DRAFT/UNMERGED but its 404-file diff includes 89,755 deletions; its body now marks it SUPERSEDED / DO NOT MERGE. No force-push or history rewrite.
 - Rebuilt adapter as clean incremental branch `feat/m3-secure-adapter-clean-main-20261213`, based on main `faf321e1faf44b3bbef5bb1c33b361b6d15f5dc2`, final head `96bdc31e040abfe112ec8bf5a979d3181169ec3b`.
 - Clean PR #516 OPEN/DRAFT/UNMERGED, base main, exactly four added files, +662/-0 and zero deletions. It supersedes #515 for review. No merge.
@@ -7487,4 +7487,4 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Workflow permissions contents:read only, checkout persist-credentials=false, no secret references, no deploy or production steps.
 - M3 remains NOT ACCEPTED pending concrete trusted owner/source/vacancy providers and independently validated runtime integration.
 - Preserve all verified recovery snapshots. No secrets, private CV content, Supabase, Cloudflare, production, staging, deployments, scanner, publication or recovery snapshot access/mutation.
-- Source handover will be updated and read back first; synchronize this runner handover with the exact resulting source handover blob and read back both.
+- Source handover final read-back blob is recorded above. Both canonical handovers were read back after their updates.
