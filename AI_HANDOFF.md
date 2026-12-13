@@ -7461,3 +7461,16 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - The private AI_HANDOFF.md was updated on private main in documentation commit `3435c3ff79086a40efc9d0d4b0fb51af84886b2d` (blob `43224e2990b7e5095010b234a205882c9db7be5b`). Must read it back and include this exact paired handover SHA in final source-branch sync.
 - Next: finish private branch tests through a public-safe, contents-read-only CI route that does not query encrypted secret presence or checkout credentials. Do not invoke the normal private scanner regression workflow. Then create a draft source PR and synchronize this runner handover again with exact final private and runner heads.
 - Preserve PR #514 untouched, no merge. No production/staging/Cloudflare/Supabase/secrets/deployment/scanner/publication/recovery snapshot operation. Preserve all verified recovery snapshots.
+
+---
+
+# M3 SECURE MASTER CV ADAPTER — FINAL TEST / PR SCOPE HANDOFF — 2026-12-13
+
+- Re-read private and runner AI handovers before implementation. Private source handover final read-back blob after adapter closeout: `01894ed5e57c32d882542dacbd5130d9b9ad81bb`.
+- Private adapter feature branch: `feat/m3-secure-source-assessment-adapter-20261213`; final tested head `9bab72c76bb50faeb6187a70ba47f341bcc45ce9`; base exact M3 workspace PR #514 head `d7ce379ebf086c36bd0e1a84d3405daae8310b40`.
+- Added adapter module, synthetic tests, adapter contract doc, and secret-free push workflow. Final exact-head validation: run #49045539550 SUCCESS, 16 synthetic tests plus py_compile. The test suite stubs `hr_scanner_acceptance`; it does not prove actual Python engine invocation or private source retrieval.
+- PR #515 exists OPEN/DRAFT/UNMERGED, head `9bab72c...`, base PR #514's branch. Its compare summary shows 404 files and inherited deletion history from the M3 workspace base. It is NOT safe for merge/review in this form. Do not merge, do not rewrite/force-push history until a clean workspace ancestry/base is resolved.
+- A clean adapter branch attempt from the workspace head still inherited the same broad removals. No protected files or recovery snapshots were touched.
+- M3 remains NOT ACCEPTED; no concrete runtime auth/source/vacancy provider, MCP tool, Cloudflare service binding, or deployment is included. Runtime work requires a verified provider/trust contract and independent validation.
+- No secrets, no encrypted-secret presence query, no private CV content, no Supabase, Cloudflare, production/staging, deployments, scanner, publication, R2 or recovery snapshot access/mutation. Preserve all snapshots.
+- Next: resolve the M3 workspace branch's comparison/history against main; recreate or retarget adapter PR on a clean incremental base without inherited deletions; then test/review actual engine/provider integration in a separate authorization scope.
