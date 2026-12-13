@@ -7551,3 +7551,15 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+ 
+---
+ 
+# M3-P2 BRIDGE ADVERSARIAL TEST COMPLETION — 2026-12-13
+ 
+- Read runner canonical AI handover before work, blob `b5d3ce7c3cfe50b106343d9a3cc26a92b6d4aba0`. Paired source branch `test/m3-p2-bridge-adversarial-20261213` is stacked directly on PR #520 exact reviewed SHA `662ea4a9309fb7dd3d4bdffd1e99100bda2c7fb8`. Source draft PR #522 targets PR #520 branch and is not merged.
+- Added actual Worker route adversarial cases for auth-before-body-consumption, malformed signed header syntax, raw Content-Length handling, invalid UTF-8/empty/null/array request bodies, wrong methods/path, malformed and empty RPC results, invalid UTF-8, null/array result, absent body and exact 300,000-byte success boundary.
+- Closed vacancy data provenance gap: SQL RPC projects a fixed allowlist of vacancy fields instead of returning the entire JSONB `job_data` object. Disposable PostgreSQL test fixtures now contain synthetic private/debug keys and assert they do not escape. No hosted database was accessed.
+- Workflow push/PR branch filters updated to include P2 branch and PR #520 base. Exact-head CI pending at handover update time.
+- Preserve verified recovery snapshots. No live secrets, Supabase, Cloudflare account, production, staging, hosted endpoint, deployment, merge or recovery snapshot operations. M3 remains **NOT ACCEPTED**.
+- Source handover is synchronized on source P2 branch; final source commit/blob, exact CI runs and final read-back identifiers to be appended after validation.
