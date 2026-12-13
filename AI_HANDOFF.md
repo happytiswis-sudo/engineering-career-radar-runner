@@ -7596,3 +7596,18 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Remaining live gates: obtain owner-approved Supabase capacity resolution; create new project; apply only the new M3 baseline + two M3 migrations; seed synthetic fixtures; deploy isolated Worker/Bridge/Python runtime; provision trust material without reading values/presence; bind Access app; validate owner/non-owner auth, source, Bridge, deployed shared replay, full authenticated assessment, raw/transformed privacy canaries and ChatGPT host UX. M3 remains NOT ACCEPTED.
 
 - Paired source AI_HANDOFF blob after this follow-up: `45017f1e21fec290e0ebff033c7d158f46925f89`.
+
+
+## Exact-head regression checkpoint — 2026-12-13
+
+- Latest source implementation executable SHA: `5f27999e74d42fe4286d8d4985fe4a49ddb81a85`.
+- M3 workflow run #49118867496 — SUCCESS at the exact SHA above. Both `private-runtime-contract` and `postgres-owner-replay` jobs passed. This includes Python compile/packaging, non-publishing Docker build, adapter boundary tests, runtime/actual-engine synthetic smoke tests, Bridge owner/shared replay contract tests, MCP Worker tests/syntax, and PostgreSQL 17 clean-baseline + M3 migrations + synthetic owner ACL / atomic replay concurrency tests.
+- M1 Workspace Validation run #49118872617 — SUCCESS at the same exact SHA. Workspace contract tests, interactive React tests, MCP Worker syntax/protocol/owner-auth regression, React build and MCP Apps bundle verification passed.
+- Earlier failed attempts #49118610636 and #49118755565 were caused by test-harness defects; fixes were made and the later exact-head runs above passed. Earlier cancelled runs are not counted.
+- PR #531 remains OPEN / DRAFT / UNMERGED, stacked on PR #530 exact head `b16eabd5f2424680609c04d711986e395dc90aa7`. No merge or production deployment.
+- Clean acceptance schema baseline and migration sequence are now validated only in disposable PostgreSQL 17 CI. No live Supabase project was created: the approved $0 project creation was rejected because organization `Data` has reached its two-active-free-project limit. No existing project was paused or upgraded; no migration was applied live.
+- No secrets or secret-presence checks, real/private CV content, production data, staging contents, or verified recovery snapshots were accessed or changed. Project-list metadata was returned by the platform, but no existing project detail or data was queried. Stop all further access to existing projects.
+- Live phases B/C/E remain blocked on an owner-approved capacity decision and subsequent new isolated project creation. Do not pause the staging project. Do not upgrade to a paid plan or pause another service without explicit approval.
+- **M3 remains NOT ACCEPTED**: code-level synthetic regression is green, but real owner/non-owner authentication, live provider config, actual Bridge, deployed shared replay, authenticated end-to-end assessment, raw/transformed privacy canaries and ChatGPT host UX have not been validated.
+
+- Paired source AI_HANDOFF blob after exact-head checkpoint: `09ca0307ac35a1cd4497bb36f6e97ba22332e786`.
