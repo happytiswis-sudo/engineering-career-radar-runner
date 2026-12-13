@@ -208,3 +208,15 @@
 - Critical live gate: PostgreSQL PUBLIC EXECUTE grants cannot be denied to a single role. A read-only full live catalog ACL preflight must prove no non-M3 SECURITY DEFINER function is PUBLIC-executable by the M3 runtime login. If any such function is exposed, shared-project co-hosting is prohibited; do not change M4 ACLs to force it.
 - Exact-head GitHub Actions run has not yet been returned for PR #532. Code and tests are implemented but not accepted until a fresh exact-head green regression is observed.
 - Still prohibited: Supabase/Cloudflare account or live-project access, secret values or presence, private CV data, runtime host, staging/production, deployments, and recovery snapshots. No SQL applied live, no credentials provisioned, no merge or deployment. M3 remains **NOT ACCEPTED**.
+
+
+---
+
+# M3 A–E synthetic regression checkpoint — 2026-12-13
+
+- Exact-head synthetic CI passed at source SHA `63ce5bffbf4ce3c56c050b1efc4e0ee24d985b25`: M3 workflow #49124462444 SUCCESS (runtime contract and disposable PostgreSQL 17 coexistence jobs); M1 Workspace Validation #49124462443 SUCCESS (workspace/React/MCP protocol/owner-auth/build/bundle jobs).
+- PostgreSQL 17 regression confirms M3 migrations create only the replay schema, preserve M4 schema objects/view, M4 row data, scanner RPC definition/ACL, default ACLs and relevant role memberships; M3 runtime role cannot read M3/M4 tables directly, has no broad role membership, no create privileges, and no access to non-M3 SECURITY DEFINER functions in the synthetic fixture. Atomic replay single-winner and expiry tests pass.
+- Python runtime uses a pinned TLS/hostname-verified connection to the dedicated M3 login only for the schema-qualified replay function. M3 vacancy reads use the existing M4 `/supabase-jobs` read endpoint and strict projection. M3 routes and service-role RPC adapter are absent from the shared M4 Bridge source.
+- Earlier failed test attempts were corrected; only the exact-head green runs above count as evidence. A docs/handover update may trigger a final rerun because the source PR head will advance.
+- Mandatory live gate remains: read-only full catalog ACL review must prove no non-M3 SECURITY DEFINER function is PUBLIC-executable by the M3 login. If it fails, do not co-host. Current live restrictions still prohibit Supabase/Cloudflare accounts, live projects, secrets/presence, private CV, runtime hosts, staging/production, deployments and recovery snapshots.
+- PR #532 source and PR #486 runner handovers remain OPEN / DRAFT / UNMERGED. No live SQL, credential provisioning, merge or deployment. M3 remains **NOT ACCEPTED**.
