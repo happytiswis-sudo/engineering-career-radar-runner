@@ -7448,3 +7448,44 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 1. Keep PR #509 draft/unmerged; no merge or restoration.
 2. For any future code change, re-run exact-head CI and inspect logs/artifacts.
 3. Preserve explicit unknowns and the no-hosted-integration boundary.
+
+
+---
+
+# M3 MASTER CV / EVIDENCE WORKSPACE AUDIT — 2026-12-13
+
+## Audit baseline
+- Source main at audit start: `9f9de950496ad87a51cfb2388329929fd5ab52f8`.
+- M3 backend implementation exists in `hr_evidence_intelligence.py`, `hr_readiness_orchestrator.py`, `hr_readiness_scoring.py`, `hr_readiness_contract.py`, `hr_scanner_acceptance.py` and related retrieval modules. Earlier backend PRs #429 and #431 are merged.
+- The private, controlled scanner acceptance test `tests/test_hr_scanner_acceptance.py` reads `private/master_cv.md` only inside the private regression process, sanitizes it with `radar.sanitized_cv`, and asserts bounded evidence excerpts, vacancy provenance, no publication/network/database side effects, low-quality abstention and specialist-failure abstention. Do not fetch, print, log, or attach the private CV.
+- This scanner adapter is test-only/non-publishing. It is not a workspace runtime endpoint.
+- M1 workspace PR #476 is merged. `cloudflare/mcp-server/workspace/src/App.tsx` includes a Master CV navigation entry but previously rendered only the generic future-module placeholder for it.
+- Current MCP Worker `cloudflare/mcp-server/worker.js` exposes M2 read-only scan history/opportunity tools and the workspace render tool. It does not expose an M3 Master CV/evidence tool.
+- PR #488 deliberately removed the earlier `get_master_cv` and direct GitHub content reader from the M2 Worker to preserve the M2/M3 boundary. Do not reintroduce it as an M2 tool.
+
+## M3 workspace implementation increment
+- Dedicated source branch: `feat/m3-cv-evidence-workspace-20261213`.
+- Source PR #511: `https://github.com/happytiswis-sudo/engineering-career-radar/pull/511`, open/draft/unmerged.
+- Adds an explicit responsive Master CV & Evidence status view. It separates backend engine validation from workspace availability and labels source retrieval/provenance as not connected.
+- The view intentionally makes no tool call, fetches no CV, displays no private CV text, and writes nothing to browser storage.
+- React regression asserts the connected-host Master CV view makes no server-tool call and does not expose CV content.
+- Workspace architecture document records the exact missing runtime adapter and its acceptance criteria.
+- This is a safe UI/integration-gate increment only. **M3 remains NOT ACCEPTED.** It is not represented as a working CV assessment.
+
+## Blocking architecture dependency
+A separately reviewed owner-authenticated server-side source/assessment adapter is missing. It must:
+1. Fetch the latest private Master CV on each explicit request and return source SHA plus UTC retrieval timestamp.
+2. Invoke the existing Python evidence/HR Readiness engine server-side.
+3. Return only bounded evidence excerpts, requirement findings, explanations, confidence/coverage and source provenance.
+4. Never return the full CV to the browser or model-visible tool arguments; never place CV content in browser state/storage, logs or artifacts.
+5. Fail closed on missing/mismatched owner identity, source errors, stale/invalid data, low-quality evidence, ambiguity or specialist failure; abstain without a numeric score where appropriate.
+6. Pass prompt/data injection, privacy/redaction, provenance, stale-source, error and exact-head regression tests.
+
+No verified runtime service binding or credential contract for this adapter exists in the audited MCP Worker. Do not invent or add a `GITHUB_READ_TOKEN`, new secret, or unverified Cloudflare service binding. Any future credential/service configuration requires a separately authorized task.
+
+## Validation and release boundary
+- Source M1 workspace CI is required for PR #511: source/contract tests, React UI tests, MCP Worker syntax/protocol/security tests, TypeScript/Vite build and self-contained bundle validation.
+- Existing backend private regression evidence remains the prior 992-test run #48905429131; this UI-only PR does not change Python backend code.
+- No runner full-private regression was started for this task because the available runner PR workflow reads encrypted Cloro credential-presence secrets and uses private checkout credentials; the user's instruction explicitly prohibits accessing secrets. Do not trigger that workflow without separate authorization. Do not use any runner workflow that reads credentials/secrets.
+- No Supabase, Cloudflare, production, staging, secrets, deployments, external data access, production scanner, report generation, publication, R2, or recovery snapshot operation.
+- Preserve all verified recovery snapshots. PR #511 remains draft/unmerged until exact-head workspace CI and review are complete.
