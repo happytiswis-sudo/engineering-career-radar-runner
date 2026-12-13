@@ -7489,3 +7489,22 @@ No verified runtime service binding or credential contract for this adapter exis
 - No runner full-private regression was started for this task because the available runner PR workflow reads encrypted Cloro credential-presence secrets and uses private checkout credentials; the user's instruction explicitly prohibits accessing secrets. Do not trigger that workflow without separate authorization. Do not use any runner workflow that reads credentials/secrets.
 - No Supabase, Cloudflare, production, staging, secrets, deployments, external data access, production scanner, report generation, publication, R2, or recovery snapshot operation.
 - Preserve all verified recovery snapshots. PR #511 remains draft/unmerged until exact-head workspace CI and review are complete.
+
+
+## M3 workspace UI exact-head validation — 2026-12-13 final update
+
+- Final source PR: #513, `https://github.com/happytiswis-sudo/engineering-career-radar/pull/513`, branch `feat/m3-cv-evidence-workspace-validated-20261213`, exact head `d145c0ece8d0cb9fbc2842a8b3f93bdb091444d8`, based on main `9f9de950496ad87a51cfb2388329929fd5ab52f8`.
+- Exact-head M1 Workspace Validation runs #49044425179 and #49044437851 both completed SUCCESS against the final SHA. Each run's job passed every step:
+  - workspace source/contract tests: 6/6;
+  - interactive React tests: 7/7, including the connected-host fail-closed Master CV view and accessible status name;
+  - MCP Worker syntax check;
+  - MCP Worker protocol/owner-auth security regression: 14/14;
+  - TypeScript/Vite build;
+  - self-contained MCP Apps bundle check.
+- Earlier pre-fix run #49044322792 failed only because the status announcement had no accessible name. The final head adds an explicit `aria-label` and the accessible-role assertion; the two exact-head runs above passed.
+- Accessibility review: the new static panel has named headings/region and a named status announcement; no new interactive controls were introduced. WCAG 2.2 AA contrast ratios measured for new foreground/background pairs: body text 6.90:1, card heading 13.21:1, pending state 8.54:1, available state 8.60:1, icon 6.81:1, gate copy 7.21:1, gate heading 13.96:1. Existing project focus treatment remains unchanged. This is a focused review of the new panel, not a full product conformance claim.
+- Source PR #511 and #512 were closed as superseded; neither was merged. PR #513 remains open/draft/unmerged.
+- The existing Python backend was not changed. Prior exact private scanner regression #48905429131 recorded 992 tests with 0 failures/errors/skips and five scanner-acceptance methods; it remains evidence for the existing backend, not the new workspace integration.
+- No runner private-suite workflow was triggered for this task because that workflow reads encrypted Cloro credential-presence secrets and private checkout credentials, which are outside the user's authorization. No secret presence/value was queried.
+- M3 remains NOT ACCEPTED until the separately reviewed owner-authenticated server-side CV-source/assessment adapter exists and passes its own privacy, provenance, adversarial, abstention and exact-head tests.
+- No Supabase, Cloudflare, production, staging, secrets, deployment, external data access, scanner invocation, report generation, publication, R2, or recovery snapshot operation. Preserve every verified recovery snapshot.
