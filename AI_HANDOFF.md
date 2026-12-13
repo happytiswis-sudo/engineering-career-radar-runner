@@ -7537,3 +7537,17 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - No real Supabase database was queried or migrated. Migration and all new HMAC/runtime settings remain unprovisioned. No Cloudflare account, secrets, private Master CV, production, staging, runtime hosting or deployment accessed. No actual Bridge/Python live E2E call. Prior automated preview report on #517 remains a separate deployment-control issue.
 - Preserve all verified recovery snapshots. No code changed on main. M3 remains **NOT ACCEPTED**; PR #519 stays draft/unmerged; keep #516–#518 draft/unmerged.
 - This runner handover pairs with source AI handover blob `902aace278a464d6d2992561428ee53dce65d606`.
+
+
+---
+
+# M3 BRIDGE ROUTE ADVERSARIAL VALIDATION — 2026-12-13
+
+- Read both canonical handovers before validation. Source repository PR #520 is OPEN/DRAFT/UNMERGED on `test/m3-bridge-route-adversarial-20261213`, based directly on PR #519's branch `fix/m3-owner-bridge-and-shared-replay-20261213`. Final tested head: `662ea4a9309fb7dd3d4bdffd1e99100bda2c7fb8`; exact five-file incremental diff (+183/-5).
+- Source AI handover was updated and read back; final source handover blob: `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+- The PR adds 14 executable adversarial tests against the actual `cloudflare/search-worker.js` module Worker entrypoint, with local-only mocks and synthetic vacancy fixtures. Cases cover forged HMAC, timestamp expiry, UUID tampering, owner substitution, malformed/oversized request bodies, numeric Content-Length, duplicate replay claims, RPC errors, redirect refusal, declared/streamed response limits, exact single-vacancy response and row-marker mismatch.
+- Worker hardening now checks the returned vacancy's embedded run/key markers against the signed request and allowlists the response envelope to only the requested vacancy and request-bound metadata. Content-Length digit validation was corrected.
+- Exact-head PR workflow #49049567857 SUCCESS: 37/37 Node tests (14 new Bridge route tests plus 23 MCP Worker tests), Python adapter 17/17, runtime 14/14, Bridge/SQL contract 6/6, PostgreSQL 17 integration 4/4. Separate M1 Workspace Validation #49049567805 SUCCESS with tests/build/bundle verification only; no deployment step.
+- All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
+- Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
+- This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
