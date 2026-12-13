@@ -7563,3 +7563,10 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Workflow push/PR branch filters updated to include P2 branch and PR #520 base. Exact-head CI pending at handover update time.
 - Preserve verified recovery snapshots. No live secrets, Supabase, Cloudflare account, production, staging, hosted endpoint, deployment, merge or recovery snapshot operations. M3 remains **NOT ACCEPTED**.
 - Source handover is synchronized on source P2 branch; final source commit/blob, exact CI runs and final read-back identifiers to be appended after validation.
+
+ 
+## P2 exact-head CI correction — 2026-12-13
+ 
+- Initial run #49087084672: PostgreSQL 17 disposable job PASS; Node suite 44/47 due to test harness defects. WHATWG stream pull callback fires eagerly without a reader, so tests now spy on getReader() itself. The Content-Length harness now carries a valid HMAC and all signed request headers, and preserves the declared header independently of the standard Request constructor.
+- Corrected tests commit `0ef54e42e0de60c1108fc091bd93a83325225947`. CI workflow includes AI_HANDOFF.md in path filters to test the final synchronized handover commit as well.
+- Source P2 branch final-head candidate `6157d32f0ce172be837ece1b9bc183cab3a11939`; exact-head regression pending. SQL field allowlist and PostgreSQL private/debug omission checks are implemented. Keep PR #522 draft/unmerged, preserve recovery snapshots, no deployments or live account access, M3 NOT ACCEPTED.
