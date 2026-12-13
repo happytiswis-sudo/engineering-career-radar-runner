@@ -7488,3 +7488,18 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - M3 remains NOT ACCEPTED pending concrete trusted owner/source/vacancy providers and independently validated runtime integration.
 - Preserve all verified recovery snapshots. No secrets, private CV content, Supabase, Cloudflare, production, staging, deployments, scanner, publication or recovery snapshot access/mutation.
 - Source handover final read-back blob is recorded above. Both canonical handovers were read back after their updates.
+
+---
+
+# M3 RUNTIME PROVIDER INTEGRATION — 2026-12-13
+
+- Re-read source and runner handovers and PR #516 before runtime work.
+- Source runtime branch: feat/m3-runtime-provider-integration-20261213; exact final head df3da4c85abb70352540e81da12aa575c2e16c07.
+- Draft PR #517 OPEN/DRAFT/UNMERGED, stacked on clean adapter PR #516. PR #516 also remains OPEN/DRAFT/UNMERGED. No merge.
+- Worker verifies Cloudflare Access JWT signature/JWKS and exact owner/issuer/audience/expiry/not-before/subject, then forwards only minimal verified claims.
+- Worker fetches latest private GitHub Master CV server-side via injected read-only token, validates path/type/encoding/SHA/size, and fetches one owner-scoped vacancy via the existing private Bridge. Neither raw CV nor full vacancy is exposed in MCP arguments or logs.
+- Worker sends the request-scoped source snapshots to a fixed HTTPS /m3/assess Python runtime with HMAC-SHA256, timestamp and request ID. Python WSGI runtime verifies signature, age/replay, owner claims and source binding; applies existing radar.sanitized_cv; invokes existing run_scanner_hr_acceptance / HR Readiness engine. Evidence excerpts removed from model-facing output.
+- Exact final-head workflow run #49046999969 SUCCESS; job #150866733545 SUCCESS. 17 adapter tests, 10 runtime tests (including actual engine smoke with synthetic data), 21 MCP Worker tests and syntax check all passed.
+- No secrets or secret presence were inspected or provisioned. No private CV was fetched. No real Access session, Supabase, Cloudflare account, production, staging, deployment, runtime binding or recovery snapshot was accessed/changed. Code expects runtime config but current preview remains disconnected. Preserve all verified recovery snapshots.
+- M3 remains NOT ACCEPTED until approved runtime provisioning and independently validated end-to-end runtime checks.
+- Source AI_HANDOFF final read-back blob: b43c5acbf3a677d8663d1280ece1a2978d0cc7fb. Both handovers must be read back after synchronization.
