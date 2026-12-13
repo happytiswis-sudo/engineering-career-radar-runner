@@ -7448,3 +7448,16 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 1. Keep PR #509 draft/unmerged; no merge or restoration.
 2. For any future code change, re-run exact-head CI and inspect logs/artifacts.
 3. Preserve explicit unknowns and the no-hosted-integration boundary.
+
+---
+
+# M3 SECURE MASTER CV ADAPTER — PRIVATE SOURCE HANDOVER SYNCHRONIZATION — 2026-12-13
+
+- Read the private and runner AI handovers before the M3 adapter task. The private source workspace PR #514 remains OPEN/DRAFT/UNMERGED; controlling source head is `d7ce379ebf086c36bd0e1a84d3405daae8310b40`.
+- Private feature branch: `feat/m3-secure-source-assessment-adapter-20261213`; forked from exact PR #514 head. Adapter commits: `682e242c488c348372a0cc85abb714bfc5ac5c6a` and hardening commit `e6ef03a537cf9cca8e962e8b9569feb0c1bb58f5`.
+- Private new files: `m3_master_cv_adapter.py`, `tests/test_m3_master_cv_adapter.py`, `docs/M3_SECURE_MASTER_CV_ADAPTER.md`. Uses injected owner authorization, fresh private-CV provider, owner-scoped vacancy provider, established sanitizer and existing `run_scanner_hr_acceptance`/HR Readiness engine. Validates owner, Git blob SHA, freshness, size and opaque ID; allowlists/bounds response, redacts exception text and preserves abstention.
+- Tests use synthetic CV data only; no `private/master_cv.md` access. No tests or Actions runs have yet been run.
+- This is only an isolated application contract. No concrete provider, credential, GitHub API client, Cloudflare binding, MCP registration, Supabase, secrets, HTTP endpoint or deployment is included or verified. Do not claim workspace integration or M3 acceptance.
+- The private AI_HANDOFF.md was updated on private main in documentation commit `3435c3ff79086a40efc9d0d4b0fb51af84886b2d` (blob `43224e2990b7e5095010b234a205882c9db7be5b`). Must read it back and include this exact paired handover SHA in final source-branch sync.
+- Next: finish private branch tests through a public-safe, contents-read-only CI route that does not query encrypted secret presence or checkout credentials. Do not invoke the normal private scanner regression workflow. Then create a draft source PR and synchronize this runner handover again with exact final private and runner heads.
+- Preserve PR #514 untouched, no merge. No production/staging/Cloudflare/Supabase/secrets/deployment/scanner/publication/recovery snapshot operation. Preserve all verified recovery snapshots.
