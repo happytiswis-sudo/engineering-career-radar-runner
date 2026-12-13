@@ -7551,3 +7551,22 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+
+---
+
+# M3 PRE-ACCEPTANCE HARDENING — PAIRED HANDOVER — 2026-12-13
+
+- Paired source repository: `happytiswis-sudo/engineering-career-radar`.
+- Source handover blob after this milestone update: `1553500cb878151a146f1ed271ed90140d2ff870`.
+- Source implementation branch: `fix/m3-preacceptance-hardening-20261213`, exact final head `1cb5ad338af9c83e630309a17cd8e7980c90f501`, created directly from PR #526 head `631c6bc06e0c5d57fe349eba812e28b5c6e7fd18`.
+- Source draft PR #528 is OPEN/DRAFT/UNMERGED and directly based on PR #526's branch. PR #526 and ancestors remain unchanged and unmerged.
+- Implemented streaming JWKS (64 KiB / 5-second timeout) and Python response (128 KiB) bounds with reader cancellation; strict exact Worker result schema and provenance; Python structured-only model output with free-form narratives/excerpts withheld; transformed phrase/email/phone synthetic canaries; pinned non-root Python 3.12.12 runtime image, pinned dependencies, private context exclusions, liveness-only `/healthz`; and corrected shared atomic replay docs.
+- Exact-head CI at `1cb5ad338af9c83e630309a17cd8e7980c90f501`:
+  - M3 push #49100734964 SUCCESS: packaging 3/3, Docker build-only succeeded, adapter 19/19, runtime 15/15, Bridge contract 6/6, MCP Worker 53/53, Worker syntax pass, PostgreSQL 17 owner/replay 4/4.
+  - M3 PR #49100738298 SUCCESS.
+  - M1 Workspace Validation #49100738230 SUCCESS: workspace 6/6, Worker syntax/protocol regression, React build and bundle verification.
+- Earlier failed CI runs were due to synthetic JWKS fixtures missing JSON Content-Type and one runtime fixture missing strict diagnostics; all were fixed and final exact-head workflows passed. Failed runs are retained as history, not acceptance evidence.
+- Runtime container was built only inside CI and not pushed. No runtime host or provider was provisioned.
+- No secrets or secret-presence checks, private Master CV data, Supabase, Cloudflare accounts, runtime hosts, production, staging, deployments or recovery snapshots were accessed or changed. No live migration or deployment. CI used synthetic fixtures and a disposable PostgreSQL 17 service only.
+- Keep PR #528, #526 and all parent M3 PRs OPEN/DRAFT/UNMERGED. **M3 NOT ACCEPTED** pending separately authorized live runtime/source/auth/replay acceptance and independent validation.
