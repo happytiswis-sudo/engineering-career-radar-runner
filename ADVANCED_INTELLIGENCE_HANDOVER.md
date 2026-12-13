@@ -164,3 +164,63 @@
 - Final Cloudflare read-back still shows `previews_enabled=false`; preview inventory remains zero (0 total), and PR #525 has zero comments/no Cloudflare preview notice at the time of this check. No new preview is visible in the checked evidence.
 - The earlier note that PR run `49096741794` was in progress is superseded by this completed SUCCESS result.
 - No merge, deployment, production/staging change, preview recreation/deletion, or recovery snapshot change. **M3 remains NOT ACCEPTED.**
+
+
+---
+
+## M3 all-phases isolated acceptance handover — 2026-12-13
+
+- Paired source repository: `happytiswis-sudo/engineering-career-radar`, PR #531, source branch `feat/m3-all-phases-isolated-acceptance-20261213`, final tested executable SHA `d93374a393f02ba4e6bec1addf0489d8b55a2937`. Source PR #531 is OPEN/DRAFT/UNMERGED.
+- This runner repository contains the synthetic-only M3 source fixture at `fixtures/m3/synthetic_master_cv.md`, exact commit `56f9aad08ab38aacb3a5ff329f1179a9fd41c691`, branch `test/m3-acceptance-synthetic-source-20261213`. Runner PR #484 is OPEN/DRAFT/UNMERGED. The fixture contains invented aerospace-engineering experience and an `.invalid` email only; it is not derived from a real CV.
+- The source M3 Worker is hard-pinned to this repository, the exact fixture path and the immutable commit SHA. Do not change the fixture contents or move the pin without updating the source PR and tests together.
+- Exact-head source regression passed at `d93374a393f02ba4e6bec1addf0489d8b55a2937`: M3 workflow #49117943046 SUCCESS (Python/runtime/adapter/engine/Bridge/Worker plus disposable PostgreSQL 17 owner/replay concurrency); M1 Workspace Validation #49117944819 SUCCESS (React workspace, MCP protocol/owner-auth, build and bundle).
+- Paired source AI_HANDOFF blob after synchronization: `56633eeb2e103a0a4fb8e47364400e56477abe9a`. This runner handover is documentation-only and does not change the fixture branch or source implementation.
+- Cloudflare acceptance Access application was created separately with one-hour owner-only policy, but no Worker is attached. No M3 Bridge Worker, Python runtime, Supabase acceptance project, migration, secret provisioning, or live deployment has been completed.
+- Supabase returned one organization named `Data` and a $0 quote for a new empty project. The project was not created because the owner must explicitly select the organization. Ask whether to create `career-radar-m3-acceptance-db` in `Data`, region `eu-central-1`.
+- Remaining acceptance gates: isolated DB creation/migration; isolated MCP/Bridge/Python runtime deployment; secret provisioning without reading values or checking presence; real owner/non-owner Access authentication; pinned synthetic source retrieval; live owner-scoped Bridge and shared atomic replay; authenticated application-to-engine E2E; raw/transformed privacy canaries; manual ChatGPT host UX acceptance.
+- No secret values or secret-presence checks, real/private CV content, production, existing staging, production Bridge/database, or verified recovery snapshots accessed or changed. No deployment or live migration occurred. Preserve all verified recovery snapshots. **M3 remains NOT ACCEPTED.**
+
+
+## Supabase acceptance provisioning checkpoint — 2026-12-13
+
+- Owner explicitly approved a new empty Supabase project named `career-radar-m3-acceptance-db` in organization `Data`, region `eu-central-1`, with previously quoted $0 cost.
+- Supabase rejected project creation because the organization has reached its limit of two active free projects. No project was created and no migration/SQL was run.
+- The platform suggested upgrading to Pro or pausing one of two existing free projects. Neither action was taken: the owner has not approved a paid upgrade, and the owner explicitly prohibited access to existing staging. No project was paused, upgraded, modified, or queried for data.
+- A project-list response incidentally included metadata names for the two existing projects; no project detail, database, logs, tables, keys, secrets, or data were opened. Stop all further access to those existing projects.
+- Migration review found that the two M3 migrations are not standalone on a clean empty database. They require `career_radar_private.scan_runs` and `scan_jobs`, and the owner-scope migration also revokes a pre-existing `public.career_radar_get_scan_jobs(text, integer)` function. They hardcode workspace owner UUID `8c83077c-6e1a-4c5e-b15f-30e69617d997`. Do not apply these two migrations directly to an empty project. A minimal isolated synthetic schema baseline and a guarded legacy-function revoke or equivalent safe migration adjustment must be designed, reviewed, and regression-tested first. Do not import all historical application migrations by default; some encode legacy user-specific assumptions and unrelated product tables.
+- Live deployment remains blocked. No M3 DB, migration, Worker, Bridge, Python runtime, runtime secret, owner auth, source retrieval, live replay or E2E assessment exists. The dedicated Cloudflare Access app remains unattached to a Worker.
+- Next action requires owner choice: (a) approve Pro upgrade and its exact quoted price; or (b) explicitly authorize pausing one named existing non-staging project after confirming its service impact. Do not pause the staging project. If neither, continue only repository code/review and synthetic tests.
+- No secret values or secret-presence checks, private CV data, database contents, production resources, staging contents, or verified recovery snapshots were accessed or changed. Preserve all recovery snapshots. **M3 remains NOT ACCEPTED.**
+
+- Paired source handover updated on PR #531 branch; source AI_HANDOFF blob after this checkpoint update: `8605fc6266bdb6353b82fef3df7558fec8454d73`.
+
+
+## Follow-up: clean M3 acceptance schema and isolation review — 2026-12-13
+
+- Added `supabase/migrations/20261213110000_m3_acceptance_schema_baseline.sql`: a minimal, empty, M3-only schema with private `scan_runs` and `scan_jobs` tables; no legacy Career Radar tables, records, or application migrations are imported. Public/anon/authenticated receive no table access.
+- Updated `20261213120000_m3_owner_scope_and_atomic_replay.sql` so revocation/grant of the legacy `career_radar_get_scan_jobs` RPC is conditional. This allows a clean empty M3 schema where that legacy function does not exist.
+- Updated PostgreSQL 17 test setup to apply the actual new baseline migration before applying the two M3 migrations and then insert synthetic fixture rows. This tests the intended clean-schema sequence rather than only manually-created test tables.
+- Source provider now requires a GitHub read token, pins repository/path and the exact fixture commit `56f9aad08ab38aacb3a5ff329f1179a9fd41c691` (not merely any 40-hex SHA), and rejects missing token or altered revision before network access.
+- M3 Bridge now refuses both known existing production and staging project refs before making any network request. It must use the new, distinct acceptance project ref when provisioned.
+- Added tests for clean M3 schema migration, unpinned source rejection, missing token rejection, and both existing-project ref denials.
+- Integration documentation updated accordingly. At this checkpoint the exact branch head is `769be5b02ec84fd4e08195f7a711adb5fdf36fb6`; M3 runtime CI #49118610636 is in progress against this exact SHA. Do not claim it passed until all jobs finish successfully. M1 Workspace Validation is also running on the immediately preceding code SHA `5fe9cf0457e32841545d1aadbf9b639d25c87b1d`; it does not yet validate the later documentation-only head.
+- Independent source review of final PR #530 head `b16eabd5f2424680609c04d711986e395dc90aa7`: code changes address the four recorded review findings (withheld engine-controlled vacancy metadata; reject >20 dimensions; 85s engine timeout below 90s Gunicorn timeout; cancel bounded response bodies on malformed/oversize lengths). GitHub PR #530 has no formal review or inline review-comment records, so this is a source-level review, not external maintainer approval.
+- The Supabase $0 project creation attempt was rejected at the two-active-free-project organization limit. No project created, no migration applied. No existing project paused or upgraded. A list-project metadata response incidentally returned names only; no project contents/details/logs/keys/secrets were queried. Do not access either existing project.
+- Remaining live gates: obtain owner-approved Supabase capacity resolution; create new project; apply only the new M3 baseline + two M3 migrations; seed synthetic fixtures; deploy isolated Worker/Bridge/Python runtime; provision trust material without reading values/presence; bind Access app; validate owner/non-owner auth, source, Bridge, deployed shared replay, full authenticated assessment, raw/transformed privacy canaries and ChatGPT host UX. M3 remains NOT ACCEPTED.
+
+- Paired source AI_HANDOFF blob after this follow-up: `45017f1e21fec290e0ebff033c7d158f46925f89`.
+
+
+## Exact-head regression checkpoint — 2026-12-13
+
+- Latest source implementation executable SHA: `5f27999e74d42fe4286d8d4985fe4a49ddb81a85`.
+- M3 workflow run #49118867496 — SUCCESS at the exact SHA above. Both `private-runtime-contract` and `postgres-owner-replay` jobs passed. This includes Python compile/packaging, non-publishing Docker build, adapter boundary tests, runtime/actual-engine synthetic smoke tests, Bridge owner/shared replay contract tests, MCP Worker tests/syntax, and PostgreSQL 17 clean-baseline + M3 migrations + synthetic owner ACL / atomic replay concurrency tests.
+- M1 Workspace Validation run #49118872617 — SUCCESS at the same exact SHA. Workspace contract tests, interactive React tests, MCP Worker syntax/protocol/owner-auth regression, React build and MCP Apps bundle verification passed.
+- Earlier failed attempts #49118610636 and #49118755565 were caused by test-harness defects; fixes were made and the later exact-head runs above passed. Earlier cancelled runs are not counted.
+- PR #531 remains OPEN / DRAFT / UNMERGED, stacked on PR #530 exact head `b16eabd5f2424680609c04d711986e395dc90aa7`. No merge or production deployment.
+- Clean acceptance schema baseline and migration sequence are now validated only in disposable PostgreSQL 17 CI. No live Supabase project was created: the approved $0 project creation was rejected because organization `Data` has reached its two-active-free-project limit. No existing project was paused or upgraded; no migration was applied live.
+- No secrets or secret-presence checks, real/private CV content, production data, staging contents, or verified recovery snapshots were accessed or changed. Project-list metadata was returned by the platform, but no existing project detail or data was queried. Stop all further access to existing projects.
+- Live phases B/C/E remain blocked on an owner-approved capacity decision and subsequent new isolated project creation. Do not pause the staging project. Do not upgrade to a paid plan or pause another service without explicit approval.
+- **M3 remains NOT ACCEPTED**: code-level synthetic regression is green, but real owner/non-owner authentication, live provider config, actual Bridge, deployed shared replay, authenticated end-to-end assessment, raw/transformed privacy canaries and ChatGPT host UX have not been validated.
+
+- Paired source AI_HANDOFF blob after exact-head checkpoint: `09ca0307ac35a1cd4497bb36f6e97ba22332e786`.
