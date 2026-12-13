@@ -7474,3 +7474,17 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - M3 remains NOT ACCEPTED; no concrete runtime auth/source/vacancy provider, MCP tool, Cloudflare service binding, or deployment is included. Runtime work requires a verified provider/trust contract and independent validation.
 - No secrets, no encrypted-secret presence query, no private CV content, no Supabase, Cloudflare, production/staging, deployments, scanner, publication, R2 or recovery snapshot access/mutation. Preserve all snapshots.
 - Next: resolve the M3 workspace branch's comparison/history against main; recreate or retarget adapter PR on a clean incremental base without inherited deletions; then test/review actual engine/provider integration in a separate authorization scope.
+
+---
+
+# M3 CLEAN ADAPTER PR HISTORY REMEDIATION — 2026-12-13
+
+- Re-read both canonical handovers first. Source handover prior blob: `01894ed5e57c32d882542dacbd5130d9b9ad81bb`.
+- PR #514 remains OPEN/DRAFT/UNMERGED on main, five files (+183/-1), unchanged. PR #515 remains OPEN/DRAFT/UNMERGED but its 404-file diff includes 89,755 deletions; its body now marks it SUPERSEDED / DO NOT MERGE. No force-push or history rewrite.
+- Rebuilt adapter as clean incremental branch `feat/m3-secure-adapter-clean-main-20261213`, based on main `faf321e1faf44b3bbef5bb1c33b361b6d15f5dc2`, final head `96bdc31e040abfe112ec8bf5a979d3181169ec3b`.
+- Clean PR #516 OPEN/DRAFT/UNMERGED, base main, exactly four added files, +662/-0 and zero deletions. It supersedes #515 for review. No merge.
+- Exact-head workflow run #49045801140 SUCCESS, job #150862799488 SUCCESS. Python compilation and all 16 synthetic adapter tests passed. Test harness stubs the scanner import and uses synthetic data; no live private-CV retrieval, real owner provider or actual engine invocation is proven.
+- Workflow permissions contents:read only, checkout persist-credentials=false, no secret references, no deploy or production steps.
+- M3 remains NOT ACCEPTED pending concrete trusted owner/source/vacancy providers and independently validated runtime integration.
+- Preserve all verified recovery snapshots. No secrets, private CV content, Supabase, Cloudflare, production, staging, deployments, scanner, publication or recovery snapshot access/mutation.
+- Source handover will be updated and read back first; synchronize this runner handover with the exact resulting source handover blob and read back both.
