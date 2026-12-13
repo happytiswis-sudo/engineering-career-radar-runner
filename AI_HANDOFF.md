@@ -7551,3 +7551,15 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+
+---
+
+# M3 PR #520 BRIDGE SECURITY REVIEW SYNCHRONIZATION — 2026-12-13
+
+- Paired with private source PR #520 independent Bridge review at exact head `662ea4a9309fb7dd3d4bdffd1e99100bda2c7fb8`, base `63e0af9007080c669b4b1bbdeefce1de91181413`.
+- Exact-head Actions evidence: private runtime/Bridge/PostgreSQL run `49049567857` SUCCESS; workspace run `49049567805` SUCCESS. PostgreSQL 17 job explicitly executed migration plus owner ACL / atomic replay concurrency test.
+- Review gaps to address before acceptance: Content-Length test's standard Request construction may strip/normalize the header; add raw incoming Request harness or assert preservation. Add dashboard key/auth ordering and malformed-header cases, unsupported method/path, malformed/empty/non-JSON RPC payloads, invalid UTF-8, successful-body 300KB exact boundary, absent body, and vacancy-row field provenance checks.
+- GitHub PR discussion includes Cloudflare bot notification reporting a PR preview deployed for commit `662ea4a...`; classify as preview, not production. This contradicts blanket no-deployment claims. Review did not access Cloudflare account or deployed endpoint.
+- PR #520 remains OPEN/DRAFT/UNMERGED; M3 NOT ACCEPTED. No code changes, merge, production/staging/Supabase/secrets/account access or recovery snapshot operation occurred during this review. Keep deployment separate from code validation; preserve verified snapshots.
+- Private source handover prior blob: `01894ed5e57c32d882542dacbd5130d9b9ad81bb`. Runner handover prior blob: `b5d3ce7c3cfe50b106343d9a3cc26a92b6d4aba0`. Source handover documentation PR #521 head `d187b7299e8abe4a5eb3c1dd20b68e10153fa93d`; source handover blob `4458377f20a927bda21b0b98c6733c639d193624`. Runner handover documentation PR #480 head `7950cb544f0578bc6635eae3ab4c6428abc7a517`; runner handover blob `9ae2bf6d0549817d997b7879ade61e96fb6ac33a`. Both have been read back.
