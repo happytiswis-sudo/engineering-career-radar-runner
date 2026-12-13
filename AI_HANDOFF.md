@@ -7569,8 +7569,19 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 
 - Companion to source repository `happytiswis-sudo/engineering-career-radar`, documentation branch `docs/m3-independent-security-review-20261213`.
 - Source reviewer packet: `docs/M3_INDEPENDENT_SECURITY_REVIEW_PACKET.md`; creation commit `0a2a673312204359b5e4f268d27a2e6c4600afab`.
-- Latest paired source AI_HANDOFF blob after packet synchronization: `e4e3f2f5170d974cf7cb1e75e546ad2246b479d1`.
+- Latest paired source AI_HANDOFF blob after packet synchronization: `bf745e8ed64264354b5eb964eaf711f1d3a76c16`.
 - PR #526 remains OPEN/DRAFT/UNMERGED at exact head `631c6bc06e0c5d57fe349eba812e28b5c6e7fd18`. PR #528 remains OPEN/DRAFT/UNMERGED; tested executable SHA is `1cb5ad338af9c83e630309a17cd8e7980c90f501`; its current head at review packet preparation was `d95ec7a454a7020dfeb2fbc5ee5059935e4ef50e`, with only a documentation-only AI_HANDOFF commit after the tested executable SHA.
 - Exact CI recorded as green: M3 push run `49100734964`, M3 PR run `49100738298`, M1 workspace validation run `49100738230`. Results and detailed coverage are in the source review packet.
 - The packet explicitly distinguishes synthetic fixtures/disposable PostgreSQL/CI-only image build from unverified real Access identity, private CV source, hosted runtime, live Bridge/replay and deployment acceptance. M3 remains **NOT ACCEPTED**.
 - This runner handover remains documentation-only. No runtime code, secrets, private CV, Cloudflare/Supabase accounts, hosted services, production/staging or deployment accessed. Preserve all verified recovery snapshots.
+
+
+## M3 Independent Security Review — Findings Resolution — 2026-12-13
+
+- Source PR #530: https://github.com/happytiswis-sudo/engineering-career-radar/pull/530 — OPEN / DRAFT / UNMERGED, stacked directly on PR #528 exact head `d95ec7a454a7020dfeb2fbc5ee5059935e4ef50e`.
+- Independent findings M3-REV-001 HIGH (engine-controlled vacancy metadata could leak CV/PII), M3-REV-002 MEDIUM (over-limit dimensions silently truncated), M3-REV-003 MEDIUM (engine fetch had no timeout), and M3-REV-004 MEDIUM (early Content-Length rejection did not cancel response body) were remediated in PR #530.
+- M3-REV-005 LOW was a stale cross-handover blob pointer. Source handover no longer embeds an exact runner pointer; this runner handover now points to source handover blob `bf745e8ed64264354b5eb964eaf711f1d3a76c16`.
+- Exact-head M3 push CI run `49110592194` passed on SHA `b16eabd5f2424680609c04d711986e395dc90aa7`; both private-runtime-contract and postgres-owner-replay jobs succeeded. This was synthetic CI only, including a non-publishing Docker build and disposable PostgreSQL 17 service.
+- Initial run `49110530446` failed because an old test still expected vacancy metadata. The test was corrected and the exact-head run above passed.
+- No secrets or secret-presence checks, private CV data, Supabase, Cloudflare accounts, runtime hosts, production, staging, deployments or recovery snapshots accessed. Preserve all verified recovery snapshots.
+- PRs #526, #528, #529, #530 and runner #483 remain OPEN/DRAFT/UNMERGED. M3 remains **NOT ACCEPTED**.
