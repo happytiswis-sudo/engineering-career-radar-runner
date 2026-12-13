@@ -7551,3 +7551,17 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - All Bridge network interactions were mocked. PostgreSQL was a disposable GitHub Actions fixture. No secrets, private Master CV, Supabase account/database, Cloudflare account, production, staging, hosted runtime or deployment accessed. No recovery snapshots were read or changed.
 - Keep PR #520 and PR #519 OPEN/DRAFT/UNMERGED; preserve all verified recovery snapshots. M3 remains **NOT ACCEPTED**.
 - This runner note pairs with source AI handover blob `16f40308a2d4dcdcb62c259fac9b1b4dc50cb0ba`.
+
+
+---
+
+# M3 LIVE RUNTIME ACCEPTANCE GATE — PAIRED HANDOVER — 2026-12-13
+
+- Paired source repository audit: source AI_HANDOFF blob SHA `ad5345169bb0f8ecbd9885c9bff83a982c7d4ec4`; source documentation branch `docs/m3-live-runtime-acceptance-gate-20261213`; runbook commit `874faf225a660500a96aa6d906b79a3d457eaedb`; source handover commit `2d5541e1910acbc233e8cd32d1be16ec2a6cef27`.
+- Audited PR #526 in `happytiswis-sudo/engineering-career-radar`: OPEN / DRAFT / UNMERGED, exact head `631c6bc06e0c5d57fe349eba812e28b5c6e7fd18`, based on PR #525 head `61625798277648e1354f8b47d0aa5001ee5eaab7`. It supplies synthetic Worker-level boundary tests only, not live runtime evidence.
+- Current M3 trust chain in code: Access JWT/JWKS validation; per-request private GitHub Contents fetch and Git blob SHA; signed owner/run/vacancy Bridge read; signed Worker-to-Python request; Python owner revalidation and Bridge-backed shared atomic replay; existing sanitizer and HR Readiness engine. No live providers/credentials/host/database have been provisioned or validated.
+- Acceptance blockers: no deployable Python host/package manifest or pinned dependency lock found; no private runtime ingress/egress attestation; Worker service binding and runtime settings unprovisioned; GitHub Contents-read token and three distinct HMAC secrets/replay gateway credential unprovisioned; Bridge routes and real database migration/effective ACLs unverified.
+- Required code/documentation gates before provisioning: enforce the Python response byte limit while streaming (current Worker reads full `arrayBuffer()` before checking 128 KB); correct stale MCP README process-local replay description; add reproducible pinned Python runtime build/host packaging; strengthen transformed-CV/PII canary privacy tests and strict result schema; bound JWKS fetch and response handling.
+- Executable acceptance plan is `docs/M3_LIVE_RUNTIME_ACCEPTANCE_GATE.md`, with Gates A–H for build, configuration/network, identity, source freshness/provenance, vacancy/DB owner ACL, HMAC/replay concurrency, privacy/provenance and independent exact-head review/release decision.
+- No secrets or secret-presence checks, private CV, Supabase, Cloudflare accounts, runtime hosts, production, staging, preview URLs, deployments or recovery snapshots were accessed or changed. No code, migration, deployment or merge performed.
+- PR #526 and all M3 PRs remain draft/unmerged. **M3 NOT ACCEPTED** pending all Gates A–H and independent live runtime validation.
