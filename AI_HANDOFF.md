@@ -7502,4 +7502,4 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Exact final-head workflow run #49046999969 SUCCESS; job #150866733545 SUCCESS. 17 adapter tests, 10 runtime tests (including actual engine smoke with synthetic data), 21 MCP Worker tests and syntax check all passed.
 - No secrets or secret presence were inspected or provisioned. No private CV was fetched. No real Access session, Supabase, Cloudflare account, production, staging, deployment, runtime binding or recovery snapshot was accessed/changed. Code expects runtime config but current preview remains disconnected. Preserve all verified recovery snapshots.
 - M3 remains NOT ACCEPTED until approved runtime provisioning and independently validated end-to-end runtime checks.
-- Source AI_HANDOFF final read-back blob: b43c5acbf3a677d8663d1280ece1a2978d0cc7fb. Both handovers must be read back after synchronization.
+- Source AI_HANDOFF final read-back blob: bdc682ed4b9fe2c5165ecc06ae7f8022fdb6177f. Both handovers were read back after synchronization.
