@@ -140,3 +140,17 @@
 - After setting `previews_enabled=false`, the preview-list API returned zero entries, and direct GET of that prior P4 preview ID returned HTTP 404 / no preview associated with that ID.
 - No preview DELETE endpoint or cleanup operation was called. The observed API behavior does not establish whether Cloudflare automatically removed those preview records or merely hides them while global previews are disabled. **Do not claim that existing preview resources remain available or that they were deleted.** Their post-change availability is unverified.
 - No preview was recreated, no URL was opened, and no build/deploy was triggered. The global `previews_enabled=false` setting remains verified. Production settings remain unchanged. If an existing preview is needed later, investigate availability separately and obtain explicit authorization before any recreation/deployment.
+
+
+## M3-P4 draft PR #525 opened — 2026-12-13
+
+- Re-read both AI handovers and verified the P4 branch ref resolves to exact tested head `61625798277648e1354f8b47d0aa5001ee5eaab7` before opening the PR.
+- Re-verified Cloudflare Workers Builds config for Worker `career-radar-dashboard`, linked to GitHub repo `happytiswis-sudo/engineering-career-radar`: `previews_enabled=false`. Production deploy command and production settings were not changed.
+- Opened draft PR #525: https://github.com/happytiswis-sudo/engineering-career-radar/pull/525
+  - Head: `fix/m3-p4-bridge-vacancy-replay-acceptance-20261213` at `61625798277648e1354f8b47d0aa5001ee5eaab7`.
+  - Base: `fix/m3-p3-restore-tree-and-security-verify-20261213` at exact PR #524 head `8e2eadc58fa1bea8f6fa72db374f8b49e8da734b`.
+  - Draft=true, state=open, merged=false. Five changed files, 101 additions, 25 deletions, 9 commits. No changes to main.
+- Exact-head P4 push CI run `49094227420` remains completed / SUCCESS at the exact P4 SHA. A separate PR-triggered workflow run `49096741794` (M1 Workspace Validation) was still in progress at read-back; dependency installation was in progress and test/build steps were pending. Do not report the PR-triggered run as passed.
+- After PR creation, Cloudflare config read-back still showed `previews_enabled=false`. Cloudflare preview inventory endpoint returned zero entries (0 total); GitHub PR #525 had no comments, including no Cloudflare bot preview notice, at the time checked. This is evidence that no new preview was visible in the checked inventory/comments; it is not proof of all Cloudflare-side asynchronous events or existing preview resource availability.
+- No merge, deploy, production/staging change, production migration, Supabase access, secrets, recovery snapshot changes, preview deletion, or preview recreation. Existing preview-resource availability remains unverified.
+- **M3 remains NOT ACCEPTED.** PR #525 is draft and unmerged; independent review and remaining M3 acceptance evidence are still required.
