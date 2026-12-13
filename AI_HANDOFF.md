@@ -7448,3 +7448,81 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 1. Keep PR #509 draft/unmerged; no merge or restoration.
 2. For any future code change, re-run exact-head CI and inspect logs/artifacts.
 3. Preserve explicit unknowns and the no-hosted-integration boundary.
+
+
+---
+
+# M0–M9 STRICT DELIVERY AUDIT AND BASELINE PLAN — 2026-12-13
+
+## Programme rule
+- Roadmap delivery is sequential: close the current milestone's acceptance gates before starting implementation of the next milestone. Existing later-milestone draft branches are preserved but parked.
+- A merged PR or green CI is implementation evidence, not user acceptance. Every milestone requires scope/criteria, exact-head regression, security/privacy review, operational-boundary verification, and a recorded acceptance result.
+- No experimental work on main. Use dedicated branches and draft/reviewed PRs. Do not merge until exact-head regression passes.
+- Production release is separate from code validation and requires its own explicit authorization.
+- Preserve every verified recovery snapshot. Never overwrite, delete, restore, or repurpose one as a test fixture.
+- Do not access or change hosted Supabase, Cloudflare, production, staging, secrets, or deployment state unless the active task explicitly authorizes that exact operation. Never use TinyFish for GitHub.
+- User-facing manual steps are limited to genuine owner-only actions; do not ask the user to code.
+
+## Evidence-based status snapshot
+
+| Milestone | Audited status | Evidence and remaining acceptance |
+|---|---|---|
+| M0 Product architecture & governance | COMPLETE (documentation baseline) | README, PROJECT_MASTER_SPECIFICATION.md, PROJECT_DECISION_LOG.md and paired AI handovers exist. Gap: no single current M0–M9 acceptance matrix existed; this audit establishes the first baseline. |
+| M1 Workspace foundation | IMPLEMENTATION COMPLETE; HOST UX ACCEPTANCE DEFERRED TO M9 | PR #476 merged (47d9c8c…). Exact workspace/Worker tests and build passed in run 48823106935. Private preview isolation/hardening work is present (#477, #495). Manual ChatGPT host checklist remains unexecuted; current handover says personal Go is not an eligible custom-MCP host plan. |
+| M2 Secure Career Radar data integration | IMPLEMENTATION ACCEPTED | PR #483 merged; exact candidate 1fbbe69…; private regression run 48846493511 passed 992 tests with zero failures/errors/skips; workspace validation passed. Read-only owner-authenticated scan history, paginated opportunities, vacancy details and provenance are implemented. Live production activation is not implied. |
+| M3 Master CV & evidence intelligence | PARTIAL / NEEDS PRODUCT ACCEPTANCE | Master-CV/evidence backend capabilities exist in the wider Career Radar and M3–M5 are exercised through the controlled scanner acceptance adapter (run 48905429131, 992 tests). That adapter is not proof of a complete M3 workspace experience. Remaining: define and verify the owner-authenticated workspace flow, evidence-to-requirement traceability, privacy boundary (no CV in browser/local storage), deterministic vs optional AI assessment behavior, error/abstention behavior, and exact-head end-to-end tests. |
+| M4 Applications Command Center | IN PROGRESS; NOT ACCEPTED | Core candidate PR #497 has strong exact-head evidence: candidate 314754f…; workspace run 48978925472, paired regression 48978946088, workflow-control 48978946078 and runner smoke 48978946091 passed. But PR #497 remains draft/unmerged and migration is not deployed. Bridge isolation work #500 is draft; staging configuration/provisioning work #503–#507 is draft. Latest recorded staging state: Access/owner policy and rate-limit namespace 1003 were verified, but the three encrypted secrets MCP_BRIDGE_KEY, MCP_OWNER_SUB and staging SUPABASE_SERVICE_ROLE_KEY remain absent. No authenticated staging E2E or manual Applications UX acceptance is recorded. Legacy schema recovery #508/#509 is disposable-only and remains INCOMPLETE_NOT_APPROVED_FOR_LIVE_RESTORATION; it is not evidence for a live restore. |
+| M5 People & employer intelligence | PARTIAL / PRODUCT SLICE NOT ACCEPTED | Existing Career Radar has a company-discovery index and public employer/careers-page checks in the legacy dashboard. PR #493 explicitly says M3–M5 were integrated only through a controlled test adapter. No dedicated M5 workspace product acceptance or exact M5 user-flow evidence was found. Remaining: public-source-only people/employer profiles, provenance/freshness, uncertainty labels, citations, UI integration, and regression. No LinkedIn scraping/automation. |
+| M6 Outlook & communication assistant | DESIGN-ONLY / PARKED | Draft PR #496 contains security design and isolated OAuth helper/test work. No OAuth routes, token store, Graph calls, mailbox access, credentials or deployment exist. Remains parked until M5 is accepted. Required: least-privilege delegated scopes, encrypted token lifecycle/revocation, read/draft behavior, explicit per-message send approval, audit trail and consent/security tests. |
+| M7 Application Studio & career coach | NOT STARTED (PRODUCT MILESTONE) | M1 contains a Career Coach navigation shell only; no M7 workflow acceptance evidence found. Required: vacancy-specific application workspace, evidence-backed draft material, editable outputs, user review, no automatic submission, and end-to-end tests. |
+| M8 Workflow intelligence & integrations | NOT STARTED | No dedicated M8 implementation/acceptance PR or product flow found. Required: user-approved lifecycle automations, idempotent events, retries/observability, opt-in notifications, permission boundaries, auditability and failure/recovery tests. |
+| M9 Private preview, hardening & user acceptance | PARTIAL / FINAL GATE OPEN | M1 private preview plan and Access hardening exist; PR #495 remains draft/open. Automated isolation and Access edge evidence exist in prior handovers, but full owner ChatGPT host UX acceptance, non-owner denial evidence, cross-milestone end-to-end acceptance and final security sign-off are not recorded. Preview must remain isolated; production release is a separate decision. |
+
+## Important scope/dependency correction
+- Do not treat the legacy scanner catalog recovery work (#508/#509) as a prerequisite for the M4 Applications Command Center unless a concrete schema dependency is demonstrated. Its current PASS proves only disposable PostgreSQL fixture parity for known facts; it does not prove the hosted legacy catalog or authorize restoration.
+- Keep M2 read-only data access separate from M3 Master CV/evidence access and M4 application writes.
+- Existing scanner/company-discovery capabilities may be reused only after their data contracts, ownership, provenance and privacy boundaries are explicitly verified for the new workspace.
+
+## Strict acceptance gates by milestone
+- M0: approved product scope, architecture/data-flow map, threat/privacy model, decision log, rollback/recovery policy, milestone acceptance matrix.
+- M1: responsive accessible workspace, MCP Apps resource/render tool, host transport/fullscreen behavior, source/React/Worker/build tests; final host UX evidence recorded under M9.
+- M2: owner-authenticated read-only tools; no browser-to-Bridge/Supabase calls; pagination/provenance/freshness correctness; authorization and empty/error tests; exact-head regression.
+- M3: owner-only Master CV retrieval; evidence-to-vacancy requirement mapping with source references; distinguish missing evidence from negative evidence; separate deterministic score from optional AI output; abstain safely; never expose CV in browser storage/logs; workspace UX and end-to-end tests.
+- M4: dedicated isolated Bridge; immutable Access subject and exact owner binding; mandatory rate limit; encrypted staging secrets; schema migration applied only to isolated staging after approval; atomic/idempotent commands and optimistic concurrency; audit ledger; explicit user confirmation; synthetic E2E/security/regression; manual workspace acceptance. No production writes.
+- M5: public sources only; each claim has source URL and checked-at time; distinguish verified facts, unknowns and stale data; no scraping/login circumvention; no automated outreach; workspace search/profile UX and tests.
+- M6: delegated OAuth with minimum scopes; encrypted tokens and revocation; draft-first; explicit confirmation before every send; no unattended sends; consent, authorization, audit and failure tests.
+- M7: application-material drafts grounded in selected vacancy and CV evidence; user editable/reviewable; no fabricated qualifications; no auto-submit; usability/accessibility and regression tests.
+- M8: opt-in workflow triggers, idempotency, bounded retries, visible status/audit trail, notification consent, kill switch and recovery tests.
+- M9: isolated private preview; Access/owner denial proven; rate limits and redacted observability; full M1–M8 end-to-end regression; accessibility and host UX checklist; owner acceptance; rollback and recovery readiness; explicit separate production release decision.
+
+## Deadline-driven execution baseline
+Planning start: 2026-12-14. Dates are engineering targets, not promises that bypass owner-only steps or security gates.
+
+| Window | Delivery target | Exit condition |
+|---|---|---|
+| 14 Dec 2026 – 01 Jan 2027 | M3 closeout | Workspace Master CV/evidence flow and privacy/security acceptance; exact-head tests; record M3 accepted. |
+| 04 Jan – 29 Jan 2027 | M4 closeout | Finish isolated Bridge and staging prerequisites, apply only approved staging migration, synthetic E2E and manual Applications UX acceptance; no production release. |
+| 01 Feb – 12 Feb 2027 | M5 | Public people/employer research slice, provenance-aware UI, tests and acceptance. |
+| 15 Feb – 05 Mar 2027 | M6 | Delegated Outlook OAuth, secure token lifecycle, draft-first and explicit-send gates, tests and acceptance. |
+| 08 Mar – 26 Mar 2027 | M7 | Application Studio/Career Coach workflows and acceptance. |
+| 29 Mar – 09 Apr 2027 | M8 | Opt-in workflow intelligence, observability, idempotency and recovery acceptance. |
+| 12 Apr – 23 Apr 2027 | M9 | Full private preview hardening, complete host UX, cross-milestone regression and owner sign-off. |
+| 26 Apr – 07 May 2027 | Contingency only | Resolve genuine external/manual blockers or regression defects; no scope expansion. |
+
+- Target completion for M0–M9: 23 April 2027.
+- Protected contingency / hard recovery window: through 07 May 2027.
+- This is a 19-week baseline from 14 December. M4 has the largest uncertainty because staging secret provisioning, migration strategy and authenticated E2E are not complete. M6 depends on delegated OAuth consent/provider configuration. M9 depends on an eligible MCP host and owner UX testing.
+- Reforecast only at milestone boundaries using actual evidence, remaining acceptance items and elapsed time. Do not move a date silently; record cause, mitigation and revised date in both handovers.
+- No parallel implementation of a later milestone while an earlier milestone is unaccepted. Documentation-only preparation and dependency discovery are allowed if they do not change runtime behavior.
+
+## Execution cadence and reporting
+1. At each milestone start: read both handovers, confirm current branch/PR/head and exact scope; create a dedicated feature branch.
+2. At each meaningful change: tests first on disposable/synthetic data, exact-head CI, security review, artifact/log inspection.
+3. At milestone exit: verify all acceptance criteria, update/read back both handovers, report PASS / BLOCKED / NOT ACCEPTED and the next single step.
+4. Keep later-milestone drafts parked. Do not merge, deploy or mutate live resources merely to make a dashboard appear complete.
+5. User-visible progress report must state accepted milestones, active milestone, remaining gates, blocker owner/action, target date and confidence.
+
+## Audit limitations
+- This is a repository/CI/paired-handover audit as of 2026-12-13, not a live production or staging audit. No hosted Cloudflare/Supabase resources, secret metadata, user mailbox, or production data were queried for this roadmap review.
+- A PR marked merged and a CI run marked successful are reported only for the exact scope documented in that PR. They do not establish production deployment or user acceptance.
+- Where no milestone-specific PR or acceptance evidence was found, status is NOT STARTED or PARTIAL rather than assumed complete.
