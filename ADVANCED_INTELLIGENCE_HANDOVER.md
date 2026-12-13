@@ -181,3 +181,16 @@
 - Supplemental source review confirmed the current M4 Bridge Worker calls the M4 scanner RPC and extension storage using `SUPABASE_SERVICE_ROLE_KEY`; the M4 dashboard Wrangler config binds the existing `career-radar-bridge`. Deployed staging bindings were not inspected. M3's differently named service-role variable would still be project-wide elevated access on the shared project. The M3 code also explicitly rejects the known staging project ref.
 - M3 workflow path filters do not currently include every new baseline/projection migration; the coexistence follow-up must cover all M3 migration and test paths on both push and PR events. Existing workflow jobs are tests-only and use disposable PostgreSQL 17.
 - Final audit doc blob after supplemental detail: `0212e9a0f2e0cb886ea1098bb05980d1a9fe8510`; source audit branch remains docs-only and cleanly ahead of main by two commits. Runner handover branch is docs-only and cleanly ahead of main by two commits.
+
+
+---
+
+# M3 Phases A–E coordinated execution — 2026-12-13
+
+- Owner requested A, B, C, D and E be worked concurrently wherever independent. Execution is parallelized as repository engineering + synthetic regression; this does not waive any live-resource restriction or convert synthetic evidence into live acceptance.
+- Created source implementation branch `feat/m3-m4-coexistence-phases-a-e-20261213` from PR #531 head `29b00ec4ce2c6961adf922be0d5e7570e3e92740`. Created paired runner branch `feat/m3-m4-coexistence-phases-a-e-20261213` from the repository-only audit handover branch. No main changes.
+- Added `docs/M3_PHASES_A_E_PARALLEL_EXECUTION_PLAN.md` (commit `f8ed865b2f8f0b3c9b3d23f43a0fc3cd42bae7a4`). It defines parallel workstreams, exact isolation target, test gates and remaining live dependencies.
+- Step 1 audit remains controlling: current PR #531 must not be applied to shared M4 staging. Its migrations mutate `career_radar_private`/M4 scan_runs and M4 RPC ACLs; M3 uses project-wide service_role over PostgREST; M3 route code is in the shared M4 Bridge source.
+- Parallel A–E work can proceed only in source code and disposable/synthetic CI. B/C/E live configuration, live authentication, live database integration and real privacy/host acceptance remain blocked by the current explicit repository-only scope and unresolved two-free-project Supabase capacity. No Supabase, Cloudflare, runtime, staging, production, secret values/presence, private CV data or recovery snapshots may be accessed. No SQL, provisioning, merge or deployment.
+- Target is new `career_radar_m3_acceptance` schema, M3-only objects/functions and dedicated restricted DB login, direct PostgreSQL access from isolated M3 Python runtime (subject to synthetic feasibility proof), separate M3 Bridge/runtime deployment target, synthetic fixtures only. Never use project `service_role`; never alter M4 schema/functions/ACLs/Worker bindings.
+- The implementation branch is newly created and has not yet completed the redesigned migrations, runtime integration, M4 coexistence regression, or fresh CI. Do not claim A–E complete. M3 remains **NOT ACCEPTED**.
