@@ -7607,3 +7607,16 @@ The P2.9.4-C checker was useful but under-asserted several catalog properties:
 - Earlier failed test attempts were corrected; only the exact-head green runs above count as evidence. A docs/handover update may trigger a final rerun because the source PR head will advance.
 - Mandatory live gate remains: read-only full catalog ACL review must prove no non-M3 SECURITY DEFINER function is PUBLIC-executable by the M3 login. If it fails, do not co-host. Current live restrictions still prohibit Supabase/Cloudflare accounts, live projects, secrets/presence, private CV, runtime hosts, staging/production, deployments and recovery snapshots.
 - PR #532 source and PR #486 runner handovers remain OPEN / DRAFT / UNMERGED. No live SQL, credential provisioning, merge or deployment. M3 remains **NOT ACCEPTED**.
+
+
+---
+
+# Final M3 A–E synthetic regression and rollback checkpoint — 2026-12-13
+
+- Final implementation branch now contains only two M3 migrations: replay-only schema/roles and schema-qualified atomic claim. The former vacancy database migration was removed; selected vacancy reads use the existing M4 `/supabase-jobs` API and strict Worker projection.
+- Final implementation SHA before this handover-only update: `d766e7a874c72745bc8fe2887060a5ac95b92b45`.
+- M3 runtime provider workflow #49124918266 — SUCCESS. Both `private-runtime-contract` and `postgres-owner-replay` passed. The latter includes M4 before/after schema, view, data, function ACL, default ACL and role membership snapshots, restricted M3 role checks, PUBLIC SECURITY DEFINER exposure gate, replay concurrency/expiry, cross-schema denial and rollback that drops only M3 objects/roles while preserving M4 snapshots.
+- M1 Workspace Validation workflow #49124918297 — SUCCESS. Workspace source/contract tests, interactive React tests, MCP syntax/protocol/owner-auth, React build and MCP Apps bundle passed.
+- Source PR #532 and runner handover PR #486 remain OPEN / DRAFT / UNMERGED. No merge or deployment.
+- Live co-hosting remains conditional on a read-only full M4 catalog ACL preflight proving no non-M3 SECURITY DEFINER function is PUBLIC-executable by the M3 runtime login. If any such entry point is exposed, do not co-host and do not alter M4 ACLs.
+- All current repository-only restrictions remain: no Supabase/Cloudflare accounts or live projects, secrets or presence, private CV, runtime host, staging/production, deployments or recovery snapshots. No live SQL applied and no runtime credentials provisioned. M3 remains **NOT ACCEPTED** pending separately authorized live preflight, runtime provisioning, authenticated integration and host UX.
