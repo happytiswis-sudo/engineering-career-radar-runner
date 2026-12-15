@@ -246,3 +246,9 @@
 - Finding: the repository does not define a reproducible provisioning/migration chain for a fresh M4 staging database. The observed empty application catalog is consistent with inspecting a fresh/incorrectly initialized project rather than a database provisioned from the historical M4 schema. However, repository evidence alone cannot prove why that particular Supabase project is empty, whether it is intentionally a clean staging target, or whether an out-of-repository provisioning process created its M4 schema. Do not claim a definitive live root cause.
 - Safe conclusion: do not apply M3 migrations or attempt to reconstruct M4 objects on this project. First establish the intended staging project identity and its provisioning provenance using owner-approved, repository/configuration evidence. If the intended target is a fresh isolated project, design a separately reviewed full M4 bootstrap or use an isolated new project; do not infer/restore schema from incomplete incremental migrations.
 - No source code, migrations, workflows, project settings or runtime resources were changed. This handover entry records the investigation only. M3 remains NOT ACCEPTED; all verified recovery snapshots remain immutable.
+
+
+### Step 4 handover read-back correction — 2026-12-15
+
+- The preceding Step 4 entry records the pre-documentation-update PR heads. After the handover-only commits, source PR #532 is OPEN/DRAFT/UNMERGED at `1ac4ff45f788cfcf9fcb69cacbbaa312b5027909`; runner PR #486 is OPEN/DRAFT/UNMERGED at `586834bcea8eb921c529ab8ab6f476823c82799b`.
+- All three updated handover files were fetched again from their PR branches and the Step 4 entry was verified present. No merge or deployment.
